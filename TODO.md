@@ -14,9 +14,6 @@ takes the next number (43) and goes under the category it fits.
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
 
-**Characters**
-- 42. Is the variety of races worth its complexity? Evaluate, and say whether and how to simplify
-
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
 
@@ -81,32 +78,55 @@ with a crowd of the newly made, and whatever else turns up), work out which rule
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
 
+---
+
+# Done
+
 ## Characters
 
 ### 42. Is the variety of races worth having?
 
-There are thirteen races (human, barbarian, lorekin, wood elf, high elf, dark elf, half elf, dwarf,
-halfling, gnome, ogre, troll, saurian), each with its own starting stats, list of allowed classes
-and sprite. Work out whether that is useful complexity or useless complexity: does it make the
-game better or not?
+Evaluated on 2 December 2026; nothing in the game was changed. The recommendation below waits on
+Barry's decision.
 
-An evaluation first, not a change. It should answer:
+**Verdict: as rules, the races are useless complexity. As looks, they cost nothing. Keep the
+looks, drop the rules.**
 
-- What does a race actually do in play today? Which stats, traits, class limits, gear or trial
-  rules depend on it, and how much do they move the outcome of a fight?
-- Is the choice interesting to the player, or is there one right answer for each class that makes
-  the rest a trap?
-- What does it cost: the creation screen, the sprites, balance, things to explain?
-- Should we simplify, and to what (fewer races, races as looks only, or none)?
-- Can we simplify without invalidating a lot of story? List every place the story, the notes, the
-  recorded lines and the world document lean on a race, and what each option would break or force
-  to be re-recorded.
+What a race does today (all of it is in `Classes.swift`, `Character.swift` and five lines of
+`Sim.swift`): starting stats, the list of classes it may be, at most two traits, and a skin tint
+on the class sprite. There is no sprite per race, no gear limited by race, and no trial rule that
+reads it.
 
-Ends in a recommendation with its reasons. Building follows only if the answer is to change.
+- There is one right answer for each class, and the 20 points placed at creation cannot close the
+  gap. An ogre warrior's weapon hits about 41% harder than a human's and it has about 20% more hit
+  points; a lorekin wizard has about 40% more mana than a human one; a high elf cleric about 27%
+  more. The price (ogre, troll and saurian level 13 to 15% slower) is small on our gentle
+  experience curve. Human, the default on the creation screen, is the weak pick for most classes.
+- It decides fights exactly when the player knows least. Warrior and cleric at the second Tusk
+  camp, 24 seeds, stock scripts: human and human were wiped out in 16 runs; ogre and high elf in
+  6; troll and high elf in 2. With three members the pattern is already lost in the noise (three
+  gnomes did better than the "best" picks), and with four at the first Mire camp every mix cleared
+  59 or 60 monsters with no wipe.
+- The class limits remove choices without adding any: a shaman must be a barbarian, ogre, troll or
+  saurian, a monk a human or saurian.
+- The story does not know races exist. No line in the story, the notes, the trials, the acting
+  directions or docs/world.md names a player race (the only "ogre" and "troll" are monsters). No
+  option below forces a single re-recording. Only docs/mechanics.md (the "Races" section) and the
+  blurbs on the creation screen describe them.
 
----
+Options:
 
-# Done
+1. Looks only (recommended). Every race gets the same starting stats and may be any class; the
+   traits go; the picker stays as a choice of appearance. Saved guilds still load, because the
+   field stays. The 20 creation points become the one stat decision. About a day's work, most of
+   it retuning: the test party the zones were balanced against is the strong picks (ogre warrior,
+   lorekin wizard), so the shared stats should sit near those, not at human, or the early camps
+   get harder for everyone.
+2. Fewer races with real trade-offs. More design and balance work for a choice that stops
+   mattering by the fourth party member. Not worth it.
+3. No races. Saves one picker and loses the tints; needs a change to saved games. No gain over 1.
+
+Not measured: the solo class trials, where a strong race probably matters more than in a group.
 
 ## Content
 
