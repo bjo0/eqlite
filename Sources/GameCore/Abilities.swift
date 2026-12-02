@@ -1,0 +1,209 @@
+import Foundation
+
+public enum TargetKind {
+    case enemy, ally, me, group, pbae, targetAE, corpse
+    public var hostile: Bool { self == .enemy || self == .pbae || self == .targetAE }
+}
+
+public enum MobKind: String { case humanoid, animal, undead, giant, dragon, summoned }
+
+public enum StatusKind: String, Codable {
+    case mez, stun, root, snare, fear, lull, slow, haste, speed, hpBuff, acBuff, atk, regen, manaRegen
+    case ds, dot, rune, vuln, mitigate, invuln, charm
+    public var short: String {
+        switch self {
+        case .mez: return "MEZ"
+        case .stun: return "STUN"
+        case .root: return "ROOT"
+        case .snare: return "SNARE"
+        case .fear: return "FEAR"
+        case .lull: return "LULL"
+        case .slow: return "SLOW"
+        case .haste: return "HASTE"
+        case .speed: return "SPEED"
+        case .hpBuff: return "HP+"
+        case .acBuff: return "AC+"
+        case .atk: return "ATK+"
+        case .regen: return "REGEN"
+        case .manaRegen: return "MANA+"
+        case .ds: return "THORNS"
+        case .dot: return "DOT"
+        case .rune: return "RUNE"
+        case .vuln: return "VULN"
+        case .mitigate: return "GUARD"
+        case .invuln: return "INVULN"
+        case .charm: return "CHARM"
+        }
+    }
+}
+
+/// Numeric pairs are (base, per caster level).
+public enum Effect {
+    case dmg(Double, Double)
+    case dmgVs(MobKind, Double, Double)         // bonus damage against one kind of monster
+    case weapon(Double, backstab: Bool)         // weapon swing x multiplier; backstab only multiplies when not being watched
+    case heal(Double, Double)
+    case healPct(Double)
+    case lifetap(Double, Double)
+    case status(StatusKind, Double, Double, Double)   // kind, duration, magnitude, magnitude per level
+    case taunt, feign, blur, rez, evac
+    case charm(Double, MobKind?)
+    case pet(String)
+    case manaGain(Double, Double)
+    case selfDmg(Double, Double)
+    case dropHate(Double)
+
+    static func st(_ k: StatusKind, _ dur: Double, _ mag: Double = 1, _ pl: Double = 0) -> Effect { .status(k, dur, mag, pl) }
+}
+
+public struct Ability {
+    public let id: String
+    public let name: String
+    public let mana: Double, mpl: Double
+    public let cast: Double
+    public let cd: Double
+    public let range: Double
+    public let target: TargetKind
+    public let radius: Double
+    public let spell: Bool
+    public let effects: [Effect]
+    public let desc: String
+
+    public var statusKinds: [StatusKind] {
+        effects.compactMap { if case .status(let k, _, _, _) = $0 { return k }; return nil }
+    }
+    public var isLongBuff: Bool {
+        effects.contains { if case .status(_, let d, _, _) = $0 { return d >= 60 }; return false }
+    }
+    public var isHeal: Bool {
+        effects.contains {
+            switch $0 { case .heal, .healPct: return true; default: return false }
+        }
+    }
+    public func cost(level: Int) -> Double { (mana + mpl * Double(level)).rounded() }
+}
+
+public enum Abilities {
+    public static let all: [String: Ability] = {
+        var d: [String: Ability] = [:]
+        for a in build() { d[a.id] = a }
+        return d
+    }()
+
+    private static func build() -> [Ability] {
+        var l: [Ability] = []
+        func A(_ id: String, _ name: String, mana: Double = 0, mpl: Double = 0, cast: Double = 0, cd: Double = 0, range: Double = 12,
+               tgt: TargetKind = .enemy, radius: Double = 0, spell: Bool = true, _ fx: [Effect], _ desc: String) {
+            l.append(Ability(id: id, name: name, mana: mana, mpl: mpl, cast: cast, cd: cd, range: range, target: tgt,
+                             radius: radius, spell: spell, effects: fx, desc: desc))
+        }
+        func st(_ k: StatusKind, _ dur: Double, _ mag: Double = 1, _ pl: Double = 0) -> Effect { .status(k, dur, mag, pl) }
+
+        // --- Melee skills
+        A("taunt", "Taunt", cd: 6, range: 2.2, spell: false, [.taunt], "Jump to the top of a monster's hate list. Usually.")
+        A("kick", "Kick", cd: 7, range: 2, spell: false, [.dmg(3, 1.2)], "A solid boot.")
+        A("throw", "Throw Stone", cd: 4, range: 11, spell: false, [.dmg(1, 0.2)], "Barely hurts. Gets a monster's attention from a distance: the basic pulling tool.")
+        A("bash", "Bash", cd: 10, range: 2, spell: false, [.dmg(2, 0.8), st(.stun, 1.5)], "Brief stun that interrupts spellcasting.")
+        A("bulwark", "Bulwark", cd: 180, tgt: .me, spell: false, [st(.mitigate, 15, 0.5)], "Take half damage for 15 seconds.")
+        A("feign", "Feign Death", cd: 8, tgt: .me, spell: false, [.feign],
+          "Drop to the ground. Monsters stop attacking you; each has a chance to forget you at once, the rest remember until they have walked home. Stand up too soon, or beside something that still remembers, and it comes back. Alone.")
+        A("flyingkick", "Flying Kick", cd: 6, range: 2, spell: false, [.dmg(5, 2)], "Heavy kick.")
+        A("mend", "Mend", cd: 120, tgt: .me, spell: false, [.healPct(0.3)], "Heal 30% of your own hit points.")
+        A("stunfist", "Stunning Fist", cd: 14, range: 2, spell: false, [.dmg(3, 1), st(.stun, 2.5)], "Stun that interrupts spellcasting.")
+        A("backstab", "Backstab", cd: 7, range: 2, spell: false, [.weapon(3.2, backstab: true)], "Triple damage, but only if the monster is attacking somebody else.")
+        A("evade", "Evade", cd: 14, tgt: .me, spell: false, [.dropHate(0.5)], "Halve your hate with every monster.")
+        A("envenom", "Envenom", cd: 20, range: 2, spell: false, [st(.dot, 18, 2, 0.6)], "Poisoned strike: damage over 18 seconds.")
+        A("aimedshot", "Aimed Shot", cast: 1, cd: 5, range: 13, spell: false, [.weapon(1.6, backstab: false)], "A carefully placed arrow.")
+        A("layhands", "Lay on Hands", cd: 900, range: 3, tgt: .ally, spell: false, [.healPct(1)], "Completely heal one ally. Fifteen minute cooldown.")
+        A("harmtouch", "Harm Touch", cd: 900, range: 2.2, spell: false, [.dmg(20, 12)], "One enormous unresistable hit. Fifteen minute cooldown.")
+
+        // --- Heals
+        A("minorheal", "Minor Healing", mana: 6, mpl: 1.4, cast: 2, tgt: .ally, [.heal(12, 5)], "Small, fast heal.")
+        A("greaterheal", "Greater Healing", mana: 12, mpl: 3.2, cast: 3.2, tgt: .ally, [.heal(25, 11)], "Larger, slower heal.")
+        A("completeheal", "Complete Restoration", mana: 100, mpl: 3, cast: 10, tgt: .ally, [.healPct(1)],
+          "Restores ALL hit points. Ten second cast: start it before the tank needs it. By far the most efficient heal on anyone with a big health bar.")
+        A("groupheal", "Word of Health", mana: 30, mpl: 6, cast: 4, tgt: .group, [.heal(15, 7)], "Heals the whole party.")
+        A("regrowth", "Regrowth", mana: 10, mpl: 2, cast: 3, tgt: .ally, [st(.regen, 120, 1, 0.5)], "Regeneration for two minutes.")
+
+        // --- Priest utility
+        A("smite", "Smite", mana: 6, mpl: 2, cast: 2, [.dmg(6, 3.5), .dmgVs(.undead, 6, 3.5)], "Holy damage, doubled against undead.")
+        A("fortitude", "Fortitude", mana: 15, mpl: 2, cast: 3, tgt: .ally, [st(.hpBuff, 900, 20, 9), st(.acBuff, 900, 5, 1.5)], "More hit points and armor for 15 minutes.")
+        A("lull", "Lull", mana: 10, mpl: 1, cast: 2.2, [st(.lull, 60)],
+          "The monster's awareness shrinks to arm's length for a minute, and it will not come to help its friends. Lets you pull its neighbor alone. If resisted, it may notice you.")
+        A("holymight", "Holy Might", mana: 10, mpl: 2, cast: 1.5, cd: 12, [.dmg(5, 2), st(.stun, 2.5)], "Damage and a stun that interrupts spellcasting.")
+        A("rez", "Resurrection", mana: 50, mpl: 3, cast: 6, range: 30, tgt: .corpse, [.rez], "Return a dead ally to life.")
+        A("divineaura", "Divine Aura", cast: 0.5, cd: 300, tgt: .me, [st(.invuln, 10)], "Invulnerable for ten seconds.")
+
+        // --- Control and debuffs
+        A("snare", "Ensnare", mana: 6, mpl: 1, cast: 1.5, [st(.snare, 60, 0.6)], "Slows movement by 60%. A snared monster cannot run for help when it flees.")
+        A("root", "Root", mana: 8, mpl: 1.2, cast: 2, [st(.root, 30)], "Holds a monster in place. It still hits anything within reach. Spell damage may break it.")
+        A("fear", "Fear", mana: 10, mpl: 1.5, cast: 2, [st(.fear, 12)], "The monster runs around in a panic. It may bring friends back.")
+        A("mez", "Mesmerize", mana: 10, mpl: 1.6, cast: 2.2, [st(.mez, 30)], "The monster stands entranced for 30 seconds or until anything damages it.")
+        A("aemez", "Entrancing Wave", mana: 25, mpl: 4, cast: 3, tgt: .targetAE, radius: 4, [st(.mez, 18)], "Mesmerizes every monster near the target.")
+        A("dazzle", "Dazzle", mana: 10, mpl: 1.8, cast: 1.2, cd: 10, tgt: .pbae, radius: 5, [st(.stun, 3.5)], "Stuns every monster around you.")
+        A("tash", "Unravel", mana: 5, mpl: 0.5, cast: 1.5, [st(.vuln, 120, 0.25)], "Lowers magic resistance by 25%.")
+        A("malaise", "Malaise", mana: 10, mpl: 1.5, cast: 2, [st(.vuln, 120, 0.2)], "Lowers magic resistance by 20%.")
+        A("languor", "Languor", mana: 15, mpl: 2, cast: 2.5, [st(.slow, 90, 0.3)], "Slows the monster's attacks by 30%.")
+        A("slow", "Drowsy Spirit", mana: 15, mpl: 2, cast: 2.5, [st(.slow, 90, 0.4, 0.008)], "Slows the monster's attacks by 40% or more.")
+        A("blur", "Memory Blur", mana: 10, mpl: 1.5, cast: 2, [.blur], "The monster may forget everyone it hates and walk home.")
+        A("charm", "Charm", mana: 20, mpl: 3, cast: 3, [.charm(180, nil)], "The monster fights for you. It can break at any moment, and it will be angry.")
+        A("charmanimal", "Charm Animal", mana: 15, mpl: 2, cast: 2.5, [.charm(180, .animal)], "An animal fights for you. It can break at any moment.")
+        A("charmundead", "Dominate Undead", mana: 15, mpl: 2, cast: 2.5, [.charm(180, .undead)], "An undead monster fights for you. It can break at any moment.")
+
+        // --- Buffs
+        A("sow", "Wolf's Stride", mana: 20, mpl: 1.5, cast: 4, tgt: .group, [st(.speed, 900, 0.45)], "The party runs 45% faster: faster than nearly any monster.")
+        A("thorns", "Thorns", mana: 10, mpl: 1.5, cast: 2.5, tgt: .ally, [st(.ds, 600, 1, 0.5)], "Anything that hits the target takes damage.")
+        A("fireshield", "Shield of Flame", mana: 10, mpl: 1.5, cast: 2.5, tgt: .ally, [st(.ds, 600, 1.5, 0.6)], "Anything that hits the target is burned.")
+        A("quicken", "Quickness", mana: 20, mpl: 2.5, cast: 3, tgt: .ally, [st(.haste, 600, 0.3)], "Attack 30% faster for ten minutes.")
+        A("burnout", "Burnout", mana: 15, mpl: 2, cast: 2.5, tgt: .ally, [st(.haste, 300, 0.35), st(.atk, 300, 0.15)], "Frenzy: faster, harder attacks. Meant for pets.")
+        A("clarity", "Clear Mind", mana: 20, mpl: 2.5, cast: 3.5, tgt: .ally, [st(.manaRegen, 900, 0.8, 0.12)], "Mana regenerates much faster for 15 minutes.")
+        A("rune", "Rune", mana: 15, mpl: 2.5, cast: 3, tgt: .ally, [st(.rune, 300, 20, 9)], "Absorbs damage until it is used up.")
+        A("pact", "Dark Pact", mana: 0, cast: 2, tgt: .me, [st(.manaRegen, 120, 1, 0.2), st(.dot, 120, 0.5, 0.1)], "Trade your own health for mana regeneration.")
+
+        // --- Damage
+        A("burn", "Burst of Flame", mana: 6, mpl: 2.2, cast: 1.8, [.dmg(8, 5)], "Fire damage.")
+        A("frost", "Frost Bite", mana: 6, mpl: 2.2, cast: 1.8, [.dmg(8, 5)], "Cold damage.")
+        A("shock", "Shock", mana: 6, mpl: 2.2, cast: 1.6, [.dmg(10, 6)], "Fast lightning damage.")
+        A("conflag", "Conflagration", mana: 12, mpl: 3.8, cast: 3.2, [.dmg(18, 10)], "Big fire damage. Big hate.")
+        A("lavabolt", "Lava Bolt", mana: 12, mpl: 3.4, cast: 3, [.dmg(15, 8.5)], "Heavy fire damage.")
+        A("thunderclap", "Thunderclap", mana: 12, mpl: 3, cast: 2, tgt: .pbae, radius: 5, [.dmg(6, 3.5)], "Damages every monster around you.")
+        A("pillar", "Pillar of Flame", mana: 18, mpl: 4.5, cast: 3.5, tgt: .targetAE, radius: 4, [.dmg(9, 5)], "Damages every monster near the target.")
+        A("bladerain", "Rain of Blades", mana: 16, mpl: 4, cast: 3.5, tgt: .targetAE, radius: 4, [.dmg(8, 4.5)], "Damages every monster near the target.")
+        A("concuss", "Concussive Burst", mana: 8, mpl: 1.5, cast: 1.2, cd: 12, [.dmg(3, 1.5), st(.stun, 3)], "Stun that interrupts spellcasting.")
+        A("harvest", "Harvest", cast: 3, cd: 240, tgt: .me, [.manaGain(40, 6)], "Recover a chunk of mana.")
+        A("cannibalize", "Cannibalize", cast: 1.5, cd: 4, tgt: .me, [.selfDmg(8, 2.5), .manaGain(6, 2)], "Convert your own hit points to mana.")
+        A("swarm", "Stinging Swarm", mana: 8, mpl: 2.4, cast: 2, [st(.dot, 24, 1, 0.5)], "Damage over 24 seconds.")
+        A("poison", "Envenomed Breath", mana: 8, mpl: 2.4, cast: 2, [st(.dot, 30, 1.2, 0.45)], "Damage over 30 seconds.")
+        A("plague", "Plague", mana: 8, mpl: 2, cast: 2, [st(.dot, 30, 1, 0.4)], "Disease damage over 30 seconds.")
+        A("boil", "Boil Blood", mana: 10, mpl: 2.8, cast: 2, [st(.dot, 18, 2, 0.8)], "Heavy damage over 18 seconds.")
+        A("choke", "Suffocate", mana: 8, mpl: 2, cast: 2, [.dmg(4, 2), st(.dot, 18, 0.8, 0.35)], "Damage now and over 18 seconds.")
+        A("darksnare", "Clinging Dark", mana: 8, mpl: 1.2, cast: 1.8, [st(.snare, 40, 0.55), st(.dot, 40, 0.5, 0.12)], "Snare plus slow damage.")
+        A("lifetap", "Life Tap", mana: 7, mpl: 2.2, cast: 2, [.lifetap(6, 3.5)], "Damage that heals you.")
+
+        // --- Pets
+        A("skeleton", "Raise Dead", mana: 20, mpl: 3, cast: 5, tgt: .me, [.pet("skeleton")], "Summon a skeleton to fight for you.")
+        A("elemental", "Summon Elemental", mana: 20, mpl: 3, cast: 5, tgt: .me, [.pet("elemental")], "Summon a sturdy elemental to fight for you.")
+        A("spirit", "Spirit Companion", mana: 20, mpl: 3, cast: 5, tgt: .me, [.pet("spirit")], "Summon a spirit wolf to fight for you.")
+
+        // --- Bard songs: free, short. Keep several going.
+        A("anthem", "Anthem of War", cast: 2.5, tgt: .group, [st(.haste, 16, 0.15), st(.atk, 16, 0.1)], "Party attacks faster and harder for 16 seconds.")
+        A("hymn", "Hymn of Mending", cast: 2.5, tgt: .group, [st(.regen, 16, 0.5, 0.25)], "Party regenerates for 16 seconds.")
+        A("march", "Marching Tune", cast: 2.5, tgt: .group, [st(.speed, 16, 0.5)], "Party runs 50% faster for 16 seconds.")
+        A("chant", "Chant of Embers", cast: 2.5, tgt: .pbae, radius: 5, [st(.dot, 16, 0.6, 0.25)], "Burns every monster around you for 16 seconds.")
+        A("lullaby", "Lullaby", cast: 2.5, [st(.mez, 16)], "Mesmerizes one monster for 16 seconds.")
+        A("largo", "Largo", cast: 2.5, tgt: .pbae, radius: 6, [st(.snare, 16, 0.5)], "Snares every monster around you for 16 seconds.")
+        A("cantata", "Cantata of Thought", cast: 2.5, tgt: .group, [st(.manaRegen, 16, 0.5, 0.12)], "Party regenerates mana for 16 seconds.")
+
+        // --- Monster abilities
+        A("mobheal", "Mend Wounds", cast: 3, cd: 12, tgt: .ally, [.heal(10, 6)], "")
+        A("mobnuke", "Fire Bolt", cast: 2.5, cd: 9, [.dmg(6, 3.2)], "")
+        A("mobdot", "Rotting Touch", cast: 2, cd: 20, [st(.dot, 18, 1, 0.3)], "")
+        A("mobfear", "Wail of Dread", cast: 2, cd: 22, [st(.fear, 6)], "")
+        A("mobtap", "Drain Life", cast: 2, cd: 10, [.lifetap(8, 4)], "")
+        A("stomp", "Ground Stomp", cast: 1.5, cd: 14, tgt: .pbae, radius: 4, [.dmg(5, 2.5), st(.stun, 1.5)], "")
+        A("drakefire", "Fire Breath", cast: 2, cd: 14, tgt: .pbae, radius: 4.5, [.dmg(6, 3)], "")
+        A("breath", "Molten Breath", cast: 2.5, cd: 20, tgt: .pbae, radius: 10, [.dmg(14, 7)], "")
+        A("dragonfear", "Dragon Roar", cast: 1.5, cd: 32, tgt: .pbae, radius: 10, [st(.fear, 6)], "")
+        return l
+    }
+}
