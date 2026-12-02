@@ -1,5 +1,5 @@
 {
- "spent": 16936,
+ "spent": 17088,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -1365,6 +1365,13 @@
    "sig": "db332be10ac5",
    "cost": 123,
    "text": "Look at it. You've hit it for all it's worth and it's still whole. It mends faster than you're hurting it, and it'll do that all day. Either everyone hits it at once with the thing it can't shrug off, or you walk away now. The name under its health tells you which thing that is."
+  },
+  "edda-ea5c289d6521e918": {
+   "speaker": "edda",
+   "scene": "hint//split",
+   "sig": "fe04ab3ab67d",
+   "cost": 152,
+   "text": "Two at one fire come as two, and you've nobody who can lull. So stand with the near one between you and its friend, hit it from as far off as you can reach, and keep backing away. The friend takes a breath to look up. If the first is already well gone from the fire by then, it shrugs and stays. Stand close, or hit the far one, and you get both."
   }
  }
 }
