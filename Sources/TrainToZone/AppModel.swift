@@ -118,8 +118,8 @@ final class AppModel: ObservableObject {
         Voice.shared.muted = muted
         Music.shared.muted = muted
         tune()
-        // With several saves the game opens on the list of them, the last one played on top.
-        if slots.count > 1 { screen = .saves } else { say("scene", "intro") }
+        // The game opens straight into the save played last; the list of saves is a button away in the hall.
+        say("scene", "intro")
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] e in
             guard let self = self, self.screen == .battle, self.summary == nil, !self.victory else { return e }
             if e.type == .keyUp {

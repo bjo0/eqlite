@@ -138,8 +138,8 @@ struct CardButton: ButtonStyle {
     }
 }
 
-/// The list of saves: play one, start one, copy one, name one, throw one away. The game opens
-/// here when there is more than one, and the guild hall has a button that leads back.
+/// The list of saves: play one, start one, copy one, name one, throw one away. The game opens on
+/// the save played last; the guild hall has a button that leads here.
 struct SavesView: View {
     @EnvironmentObject var model: AppModel
     @State private var renaming: UUID?
@@ -224,11 +224,12 @@ struct SavesView: View {
                             .onSubmit(commit)
                             .onExitCommand { renaming = nil }
                     } else {
-                        Text(s.name).font(.title3).bold().lineLimit(1)
+                        Text(s.name).font(.title3).bold().lineLimit(1).layoutPriority(1)
                     }
                     if current {
                         Text("LAST PLAYED").font(.system(size: 9, weight: .bold)).kerning(0.5).foregroundColor(.black)
                             .padding(.horizontal, 6).padding(.vertical, 2).background(Capsule().fill(Color(red: 1, green: 0.84, blue: 0.35)))
+                            .fixedSize()
                     }
                 }
                 Text(SavesView.summary(s)).font(.callout).foregroundColor(.white.opacity(0.8)).lineLimit(1).fixedSize()
@@ -246,14 +247,15 @@ struct SavesView: View {
                 }
                 Text(SavesView.when.string(from: s.saved)).font(.caption).foregroundColor(.secondary)
             }
+            .layoutPriority(1)      // the name and its line take the room they need before the spacer does
             Spacer(minLength: 8)
             if renaming == s.id {
                 Button("Done", action: commit).buttonStyle(CardButton())
             } else {
-                Button { begin(s.id) } label: { Label("Rename", systemImage: "pencil") }.buttonStyle(CardButton())
+                Button { begin(s.id) } label: { Label("Rename", systemImage: "pencil") }.buttonStyle(CardButton()).fixedSize()
                 Button { if let id = model.copySlot(s.id) { begin(id) } } label: { Label("Copy", systemImage: "plus.square.on.square") }
-                    .buttonStyle(CardButton()).help("A second save holding exactly what this one holds now.")
-                Button { deleting = s } label: { Label("Delete", systemImage: "trash") }.buttonStyle(CardButton(danger: true))
+                    .buttonStyle(CardButton()).fixedSize().help("A second save holding exactly what this one holds now.")
+                Button { deleting = s } label: { Label("Delete", systemImage: "trash") }.buttonStyle(CardButton(danger: true)).fixedSize()
                 Button { model.play(s.id) } label: { Label("Play", systemImage: "play.fill") }
                     .buttonStyle(MajorButton(primary: current)).frame(width: 110)
                     .keyboardShortcut(current ? .defaultAction : nil)
