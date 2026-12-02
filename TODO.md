@@ -8,7 +8,7 @@ takes the next number (41) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21, 39
+**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21, 39, 40
 
 **Content**
 - 20. Epic dungeon and dragon fights
@@ -16,9 +16,6 @@ takes the next number (41) and goes under the category it fits.
 
 **Voice and speech**
 - 39. Notes read aloud in the writer's voice: built, but the 41 lines are not recorded yet (up to 5,352 credits)
-
-**Graphics**
-- 40. Icons for the spell effects on a target (Lull, Ensnare, Languor…), so they can be read at a glance
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -46,6 +43,8 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   without making it trivial? Is the wyrm too hard now that it turns aside half of all fire?
 - **Notes read aloud (39).** Once recorded: is each writer's voice right (the orcs, the goblins,
   the Regent, Brann, the court of Orlenne)? Is hearing a long note such as the Compact welcome?
+- **Reading the fight at a glance (40).** Can you tell each effect tile apart without hovering?
+  Are the resist and weakness tiles clear, or did the yellow sentence say it better?
 - **Graphics (21).** Everything that moves, which a screenshot cannot show: the bolts by kind of
   spell (fire, frost, poison, a spell on the mind, a hold), the fog easing back as you walk, the
   firelight on a lit brazier. And by eye: the doubled sprites, and the new frames on the panels.
@@ -73,17 +72,6 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
-
-## Graphics
-
-### 40. Icons for spell effects
-
-The target panel lists what is on a monster as words with times ("Lull 2m  Ensnare 4m  Languor 3m
-Unravel 14m"), and the party frames list buffs and debuffs the same way. Words have to be read;
-give each effect a small picture, drawn in code like the item icons, so a glance tells you what is
-on the target. One picture per kind of effect (a hold on the mind, a snare, a slow, a weakening, a
-damage-over-time by element, a shield, a regeneration and so on), tinted by kind, with the time
-left beside or under it and the name on hover. Do the same on the party frames.
 
 ---
 
@@ -481,6 +469,28 @@ for a battle in progress, `--hud <scenario> out.png` for the panels.
 Not done: the guild, town and journal screens still wear their old plain backgrounds; the sprites
 were not redrawn by hand, so they have more smoothness but no more detail than before. Waiting on a
 play-test for everything that moves.
+
+### 40. Icons for spell effects, and a pass for reading the fight at a glance
+
+The target panel listed what was on a monster as words with times ("Lull 2m  Ensnare 4m  Languor
+3m  Unravel 14m"), and the party frames did the same. Words have to be read.
+
+Done (`Glance.swift`): every effect is a small tile with a picture for its kind (a moon for
+mesmerize, a tortoise for a snare, an hourglass for a slow, a flame or snowflake or drop for a
+wasting spell by its element, a heart, shield, hare and so on for buffs), edged red if it harms and
+green if it helps, with the time left under it, orange in the last ten seconds. The spell's name is
+in the tooltip. On the target card and on every party frame.
+
+The rest of the pass. Target card: a six-step meter in the consider colour beside the name; what
+the monster resists, is weak to, cannot have done to it and whether it mends, as tiles under short
+labels (a red bar across a tile means "does not work"); what it is casting as an orange bar filling
+toward the moment it lands; a FLEEING tag and an eye for "unaware". Party frames: a cast is a bar
+with the spell's name; the frame reddens as health falls under a third and greys when dead. Ability
+bar: a shade drains off a button as its cooldown runs; a blue edge and a line along the bottom show
+a spell you cannot yet afford and how close you are.
+
+The pictures are the system's own glyphs, not drawn on our pixel grids like the item icons. Not
+done: the words under monsters in the zone itself ("MEZ ROOT") are still words.
 
 ### 32. Icons for items
 

@@ -219,20 +219,28 @@ struct HUD: View {
                                     .font(.system(size: 9)).foregroundColor(Color(red: 0.8, green: 0.6, blue: 1)).lineLimit(1)
                             }
                         }
-                        Text(line(a)).font(.system(size: 9)).foregroundColor(.cyan).lineLimit(1)
-                        let fx = effectList(a)
-                        if !fx.good.isEmpty {
-                            Text(fx.good.joined(separator: " · ")).font(.system(size: 9)).foregroundColor(Color(red: 0.55, green: 0.9, blue: 0.55))
-                                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                        // A cast shows as a bar filling toward the moment it lands; anything else as a word.
+                        if a.alive, let c = a.cast, c.done > c.start, !sim.isSong(a, c.ability) {
+                            ZStack {
+                                Bar(value: (sim.time - c.start) / (c.done - c.start), color: Color(red: 0.3, green: 0.75, blue: 0.95), height: 11)
+                                Text(c.ability.name).font(.system(size: 8, weight: .bold)).foregroundColor(.white).shadow(color: .black, radius: 1).lineLimit(1)
+                            }
+                        } else {
+                            Text(line(a)).font(.system(size: 9)).foregroundColor(a.alive ? .cyan : .red).lineLimit(1)
                         }
-                        if !fx.bad.isEmpty {
-                            Text(fx.bad.joined(separator: " · ")).font(.system(size: 9)).foregroundColor(Color(red: 1, green: 0.5, blue: 0.45))
-                                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                        let ms = marks(a)
+                        if !ms.isEmpty {
+                            LazyVGrid(columns: [GridItem(.adaptive(minimum: 19), spacing: 2)], alignment: .leading, spacing: 2) {
+                                ForEach(ms.prefix(16)) { EffectChip(mark: $0, size: 17) }
+                            }
                         }
                     }
                     .padding(5)
                     .frame(width: 180)
                     .plaque(a.id == sim.controlled ? Color.white : Plaque.bronze, lineWidth: a.id == sim.controlled ? 1.5 : 1, radius: 5)
+                    // In danger: the whole frame reddens, more the closer to death. Dead: it goes grey.
+                    .overlay(RoundedRectangle(cornerRadius: 5).fill(Color.red.opacity(a.alive && a.hp / max(1, a.effMaxHP) < 0.35 ? 0.28 - 0.5 * a.hp / max(1, a.effMaxHP) : 0)).allowsHitTesting(false))
+                    .saturation(a.alive ? 1 : 0.15).opacity(a.alive ? 1 : 0.7)
                     .contentShape(Rectangle())
                 }.buttonStyle(.plain)
                 .onRightClick { menuFor = "party\(a.id)" }
@@ -274,18 +282,32 @@ struct HUD: View {
     var targetFrame: some View {
         Group {
             if let t = sim.actor(ctrl?.target) ?? sim.assist, t.alive {
-                VStack(spacing: 3) {
-                    HStack {
+                VStack(spacing: 4) {
+                    HStack(spacing: 6) {
+                        if let c = conOf(t) { ConMeter(con: c, tint: con(t)) }
                         Text(t.name).bold().foregroundColor(con(t))
                         Text("level \(t.level)").font(.caption).foregroundColor(.secondary)
-                        if let c = t.cast { Text("casting \(c.ability.name)").font(.caption).foregroundColor(.orange) }
+                        if t.ai == .fleeing {
+                            Label("FLEEING", systemImage: "figure.run").font(.system(size: 9, weight: .bold)).foregroundColor(.black)
+                                .padding(.horizontal, 4).padding(.vertical, 1).background(Capsule().fill(Color.orange)).help("Running for help: it will bring friends back")
+                        } else if sim.isEnemyMob(t) && t.ai == .idle {
+                            Image(systemName: "eye.slash.fill").font(.system(size: 10)).foregroundColor(.white.opacity(0.6)).help("Unaware of you")
+                        }
                     }
                     Bar(value: t.hp / max(1, t.effMaxHP), color: sim.team(t) == .party ? .green : .red, height: 10)
-                    if let c = conOf(t) { Text(c.phrase).font(.caption2).foregroundColor(con(t)) }
-                    if let tr = t.tmpl?.traits, !tr.isEmpty, sim.team(t) != .party {
-                        Text(tr.joined(separator: " · ")).font(.caption2).foregroundColor(.yellow).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    // What it is casting, as a bar filling toward the moment it lands: the thing to interrupt.
+                    if let c = t.cast, c.done > c.start {
+                        ZStack {
+                            Bar(value: (sim.time - c.start) / (c.done - c.start), color: .orange, height: 13)
+                            Text(c.ability.name).font(.system(size: 9, weight: .bold)).foregroundColor(.white).shadow(color: .black, radius: 1)
+                        }
                     }
-                    Text(effects(t)).font(.caption2).foregroundColor(.cyan)
+                    if let c = conOf(t) { Text(c.phrase).font(.caption2).foregroundColor(con(t)) }
+                    if let tm = t.tmpl, sim.team(t) != .party { traitTiles(tm) }
+                    let ms = marks(t)
+                    if !ms.isEmpty {
+                        HStack(alignment: .top, spacing: 3) { ForEach(ms.prefix(11)) { EffectChip(mark: $0, size: 22) } }
+                    }
                 }
                 .padding(8).frame(width: 300)
                 .plaque(radius: 6)
@@ -497,8 +519,20 @@ struct HUD: View {
                                     .font(.system(size: 9)).foregroundColor(pending ? .green : cd > 0 ? .orange : far ? .yellow : shots == 0 ? .red : .blue)
                             }
                             .frame(width: 74, height: 52)
-                            .plaque(pending ? Color.green : Color.white.opacity(ok ? 0.5 : 0.15), lineWidth: pending ? 2 : 1, radius: 5)
-                            .opacity(ok ? 1 : 0.5)
+                            // Cooling down: a shade over the button that drains away as it comes ready.
+                            .overlay(alignment: .bottom) {
+                                if cd > 0 && ab.cd > 0 {
+                                    Rectangle().fill(Color.black.opacity(0.55)).frame(height: 52 * CGFloat(min(1, cd / ab.cd))).allowsHitTesting(false)
+                                }
+                            }
+                            // Not enough mana: a blue line along the bottom, as long as the share you have.
+                            .overlay(alignment: .bottomLeading) {
+                                if cost > 0 && a.mana < cost {
+                                    Rectangle().fill(Color.blue).frame(width: 74 * CGFloat(max(0, a.mana / cost)), height: 3).allowsHitTesting(false)
+                                }
+                            }
+                            .plaque(pending ? Color.green : cost > 0 && a.mana < cost ? Color.blue.opacity(0.8) : Color.white.opacity(ok ? 0.5 : 0.15), lineWidth: pending ? 2 : 1, radius: 5)
+                            .opacity(ok ? 1 : 0.6)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
