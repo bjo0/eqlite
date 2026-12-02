@@ -87,6 +87,7 @@ struct HUD: View {
         ("H  F", "camp here · party follows"),
         ("G", "everyone on my target"),
         ("[ ]  R", "switch character · release to scripts"),
+        ("⌘1 – ⌘0", "drive that party member, in party-list order"),
         ("Space  − =", "pause · speed"),
         ("Scroll", "zoom"),
     ]

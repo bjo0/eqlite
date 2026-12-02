@@ -790,6 +790,7 @@ public final class Simulation {
     }
 
     var objectiveDead = false
+    var objectiveCalled = false
 
     /// Aggro tuning.
     /// - A point of damage is a point of hate, whoever deals it and however.
@@ -818,13 +819,22 @@ public final class Simulation {
         if actors.count != before { index = Dictionary(uniqueKeysWithValues: actors.map { ($0.id, $0) }) }
     }
 
+    /// Killing the objective wins the zone, but only once the fight is over: whatever is still
+    /// after the party has to be dealt with first, and a party that dies to it has lost.
     func checkOutcome() {
-        if objectiveDead { outcome = .victory; fx.append(.sound("victory")); say("Victory! \(scenario.objectiveName) is dead."); return }
         if !actors.contains(where: { $0.isCharacter && $0.alive }) {
             outcome = .defeat
             fx.append(.sound("defeat"))
             say("Your party has been wiped out.")
+            return
         }
+        guard objectiveDead else { return }
+        let fighting = actors.contains { $0.alive && isEnemyMob($0) && ($0.ai == .combat || $0.ai == .fleeing) && !$0.hate.isEmpty }
+        if fighting {
+            if !objectiveCalled { objectiveCalled = true; say("\(scenario.objectiveName) is dead. Finish the fight.") }
+            return
+        }
+        outcome = .victory; fx.append(.sound("victory")); say("Victory! \(scenario.objectiveName) is dead.")
     }
 
     // MARK: Casting

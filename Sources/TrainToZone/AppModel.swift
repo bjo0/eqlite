@@ -277,7 +277,14 @@ final class AppModel: ObservableObject {
 
     func handleKey(_ e: NSEvent) -> Bool {
         guard let sim = sim else { return false }
-        if e.modifierFlags.contains(.command) { return false }
+        if e.modifierFlags.contains(.command) {
+            // Command+number drives that party member, in the order of the party list (0 is the tenth).
+            guard e.type == .keyDown, !storyOpen,
+                  let slot = [18, 19, 20, 21, 23, 22, 26, 28, 25, 29].firstIndex(of: Int(e.keyCode)) else { return false }
+            let chars = sim.characters
+            if slot < chars.count, chars[slot].alive, !e.isARepeat { sim.enqueue(.control(chars[slot].id)) }
+            return true
+        }
         // Reading or talking: Esc or Return closes, numbers pick a line, nothing reaches the battle.
         if storyOpen {
             let close = e.keyCode == 53 || e.keyCode == 36 || e.keyCode == 49
