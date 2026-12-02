@@ -246,7 +246,12 @@ final class BattleScene: SKScene {
         if hudAcc >= 0.1 {
             hudAcc = 0
             model.battleTick &+= 1
-            if sim.outcome != nil && !announcedEnd { announcedEnd = true; model.finishBattle() }
+            // A wipe ends the run; a win only offers the way out, and the party may stay on.
+            if sim.outcome == nil { announcedEnd = false }
+            else if !announcedEnd {
+                announcedEnd = true
+                if sim.outcome == .victory { model.victory = true } else { model.finishBattle() }
+            }
         }
     }
 

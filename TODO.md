@@ -22,7 +22,6 @@ takes the next number (34) and goes under the category it fits.
 - 32. Icons for items
 
 **Interface**
-- 27. Beating a zone's boss should offer the way out, not force it
 - 28. The control pane does not stay where it is put
 - 29. Resize panes, and move the others
 - 30. Getting a quest item should be more noticeable
@@ -107,12 +106,6 @@ Items are shown by name only. Give each an icon, drawn in code like the sprites 
 equipment, quest rewards.
 
 ## Interface
-
-### 27. Beating a zone's boss should offer the way out, not force it
-
-When the boss of a zone is dead and the fight is over, the game decides you are done and takes
-you out. It should leave you in the zone. Either highlight the leave-zone button, or put leaving
-on the summary that pops up when combat finishes, as one choice beside staying.
 
 ### 28. The control pane does not stay where it is put
 
@@ -340,3 +333,11 @@ something for you. Mark it (a badge or a dot) when there is: someone with new wo
 hand in.
 
 Done: the button carries a yellow badge: "?" when someone is waiting to hear how a quest went, "!" when someone has new work, the same marks as beside the names in town (`Story.business`).
+
+### 27. Beating a zone's boss should offer the way out, not force it
+
+When the boss of a zone is dead and the fight is over, the game decides you are done and takes
+you out. It should leave you in the zone. Either highlight the leave-zone button, or put leaving
+on the summary that pops up when combat finishes, as one choice beside staying.
+
+Done: when the objective is dead and the fight is over, a card offers "Leave for the Guild Hall" or "Stay"; staying sets the zone going again (`Simulation.stay`), the zone still counts as cleared, and Leave zone in the controls turns yellow. A wipe after staying is still a wipe. Not yet played through.

@@ -21,6 +21,8 @@ final class AppModel: ObservableObject {
     @Published var paused = false
     @Published var speed = 1.0
     @Published var summary: BattleSummary?
+    /// The zone's objective is dead and the fight is over: the choice to leave or stay is up.
+    @Published var victory = false
     /// Ability waiting for the player to click a monster to use it on.
     @Published var armed: String?
     /// Someone being spoken to, something being read, and the journal: each pauses a battle while it is up.
@@ -95,7 +97,7 @@ final class AppModel: ObservableObject {
         tune()
         say("scene", "intro")       // Edda's greeting, once, to a guild that has not started yet
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] e in
-            guard let self = self, self.screen == .battle, self.summary == nil else { return e }
+            guard let self = self, self.screen == .battle, self.summary == nil, !self.victory else { return e }
             if e.type == .keyUp {
                 if self.arrows.remove(e.keyCode) != nil { self.sendSteer(); return nil }
                 return e
@@ -144,7 +146,7 @@ final class AppModel: ObservableObject {
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
         if let r = UserDefaults.standard.string(forKey: "engageRule").flatMap(EngageRule.init(rawValue:)) { sim.enqueue(.engage(r)) }
         scene = BattleScene(model: self, sim: sim)
-        paused = false; speed = 1; summary = nil; armed = nil; arrows = []
+        paused = false; speed = 1; summary = nil; victory = false; armed = nil; arrows = []
         Audio.shared.muted = muted
         Simulation.fogOfWar = fog
         Simulation.hintsOn = hints
@@ -157,7 +159,8 @@ final class AppModel: ObservableObject {
     /// Ends the run. Experience is kept, less what each death cost on the spot; loot is only kept if you walk out alive.
     func finishBattle() {
         guard let sim = sim else { return }
-        let won = sim.outcome == .victory
+        let won = sim.outcome == .victory || (sim.won && sim.outcome != .defeat)
+        victory = false
         let wiped = sim.outcome == .defeat
         var levels: [String] = []
         for c in sim.resultCharacters() {
@@ -191,11 +194,18 @@ final class AppModel: ObservableObject {
         talk = nil; note = nil; journal = false
         levels += payRewards()
         if won && !save.cleared.contains(sim.scenario.id) { save.cleared.append(sim.scenario.id) }
-        summary = BattleSummary(outcome: sim.outcome, scenario: sim.scenario.name, loot: wiped ? [] : loot, levels: levels, kills: sim.kills)
+        summary = BattleSummary(outcome: won ? .victory : sim.outcome, scenario: sim.scenario.name, loot: wiped ? [] : loot, levels: levels, kills: sim.kills)
         persist()
     }
 
+    /// Turns down the way out after a win: the zone goes on, and Leave zone is there when wanted.
+    func stayOn() {
+        victory = false
+        sim?.stay()
+    }
+
     func leaveBattle() {
+        victory = false
         sim = nil; scene = nil; summary = nil; talk = nil; note = nil; journal = false
         screen = .guild
         tune()

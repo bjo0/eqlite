@@ -852,6 +852,14 @@ public final class Simulation {
     public static var deathCost = 0.05, deathFreeLevel = 5
 
     var objectiveDead = false
+    /// The objective is dead and the party chose to stay on: the zone is won whatever happens next, short of a wipe.
+    public private(set) var won = false
+
+    /// Victory is an offer to leave, not an order. Staying sets the zone going again.
+    public func stay() {
+        guard outcome == .victory else { return }
+        outcome = nil; won = true
+    }
     var objectiveCalled = false
     /// Companions the trial supplied, who must live.
     public internal(set) var wardIDs: [ActorID] = []
@@ -904,7 +912,7 @@ public final class Simulation {
             say("\(w.name) has fallen. The trial is lost.")
             return
         }
-        guard objectiveDead else { return }
+        guard objectiveDead, !won else { return }
         let fighting = actors.contains { $0.alive && isEnemyMob($0) && ($0.ai == .combat || $0.ai == .fleeing) && !$0.hate.isEmpty }
         if fighting {
             if !objectiveCalled { objectiveCalled = true; say("\(scenario.objectiveName) is dead. Finish the fight.") }

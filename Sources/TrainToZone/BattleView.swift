@@ -29,7 +29,29 @@ struct BattleView: View {
                 } else if let t = model.talk { StoryCard { DialogueView(talk: t) } }
             }
             if let s = model.summary { SummaryView(s: s) }
+            else if model.victory, let sim = model.sim { VictoryView(sim: sim) }
         }
+    }
+}
+
+/// The objective is dead and nothing is left fighting: leave with what you have, or stay and carry on.
+struct VictoryView: View {
+    @EnvironmentObject var model: AppModel
+    let sim: Simulation
+    var body: some View {
+        VStack(spacing: 10) {
+            Text("Victory").font(.largeTitle).bold().foregroundColor(.yellow)
+            Text("\(sim.scenario.objectiveName) is dead.")
+            Text("Leave now with your loot, or stay: there may be more to find or do here. Leave zone, in the controls, takes you out later.")
+                .font(.callout).foregroundColor(.secondary).multilineTextAlignment(.center).frame(maxWidth: 340)
+            Button { model.finishBattle() } label: { Label("Leave for the Guild Hall", systemImage: "house.fill") }
+                .buttonStyle(MajorButton(primary: true)).frame(width: 280).keyboardShortcut(.defaultAction)
+            Button { model.stayOn() } label: { Label("Stay in \(sim.scenario.name)", systemImage: "figure.walk") }
+                .buttonStyle(MajorButton()).frame(width: 280).keyboardShortcut(.cancelAction)
+        }
+        .padding(26)
+        .background(Color.black.opacity(0.88))
+        .cornerRadius(12)
     }
 }
 
@@ -306,7 +328,9 @@ struct HUD: View {
                 Button(model.muted ? "Sound off (M)" : "Sound on (M)") { model.muted.toggle() }
                 Button(model.fog ? "Fog of war on" : "Fog of war off") { model.fog.toggle() }
                     .help("On: you see only what someone in the party can see, and the rest of the zone as you last saw it.")
-                Button("Leave zone") { model.finishBattle() }.disabled(sim.partyInCombat)
+                Button(sim.won ? "Leave zone ★" : "Leave zone") { model.finishBattle() }.disabled(sim.partyInCombat)
+                    .foregroundColor(sim.won ? .yellow : .primary)
+                    .help(sim.won ? "The zone is won. Leave whenever you are ready." : "Walk out with what you have. Not while anyone is fighting.")
             }
             HStack {
                 Button(model.hints ? "Field book on" : "Field book off") { model.hints.toggle() }
@@ -325,7 +349,7 @@ struct HUD: View {
                 }
             }
             }
-            Text("Objective: slay \(sim.scenario.objectiveName)").font(.caption).foregroundColor(.yellow)
+            Text(sim.won ? "\(sim.scenario.objectiveName) is dead: leave when ready" : "Objective: slay \(sim.scenario.objectiveName)").font(.caption).foregroundColor(.yellow)
         }
         .padding(8)
         .fixedSize()
