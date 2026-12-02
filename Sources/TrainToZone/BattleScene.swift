@@ -42,11 +42,16 @@ final class ActorNode: SKNode {
     /// Small arrowhead on the side a monster is looking, so you can tell where "behind" is.
     let nose = SKShapeNode()
     var reach: CGFloat = 16
+    let frames: [SKTexture]
+    var step = 0
+    var walked = 0.0        // distance covered, in points: the walk steps with the ground, not the clock
+    var fallen = false
 
     init(actor a: Actor, tile: CGFloat) {
         let r = CGFloat(a.radius) * tile
         let isMob = a.baseTeam == .enemy
-        body = SKSpriteNode(texture: Sprites.texture(for: a))
+        frames = Sprites.textures(for: a)
+        body = SKSpriteNode(texture: frames[0])
         body.size = CGSize(width: r * 3.3, height: r * 3.3)
         body.position = CGPoint(x: 0, y: r * 0.25)
         super.init()
@@ -230,13 +235,26 @@ final class BattleScene: SKScene {
             let dx = target.x - n.position.x, dy = target.y - n.position.y
             if a.alive && abs(dx) > 1.5 { n.body.xScale = dx > 0 ? -abs(n.body.xScale) : abs(n.body.xScale) }
             if abs(dx) + abs(dy) > 4 * T { n.position = target } else { n.position = CGPoint(x: n.position.x + dx * k, y: n.position.y + dy * k) }
+            let moved = Double(hypot(dx * k, dy * k))
+            if a.alive && moved > 0.25 && abs(dx) + abs(dy) <= 4 * T { n.walked += moved } else { n.walked = 0 }
+            let wf = n.walked == 0 ? 0 : [1, 0, 2, 0][Int(n.walked / 7) % 4]
+            if wf != n.step { n.step = wf; n.body.texture = n.frames[wf] }
             if !a.alive {
-                n.alpha = 0.35; n.zPosition = 5; n.body.zRotation = .pi / 2
+                if !n.fallen {
+                    // Topple and fade, rather than blink from standing to lying.
+                    n.fallen = true
+                    n.zPosition = 5
+                    n.body.removeAction(forKey: "lunge")
+                    n.body.run(.rotate(toAngle: .pi / 2, duration: 0.22, shortestUnitArc: true))
+                    n.run(.fadeAlpha(to: 0.35, duration: 0.5))
+                }
                 n.hpBar.isHidden = true; n.hpBack.isHidden = true; n.castBar.isHidden = true; n.castBack.isHidden = true; n.ring.isHidden = true; n.nose.isHidden = true; n.con.isHidden = true
                 n.status.text = a.isCharacter ? "DEAD" : ""
                 continue
             }
-            n.alpha = a.feigned ? 0.6 : a.hidden ? 0.4 : 1; n.zPosition = 10; n.body.zRotation = a.feigned ? .pi / 2 : 0
+            if n.fallen { n.fallen = false; n.removeAllActions(); n.body.zRotation = 0 }
+            n.alpha = a.feigned ? 0.6 : a.hidden ? 0.4 : 1; n.zPosition = 10
+            if a.feigned { n.body.zRotation = .pi / 2 } else if n.body.zRotation != 0 { n.body.zRotation = 0 }
             n.hpBar.isHidden = false; n.hpBack.isHidden = false
             let f = CGFloat(max(0, min(1, a.hp / max(1, a.effMaxHP))))
             n.hpBar.xScale = f
@@ -297,6 +315,7 @@ final class BattleScene: SKScene {
             switch f {
             case .number(let id, _, _), .heal(let id, _), .text(let id, _): if nodes[id]?.isHidden ?? false { continue }
             case .beam(let a, let b, _): if (nodes[a]?.isHidden ?? false) || (nodes[b]?.isHidden ?? false) { continue }
+            case .swing(let id, _, _): if nodes[id]?.isHidden ?? false { continue }
             case .sound: break
             }
             show(f)
@@ -384,6 +403,14 @@ final class BattleScene: SKScene {
             }
         case .sound(let name):
             Audio.shared.play(name, gap: name == "aggro" ? 0.6 : 0.07)
+        case .swing(let a, let b, _):
+            // A short lunge at whoever is being hit.
+            guard let na = nodes[a], let nb = nodes[b] else { return }
+            let dx = nb.position.x - na.position.x, dy = nb.position.y - na.position.y, d = max(1, hypot(dx, dy))
+            let reach = min(7, d * 0.3)
+            let out = SKAction.moveBy(x: dx / d * reach, y: dy / d * reach, duration: 0.05), back = SKAction.moveBy(x: -dx / d * reach, y: -dy / d * reach, duration: 0.12)
+            out.timingMode = .easeOut; back.timingMode = .easeIn
+            if na.body.action(forKey: "lunge") == nil { na.body.run(.sequence([out, back]), withKey: "lunge") }
         case .beam(let a, let b, let hostile):
             guard let na = nodes[a], let nb = nodes[b] else { return }
             let p = CGMutablePath(); p.move(to: na.position); p.addLine(to: nb.position)

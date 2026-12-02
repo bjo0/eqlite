@@ -432,8 +432,6 @@ enum Sprites {
         return g
     }
 
-    private static var cache: [String: SKTexture] = [:]
-
     static func skin(_ r: Race?) -> UInt32 {
         switch r {
         case .ogre: return 0xB8A070
@@ -446,7 +444,10 @@ enum Sprites {
         }
     }
 
-    static func texture(for a: Actor) -> SKTexture {
+    private static var cache: [String: [SKTexture]] = [:]
+
+    /// Three frames: standing, and a step with each foot.
+    static func textures(for a: Actor) -> [SKTexture] {
         var skinTone: UInt32 = 0xE8B88A
         let key: String
         let build: () -> Grid
@@ -471,9 +472,23 @@ enum Sprites {
             build = { grid(art) }
         }
         if let t = cache[key] { return t }
-        let t = make(build(), color: a.color, skin: skinTone)
+        let g = build()
+        let t = (0..<3).map { make(stride(g, $0), color: a.color, skin: skinTone) }
         cache[key] = t
         return t
+    }
+
+    /// A step, worked out from the standing sprite: the feet on one side lift a pixel. On two legs
+    /// that is a walk, on four a trot, and on a robe the hem swings.
+    static func stride(_ g: Grid, _ frame: Int) -> Grid {
+        guard frame > 0 else { return g }
+        var out = g
+        let cols = frame == 1 ? 0..<(size / 2) : (size / 2)..<size
+        // Leave whatever is held at the side (a staff, a shield) where it is: only lift the middle.
+        for x in cols where x >= 4 && x < 12 {
+            for y in 11..<size { out[y][x] = y + 1 < size ? g[y + 1][x] : "." }
+        }
+        return out
     }
 
     static func fallback(_ k: MobKind) -> [String] {
@@ -509,19 +524,22 @@ enum Sprites {
         for y in 0..<size { for x in 0..<size { pad[y + 1][x + 1] = g[y][x] } }
         let ctx = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: 0,
                             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-        let outline = NSColor(white: 0, alpha: 0.85).cgColor
+        func filled(_ x: Int, _ y: Int) -> Bool { x >= 0 && y >= 0 && x < n && y < n && pad[y][x] != "." }
+        // The outline takes the sprite's own colour, darkened, so it sits in the scene instead of on it.
+        let outline = NSColor(srgbRed: base.redComponent * 0.18, green: base.greenComponent * 0.18, blue: base.blueComponent * 0.18, alpha: 0.95).cgColor
         for y in 0..<n {
             for x in 0..<n {
                 let rect = CGRect(x: x, y: n - 1 - y, width: 1, height: 1)
-                if let col = palette[pad[y][x]] {
-                    ctx.setFillColor(col.cgColor); ctx.fill(rect)
-                } else {
-                    // Empty pixel touching a filled one becomes outline, so sprites read on any floor.
-                    let near = [(0, 1), (0, -1), (1, 0), (-1, 0)].contains { dx, dy in
-                        let xx = x + dx, yy = y + dy
-                        return xx >= 0 && yy >= 0 && xx < n && yy < n && pad[yy][xx] != "."
+                let ch = pad[y][x]
+                if var col = palette[ch] {
+                    // Light falls from the upper left: edges facing it are lifted, edges facing away sink.
+                    if ch != "k" && ch != "w" && ch != "e" {
+                        if !filled(x, y - 1) || !filled(x - 1, y) { col = col.blended(withFraction: 0.2, of: .white) ?? col }
+                        else if !filled(x, y + 1) || !filled(x + 1, y) { col = col.blended(withFraction: 0.28, of: .black) ?? col }
                     }
-                    if near { ctx.setFillColor(outline); ctx.fill(rect) }
+                    ctx.setFillColor(col.cgColor); ctx.fill(rect)
+                } else if filled(x, y + 1) || filled(x, y - 1) || filled(x + 1, y) || filled(x - 1, y) {
+                    ctx.setFillColor(outline); ctx.fill(rect)
                 }
             }
         }

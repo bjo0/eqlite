@@ -35,6 +35,7 @@ public enum FX {
     case heal(ActorID, Double)
     case text(ActorID, String)
     case beam(ActorID, ActorID, Bool)
+    case swing(ActorID, ActorID, Bool)   // attacker, target, ranged: for the front end to animate
     case sound(String)      // named cue for the front end; the core never plays audio itself
 }
 public enum MobAI { case idle, combat, returning, fleeing }
@@ -616,6 +617,7 @@ public final class Simulation {
         train(a, "offense"); train(t, "defense")
         reveal(a); a.sneaking = false
         autoTarget(victim: t, attacker: a)
+        fx.append(.swing(a.id, t.id, ranged))
         // A monster that can see the blow coming may turn it aside and strike back at once.
         let rip = canRiposte ? riposteChance(t, against: a) : 0
         if rip > 0 && rng.chance(rip) {
