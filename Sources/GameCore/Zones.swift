@@ -28,7 +28,10 @@ public struct Scenario: Identifiable {
     public let objective: String        // template key that must die
     public let templates: [String: MobTemplate]
     public let floor: UInt32, wall: UInt32
+    /// Trials only. One class: a solo trial that only that class may enter. Two: the pair a duo was built for (any two may try).
+    public var classes: [ClassKind] = []
     public let build: () -> Layout
+    public var solo: Bool { classes.count == 1 }
     public var objectiveName: String { templates[objective]?.name ?? objective }
 }
 
@@ -44,7 +47,7 @@ public func mobDmg(_ l: Int) -> Double { 3 + Double(l) * 2 }
 
 let bossImmune: Set<StatusKind> = [.mez, .charm, .fear, .root, .stun]
 
-private func M(_ key: String, _ name: String, _ lv: Int, _ kind: MobKind = .humanoid, f: String, hp: Double = 1, dmg: Double = 1,
+func M(_ key: String, _ name: String, _ lv: Int, _ kind: MobKind = .humanoid, f: String, hp: Double = 1, dmg: Double = 1,
                ab: [String] = [], flees: Bool = true, immune: Set<StatusKind> = [], named: Bool = false, summons: Bool = false,
                color: UInt32, size: Double = 0.38, aggro: Double = 5.5, assist: Double = 5, speed: Double = 4.3) -> MobTemplate {
     MobTemplate(key: key, name: name, level: lv, kind: kind, faction: f, hp: hp, dmg: dmg, abilities: ab,
@@ -52,13 +55,13 @@ private func M(_ key: String, _ name: String, _ lv: Int, _ kind: MobKind = .huma
                 size: named ? max(size, 0.48) : size, aggro: aggro, assist: assist, speed: speed, xp: named ? 4 : 1)
 }
 
-private func table(_ t: [MobTemplate]) -> [String: MobTemplate] { Dictionary(uniqueKeysWithValues: t.map { ($0.key, $0) }) }
+func table(_ t: [MobTemplate]) -> [String: MobTemplate] { Dictionary(uniqueKeysWithValues: t.map { ($0.key, $0) }) }
 
 public enum World {
     public static let zones: [Zone] = [tuskhold, mirefang, emberdeep]
 
     public static func scenario(_ id: String) -> Scenario? {
-        for z in zones { if let s = z.scenarios.first(where: { $0.id == id }) { return s } }
+        for z in zones + trials { if let s = z.scenarios.first(where: { $0.id == id }) { return s } }
         return nil
     }
 

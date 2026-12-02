@@ -847,3 +847,59 @@ Voices: generated with ElevenLabs and played when a line is shown; see the Voice
 
 Not built: cutscenes beyond the entry narration, reputation, and any penalty for killing the frogfolk the
 story asks you to think twice about.
+
+## Solo trials and duos
+
+`Sources/GameCore/Trials.swift`. A trial is a short scenario built round what one class, or one
+pair, can do that nobody else can. They sit in `World.trials`, apart from the story zones, and are
+listed under them on the adventure screen.
+
+- **Solo trials** admit one adventurer of one class, with no helpers. There is one for each of the
+  14 classes at level 10 and another at level 20. Only the trials for classes on your roster are listed.
+- **Duos** admit any two adventurers and no helpers. Each names the pair it was built for. There are
+  four pairs, each at 10 and 20: Shadow Knight + Shaman, Cleric + Enchanter, Rogue + Magician,
+  Warrior + Druid.
+- Nothing in a trial respawns: each is a fixed problem, three or four camps and a named objective.
+- Trial monsters have keys of the form `x.<art>`. The part after the dot picks the sprite; the
+  whole key has no loot table, so trials drop ordinary gear of their level.
+- `Scenario.classes` carries the class or pair. The next tiers (30 and up) are more entries in the
+  same file.
+
+What each one asks for:
+
+| Class | Level 10 | Level 20 |
+|---|---|---|
+| Warrior | Drill Yard: rest between fights, bash the healer | Hold the Stair: bulwark against a heavy hitter |
+| Cleric | Shallow Graves: root one dead thing, banish the other | The Ossuary: fear, rot and a boss that drains |
+| Paladin | Oath at the Barrow: stun the caster, one Lay on Hands | The Barrow King: lull and root to split graves |
+| Ranger | Long Meadow: bears ignore you; snare and shoot slow brutes | High Pasture: giants that cannot be rooted |
+| Shadow Knight | Dread Road: fear and life tap | Fear and Snare: a boss that cannot be feared |
+| Druid | Thornwalk: wolves ignore you; root and swarm | The Borrowed Bear: charm a bear against poachers |
+| Monk | Three Fires: split camps of three by feigning | Silent Halls: camps of four, stun the caster boss |
+| Bard | The Marching Song: walk and chant | The Long Chorus: four at once |
+| Rogue | The Quiet Door: sneak past wardens, knife the Paymaster | The Counting House: more wardens, a harder mark |
+| Shaman | The Heavy Hand: slow ogres that hit very hard | The Giant's Patience: giants that stomp |
+| Necromancer | Bone and Patience: pet, fear, snare, rot | The Borrowed Dead: dominate a knight |
+| Wizard | Standing Stones: root and burn glass cannons | Four Corners: snare four, one pillar |
+| Magician | The Elemental's Share: the pet tanks | Fire Against Fire: casters behind each fighter |
+| Enchanter | Three's a Crowd: mesmerize two, fight one | Their Best Against Them: charm the pit champion |
+
+Duos: Slow and Dread (ogres, then giants, that must be slowed); The Lamp and the Lullaby, then The
+Leash and the Lamp (undead in threes; at 20 a bound knight to charm while the cleric keeps it
+alive); Behind the Fire (very high hit points: the elemental holds, the rogue backstabs); Thorns
+on the Wall (swarms of weak, fast rats that die on a thorned warrior).
+
+**Tuning.** `swift run -c release simcheck duel <level>` shows what each class can kill alone on
+stock tactics: at 10, the melee classes and the wizard beat a plain level 11, the druid 10, bard,
+rogue, necromancer and magician about 9, cleric and shaman 7, enchanter 6. `simcheck trials [id]`
+plays every trial with its class or pair on stock tactics, three seeds, and prints kills out of
+the total. Stock tactics do not hide, kite, charm or split with lull, so the straight-fight trials
+(warrior, paladin, monk, magician, thorns) are tuned so that the script reaches the last camp and
+usually dies to the named monster, and the trick trials are set near the class's level on the
+assumption that the trick is used. Last run: monk 10 and thorns 10 are won outright by the script;
+warrior, paladin, magician, monk 20 and thorns 20 reach the last camp; the rest die early, as
+expected of a script that walks up and swings.
+
+**Not tested by hand.** None of the trials has been played. The ones most likely to need
+adjusting are those that depend on a trick the script cannot try: rogue (stealth past wardens ten
+levels up), bard and ranger (kiting), wizard 20 (four at once), and every charm trial.

@@ -115,16 +115,34 @@ struct AdventureView: View {
 
     var scenario: Scenario { World.scenario(scenarioID) ?? World.zones[0].scenarios[0] }
     var cap: Int { model.partyCap(scenario) }
+    var isTrial: Bool { !scenario.classes.isEmpty }
+
+    /// Solo trials are listed only for classes you have someone to send.
+    func listed(_ z: Zone) -> [Scenario] {
+        z.scenarios.filter { s in !s.solo || model.save.roster.contains { $0.cls == s.classes[0] } }
+    }
+    func allowed(_ c: Character, in s: Scenario) -> Bool { !s.solo || c.cls == s.classes[0] }
+    func who(_ s: Scenario) -> String { s.classes.map { $0.info.name }.joined(separator: " + ") }
+    /// Keep whoever may go; a solo trial with nobody chosen takes your highest of its class.
+    func fit(_ s: Scenario) {
+        party = Array(party.filter { id in model.save.roster.first { $0.id == id }.map { allowed($0, in: s) } ?? false }.prefix(model.partyCap(s)))
+        if !s.classes.isEmpty { helpers = [] }
+        if s.solo && party.isEmpty, let c = model.save.roster.filter({ $0.cls == s.classes[0] }).max(by: { $0.level < $1.level }) { party = [c.id] }
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
-                    ForEach(World.zones) { z in
+                    ForEach(World.zones + World.trials) { z in
                         Panel(title: z.name) {
                             Text(z.blurb).font(.callout).foregroundColor(.secondary)
-                            ForEach(z.scenarios) { s in
-                                Button { scenarioID = s.id; party = Array(party.prefix(model.partyCap(s))) } label: {
+                            if listed(z).count < z.scenarios.count {
+                                Text(listed(z).isEmpty ? "A trial for every class. Recruit someone and theirs appears here." : "\(z.scenarios.count - listed(z).count) more, for classes you have not recruited.")
+                                    .font(.caption2).foregroundColor(.secondary)
+                            }
+                            ForEach(listed(z)) { s in
+                                Button { scenarioID = s.id; fit(s) } label: {
                                     HStack {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(s.name).bold()
@@ -133,7 +151,8 @@ struct AdventureView: View {
                                         Spacer()
                                         VStack(alignment: .trailing) {
                                             Text("Lv \(s.levels.lowerBound)–\(s.levels.upperBound)").font(.caption).monospacedDigit()
-                                            Text(s.maxParty > 6 ? "raid of \(s.maxParty)" : "up to \(model.partyCap(s))").font(.caption2).foregroundColor(.secondary)
+                                            Text(s.solo ? "\(who(s)) alone" : !s.classes.isEmpty ? "two only" : s.maxParty > 6 ? "raid of \(s.maxParty)" : "up to \(model.partyCap(s))").font(.caption2).foregroundColor(.secondary)
+                                            if s.classes.count == 2 { Text(who(s)).font(.caption2).foregroundColor(.orange) }
                                             if model.save.cleared.contains(s.id) { Text("cleared").font(.caption2).foregroundColor(.green) }
                                         }
                                     }
@@ -156,6 +175,7 @@ struct AdventureView: View {
                         let helping = helpers.contains(c.id)
                         HStack(spacing: 4) {
                         Button {
+                            guard allowed(c, in: scenario) else { return }
                             helpers.removeAll { $0 == c.id }
                             if let i = n { party.remove(at: i) } else {
                                 // Full already: the newcomer takes the last place rather than the click doing nothing.
@@ -174,8 +194,9 @@ struct AdventureView: View {
                             .background(n != nil ? Color.accentColor.opacity(0.25) : helping ? Color.green.opacity(0.18) : Color.clear)
                             .cornerRadius(4)
                             .contentShape(Rectangle())
+                            .opacity(allowed(c, in: scenario) ? 1 : 0.35)
                         }.buttonStyle(.plain)
-                        Button(helping ? "helper ✓" : "helper") {
+                        if !isTrial { Button(helping ? "helper ✓" : "helper") {
                             if helping { helpers.removeAll { $0 == c.id } } else if helpers.count < 6 {
                                 party.removeAll { $0 == c.id }
                                 helpers.append(c.id)
@@ -183,11 +204,11 @@ struct AdventureView: View {
                         }
                         .buttonStyle(.borderless).font(.caption)
                         .foregroundColor(helping ? .green : .secondary)
-                        .frame(width: 62, alignment: .trailing)
+                        .frame(width: 62, alignment: .trailing) }
                         }
                     }
-                    Text("Helpers come along outside the group, for power-leveling. Experience for each kill goes to whoever did most of the direct damage: your group, or a helper. Thorns count for nobody. So helpers should buff and heal (thorns, regeneration, run speed) and let the group land the blows: one hit from the recruit is enough.")
-                        .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                    if !isTrial { Text("Helpers come along outside the group, for power-leveling. Experience for each kill goes to whoever did most of the direct damage: your group, or a helper. Thorns count for nobody. So helpers should buff and heal (thorns, regeneration, run speed) and let the group land the blows: one hit from the recruit is enough.")
+                        .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
                 }
                 HStack {
                     Button { model.screen = .guild } label: { Label("Guild Hall", systemImage: "chevron.left") }
@@ -215,6 +236,7 @@ struct AdventureView: View {
                 if let s = d.string(forKey: "lastScenario"), World.scenario(s) != nil { scenarioID = s }
                 party = Array(lastParty.prefix(cap))
                 helpers = ids("lastHelpers").filter { !party.contains($0) }
+                fit(scenario)
                 return
             }
             // Otherwise start with whoever you were looking at in the guild hall, then the highest levels.
@@ -226,6 +248,8 @@ struct AdventureView: View {
 
     var capLine: String {
         let top = model.topLevel
+        if scenario.solo { return "A solo trial: one \(who(scenario)), nobody else, no helpers. Nothing in it comes back once it is dead." }
+        if isTrial { return "A duo: two adventurers and no helpers. Built for \(who(scenario)), but any two may try." }
         if scenario.maxParty > 6 && cap == scenario.maxParty { return "Raid: up to \(cap) adventurers." }
         let next = GroupRules.nextTier(after: top).map { " The next slot opens at level \($0.level)." } ?? ""
         return "Your highest character is level \(top), so you can take \(cap == 1 ? "one adventurer" : "up to \(cap)").\(next)"

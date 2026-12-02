@@ -455,7 +455,8 @@ enum Sprites {
             key = "class-\(c.cls.rawValue)-\(skinTone)"
             build = { partyGrid(c.cls) }
         } else if let t = a.tmpl {
-            let art = monsterArt[t.key] ?? fallback(t.kind)
+            // Trial monsters are keyed "x.<art>": they borrow a sprite without borrowing a loot table.
+            let art = monsterArt[t.key] ?? monsterArt[String(t.key.split(separator: ".").last ?? "")] ?? fallback(t.kind)
             // Monster casters carry a staff so you can pick out the healer at a glance.
             let casts = t.kind == .humanoid && !t.abilities.isEmpty && !t.named
             key = "mob-\(t.key)-\(a.color)-\(casts)"

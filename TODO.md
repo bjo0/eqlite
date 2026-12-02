@@ -66,3 +66,31 @@ were not changed: they already wait for a debuff to run out. Item 5 has since ti
 Scripted and auto-repeating characters should not damage a mesmerized monster and wake it.
 Debuffing one is allowed. When it is time to wake it, a warrior, if one is present, should
 normally taunt it first and be the one to break it.
+
+## 11. Voices read key names and punctuation aloud
+
+Some spoken lines contain the name of a key as if it were dialogue. Edda on the Lower Slope says
+"Now sit down. Comma." because the field-book note names the sit key. Other field-book notes name
+keys the same way (T, A, G, H, E, J). Decide how a key should sound when spoken ("press comma to
+sit"), or keep key names out of what is sent to the voice and show them only in the text, then
+remake the affected lines.
+
+## 12. "Quests here" tracker does not update
+
+On the Lower Slope the tracker in the corner stayed at "Orc Pawns slain on the Lower Slope 0/5"
+after five pawns were dead, while the journal (J) showed 5/5 and the step ticked. The tracker
+should follow the same counts as the journal, and move on to the next step ("Report to Edda
+Rourke") when one is finished.
+
+## 13. First death: a voice explains dying, and dying costs experience above level 5
+
+The first time anyone in the guild dies, a voiced line (field book, most likely Edda) explains what
+death means here. Above level 5, each death should cost a small amount of experience, as a
+disincentive that adds stakes. Check what the rules do today (see "Rewards and penalties" in
+docs/formulas-and-status.md) and settle the size of the loss and whether it can cost a level.
+
+## 14. Enchanter animations only attack when their owner is hit
+
+An enchanter's animation stands idle until a monster hits the enchanter, and only then joins the
+fight. It should behave like other pets: attack what its owner attacks or is told to attack, and
+defend the owner or itself when either is struck.

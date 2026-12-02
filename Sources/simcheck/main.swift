@@ -8,7 +8,7 @@ let args = CommandLine.arguments
 // NOTICE=<seconds> overrides how long an idle monster takes to react (0 = at once, as it used to be).
 if let v = ProcessInfo.processInfo.environment["NOTICE"].flatMap(Double.init) { Simulation.noticeDelay = v }
 let which = args.count > 1 ? args[1] : "all"
-let levelArg = args.count > 2 ? Int(args[2]) : nil
+let levelArg = args.count > 2 ? Int(args[2]) : (args.count > 3 && args[1] == "trials" ? Int(args[3]) : nil)
 let seed = args.count > 3 ? UInt64(args[3]) ?? 1 : 1
 let minutes = args.count > 4 ? Double(args[4]) ?? 40 : 40
 let sizeArg = args.count > 5 ? Int(args[5]) : nil
@@ -79,6 +79,66 @@ func run(_ s: Scenario) {
         print(String(format: "      healing %.0f landed of %.0f cast (%.0f%% wasted)", sim.healLanded, sim.healTried, 100 * (1 - sim.healLanded / max(1, sim.healTried))))
     }
     if args.contains("-v") { for l in sim.log.suffix(60) { print("   ", l) } }
+}
+
+// simcheck trials [id]: each solo trial and duo, played by the class or pair it was built for on stock tactics.
+// Stock tactics do not hide, kite or charm, so a loss here is a floor on difficulty, not a verdict.
+func runTrial(_ s: Scenario, seeds: [UInt64]) {
+    var line = ""
+    for sd in seeds {
+        var rng = RNG(seed: 99)
+        var party = s.classes.map { c -> Character in
+            var ch = Character(name: c.info.name, race: .human, cls: c, level: levelArg ?? s.levels.lowerBound)
+            ch.outfit(level: ch.level, rng: &rng); ch.autoSpend(); ch.ensureSkills()
+            let seasoned = (ch.skillCap * 0.85).rounded()
+            ch.skills = (ch.skills ?? [:]).mapValues { _ in seasoned }
+            return ch
+        }
+        // What a player of these classes would plainly do, and stock tactics leave out.
+        for i in party.indices {
+            if party[i].cls == .cleric { party[i].rules += [Rule(.always, 0, "wardundead"), Rule(.always, 0, "smite")] }
+            if party[i].cls == .enchanter { party[i].rules.insert(Rule(.noPet, 0, "animation"), at: 0) }
+        }
+        if !party.contains(where: { $0.cls == .monk }) { party[0].rules.insert(Rule(.partyRested, 60, Special.pull), at: 0) }
+        let sim = Simulation(scenario: s, party: party, seed: sd)
+        sim.enqueue(.mode(.hold))
+        var steps = 0
+        while sim.outcome == nil && steps < Int(minutes * 600) { sim.step(0.1); steps += 1 }
+        let total = s.build().spawns.count
+        line += String(format: "  %@ %2d/%d %4.1fm", sim.outcome.map { "\($0)".prefix(3).description } ?? "tim", sim.kills, total, sim.time / 60)
+        if args.contains("-v") { for l in sim.log.suffix(40) { print("   ", l) } }
+    }
+    print(s.id.padding(toLength: 9, withPad: " ", startingAt: 0) + line)
+}
+// simcheck duel <level>: for each class at that level, the share of fights won against one plain monster of each nearby level.
+if which == "duel", let lvl = levelArg {
+    for c in ClassKind.allCases {
+        var line = c.info.short + " "
+        for ml in (lvl - 5)...(lvl + 1) {
+            var wins = 0
+            for sd in 1...6 {
+                var rng = RNG(seed: 99)
+                var ch = Character(name: c.info.name, race: .human, cls: c, level: lvl)
+                ch.outfit(level: lvl, rng: &rng); ch.autoSpend(); ch.ensureSkills()
+                let seasoned = (ch.skillCap * 0.85).rounded()
+                ch.skills = (ch.skills ?? [:]).mapValues { _ in seasoned }
+                ch.rules.insert(Rule(.partyRested, 60, Special.pull), at: 0)
+                let sim = Simulation(scenario: World.duel(level: ml), party: [ch], seed: UInt64(sd))
+                sim.enqueue(.mode(.hold))
+                var steps = 0
+                while sim.outcome == nil && steps < 6000 { sim.step(0.1); steps += 1 }
+                if sim.outcome == .victory { wins += 1 }
+            }
+            line += "  L\(ml):\(wins)"
+        }
+        print(line)
+    }
+    exit(0)
+}
+if which == "trials" {
+    let only = args.count > 2 && Int(args[2]) == nil ? args[2] : nil
+    for z in World.trials { for s in z.scenarios where only == nil || only == s.id { runTrial(s, seeds: [1, 2, 3]) } }
+    exit(0)
 }
 
 for z in World.zones {
