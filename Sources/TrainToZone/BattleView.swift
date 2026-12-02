@@ -122,7 +122,10 @@ struct HUD: View {
                 Button("Camp here (H)") { sim.enqueue(.mode(.hold)) }.foregroundColor(sim.mode == .hold ? .accentColor : .primary)
                 Button(sim.controlled == nil ? "All scripted" : "Release (A)") { sim.enqueue(.control(nil)) }
             }
-            Button("Leave zone") { model.finishBattle() }.disabled(sim.partyInCombat)
+            HStack {
+                Button(model.muted ? "Sound off (M)" : "Sound on (M)") { model.muted.toggle() }
+                Button("Leave zone") { model.finishBattle() }.disabled(sim.partyInCombat)
+            }
             Text("""
                 Click a party member to drive them · Q/E cycle
                 Right-click ground: move · right-click monster: attack
@@ -145,13 +148,14 @@ struct HUD: View {
                     if let ab = Abilities.all[id] {
                         let cd = sim.cooldownLeft(a, ab)
                         let cost = sim.cost(a, ab)
-                        let ok = cd <= 0 && a.mana >= cost
+                        let far = tooFar(a, ab)
+                        let ok = cd <= 0 && a.mana >= cost && !far
                         Button { model.cast(i) } label: {
                             VStack(spacing: 1) {
                                 Text("\((i + 1) % 10)").font(.system(size: 9)).foregroundColor(.secondary)
                                 Text(ab.name).font(.system(size: 10, weight: .semibold)).multilineTextAlignment(.center).lineLimit(2)
-                                Text(cd > 0 ? "\(Int(cd.rounded(.up)))s" : cost > 0 ? "\(Int(cost))" : " ")
-                                    .font(.system(size: 9)).foregroundColor(cd > 0 ? .orange : .blue)
+                                Text(cd > 0 ? "\(Int(cd.rounded(.up)))s" : far ? "too far" : cost > 0 ? "\(Int(cost))" : " ")
+                                    .font(.system(size: 9)).foregroundColor(cd > 0 ? .orange : far ? .red : .blue)
                             }
                             .frame(width: 74, height: 52)
                             .background(Color.black.opacity(0.7))
@@ -169,6 +173,12 @@ struct HUD: View {
                     .font(.caption).padding(8).background(Color.black.opacity(0.65)).cornerRadius(6)
             }
         }
+    }
+
+    /// Enemy-targeted ability whose current target is out of reach.
+    func tooFar(_ a: Actor, _ ab: Ability) -> Bool {
+        guard ab.target == .enemy || ab.target == .targetAE, let t = sim.actor(a.target), t.alive, sim.hostile(a, t) else { return false }
+        return a.pos.dist(t.pos) > ab.range + (ab.spell ? 0 : a.radius + t.radius - 0.7)
     }
 
     var logView: some View {

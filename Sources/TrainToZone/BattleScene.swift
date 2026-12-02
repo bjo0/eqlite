@@ -28,7 +28,7 @@ struct SceneView: NSViewRepresentable {
 }
 
 final class ActorNode: SKNode {
-    let body: SKShapeNode
+    let body: SKSpriteNode
     let label = SKLabelNode(fontNamed: "Menlo-Bold")
     let nameLabel = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
     let status = SKLabelNode(fontNamed: "Menlo-Bold")
@@ -40,55 +40,46 @@ final class ActorNode: SKNode {
     init(actor a: Actor, tile: CGFloat) {
         let r = CGFloat(a.radius) * tile
         let isMob = a.baseTeam == .enemy
-        if !isMob {
-            body = SKShapeNode(circleOfRadius: r)
-        } else {
-            let p = CGMutablePath()
-            switch a.kind ?? .humanoid {
-            case .animal:
-                p.move(to: CGPoint(x: 0, y: r * 1.2)); p.addLine(to: CGPoint(x: r * 1.1, y: -r * 0.8)); p.addLine(to: CGPoint(x: -r * 1.1, y: -r * 0.8))
-            case .undead, .summoned:
-                p.move(to: CGPoint(x: 0, y: r * 1.25)); p.addLine(to: CGPoint(x: r * 1.05, y: 0)); p.addLine(to: CGPoint(x: 0, y: -r * 1.25)); p.addLine(to: CGPoint(x: -r * 1.05, y: 0))
-            case .dragon:
-                for i in 0..<6 {
-                    let a = CGFloat(i) / 6 * 2 * .pi
-                    let pt = CGPoint(x: cos(a) * r * 1.1, y: sin(a) * r * 1.1)
-                    if i == 0 { p.move(to: pt) } else { p.addLine(to: pt) }
-                }
-            default:
-                p.addRect(CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r))
-            }
-            p.closeSubpath()
-            body = SKShapeNode(path: p)
-        }
+        body = SKSpriteNode(texture: Sprites.texture(for: a))
+        body.size = CGSize(width: r * 2.9, height: r * 2.9)
         super.init()
-        body.fillColor = nsColor(a.color)
-        body.strokeColor = a.named ? .yellow : NSColor(white: 0, alpha: 0.8)
-        body.lineWidth = a.named ? 2.5 : 1.5
+
+        let shadow = SKShapeNode(ellipseOf: CGSize(width: r * 2, height: r * 0.8))
+        shadow.fillColor = NSColor(white: 0, alpha: 0.35); shadow.strokeColor = .clear
+        shadow.position = CGPoint(x: 0, y: -r * 1.2); shadow.zPosition = -2
+        addChild(shadow)
+        if a.named {
+            let halo = SKShapeNode(circleOfRadius: r * 1.5)
+            halo.strokeColor = NSColor(red: 1, green: 0.85, blue: 0.2, alpha: 0.9); halo.lineWidth = 2
+            halo.fillColor = NSColor(red: 1, green: 0.85, blue: 0.2, alpha: 0.12); halo.zPosition = -1
+            addChild(halo)
+        }
         addChild(body)
 
         ring.strokeColor = .white; ring.lineWidth = 2; ring.fillColor = .clear; ring.isHidden = true
-        ring.setScale(max(1, r / 12))
+        ring.setScale(max(1, r * 1.35 / 16))
         addChild(ring)
 
-        label.fontSize = isMob ? 10 : 9
+        // Monsters show their level at the corner; party members are identified by name and color.
+        label.fontSize = 9
         label.verticalAlignmentMode = .center
-        label.fontColor = isMob ? .white : .black
-        label.text = a.character?.cls.info.short ?? (a.tmpl != nil ? "\(a.level)" : "pet")
+        label.fontColor = .white
+        label.position = CGPoint(x: r * 1.3, y: -r * 1.1)
+        label.text = isMob && a.tmpl != nil ? "\(a.level)" : ""
         addChild(label)
 
         nameLabel.fontSize = 9; nameLabel.fontColor = a.named ? .yellow : NSColor(white: 1, alpha: 0.85)
-        nameLabel.position = CGPoint(x: 0, y: r + 10)
+        nameLabel.position = CGPoint(x: 0, y: r * 1.45 + 9)
         nameLabel.text = (a.isCharacter || a.named) ? a.name : ""
         addChild(nameLabel)
 
         status.fontSize = 8; status.fontColor = .cyan
-        status.position = CGPoint(x: 0, y: -r - 12)
+        status.position = CGPoint(x: 0, y: -r * 1.45 - 12)
         addChild(status)
 
         for b in [hpBack, hpBar, castBar] { b.anchorPoint = CGPoint(x: 0, y: 0.5); addChild(b) }
-        hpBack.position = CGPoint(x: -15, y: r + 5); hpBar.position = hpBack.position
-        castBar.position = CGPoint(x: -15, y: r + 1); castBar.isHidden = true
+        hpBack.position = CGPoint(x: -15, y: r * 1.45 + 4); hpBar.position = hpBack.position
+        castBar.position = CGPoint(x: -15, y: r * 1.45); castBar.isHidden = true
         zPosition = 10
     }
     required init?(coder: NSCoder) { fatalError() }
@@ -105,6 +96,8 @@ final class BattleScene: SKScene {
     let campMarker = SKShapeNode(circleOfRadius: 11 * 32)
     let aggroRing = SKShapeNode(circleOfRadius: 1)
     let moveMarker = SKShapeNode(circleOfRadius: 5)
+    let rangeRing = SKShapeNode(circleOfRadius: 1)
+    let rangeLabel = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
     var announcedEnd = false
 
     init(model: AppModel, sim: Simulation) {
@@ -127,6 +120,10 @@ final class BattleScene: SKScene {
         aggroRing.strokeColor = NSColor(red: 1, green: 0.3, blue: 0.2, alpha: 0.5); aggroRing.fillColor = NSColor(red: 1, green: 0, blue: 0, alpha: 0.05)
         aggroRing.lineWidth = 1 / 40; aggroRing.zPosition = 3; aggroRing.isHidden = true
         addChild(aggroRing)
+        rangeRing.fillColor = .clear; rangeRing.zPosition = 3; rangeRing.isHidden = true
+        addChild(rangeRing)
+        rangeLabel.fontSize = 10; rangeLabel.zPosition = 4; rangeLabel.verticalAlignmentMode = .bottom
+        addChild(rangeLabel)
         moveMarker.strokeColor = .white; moveMarker.fillColor = .clear; moveMarker.zPosition = 4; moveMarker.alpha = 0
         addChild(moveMarker)
         camera = cam
@@ -200,14 +197,15 @@ final class BattleScene: SKScene {
             let target = pt(a.pos)
             let k = CGFloat(min(1, dt * 18))
             let dx = target.x - n.position.x, dy = target.y - n.position.y
+            if a.alive && abs(dx) > 1.5 { n.body.xScale = dx > 0 ? -abs(n.body.xScale) : abs(n.body.xScale) }
             if abs(dx) + abs(dy) > 4 * T { n.position = target } else { n.position = CGPoint(x: n.position.x + dx * k, y: n.position.y + dy * k) }
             if !a.alive {
-                n.alpha = 0.3; n.zPosition = 5; n.zRotation = .pi / 2
+                n.alpha = 0.35; n.zPosition = 5; n.body.zRotation = .pi / 2
                 n.hpBar.isHidden = true; n.hpBack.isHidden = true; n.castBar.isHidden = true; n.ring.isHidden = true
                 n.status.text = a.isCharacter ? "DEAD" : ""
                 continue
             }
-            n.alpha = a.feigned ? 0.55 : 1; n.zPosition = 10; n.zRotation = a.feigned ? .pi / 2 : 0
+            n.alpha = a.feigned ? 0.6 : 1; n.zPosition = 10; n.body.zRotation = a.feigned ? .pi / 2 : 0
             n.hpBar.isHidden = false; n.hpBack.isHidden = false
             let f = CGFloat(max(0, min(1, a.hp / max(1, a.effMaxHP))))
             n.hpBar.xScale = f
@@ -240,9 +238,27 @@ final class BattleScene: SKScene {
             aggroRing.isHidden = false
             aggroRing.position = pt(t.pos)
             let sc = CGFloat(t.has(.lull) ? 1.2 : tm.aggro) * T
-            aggroRing.setScale(sc)
-            aggroRing.lineWidth = 1.5 / sc
+            setRadius(aggroRing, sc)
+            aggroRing.lineWidth = 1.5
         } else { aggroRing.isHidden = true }
+
+        // Reach of the driven character's ranged opener, so you can walk up to the edge of it.
+        if let c = ctrl, c.alive, !c.feigned, let n = nodes[c.id], let ab = BattleScene.rangedOpener(c) {
+            let sc = CGFloat(ab.range) * T
+            let t = sim.actor(c.target)
+            let hostileTarget = t.map { $0.alive && sim.hostile(c, $0) } ?? false
+            let inRange = hostileTarget && c.pos.dist(t!.pos) <= ab.range && sim.map.clear(c.pos, t!.pos)
+            let col: NSColor = inRange ? NSColor(red: 0.3, green: 1, blue: 0.4, alpha: 0.9) : NSColor(white: 1, alpha: hostileTarget ? 0.55 : 0.25)
+            rangeRing.isHidden = false
+            rangeRing.position = n.position
+            setRadius(rangeRing, sc)
+            rangeRing.lineWidth = inRange ? 2.5 : 1.5
+            rangeRing.strokeColor = col
+            rangeLabel.isHidden = false
+            rangeLabel.position = CGPoint(x: n.position.x, y: n.position.y - 44)
+            rangeLabel.fontColor = col
+            rangeLabel.text = inRange ? "\(ab.name): in range" : hostileTarget ? "\(ab.name): \(Int((c.pos.dist(t!.pos) - ab.range).rounded(.up))) too far" : "\(ab.name) range"
+        } else { rangeRing.isHidden = true; rangeLabel.isHidden = true }
 
         let focus = (ctrl ?? sim.mainAssist ?? sim.characters.first)?.pos ?? sim.start
         let fp = pt(focus)
@@ -257,12 +273,29 @@ final class BattleScene: SKScene {
             let friendly = a.baseTeam == .party
             let color: NSColor = friendly ? .red : (kind == .spell ? .yellow : kind == .dot ? .orange : .white)
             float("\(Int(amt))", at: n.position, color: color, size: amt > 100 ? 15 : 12)
+            switch kind {
+            case .melee: Audio.shared.play(friendly ? "hurt" : "hit")
+            case .spell: Audio.shared.play("zap")
+            case .dot: break
+            }
         case .heal(let id, let amt):
             guard let n = nodes[id] else { return }
             float("+\(Int(amt))", at: n.position, color: .green, size: 12)
+            Audio.shared.play("heal", gap: 0.15)
         case .text(let id, let s):
             guard let n = nodes[id] else { return }
             float(s, at: n.position, color: .cyan, size: 9)
+            switch s {
+            case "miss": Audio.shared.play("miss", gap: 0.12)
+            case "resist", "immune": Audio.shared.play("resist")
+            case "taunted": Audio.shared.play("taunt")
+            case "charmed": Audio.shared.play("mez")
+            case "CHARM BREAK": Audio.shared.play("charmbreak")
+            case "feign death": Audio.shared.play("hurt")
+            default: break
+            }
+        case .sound(let name):
+            Audio.shared.play(name, gap: name == "aggro" ? 0.6 : 0.07)
         case .beam(let a, let b, let hostile):
             guard let na = nodes[a], let nb = nodes[b] else { return }
             let p = CGMutablePath(); p.move(to: na.position); p.addLine(to: nb.position)
@@ -280,6 +313,18 @@ final class BattleScene: SKScene {
         l.position = CGPoint(x: p.x + CGFloat.random(in: -10...10), y: p.y + 18)
         addChild(l)
         l.run(.sequence([.group([.moveBy(x: 0, y: 28, duration: 0.9), .fadeOut(withDuration: 0.9)]), .removeFromParent()]))
+    }
+
+    /// Scaling a small SKShapeNode up blurs it badly, so rings are rebuilt at their true size instead.
+    func setRadius(_ n: SKShapeNode, _ r: CGFloat) {
+        if n.name == "\(r)" { return }
+        n.name = "\(r)"
+        n.path = CGPath(ellipseIn: CGRect(x: -r, y: -r, width: 2 * r, height: 2 * r), transform: nil)
+    }
+
+    /// The first ranged single-target ability the character knows: Throw Stone for a monk, a nuke for a caster.
+    static func rangedOpener(_ a: Actor) -> Ability? {
+        a.abilities.lazy.compactMap { Abilities.all[$0] }.first { $0.target == .enemy && $0.range >= 6 }
     }
 
     // MARK: Input

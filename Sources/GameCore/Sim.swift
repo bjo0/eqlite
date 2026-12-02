@@ -10,6 +10,7 @@ public enum FX {
     case heal(ActorID, Double)
     case text(ActorID, String)
     case beam(ActorID, ActorID, Bool)
+    case sound(String)      // named cue for the front end; the core never plays audio itself
 }
 public enum MobAI { case idle, combat, returning, fleeing }
 public enum MoveGoal { case point(Vec2), actor(ActorID, Double) }
@@ -443,6 +444,7 @@ public final class Simulation {
         if m.ai != .combat && m.ai != .fleeing {
             m.ai = .combat
             m.path = []
+            fx.append(.sound("aggro"))
             callForHelp(m, on)
         }
     }
@@ -479,6 +481,7 @@ public final class Simulation {
         t.effects = []; t.cast = nil; t.moveGoal = nil; t.hate = [:]; t.feigned = false; t.autoAttack = false
         t.charmedBy = nil; t.pull = .none
         say("\(t.name) has been slain\(by.map { " by \($0.name)" } ?? "")!")
+        fx.append(.sound(t.isCharacter ? "partyDeath" : "death"))
         for p in actors where p.alive && p.owner == t.id { kill(p, by: nil) }
         for c in actors where c.alive && c.charmedBy == t.id { breakCharm(c) }
         if t.isCharacter { deaths += 1 }
@@ -514,18 +517,18 @@ public final class Simulation {
                 a.refresh(from: c)
                 a.hp = a.effMaxHP * pct / 100
                 say("DING! \(c.name) is now level \(c.level).")
-                fx.append(.text(a.id, "LEVEL \(c.level)!"))
+                fx.append(.text(a.id, "LEVEL \(c.level)!")); fx.append(.sound("ding"))
             } else { a.character = c }
         }
         if t.named {
             let short = t.name.split(separator: " ").last.map(String.init) ?? t.name
             let it = Item.generate(level: t.level + 2, rarity: 2, rng: &rng, owner: short)
-            loot.append(it); say("Loot: \(it.name)")
+            loot.append(it); say("Loot: \(it.name)"); fx.append(.sound("loot"))
             if rng.chance(0.6) { let b = Item.generate(level: t.level + 1, rarity: 1, rng: &rng); loot.append(b); say("Loot: \(b.name)") }
         } else if rng.chance(0.2) {
             let r = rng.unit()
             let it = Item.generate(level: t.level, rarity: r < 0.06 ? 2 : r < 0.35 ? 1 : 0, rng: &rng)
-            loot.append(it); say("Loot: \(it.name)")
+            loot.append(it); say("Loot: \(it.name)"); fx.append(.sound("loot"))
         }
     }
 
@@ -544,9 +547,10 @@ public final class Simulation {
     }
 
     func checkOutcome() {
-        if objectiveDead { outcome = .victory; say("Victory! \(scenario.objectiveName) is dead."); return }
+        if objectiveDead { outcome = .victory; fx.append(.sound("victory")); say("Victory! \(scenario.objectiveName) is dead."); return }
         if !actors.contains(where: { $0.isCharacter && $0.alive }) {
             outcome = .defeat
+            fx.append(.sound("defeat"))
             say("Your party has been wiped out.")
         }
     }
@@ -653,7 +657,7 @@ public final class Simulation {
             t.effects.removeAll { $0.ability == ab.id && $0.kind == k }
             t.effects.append(Status(kind: k, mag: mag, until: time + dur, src: a.id, ability: ab.id))
             switch k {
-            case .stun, .mez: interrupt(t); t.moveGoal = nil
+            case .stun, .mez: interrupt(t); t.moveGoal = nil; if k == .mez { fx.append(.sound("mez")) }
             case .hpBuff: if fresh { t.hp += mag }
             case .fear: t.fearAt = 0; interrupt(t)
             default: break

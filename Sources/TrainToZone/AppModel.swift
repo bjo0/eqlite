@@ -21,6 +21,9 @@ final class AppModel: ObservableObject {
     @Published var paused = false
     @Published var speed = 1.0
     @Published var summary: BattleSummary?
+    @Published var muted = UserDefaults.standard.bool(forKey: "muted") {
+        didSet { UserDefaults.standard.set(muted, forKey: "muted"); Audio.shared.muted = muted }
+    }
 
     var sim: Simulation?
     var scene: BattleScene?
@@ -78,6 +81,7 @@ final class AppModel: ObservableObject {
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
         scene = BattleScene(model: self, sim: sim)
         paused = false; speed = 1; summary = nil
+        Audio.shared.muted = muted
         screen = .battle
     }
 
@@ -154,6 +158,7 @@ final class AppModel: ObservableObject {
         case "q": cycleControl(-1)
         case "e": cycleControl(1)
         case "a": sim.enqueue(.control(nil))
+        case "m": muted.toggle()
         case "=", "+": speed = min(4, speed * 2)
         case "-": speed = max(0.5, speed / 2)
         default: return false

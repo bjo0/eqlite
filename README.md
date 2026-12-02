@@ -35,6 +35,7 @@ The second builds `dist/Train to Zone.app`. Saves live in
 | A | release control: everyone runs their script |
 | X / S | stand up from feign death / stop |
 | Space, − / = | pause, speed. Orders can be given while paused |
+| M | sound on / off |
 
 Set a camp with H and a scripted puller (the monk by default) will fetch monsters by itself.
 
@@ -45,7 +46,8 @@ Set a camp with H and a scripted puller (the monk by default) will fetch monster
   That is the seam for multiplayer: send commands, not state.
   - `Sim.swift` combat, hate, spells · `SimAI.swift` monsters, pets, party scripts, pulling
   - `Abilities.swift`, `Classes.swift`, `Items.swift`, `Zones.swift` — all content is data
-- `Sources/TrainToZone` — SpriteKit battle view and SwiftUI menus.
+- `Sources/TrainToZone` — SpriteKit battle view and SwiftUI menus. `Sprites.swift` draws the pixel art
+  from text grids and `Audio.swift` synthesizes every sound; there are no asset files.
 - `Sources/simcheck` — headless harness that plays scenarios with a fully scripted party:
 
 ```bash
