@@ -21,6 +21,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             HUD.writeShot(CommandLine.arguments[i + 1], to: CommandLine.arguments[i + 2])
             exit(0)
         }
+        if let i = CommandLine.arguments.firstIndex(of: "--adventure"), i + 1 < CommandLine.arguments.count {
+            AdventureView.writeShot(to: CommandLine.arguments[i + 1])
+            exit(0)
+        }
         if let i = CommandLine.arguments.firstIndex(of: "--saves"), i + 1 < CommandLine.arguments.count {
             SavesView.writeShot(to: CommandLine.arguments[i + 1])
             exit(0)
@@ -209,7 +213,9 @@ struct AdventureView: View {
             }
             VStack(alignment: .leading, spacing: 10) {
                 Panel(title: "Party for \(scenario.name) — \(party.count)/\(cap)") {
-                    Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
+                    if levelCapped { capFigures } else {
+                        Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
+                    }
                     if let it = prize(scenario) {
                         HStack(alignment: .top, spacing: 6) {
                             ItemIcon(item: it, size: 26)
@@ -311,6 +317,42 @@ struct AdventureView: View {
         let place = World.zones.flatMap { $0.scenarios }.last { $0.levels.lowerBound <= lowest }
         let go = place.map { $0.id == scenario.id ? "" : " \($0.name) (\($0.levels.lowerBound)–\($0.levels.upperBound)) is nearer their size." } ?? ""
         return "\(names) will gain no experience in this group: it takes level \(need) to keep up (half the group's middle level plus \(Simulation.keepUpAdd)).\(go) Or make the higher ones helpers, and they will."
+    }
+
+    /// A picture of the choose-a-place screen for the last save played, for looking at it without opening the game.
+    static func writeShot(to path: String) {
+        let model = AppModel()
+        let size = CGSize(width: 1180, height: 760)
+        let host = NSHostingView(rootView: ZStack { Color(white: 0.12); AdventureView() }
+            .frame(width: size.width, height: size.height).environmentObject(model).preferredColorScheme(.dark))
+        host.frame = CGRect(origin: .zero, size: size)
+        let win = NSWindow(contentRect: host.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        win.contentView = host
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.5))
+        host.layoutSubtreeIfNeeded()
+        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { print("Could not render"); return }
+        host.cacheDisplay(in: host.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+    }
+
+    /// Whether the party's size is set by the highest level reached, not by the place itself.
+    var levelCapped: Bool { !scenario.solo && !isTrial && !(scenario.maxParty > 6 && cap == scenario.maxParty) }
+
+    /// The party you may take as filled figures, and the level at which one more place opens here.
+    var capFigures: some View {
+        let next = GroupRules.nextTier(after: model.topLevel).flatMap { $0.size <= scenario.maxParty ? $0 : nil }
+        return HStack(spacing: 2) {
+            ForEach(0..<min(6, scenario.maxParty), id: \.self) { i in
+                Image(systemName: i < cap ? "person.fill" : "person")
+                    .foregroundColor(i < cap ? .white : i == cap && next != nil ? .yellow.opacity(0.8) : .secondary.opacity(0.5))
+            }
+            Text("up to \(cap)").foregroundColor(.white.opacity(0.85)).padding(.leading, 6)
+            Spacer()
+            if let n = next { Text("+1 at level \(n.level)").foregroundColor(.yellow.opacity(0.8)) }
+        }
+        .font(.callout)
+        .help(capLine)
     }
 
     var capLine: String {
