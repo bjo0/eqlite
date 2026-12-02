@@ -890,10 +890,15 @@ or one three can do that nobody else can. They sit in `World.trials`, apart from
 and are listed under them on the adventure screen.
 
 - **Solo trials** admit one adventurer of one class, with no helpers. There is one for each of the
-  14 classes at level 3, level 10 and level 20. Only the trials for classes on your roster are listed.
-- **Class gear.** Winning a solo trial at 3 or 10 gives one piece of gear locked to that class
+  14 classes at level 3, 10, 20 and 30. Only the trials for classes on your roster are listed.
+- **Class gear.** Winning a solo trial gives one piece of gear locked to that class
   (`World.trialRewards`, keyed by the trial's id). Nothing drops it. It is given once to each
-  adventurer: not again while they wear it or one sits in the stash. The level 20 trials have none yet.
+  adventurer: not again while they wear it or one sits in the stash.
+- **Level 30** is the level 20 tier again (`proving(up:mobs:title:)`): the trial is 10 levels higher,
+  its monsters 8 levels higher, with new names and briefs pointing at what each class has learned
+  since. The layouts and monsters are the same. Under the test script it comes out about as hard as
+  the level 20 tier; nobody has played it.
+- **Trios** come at 10 and again at 20 (`trio(up:)`), the same three problems ten levels up.
 - **Companions.** The healers' trials (cleric at 3 and 10, druid and shaman at 10) supply a warrior
   (`Scenario.wards`) who fights in the group. If the companion dies the trial is lost.
 - **Duos and trios** have a seat for each adventurer and no helpers. `Scenario.classes` is the

@@ -64,7 +64,7 @@ private let grass: UInt32 = 0x5C7A3E, wood: UInt32 = 0x2F4A22, stone: UInt32 = 0
 private let crypt: UInt32 = 0x55505E, night: UInt32 = 0x1E1B24, cave: UInt32 = 0x6A4A3A, soot: UInt32 = 0x2A1814
 
 extension World {
-    public static let trials: [Zone] = [soloThree, soloTen, soloTwenty, duos, trios]
+    public static let trials: [Zone] = [soloThree, soloTen, soloTwenty, soloThirty, duos, trios]
 
     // MARK: Solo, level 3
 
@@ -227,94 +227,117 @@ extension World {
 
     // MARK: Solo, level 20
 
-    static let soloTwenty = Zone(id: "solo20", name: "Solo Trials: the Second Proving", blurb: "The same question ten levels on, asked of everything you have learned since. Level 20.", scenarios: [
-        T("war20", "Hold the Stair", "A chanter who throws fire as well as mending, and the Stair-Captain hits like a door. Bulwark is for when he does. The chanters still need bashing.",
-          lv: 20, [.warrior], open: false, floor: stone, wall: dark, [
-            X("oleg", "Stair Veteran", 15, color: 0x4F7D3C),
-            X("oshm", "Stair Chanter", 15, hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0x7FB0A0),
-            X("boss", "The Stair-Captain", 17, hp: 2.2, dmg: 1.3, flees: false, named: true, color: 0xB03030, size: 0.5),
+    static let soloTwenty = Zone(id: "solo20", name: "Solo Trials: the Second Proving", blurb: "The same question ten levels on, asked of everything you have learned since. Level 20.", scenarios: proving(up: 0))
+
+    static let soloThirty = Zone(id: "solo30", name: "Solo Trials: the Third Proving", blurb: "The Second Proving again, with everything in it ten levels stronger and whatever you have learned since to answer it. Level 30.", scenarios: proving(up: 10, mobs: 8, title: thirdProving))
+
+    /// What the level 30 trials are called and what each asks for, by class.
+    static let thirdProving: [String: (String, String)] = [
+        "war": ("The Long Stair", "The same stair, and nothing new in your hands: only more of you. Bash every chant, sit between landings, and keep Bulwark for the Captain."),
+        "clr": ("The Deep Ossuary", "Three at a time now. Complete Heal is slow and total: start it early. Divine Aura buys the breath to root one and banish another."),
+        "pal": ("The Barrow Emperor", "You heal properly now and carry the Symbol. Wear it, calm the graves apart, and keep Lay on Hands for the Emperor's last third."),
+        "rng": ("The Highest Pasture", "Giants again, faster to anger. Strength and your own attack blessing make the bow bite; snare first, and never stop walking backwards."),
+        "shd": ("Fear, Snare, Venom", "Venom on top of blight, a ward against the dead, and feigning death when it all goes wrong. The Reeve still cannot be frightened."),
+        "dru": ("The Borrowed Bear, Again", "Borrow a bear and quicken it. Immolate what it holds, regrow yourself, and when it remembers itself be somewhere else: you can leave in a hurry now."),
+        "mnk": ("Deeper Halls", "Four to a room and every one of them harder. Nothing new to lean on but your own hands: lie down, split them, mend, and silence the Singer."),
+        "brd": ("The Longer Chorus", "The binding chant holds one where it stands and the psalm keeps the rest from hurting much. Keep three songs going and keep walking."),
+        "rog": ("The Inner Counting House", "The same knife, a better arm behind it. Hide, sneak, poison the blade, open from behind, and evade the moment the Steward turns."),
+        "shm": ("The Giant's Long Patience", "Malaise, then slow, then affliction. Quicken yourself, call the spirit, and eat your own health for mana while the giants swing at air."),
+        "nec": ("The Borrowed Legion", "Charm a knight, armour yourself, and blight the Abbess while it holds her. If it turns on you, fall down and let it forget."),
+        "wiz": ("Eight Corners", "Gather them, snare them, whirl the one that gets close, and bring the pillar down. Harvest between rooms. The Glass King still cannot be rooted."),
+        "mag": ("Fire Against Hotter Fire", "Malaise the casters so everything lands. The elemental takes the front, burnout before the Overseer, and keep it standing."),
+        "enc": ("Their Champion, Your Leash", "Charm the champion, rune yourself, and put the whole room to sleep at once when the leash slips. It will slip."),
+    ]
+
+    /// `up` raises the trial's level; `mobs` raises the monsters, a little less, since several classes learn nothing new in between.
+    static func proving(up: Int, mobs: Int = 0, title: [String: (String, String)] = [:]) -> [Scenario] { [
+        T("war\(20 + up)", title["war"]?.0 ?? "Hold the Stair", title["war"]?.1 ?? "A chanter who throws fire as well as mending, and the Stair-Captain hits like a door. Bulwark is for when he does. The chanters still need bashing.",
+          lv: 20 + up, [.warrior], open: false, floor: stone, wall: dark, [
+            X("oleg", "Stair Veteran", 15 + mobs, color: 0x4F7D3C),
+            X("oshm", "Stair Chanter", 15 + mobs, hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0x7FB0A0),
+            X("boss", "The Stair-Captain", 17 + mobs, hp: 2.2, dmg: 1.3, flees: false, named: true, color: 0xB03030, size: 0.5),
           ], camps: [["oleg"], ["oleg", "oshm"], ["oleg"], ["boss", "oshm"]]),
-        T("clr20", "The Ossuary", "They come in twos and threes and one of each will frighten you. Root what you are not banishing. The Bone Abbot heals himself by hurting you.",
-          lv: 20, [.cleric], open: false, floor: crypt, wall: night, [
-            X("skel", "Ossuary Skeleton", 15, .undead, hp: 0.85, color: 0xD8D8C8),
-            X("ghoul", "Ossuary Ghoul", 16, .undead, hp: 1.1, ab: ["mobdot"], color: 0x7A9A7A),
-            X("shade", "Ossuary Shade", 16, .undead, hp: 0.7, ab: ["mobfear"], color: 0x9090C0),
-            X("boss", "The Bone Abbot", 18, .undead, hp: 2.4, dmg: 1.15, ab: ["mobtap"], named: true, color: 0x50C050, size: 0.5),
+        T("clr\(20 + up)", title["clr"]?.0 ?? "The Ossuary", title["clr"]?.1 ?? "They come in twos and threes and one of each will frighten you. Root what you are not banishing. The Bone Abbot heals himself by hurting you.",
+          lv: 20 + up, [.cleric], open: false, floor: crypt, wall: night, [
+            X("skel", "Ossuary Skeleton", 15 + mobs, .undead, hp: 0.85, color: 0xD8D8C8),
+            X("ghoul", "Ossuary Ghoul", 16 + mobs, .undead, hp: 1.1, ab: ["mobdot"], color: 0x7A9A7A),
+            X("shade", "Ossuary Shade", 16 + mobs, .undead, hp: 0.7, ab: ["mobfear"], color: 0x9090C0),
+            X("boss", "The Bone Abbot", 18 + mobs, .undead, hp: 2.4, dmg: 1.15, ab: ["mobtap"], named: true, color: 0x50C050, size: 0.5),
           ], camps: [["skel"], ["skel", "shade"], ["skel", "skel", "ghoul"], ["boss", "skel"]]),
-        T("pal20", "The Barrow King", "You can calm the dead now, and root them. Take the barrow apart one grave at a time, and save the Lay on Hands for the King.",
-          lv: 20, [.paladin], open: false, floor: crypt, wall: night, [
-            X("skel", "Barrow Thane", 15, .undead, color: 0xD8D8C8),
-            X("bknight", "Barrow Knight", 16, .undead, hp: 1.15, dmg: 1.1, color: 0xB0B0A0, size: 0.42),
-            X("shade", "Barrow Seer", 16, .undead, hp: 0.75, ab: ["mobnuke"], color: 0x9090C0),
-            X("boss", "The Barrow King", 18, .undead, hp: 2.4, dmg: 1.25, ab: ["mobtap", "mobnuke"], named: true, color: 0xC0A020, size: 0.52),
+        T("pal\(20 + up)", title["pal"]?.0 ?? "The Barrow King", title["pal"]?.1 ?? "You can calm the dead now, and root them. Take the barrow apart one grave at a time, and save the Lay on Hands for the King.",
+          lv: 20 + up, [.paladin], open: false, floor: crypt, wall: night, [
+            X("skel", "Barrow Thane", 15 + mobs, .undead, color: 0xD8D8C8),
+            X("bknight", "Barrow Knight", 16 + mobs, .undead, hp: 1.15, dmg: 1.1, color: 0xB0B0A0, size: 0.42),
+            X("shade", "Barrow Seer", 16 + mobs, .undead, hp: 0.75, ab: ["mobnuke"], color: 0x9090C0),
+            X("boss", "The Barrow King", 18 + mobs, .undead, hp: 2.4, dmg: 1.25, ab: ["mobtap", "mobnuke"], named: true, color: 0xC0A020, size: 0.52),
           ], camps: [["skel", "skel"], ["bknight", "shade"], ["bknight", "skel"], ["boss", "bknight"]]),
-        T("rng20", "The High Pasture", "Hill giants cannot be rooted and cannot be outfought. They can be snared, and you have a bow, and the whole pasture to back across.",
-          lv: 20, [.ranger], open: true, floor: 0x6A7A4A, wall: 0x3A3A2A, [
-            X("bear", "Pasture Bear", 24, .animal, f: "", hp: 1.2, color: 0x8B5A2B, size: 0.44),
-            X("giant", "Hill Giant", 17, .giant, hp: 1.7, dmg: 1.6, flees: false, immune: [.root, .charm], color: 0xA08060, size: 0.6, speed: 3.4),
-            X("boss", "Old Cragfoot", 19, .giant, hp: 2.4, dmg: 1.6, flees: false, immune: [.root, .charm], named: true, color: 0x807050, size: 0.7, speed: 3.5),
+        T("rng\(20 + up)", title["rng"]?.0 ?? "The High Pasture", title["rng"]?.1 ?? "Hill giants cannot be rooted and cannot be outfought. They can be snared, and you have a bow, and the whole pasture to back across.",
+          lv: 20 + up, [.ranger], open: true, floor: 0x6A7A4A, wall: 0x3A3A2A, [
+            X("bear", "Pasture Bear", 24 + mobs, .animal, f: "", hp: 1.2, color: 0x8B5A2B, size: 0.44),
+            X("giant", "Hill Giant", 17 + mobs, .giant, hp: 1.7, dmg: 1.6, flees: false, immune: [.root, .charm], color: 0xA08060, size: 0.6, speed: 3.4),
+            X("boss", "Old Cragfoot", 19 + mobs, .giant, hp: 2.4, dmg: 1.6, flees: false, immune: [.root, .charm], named: true, color: 0x807050, size: 0.7, speed: 3.5),
           ], camps: [["giant"], ["giant"], ["boss"]], loners: ["bear", "bear", "bear"]),
-        T("shd20", "Fear and Snare", "A frightened man runs; a snared, frightened man walks. The Reeve cannot be frightened at all, and for him you have a skeleton and Harm Touch.",
-          lv: 20, [.shadowKnight], open: true, floor: 0x5A5A48, wall: wood, [
-            X("legion", "Reeve's Man", 18, hp: 1.2, dmg: 1.4, color: 0x6A6A5A),
-            X("boss", "The Black Reeve", 20, hp: 2.3, dmg: 1.3, flees: false, immune: [.fear], named: true, color: 0x8A3030, size: 0.5),
+        T("shd\(20 + up)", title["shd"]?.0 ?? "Fear and Snare", title["shd"]?.1 ?? "A frightened man runs; a snared, frightened man walks. The Reeve cannot be frightened at all, and for him you have a skeleton and Harm Touch.",
+          lv: 20 + up, [.shadowKnight], open: true, floor: 0x5A5A48, wall: wood, [
+            X("legion", "Reeve's Man", 18 + mobs, hp: 1.2, dmg: 1.4, color: 0x6A6A5A),
+            X("boss", "The Black Reeve", 20 + mobs, hp: 2.3, dmg: 1.3, flees: false, immune: [.fear], named: true, color: 0x8A3030, size: 0.5),
           ], camps: [["legion"], ["legion", "legion"], ["boss", "legion"]]),
-        T("dru20", "The Borrowed Bear", "The poachers are too many for you. The bears are too much for the poachers. Borrow one, keep an eye on it, and be somewhere else when it remembers itself.",
-          lv: 20, [.druid], open: true, floor: 0x4E7040, wall: wood, [
-            X("bear", "Great Bear", 21, .animal, f: "", hp: 1.5, dmg: 1.3, color: 0x8B5A2B, size: 0.48),
-            X("brute", "Poacher", 17, hp: 1.1, color: 0x905030),
-            X("witch", "Poachers' Herbwife", 17, hp: 0.8, ab: ["mobheal"], color: 0xA0D060),
-            X("boss", "Snare-Hand Morl", 20, hp: 2.6, dmg: 1.3, flees: false, immune: [.charm], named: true, color: 0x704020, size: 0.5),
+        T("dru\(20 + up)", title["dru"]?.0 ?? "The Borrowed Bear", title["dru"]?.1 ?? "The poachers are too many for you. The bears are too much for the poachers. Borrow one, keep an eye on it, and be somewhere else when it remembers itself.",
+          lv: 20 + up, [.druid], open: true, floor: 0x4E7040, wall: wood, [
+            X("bear", "Great Bear", 21 + mobs, .animal, f: "", hp: 1.5, dmg: 1.3, color: 0x8B5A2B, size: 0.48),
+            X("brute", "Poacher", 17 + mobs, hp: 1.1, color: 0x905030),
+            X("witch", "Poachers' Herbwife", 17 + mobs, hp: 0.8, ab: ["mobheal"], color: 0xA0D060),
+            X("boss", "Snare-Hand Morl", 20 + mobs, hp: 2.6, dmg: 1.3, flees: false, immune: [.charm], named: true, color: 0x704020, size: 0.5),
           ], camps: [["brute", "brute"], ["brute", "brute", "witch"], ["boss", "brute"]], loners: ["bear", "bear", "bear"]),
-        T("mnk20", "Silent Halls", "Four to a room, with casters among them. Split them by lying down, and put your fist in the Hall-Singer's mouth every time he opens it.",
-          lv: 20, [.monk], open: false, floor: cave, wall: soot, [
-            X("gob", "Hall Goblin", 15, f: "gob", color: 0xC07040),
-            X("flame", "Hall Flamecaller", 16, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
-            X("brute", "Hall Brute", 17, f: "gob", hp: 1.3, dmg: 1.1, color: 0x905030, size: 0.44),
-            X("boss", "The Hall-Singer", 18, f: "gob", hp: 2.0, dmg: 1.0, ab: ["mobheal", "mobnuke"], flees: false, named: true, color: 0xFFD040),
+        T("mnk\(20 + up)", title["mnk"]?.0 ?? "Silent Halls", title["mnk"]?.1 ?? "Four to a room, with casters among them. Split them by lying down, and put your fist in the Hall-Singer's mouth every time he opens it.",
+          lv: 20 + up, [.monk], open: false, floor: cave, wall: soot, [
+            X("gob", "Hall Goblin", 15 + mobs, f: "gob", color: 0xC07040),
+            X("flame", "Hall Flamecaller", 16 + mobs, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
+            X("brute", "Hall Brute", 17 + mobs, f: "gob", hp: 1.3, dmg: 1.1, color: 0x905030, size: 0.44),
+            X("boss", "The Hall-Singer", 18 + mobs, f: "gob", hp: 2.0, dmg: 1.0, ab: ["mobheal", "mobnuke"], flees: false, named: true, color: 0xFFD040),
           ], camps: [["gob", "gob", "gob", "gob"], ["gob", "gob", "flame", "brute"], ["boss", "brute", "brute"]]),
-        T("brd20", "The Long Chorus", "Four behind you at once is not a disaster, it is an audience. Slow their hands with the dirge, keep marching, and wear all of them down together.",
-          lv: 20, [.bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
-            X("crawler", "Marsh Lumberer", 15, .animal, hp: 1.2, dmg: 1.5, color: 0x6A6040, size: 0.42, speed: 3.2),
-            X("boss", "The Drowned Ox", 17, .animal, hp: 2.4, dmg: 1.6, flees: false, named: true, color: 0x405030, size: 0.56, speed: 3.3),
+        T("brd\(20 + up)", title["brd"]?.0 ?? "The Long Chorus", title["brd"]?.1 ?? "Four behind you at once is not a disaster, it is an audience. Slow their hands with the dirge, keep marching, and wear all of them down together.",
+          lv: 20 + up, [.bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
+            X("crawler", "Marsh Lumberer", 15 + mobs, .animal, hp: 1.2, dmg: 1.5, color: 0x6A6040, size: 0.42, speed: 3.2),
+            X("boss", "The Drowned Ox", 17 + mobs, .animal, hp: 2.4, dmg: 1.6, flees: false, named: true, color: 0x405030, size: 0.56, speed: 3.3),
           ], camps: [["crawler", "crawler"], ["crawler", "crawler", "crawler", "crawler"], ["boss", "crawler", "crawler"]]),
-        T("rog20", "The Counting House", "Three rooms of wardens who would end you in a breath, and a Steward who checks behind him. Open with the knife, poison the blade, and evade when he turns.",
-          lv: 20, [.rogue], open: false, floor: stone, wall: dark, [
-            X("oguard", "House Warden", 28, hp: 1.3, dmg: 1.1, flees: false, color: 0x2F5F7F),
-            X("boss", "Steward Vane", 18, hp: 1.8, dmg: 0.95, named: true, color: 0xC0A020),
+        T("rog\(20 + up)", title["rog"]?.0 ?? "The Counting House", title["rog"]?.1 ?? "Three rooms of wardens who would end you in a breath, and a Steward who checks behind him. Open with the knife, poison the blade, and evade when he turns.",
+          lv: 20 + up, [.rogue], open: false, floor: stone, wall: dark, [
+            X("oguard", "House Warden", 28 + mobs, hp: 1.3, dmg: 1.1, flees: false, color: 0x2F5F7F),
+            X("boss", "Steward Vane", 18 + mobs, hp: 1.8, dmg: 0.95, named: true, color: 0xC0A020),
           ], camps: [["oguard", "oguard"], ["oguard", "oguard", "oguard"], ["oguard", "oguard"], ["boss"]]),
-        T("shm20", "The Giant's Patience", "A giant, then another, then their mother. Slow them, sicken them, mend yourself over time, and sit out of reach of the stamping.",
-          lv: 20, [.shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
-            X("giant", "Quarry Giant", 17, .giant, hp: 1.5, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], color: 0xB05A3A, size: 0.6, speed: 3.8),
-            X("boss", "Mother Gravel", 19, .giant, hp: 2.2, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], named: true, color: 0x905040, size: 0.72, speed: 3.8),
+        T("shm\(20 + up)", title["shm"]?.0 ?? "The Giant's Patience", title["shm"]?.1 ?? "A giant, then another, then their mother. Slow them, sicken them, mend yourself over time, and sit out of reach of the stamping.",
+          lv: 20 + up, [.shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
+            X("giant", "Quarry Giant", 17 + mobs, .giant, hp: 1.5, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], color: 0xB05A3A, size: 0.6, speed: 3.8),
+            X("boss", "Mother Gravel", 19 + mobs, .giant, hp: 2.2, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], named: true, color: 0x905040, size: 0.72, speed: 3.8),
           ], camps: [["giant"], ["giant"], ["boss"]]),
-        T("nec20", "The Borrowed Dead", "The knights standing alone in the halls will serve whoever asks firmly. The Abbess will not. Ask a knight, and send it to her.",
-          lv: 20, [.necromancer], open: false, floor: crypt, wall: night, [
-            X("bknight", "Standing Knight", 21, .undead, f: "", hp: 1.5, dmg: 1.3, color: 0xB0B0A0, size: 0.44),
-            X("skel", "Cloister Skeleton", 17, .undead, color: 0xD8D8C8),
-            X("shade", "Cloister Shade", 17, .undead, hp: 0.75, ab: ["mobnuke"], color: 0x9090C0),
-            X("boss", "The Hollow Abbess", 21, .undead, hp: 2.8, dmg: 1.3, ab: ["mobtap"], immune: [.charm, .fear], named: true, color: 0x50C050, size: 0.5),
+        T("nec\(20 + up)", title["nec"]?.0 ?? "The Borrowed Dead", title["nec"]?.1 ?? "The knights standing alone in the halls will serve whoever asks firmly. The Abbess will not. Ask a knight, and send it to her.",
+          lv: 20 + up, [.necromancer], open: false, floor: crypt, wall: night, [
+            X("bknight", "Standing Knight", 21 + mobs, .undead, f: "", hp: 1.5, dmg: 1.3, color: 0xB0B0A0, size: 0.44),
+            X("skel", "Cloister Skeleton", 17 + mobs, .undead, color: 0xD8D8C8),
+            X("shade", "Cloister Shade", 17 + mobs, .undead, hp: 0.75, ab: ["mobnuke"], color: 0x9090C0),
+            X("boss", "The Hollow Abbess", 21 + mobs, .undead, hp: 2.8, dmg: 1.3, ab: ["mobtap"], immune: [.charm, .fear], named: true, color: 0x50C050, size: 0.5),
           ], camps: [["skel", "skel"], ["skel", "skel", "shade"], ["boss", "skel"]], loners: ["bknight", "bknight", "bknight"]),
-        T("wiz20", "Four Corners", "Four at a time, and slow. Gather them, snare them, and bring the pillar down on all four at once. The Glass King cannot be rooted. He can be outrun.",
-          lv: 20, [.wizard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
-            X("wolf", "Glass Hound", 15, hp: 0.7, dmg: 1.2, flees: false, color: 0xA0D0E0, size: 0.34, speed: 3.3),
-            X("boss", "The Glass King", 19, hp: 1.7, dmg: 2.0, flees: false, immune: [.root], named: true, color: 0x6090B0, size: 0.5, speed: 3.5),
+        T("wiz\(20 + up)", title["wiz"]?.0 ?? "Four Corners", title["wiz"]?.1 ?? "Four at a time, and slow. Gather them, snare them, and bring the pillar down on all four at once. The Glass King cannot be rooted. He can be outrun.",
+          lv: 20 + up, [.wizard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
+            X("wolf", "Glass Hound", 15 + mobs, hp: 0.7, dmg: 1.2, flees: false, color: 0xA0D0E0, size: 0.34, speed: 3.3),
+            X("boss", "The Glass King", 19 + mobs, hp: 1.7, dmg: 2.0, flees: false, immune: [.root], named: true, color: 0x6090B0, size: 0.5, speed: 3.5),
           ], camps: [["wolf", "wolf", "wolf", "wolf"], ["wolf", "wolf", "wolf", "wolf"], ["boss"]]),
-        T("mag20", "Fire Against Fire", "Each forge hand has a caster behind it. The elemental takes the front; your bolts and blades take the back. Burnout before the Overseer, not after.",
-          lv: 20, [.magician], open: false, floor: cave, wall: soot, [
-            X("brute", "Forge Hand", 16, f: "gob", hp: 1.1, color: 0x905030, size: 0.44),
-            X("flame", "Forge Flamecaller", 16, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
-            X("witch", "Forge Witch", 16, f: "gob", hp: 0.8, ab: ["mobheal"], color: 0xA0D060),
-            X("boss", "Overseer Slag", 19, f: "gob", hp: 2.4, dmg: 1.25, flees: false, named: true, color: 0xFFD040, size: 0.5),
+        T("mag\(20 + up)", title["mag"]?.0 ?? "Fire Against Fire", title["mag"]?.1 ?? "Each forge hand has a caster behind it. The elemental takes the front; your bolts and blades take the back. Burnout before the Overseer, not after.",
+          lv: 20 + up, [.magician], open: false, floor: cave, wall: soot, [
+            X("brute", "Forge Hand", 16 + mobs, f: "gob", hp: 1.1, color: 0x905030, size: 0.44),
+            X("flame", "Forge Flamecaller", 16 + mobs, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
+            X("witch", "Forge Witch", 16 + mobs, f: "gob", hp: 0.8, ab: ["mobheal"], color: 0xA0D060),
+            X("boss", "Overseer Slag", 19 + mobs, f: "gob", hp: 2.4, dmg: 1.25, flees: false, named: true, color: 0xFFD040, size: 0.5),
           ], camps: [["brute"], ["brute", "flame"], ["brute", "witch"], ["boss", "flame"]]),
-        T("enc20", "Their Best Against Them", "A pit champion stands alone before each room, stronger than anything in it. Make him yours. Keep the Ringmaster's friends asleep. Mind the leash.",
-          lv: 20, [.enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
-            X("cguard", "Pit Champion", 21, f: "", hp: 1.5, dmg: 1.4, flees: false, color: 0x2F5F7F, size: 0.46),
-            X("fwar", "Pit Fighter", 16, f: "frog", color: 0x3F8F6A),
-            X("mystic", "Pit Mender", 16, f: "frog", hp: 0.8, ab: ["mobheal"], color: 0x8FD0C0),
-            X("boss", "The Ringmaster", 21, f: "frog", hp: 2.8, dmg: 1.35, flees: false, immune: [.charm, .mez], named: true, color: 0xC0A020, size: 0.52),
+        T("enc\(20 + up)", title["enc"]?.0 ?? "Their Best Against Them", title["enc"]?.1 ?? "A pit champion stands alone before each room, stronger than anything in it. Make him yours. Keep the Ringmaster's friends asleep. Mind the leash.",
+          lv: 20 + up, [.enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
+            X("cguard", "Pit Champion", 21 + mobs, f: "", hp: 1.5, dmg: 1.4, flees: false, color: 0x2F5F7F, size: 0.46),
+            X("fwar", "Pit Fighter", 16 + mobs, f: "frog", color: 0x3F8F6A),
+            X("mystic", "Pit Mender", 16 + mobs, f: "frog", hp: 0.8, ab: ["mobheal"], color: 0x8FD0C0),
+            X("boss", "The Ringmaster", 21 + mobs, f: "frog", hp: 2.8, dmg: 1.35, flees: false, immune: [.charm, .mez], named: true, color: 0xC0A020, size: 0.52),
           ], camps: [["fwar", "fwar", "fwar"], ["fwar", "fwar", "mystic"], ["boss", "fwar", "fwar"]], loners: ["cguard", "cguard", "cguard"]),
-    ])
+    ] }
 
     // MARK: Duos
 
@@ -369,28 +392,30 @@ extension World {
 
     // MARK: Trios
 
-    static let trios = Zone(id: "trios", name: "Trios", blurb: "Three adventurers and no more. Each seat takes one class or one of a short list. Level 10.", scenarios: [
-        T("hold10", "Hold, Mend, Hush", "A tank, a healer, and an Enchanter or Bard. Four to a room and a chanter among them. One of you stands in front, one keeps them standing, one decides how many are awake.",
-          lv: 10, [.warrior, .cleric, .enchanter], open: false, floor: stone, wall: dark, [
-            X("legion", "Hall Legionnaire", 10, color: 0x5E8C4A),
-            X("oshm", "Hall Chanter", 10, hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0x7FB0A0),
-            X("boss", "Captain Thrum", 12, hp: 3.2, dmg: 1.4, flees: false, immune: [.mez, .charm, .fear], named: true, color: 0xB03030, size: 0.54),
+    static let trios = Zone(id: "trios", name: "Trios", blurb: "Three adventurers and no more. Each seat takes one class or one of a short list. Level 10, and the same three again at 20.", scenarios: trio(up: 0) + trio(up: 10))
+
+    static func trio(up: Int) -> [Scenario] { [
+        T(up == 0 ? "hold10" : "hold20", up == 0 ? "Hold, Mend, Hush" : "Hold Harder", "A tank, a healer, and an Enchanter or Bard. Four to a room and a chanter among them. One of you stands in front, one keeps them standing, one decides how many are awake.",
+          lv: 10 + up, [.warrior, .cleric, .enchanter], open: false, floor: stone, wall: dark, [
+            X("legion", "Hall Legionnaire", 10 + up, color: 0x5E8C4A),
+            X("oshm", "Hall Chanter", 10 + up, hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0x7FB0A0),
+            X("boss", "Captain Thrum", 12 + up, hp: 3.2, dmg: 1.4, flees: false, immune: [.mez, .charm, .fear], named: true, color: 0xB03030, size: 0.54),
           ], camps: [["legion", "legion", "legion"], ["legion", "legion", "legion", "oshm"], ["boss", "legion", "legion", "oshm"]],
           alts: [[.paladin, .shadowKnight], [.druid, .shaman], [.bard]]),
-        T("leash10x3", "Three Leashes", "Magician, Necromancer, and an Enchanter or Shaman. No armour among you and nobody to heal you. Three pets and three masters who must never be the ones being hit.",
-          lv: 10, [.magician, .necromancer, .enchanter], open: false, floor: cave, wall: soot, [
-            X("brute", "Pit Hauler", 10, f: "gob", hp: 1.5, dmg: 1.3, color: 0x905030, size: 0.44),
-            X("flame", "Pit Flamecaller", 10, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
-            X("boss", "Pit-Boss Cinderjaw", 12, f: "gob", hp: 3.4, dmg: 1.4, flees: false, named: true, color: 0xFFD040, size: 0.54),
+        T(up == 0 ? "leash10x3" : "leash20x3", up == 0 ? "Three Leashes" : "Three Shorter Leashes", "Magician, Necromancer, and an Enchanter or Shaman. No armour among you and nobody to heal you. Three pets and three masters who must never be the ones being hit.",
+          lv: 10 + up, [.magician, .necromancer, .enchanter], open: false, floor: cave, wall: soot, [
+            X("brute", "Pit Hauler", 10 + up, f: "gob", hp: 1.5, dmg: 1.3, color: 0x905030, size: 0.44),
+            X("flame", "Pit Flamecaller", 10 + up, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
+            X("boss", "Pit-Boss Cinderjaw", 12 + up, f: "gob", hp: 3.4, dmg: 1.4, flees: false, named: true, color: 0xFFD040, size: 0.54),
           ], camps: [["brute", "brute"], ["brute", "brute", "flame"], ["boss", "brute", "flame"]],
           alts: [[], [], [.shaman]]),
-        T("walk10", "The Long Way Round", "Ranger or Druid, Wizard, and Bard. Marsh oxen in threes: too strong to stand before and too slow to catch a marching song. One of you snares, one burns, one keeps everyone walking.",
-          lv: 10, [.druid, .wizard, .bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
-            X("crawler", "Marsh Ox", 10, .animal, hp: 1.4, dmg: 1.7, flees: false, color: 0x6A6040, size: 0.46, speed: 3.3),
-            X("boss", "The Bell-Ox", 12, .animal, hp: 3.0, dmg: 1.8, flees: false, immune: [.root], named: true, color: 0x405030, size: 0.58, speed: 3.4),
+        T(up == 0 ? "walk10" : "walk20", up == 0 ? "The Long Way Round" : "The Longer Way Round", "Ranger or Druid, Wizard, and Bard. Marsh oxen in threes: too strong to stand before and too slow to catch a marching song. One of you snares, one burns, one keeps everyone walking.",
+          lv: 10 + up, [.druid, .wizard, .bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
+            X("crawler", "Marsh Ox", 10 + up, .animal, hp: 1.4, dmg: 1.7, flees: false, color: 0x6A6040, size: 0.46, speed: 3.3),
+            X("boss", "The Bell-Ox", 12 + up, .animal, hp: 3.0, dmg: 1.8, flees: false, immune: [.root], named: true, color: 0x405030, size: 0.58, speed: 3.4),
           ], camps: [["crawler", "crawler"], ["crawler", "crawler", "crawler"], ["boss", "crawler", "crawler"]],
           alts: [[.ranger], [], []]),
-    ])
+    ] }
 
     // MARK: Trial rewards
 
@@ -434,6 +459,36 @@ extension World {
         G("wiz10", "Stonebreaker's Focus", .offhand, .wizard, mana: 50, [.int: 7], caster: true),
         G("mag10", "Foreman's Binding Chain", .waist, .magician, hp: 20, mana: 35, [.int: 5, .sta: 4]),
         G("enc10", "Ullo's Hypnotic Coin", .neck, .enchanter, hp: 15, mana: 35, [.int: 4, .cha: 6], focus: .buffExtend(0.15)),
+
+        G("war20", "Stair-Captain's Breastplate", .chest, .warrior, ac: 16, hp: 55, [.sta: 8, .str: 5]),
+        G("clr20", "Bone Abbot's Censer", .offhand, .cleric, hp: 30, mana: 75, [.wis: 10], caster: true, focus: .castHaste(0.15)),
+        G("pal20", "Barrow King's Vambraces", .arms, .paladin, ac: 12, hp: 45, [.sta: 7, .wis: 6]),
+        G("rng20", "Cragfoot's Sinew Bracer", .wrist, .ranger, ac: 8, hp: 30, haste: 0.14, [.dex: 9, .str: 7]),
+        G("shd20", "Black Reeve's Helm", .head, .shadowKnight, ac: 11, hp: 50, [.str: 8, .int: 6]),
+        G("dru20", "Bear-Friend's Mantle", .shoulders, .druid, ac: 7, hp: 30, mana: 70, [.wis: 10]),
+        G("mnk20", "Hall-Singer's Silence", .hands, .monk, ac: 8, hp: 35, haste: 0.16, [.agi: 8, .str: 8]),
+        G("brd20", "Chorus-Leader's Gorget", .neck, .bard, ac: 7, hp: 35, [.cha: 9, .dex: 7, .sta: 5]),
+        G("rog20", "Steward's Tally-Knife", .weapon, .rogue, [.dex: 8, .agi: 6], w: (.pierce, 7, 22)),
+        G("shm20", "Giant-Mother's Knucklebone", .waist, .shaman, hp: 40, mana: 65, [.wis: 10, .sta: 7]),
+        G("nec20", "Abbess's Bone Rosary", .neck, .necromancer, hp: 45, mana: 65, [.int: 10]),
+        G("wiz20", "Glass King's Prism", .offhand, .wizard, mana: 90, [.int: 12], caster: true),
+        G("mag20", "Overseer's Brand", .ring, .magician, hp: 35, mana: 65, [.int: 9, .sta: 6]),
+        G("enc20", "Ringmaster's Leash", .waist, .enchanter, hp: 30, mana: 65, [.int: 7, .cha: 10], focus: .buffExtend(0.20)),
+
+        G("war30", "Stairholder's Tower Shield", .offhand, .warrior, ac: 24, hp: 80, [.sta: 12, .str: 6]),
+        G("clr30", "Deep Abbot's Reliquary", .neck, .cleric, hp: 45, mana: 110, [.wis: 14], focus: .castHaste(0.18)),
+        G("pal30", "Barrow Emperor's Greaves", .legs, .paladin, ac: 17, hp: 70, [.sta: 10, .wis: 9]),
+        G("rng30", "High-Pasture Quiver Strap", .shoulders, .ranger, ac: 11, hp: 45, haste: 0.20, [.dex: 13, .str: 10]),
+        G("shd30", "Reeve's Black Cuirass", .chest, .shadowKnight, ac: 20, hp: 75, [.str: 11, .int: 9]),
+        G("dru30", "Old Bear's Claw Torc", .neck, .druid, hp: 45, mana: 105, [.wis: 14]),
+        G("mnk30", "Deep-Hall Headband", .head, .monk, ac: 11, hp: 50, haste: 0.22, [.agi: 12, .str: 11]),
+        G("brd30", "Long-Chorus Bracers", .wrist, .bard, ac: 10, hp: 50, [.cha: 13, .dex: 10, .sta: 7]),
+        G("rog30", "Inner Steward's Stiletto", .weapon, .rogue, [.dex: 12, .agi: 9], w: (.pierce, 10, 22)),
+        G("shm30", "Giant-Mother's Jawbone", .offhand, .shaman, hp: 60, mana: 95, [.wis: 14, .sta: 10], caster: true),
+        G("nec30", "Legion-Binder's Ring", .ring, .necromancer, hp: 65, mana: 95, [.int: 14]),
+        G("wiz30", "Eight-Corner Circlet", .head, .wizard, ac: 5, mana: 130, [.int: 17]),
+        G("mag30", "Hotter-Fire Bracelet", .wrist, .magician, hp: 50, mana: 95, [.int: 13, .sta: 9]),
+        G("enc30", "Champion's Collar", .neck, .enchanter, hp: 45, mana: 95, [.int: 10, .cha: 14], focus: .buffExtend(0.25)),
     ]
 }
 

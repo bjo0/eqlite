@@ -4,12 +4,16 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (20) and goes under the category it fits.
+takes the next number (22) and goes under the category it fits.
 
 ## Open, at a glance
 
 **Content**
-- 2. Solo, duo and trio challenges: level 20 gear, tiers at 30 and up, more trios (part done)
+- 2. Challenges: new problems for level 30 (now the level 20 ones scaled), duos at 30, a play-through
+- 20. Epic dungeon and dragon fights
+
+**Graphics**
+- 21. A graphics upgrade
 
 **Tutorial**
 - 18. Tutorial text and speech for the group controls (written; recordings left)
@@ -24,7 +28,7 @@ takes the next number (20) and goes under the category it fits.
 
 ## Content
 
-### 2. Solo, duo and trio challenges every ten levels (levels 3 and 10 done)
+### 2. Solo, duo and trio challenges every ten levels (3, 10, 20 and 30 done)
 
 A solo challenge for every class at 3 and then every ten levels, each built on what the class has
 newly learned. Healers' challenges ask for real healing (a companion to keep alive) and for their
@@ -32,11 +36,25 @@ side skills, such as a cleric's spells against the undead. A solo challenge give
 class gear for the class's main role, found nowhere else. Duos and trios have fixed seats, each
 taking one class or a short list (Shadow Knight + Shaman; Cleric + Enchanter with a charmed pet).
 
-Done: level 3 and 10 solos with gear, companions for the healers, seats for the duos, three trios
-at 10. See "Solo trials, duos and trios" in docs/formulas-and-status.md.
+Done: solos at 3, 10, 20 and 30, all with gear; companions for the healers; seats for the duos;
+trios at 10 and 20. See "Solo trials, duos and trios" in docs/formulas-and-status.md.
 
-Left: gear for the level 20 solos, the tiers at 30 and up to the level cap, more trios, and a
-play-through of the caster trials at 3, which the test script cannot judge.
+Left: the level 30 solos and the level 20 trios are the earlier tier with stronger monsters, new
+names and new briefs, not new problems: give each one of its own. Duos at 30. A play-through of
+the caster trials, which the test script cannot judge. The level cap is 35, so there is no tier
+above 30 until it rises.
+
+### 20. Epic dungeon and dragon fights
+
+Some of the great set-piece fights, in the manner of EverQuest's: the level 50 dragon fights, all
+the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
+Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
+
+## Graphics
+
+### 21. A graphics upgrade
+
+Better-looking sprites, ground, effects and interface. To be scoped: what to upgrade first and how.
 
 ## Tutorial
 
