@@ -15,13 +15,13 @@ let sizeArg = args.count > 5 ? Int(args[5]) : nil
 if args.contains("--nomed") { Simulation.midFightMeditate = false }
 
 func makeParty(level: Int, size: Int) -> [Character] {
-    let six: [(String, Race, ClassKind)] = [
-        ("Brakka", .ogre, .warrior), ("Sister Ione", .dwarf, .cleric), ("Vell", .highElf, .enchanter),
-        ("Tam", .human, .monk), ("Oriss", .lorekin, .wizard), ("Fern", .woodElf, .druid),
+    let six: [(String, ClassKind)] = [
+        ("Brakka", .warrior), ("Sister Ione", .cleric), ("Vell", .enchanter),
+        ("Tam", .monk), ("Oriss", .wizard), ("Fern", .druid),
     ]
-    let more: [(String, Race, ClassKind)] = [
-        ("Hale", .human, .paladin), ("Mother Ysa", .human, .cleric), ("Grol", .troll, .shaman),
-        ("Pip", .halfling, .rogue), ("Lyre", .halfElf, .bard), ("Zeth", .darkElf, .necromancer),
+    let more: [(String, ClassKind)] = [
+        ("Hale", .paladin), ("Mother Ysa", .cleric), ("Grol", .shaman),
+        ("Pip", .rogue), ("Lyre", .bard), ("Zeth", .necromancer),
     ]
     var rng = RNG(seed: 99)
     // --party WAR,CLR,DRU: the classes to take, by short name, in place of the stock six.
@@ -35,13 +35,13 @@ func makeParty(level: Int, size: Int) -> [Character] {
             guard let c = ClassKind.allCases.first(where: { $0.info.short.lowercased() == k[0].lowercased() }) else { continue }
             asked.append((c, k.count > 1 ? Int(k[1]) : nil))
         }
-        picks = asked.map { c, _ in (c.info.name, Race.allCases.first { $0.info.classes.contains(c) } ?? .human, c) }
+        picks = asked.map { c, _ in (c.info.name, c) }
         own = asked.map { $0.1 }
     }
     return picks.enumerated().map { i, p in
-        let (n, r, c) = p
+        let (n, c) = p
         let level = own[i] ?? level
-        var ch = Character(name: n, race: r, cls: c, level: level)
+        var ch = Character(name: n, cls: c, level: level)
         ch.outfit(level: level, rng: &rng)
         ch.autoSpend()
         // Test parties are seasoned: skills at 85% of cap rather than fresh.
@@ -105,7 +105,7 @@ func runTrial(_ s: Scenario, seeds: [UInt64]) {
     for sd in seeds {
         var rng = RNG(seed: 99)
         var party = s.classes.map { c -> Character in
-            var ch = Character(name: c.info.name, race: .human, cls: c, level: levelArg ?? s.levels.lowerBound)
+            var ch = Character(name: c.info.name, cls: c, level: levelArg ?? s.levels.lowerBound)
             ch.outfit(level: ch.level, rng: &rng); ch.autoSpend(); ch.ensureSkills()
             let seasoned = (ch.skillCap * 0.85).rounded()
             ch.skills = (ch.skills ?? [:]).mapValues { _ in seasoned }
@@ -135,7 +135,7 @@ if which == "duel", let lvl = levelArg {
             var wins = 0
             for sd in 1...6 {
                 var rng = RNG(seed: 99)
-                var ch = Character(name: c.info.name, race: .human, cls: c, level: lvl)
+                var ch = Character(name: c.info.name, cls: c, level: lvl)
                 ch.outfit(level: lvl, rng: &rng); ch.autoSpend(); ch.ensureSkills()
                 let seasoned = (ch.skillCap * 0.85).rounded()
                 ch.skills = (ch.skills ?? [:]).mapValues { _ in seasoned }
@@ -199,7 +199,7 @@ if which == "queue", let s = World.scenario("tusk1") {
 // forget first (it is further away), and the runner should come back alone.
 if which == "feign", let s = World.scenario("mnk30") {
     var alone = 0, ordered = 0, tries = 0
-    var tam = Character(name: "Tam", race: .human, cls: .monk, level: 30)
+    var tam = Character(name: "Tam", cls: .monk, level: 30)
     var gearRng = RNG(seed: 99)
     tam.outfit(level: 30, rng: &gearRng); tam.autoSpend(); tam.ensureSkills()
     tam.skills = (tam.skills ?? [:]).mapValues { _ in (tam.skillCap * 0.85).rounded() }
@@ -279,7 +279,7 @@ if which == "resist" {
 
 // simcheck range: a ranged spell ordered from far away should be cast from near its maximum range.
 if which == "range", let s = World.scenario("tusk1") {
-    var dru = Character(name: "Fern", race: .woodElf, cls: .druid)
+    var dru = Character(name: "Fern", cls: .druid)
     dru.autoSpend()
     let probe = Simulation(scenario: s, party: [dru], seed: seed)
     let targets = probe.actors.filter { probe.isEnemyMob($0) && $0.pos.dist(probe.start) > 13 && $0.pos.dist(probe.start) < 30 }.map { $0.id }
@@ -299,7 +299,7 @@ if which == "range", let s = World.scenario("tusk1") {
 if which == "rank", let s = World.scenario("tusk1") {
     for lvl in [nil, 12, 5, 1] as [Int?] {
         var rng = RNG(seed: 3)
-        var d = Character(name: "Fern", race: .woodElf, cls: .druid, level: 18)
+        var d = Character(name: "Fern", cls: .druid, level: 18)
         d.outfit(level: 18, rng: &rng); d.autoSpend()
         let sim = Simulation(scenario: s, party: [d], seed: seed)
         let a = sim.characters[0]
@@ -317,7 +317,7 @@ if which == "rank", let s = World.scenario("tusk1") {
 if which == "flee", let s = World.scenario("tusk1") {
     for (snared, hpAt) in [(false, 19.0), (false, 8.0), (true, 19.0), (true, 8.0)] {
         var rng = RNG(seed: 3)
-        var d = Character(name: "Fern", race: .woodElf, cls: .druid, level: 2)
+        var d = Character(name: "Fern", cls: .druid, level: 2)
         d.outfit(level: 6, rng: &rng); d.autoSpend()
         let sim = Simulation(scenario: s, party: [d], seed: seed)
         let a = sim.characters[0]
@@ -334,7 +334,7 @@ if which == "flee", let s = World.scenario("tusk1") {
 // simcheck auto: an ability set to auto-repeat should keep firing on a fighting target, and not on an idle one.
 if which == "auto", let s = World.scenario("tusk1") {
     var rng = RNG(seed: 3)
-    var w = Character(name: "Brakka", race: .ogre, cls: .warrior, level: 3)
+    var w = Character(name: "Brakka", cls: .warrior, level: 3)
     w.outfit(level: 3, rng: &rng); w.autoSpend()
     let sim = Simulation(scenario: s, party: [w], seed: seed)
     let a = sim.characters[0]
@@ -393,7 +393,7 @@ if which == "xp" {
 
 // simcheck target: with nothing targeted, the driven character should target whatever hits them.
 if which == "target", let s = World.scenario("tusk1") {
-    var w = Character(name: "Brakka", race: .ogre, cls: .warrior, level: 3)
+    var w = Character(name: "Brakka", cls: .warrior, level: 3)
     w.autoSpend()
     let sim = Simulation(scenario: s, party: [w], seed: seed)
     let a = sim.characters[0]
@@ -407,10 +407,10 @@ if which == "target", let s = World.scenario("tusk1") {
 // simcheck macro: a keyed macro that walks in and casts, and a combat-start trigger.
 if which == "macro", let s = World.scenario("tusk1") {
     var rng = RNG(seed: 3)
-    var d = Character(name: "Fern", race: .woodElf, cls: .druid, level: 3)
+    var d = Character(name: "Fern", cls: .druid, level: 3)
     d.outfit(level: 3, rng: &rng); d.autoSpend()
     d.macros = [Macro(name: "Open", trigger: .combatStart, text: "/assist Brakka; /say Incoming!; /cast burst-of-flame; /autoattack")]
-    var w = Character(name: "Brakka", race: .ogre, cls: .warrior, level: 3)
+    var w = Character(name: "Brakka", cls: .warrior, level: 3)
     w.outfit(level: 3, rng: &rng); w.autoSpend()
 
     // 1. Pressed by hand from far away.
@@ -442,7 +442,7 @@ if which == "macro", let s = World.scenario("tusk1") {
 
 // simcheck steer: holding a direction should walk that way, slide along walls, and stop on release.
 if which == "steer", let s = World.scenario("tusk3") {
-    var w = Character(name: "Brakka", race: .ogre, cls: .warrior, level: 6)
+    var w = Character(name: "Brakka", cls: .warrior, level: 6)
     w.autoSpend()
     let sim = Simulation(scenario: s, party: [w], seed: seed)
     let a = sim.characters[0]
@@ -460,10 +460,10 @@ if which == "steer", let s = World.scenario("tusk3") {
 if which == "buffs", let s = World.scenario("tusk1") {
     func party() -> [Character] {
         var rng = RNG(seed: 5)
-        var recruit = Character(name: "Recruit", race: .human, cls: .warrior); recruit.autoSpend()
+        var recruit = Character(name: "Recruit", cls: .warrior); recruit.autoSpend()
         recruit.rules.insert(Rule(.partyRested, 0, Special.pull), at: 0)
-        var mate = Character(name: "Mate", race: .human, cls: .rogue); mate.autoSpend()
-        var druid = Character(name: "Veteran", race: .woodElf, cls: .druid, level: 18)
+        var mate = Character(name: "Mate", cls: .rogue); mate.autoSpend()
+        var druid = Character(name: "Veteran", cls: .druid, level: 18)
         druid.outfit(level: 18, rng: &rng); druid.autoSpend()
         druid.rules = [Rule(.allyHPBelow, 60, "greaterheal")]
         druid.buffPlan = ["thorns": ["Recruit"], "sow": ["*"]]
@@ -487,13 +487,13 @@ if which == "pl", let s = World.scenario("tusk1") {
         ("recruit alone", nil, [:], false),
     ] as [(String, [Rule]?, [String: [String]], Bool)] {
         var rng = RNG(seed: 5)
-        var recruit = Character(name: "Recruit", race: .human, cls: .warrior)
+        var recruit = Character(name: "Recruit", cls: .warrior)
         recruit.autoSpend()
         recruit.rules.insert(Rule(.partyRested, 0, Special.pull), at: 0)
         var party = [recruit]
         var out = Set<UUID>()
         if let r = rules {
-            var druid = Character(name: "Veteran", race: .woodElf, cls: .druid, level: 18)
+            var druid = Character(name: "Veteran", cls: .druid, level: 18)
             druid.outfit(level: 18, rng: &rng); druid.autoSpend(); druid.rules = r; druid.buffPlan = plan
             druid.tactics = .full       // this check is about who gets the credit when a helper does fight
             party.append(druid)
@@ -522,12 +522,12 @@ if which == "tactics", let s = World.scenario("tusk1") {
         ("enchanter helper, mesmerize on auto", .support, [], ["mez"]),
     ] as [(String, Tactics?, [String], [String])] {
         var rng = RNG(seed: 5)
-        var recruit = Character(name: "Recruit", race: .human, cls: .warrior, level: 8)
+        var recruit = Character(name: "Recruit", cls: .warrior, level: 8)
         recruit.outfit(level: 8, rng: &rng); recruit.autoSpend()
         recruit.rules.insert(Rule(.partyRested, 0, Special.pull), at: 0)
         let sham = label.hasPrefix("shaman")
         let ench = label.hasPrefix("enchanter")
-        var druid = Character(name: "Veteran", race: sham ? .troll : ench ? .highElf : .woodElf, cls: sham ? .shaman : ench ? .enchanter : .druid, level: 18)
+        var druid = Character(name: "Veteran", cls: sham ? .shaman : ench ? .enchanter : .druid, level: 18)
         druid.outfit(level: 18, rng: &rng); druid.autoSpend()
         druid.tactics = tactics
         let hostile = druid.loadout.filter { Abilities.all[$0]?.target.hostile ?? false }
@@ -556,7 +556,7 @@ if which == "tactics", let s = World.scenario("tusk1") {
 
 // simcheck sit: a sitting character should stand when something hits them.
 if which == "sit", let s = World.scenario("tusk1") {
-    var w = Character(name: "Brakka", race: .ogre, cls: .warrior, level: 3)
+    var w = Character(name: "Brakka", cls: .warrior, level: 3)
     w.autoSpend()
     let sim = Simulation(scenario: s, party: [w], seed: seed)
     let a = sim.characters[0]
@@ -577,8 +577,8 @@ if which == "sitaggro", let s = World.scenario("tusk1") {
         var switched = 0, fights = 0
         var notes: [String] = []
         for sd in 1...8 {
-            var w = Character(name: "Brakka", race: .ogre, cls: .warrior, level: 3)
-            var z = Character(name: "Zim", race: .gnome, cls: .wizard, level: 3)
+            var w = Character(name: "Brakka", cls: .warrior, level: 3)
+            var z = Character(name: "Zim", cls: .wizard, level: 3)
             w.autoSpend(); z.autoSpend()
             let sim = Simulation(scenario: s, party: [w, z], seed: UInt64(sd))
             let tank = sim.characters[0], a = sim.characters[1]
@@ -613,7 +613,7 @@ if which == "sitaggro", let s = World.scenario("tusk1") {
 
 // simcheck duck: ducking should break a cast, block new spells, and end when you walk.
 if which == "duck", let s = World.scenario("tusk1") {
-    var z = Character(name: "Zim", race: .gnome, cls: .wizard, level: 3)
+    var z = Character(name: "Zim", cls: .wizard, level: 3)
     z.autoSpend()
     let sim = Simulation(scenario: s, party: [z], seed: seed)
     let a = sim.characters[0]
@@ -657,7 +657,7 @@ if which == "ladder" {
 if which == "spells" {
     let L = args.count > 2 ? Int(args[2]) ?? 35 : 35
     for cls in ClassKind.allCases {
-        let c = Character(name: "x", race: .human, cls: cls, level: L)
+        let c = Character(name: "x", cls: cls, level: L)
         func names(_ ids: [String]) -> String {
             ids.compactMap { id in Abilities.all[id].map { $0.resolved(level: L, cls: cls) } }.map { $0.source.isEmpty ? $0.name : $0.source }.joined(separator: ", ")
         }
@@ -668,7 +668,7 @@ if which == "spells" {
     var rng = RNG(seed: 5)
     var party: [Character] = []
     for (n, cls) in [("Tank", ClassKind.warrior), ("Cler", .cleric), ("Dru", .druid), ("Sham", .shaman), ("Nec", .necromancer)] {
-        var c = Character(name: n, race: .human, cls: cls, level: 30)
+        var c = Character(name: n, cls: cls, level: 30)
         c.autoSpend(); c.outfit(level: 30, rng: &rng); c.rules = []
         party.append(c)
     }
@@ -777,7 +777,7 @@ if which == "backup" {
         for sd in 1...4 {
             var rng = RNG(seed: 99)
             var party = [ClassKind.warrior, .cleric, .shaman, .shaman, .monk].enumerated().map { i, c -> Character in
-                var ch = Character(name: ["Brakka", "Ione", "First", "Second", "Tam"][i], race: i == 0 ? .ogre : .dwarf, cls: c, level: lvl)
+                var ch = Character(name: ["Brakka", "Ione", "First", "Second", "Tam"][i], cls: c, level: lvl)
                 ch.outfit(level: lvl, rng: &rng); ch.autoSpend(); ch.ensureSkills()
                 return ch
             }
@@ -820,7 +820,7 @@ if which == "heal" {
             for sd in 1...10 {
                 var rng = RNG(seed: 99)
                 var party = classes.enumerated().map { i, c -> Character in
-                    var ch = Character(name: ["Brakka", "Ione", "Fern", "Grol"][i], race: i == 0 ? .ogre : .dwarf, cls: c, level: lvl)
+                    var ch = Character(name: ["Brakka", "Ione", "Fern", "Grol"][i], cls: c, level: lvl)
                     ch.outfit(level: lvl, rng: &rng); ch.autoSpend(); ch.ensureSkills()
                     let seasoned = (ch.skillCap * 0.85).rounded()
                     ch.skills = (ch.skills ?? [:]).mapValues { _ in seasoned }
@@ -882,7 +882,7 @@ if which == "healroles", let s = World.scenario("tusk1") {
     for both in [true, false] {
         var rng = RNG(seed: 5)
         let party = [("Brakka", ClassKind.warrior), ("Ione", .cleric), ("Fern", .druid), ("Zim", .wizard)].map { n, c -> Character in
-            var ch = Character(name: n, race: .human, cls: c, level: 12)
+            var ch = Character(name: n, cls: c, level: 12)
             ch.outfit(level: 12, rng: &rng); ch.autoSpend()
             return ch
         }
@@ -908,7 +908,7 @@ if which == "healroles", let s = World.scenario("tusk1") {
 // simcheck attackoff: auto-attack should switch off when the target dies.
 if which == "attackoff", let s = World.scenario("tusk1") {
     var rng = RNG(seed: 3)
-    var w = Character(name: "Brakka", race: .ogre, cls: .warrior, level: 4)
+    var w = Character(name: "Brakka", cls: .warrior, level: 4)
     w.outfit(level: 4, rng: &rng); w.autoSpend()
     let sim = Simulation(scenario: s, party: [w], seed: seed)
     let a = sim.characters[0]
@@ -968,7 +968,7 @@ if which == "aggro", let s = World.scenario("mire1") {
 // simcheck rogue: backstab position, the scripted rogue getting behind, evade, hide and sneak.
 if which == "rogue", let s = World.scenario("tusk1") {
     func mk(_ n: String, _ c: ClassKind, _ lvl: Int, _ rng: inout RNG) -> Character {
-        var ch = Character(name: n, race: .human, cls: c, level: lvl)
+        var ch = Character(name: n, cls: c, level: lvl)
         ch.outfit(level: lvl, rng: &rng); ch.autoSpend()
         return ch
     }
@@ -1083,7 +1083,7 @@ if which == "petmez", let s = World.scenario("tusk1") {
         var held = 0, tried = 0
         for sd in 1...10 {
             var rng = RNG(seed: 7)
-            var e = Character(name: "Vell", race: .highElf, cls: .enchanter, level: 6)
+            var e = Character(name: "Vell", cls: .enchanter, level: 6)
             e.outfit(level: 6, rng: &rng); e.autoSpend()
             let sim = Simulation(scenario: s, party: [e], seed: UInt64(sd))
             let a = sim.characters[0]
@@ -1126,13 +1126,13 @@ if which == "tap", let s = World.scenario("tusk1") {
             var tapHeal = 0.0, tapWaste = 0.0
             for sd in 1...20 {
                 var rng = RNG(seed: 11)
-                var c = Character(name: "Zeth", race: .darkElf, cls: cls, level: lvl)
+                var c = Character(name: "Zeth", cls: cls, level: lvl)
                 c.outfit(level: lvl, rng: &rng); c.autoSpend()
                 if useOld { c.rules = old }
                 c.rules.insert(Rule(.partyRested, 60, Special.pull), at: 0)
                 var party = [c]
                 if withCleric {
-                    var h = Character(name: "Ione", race: .dwarf, cls: .cleric, level: lvl)
+                    var h = Character(name: "Ione", cls: .cleric, level: lvl)
                     h.outfit(level: lvl, rng: &rng); h.autoSpend(); party.append(h)
                 }
                 let sim = Simulation(scenario: s, party: party, seed: UInt64(sd))
@@ -1171,8 +1171,8 @@ if which == "tap", let s = World.scenario("tusk1") {
 if which == "bard", let s = World.scenario(args.count > 5 ? args[5] : "mire1") {
     let lvl = levelArg ?? 24
     var rng = RNG(seed: 99)
-    let party: [Character] = [("Brakka", Race.ogre, ClassKind.warrior), ("Ione", .dwarf, .cleric), ("Lyre", .halfElf, .bard), ("Oriss", .lorekin, .wizard)].map { n, r, c in
-        var ch = Character(name: n, race: r, cls: c, level: lvl)
+    let party: [Character] = [("Brakka", ClassKind.warrior), ("Ione", .cleric), ("Lyre", .bard), ("Oriss", .wizard)].map { n, c in
+        var ch = Character(name: n, cls: c, level: lvl)
         ch.outfit(level: lvl, rng: &rng); ch.autoSpend(); ch.ensureSkills()
         let cap = (ch.skillCap * 0.85).rounded()
         ch.skills = (ch.skills ?? [:]).mapValues { _ in cap }
@@ -1205,7 +1205,7 @@ if which == "bard", let s = World.scenario(args.count > 5 ? args[5] : "mire1") {
 
 // A bard you drive: one song loops by itself, a second one chains in, and walking does not stop it.
 if which == "melody", let s = World.scenario("tusk1") {
-    var ch = Character(name: "Lyre", race: .halfElf, cls: .bard, level: 12)
+    var ch = Character(name: "Lyre", cls: .bard, level: 12)
     var rng = RNG(seed: 99)
     ch.outfit(level: 12, rng: &rng); ch.autoSpend(); ch.ensureSkills()
     ch.skills = (ch.skills ?? [:]).mapValues { _ in (ch.skillCap * 0.85).rounded() }
@@ -1238,7 +1238,7 @@ if which == "melody", let s = World.scenario("tusk1") {
 // simcheck riposte: melee who are not tanking get behind the monster, and only the tank is riposted.
 if which == "riposte", let s = World.scenario("ember1") {
     func mk(_ n: String, _ c: ClassKind, _ lvl: Int, _ rng: inout RNG) -> Character {
-        var ch = Character(name: n, race: .human, cls: c, level: lvl)
+        var ch = Character(name: n, cls: c, level: lvl)
         ch.outfit(level: lvl, rng: &rng); ch.autoSpend()
         return ch
     }
@@ -1311,7 +1311,7 @@ if which == "recast" {
 // fight it in the first 25 seconds, and in the 12 seconds after calling it with G.
 if which == "engage", let s = World.scenario("ember1") {
     func mk(_ n: String, _ c: ClassKind, _ rng: inout RNG) -> Character {
-        var ch = Character(name: n, race: .human, cls: c, level: 20)
+        var ch = Character(name: n, cls: c, level: 20)
         ch.outfit(level: 20, rng: &rng); ch.autoSpend()
         return ch
     }
@@ -1395,7 +1395,7 @@ if which == "gear", let s = World.scenario("ember1") {
     for l in Loot.list where l.proc != nil {
         var out: [String] = []
         for withProc in [false, true] {
-            var c = Character(name: "T", race: .human, cls: l.classes?.first ?? .warrior, level: 32)
+            var c = Character(name: "T", cls: l.classes?.first ?? .warrior, level: 32)
             c.outfit(level: 32, rng: &rng); c.autoSpend()
             var it = l.make(level: 32, rng: &rng)
             if !withProc { it.fixed = nil }      // same weapon, but no longer tied to its table entry
@@ -1410,7 +1410,7 @@ if which == "gear", let s = World.scenario("ember1") {
         print("gear: \(l.name) — \(it.summary)\n      without / with: " + out.joined(separator: ", "))
     }
     // Ranged slot: one shot from range, then one from up close.
-    var w = Character(name: "W", race: .human, cls: .warrior, level: 12)
+    var w = Character(name: "W", cls: .warrior, level: 12)
     w.outfit(level: 12, rng: &rng); w.autoSpend()
     w.equip(Loot.items["longbow"]!.make(level: 12, rng: &rng))
     print("gear: \(w[.ranged]!.name) — \(w[.ranged]!.summary); abilities gained: \(w.itemAbilities)")
@@ -1438,7 +1438,7 @@ if which == "gear", let s = World.scenario("ember1") {
         print("gear: quiver \(Simulation.quiver), \(left) left after one shot; after the last arrow \(me.ammo) left and Shoot is \(sim.ready(me, Abilities.all["shoot"]!) ? "STILL READY" : "not ready")")
     }
     // Click effect and focus.
-    var t = Character(name: "K", race: .human, cls: .warrior, level: 34)
+    var t = Character(name: "K", cls: .warrior, level: 34)
     t.outfit(level: 34, rng: &rng); t.equip(Loot.items["bulwark"]!.make(level: 34, rng: &rng))
     do {
         let (sim, me, _) = dummy(t)
@@ -1447,7 +1447,7 @@ if which == "gear", let s = World.scenario("ember1") {
         print("gear: \(t[.offhand]!.name) click → rune of \(Int(me.mag(.rune))), cooldown \(Int(sim.cooldownLeft(me, Abilities.all["i.ward"]!)))s")
     }
     for withRobe in [false, true] {
-        var z = Character(name: "Z", race: .human, cls: .wizard, level: 30)
+        var z = Character(name: "Z", cls: .wizard, level: 30)
         z.outfit(level: 30, rng: &rng)
         if withRobe { z.equip(Loot.items["robes"]!.make(level: 30, rng: &rng)) }
         let (sim, me, m) = dummy(z)
@@ -1477,7 +1477,7 @@ if which == "reserve" {
         var rng = RNG(seed: 7)
         var party: [Character] = []
         for (n, c) in [("Cast", cls), ("War", ClassKind.warrior)] {
-            var ch = Character(name: n, race: .human, cls: c, level: 20)
+            var ch = Character(name: n, cls: c, level: 20)
             ch.outfit(level: 20, rng: &rng); ch.autoSpend(); ch.ensureSkills(); party.append(ch)
         }
         party[0].reserve = reserve
@@ -1514,7 +1514,7 @@ if which == "reserve" {
 if which == "petattack" {
     for hold in [false, true] { for rule in EngageRule.allCases {
         var rng = RNG(seed: 99)
-        var ch = Character(name: "Ench", race: .human, cls: .enchanter, level: 10)
+        var ch = Character(name: "Ench", cls: .enchanter, level: 10)
         ch.outfit(level: 10, rng: &rng); ch.autoSpend(); ch.ensureSkills()
         let sim = Simulation(scenario: World.duel(level: 7), party: [ch], seed: 1)
         let me = sim.characters[0]
@@ -1541,7 +1541,7 @@ if which == "split", let s = World.scenario("tusk1") {
         let tries = 10
         for sd in 1...tries {
             var rng = RNG(seed: 2)
-            var ch = Character(name: "Puller", race: .human, cls: .warrior, level: 3)
+            var ch = Character(name: "Puller", cls: .warrior, level: 3)
             ch.outfit(level: 3, rng: &rng); ch.autoSpend(); ch.ensureSkills()
             let sim = Simulation(scenario: s, party: [ch], seed: UInt64(sd))
             let me = sim.characters[0]
@@ -1581,7 +1581,7 @@ if which == "pets", let s = World.scenario("tusk1") {
         var line = "\(cls)".padding(toLength: 13, withPad: " ", startingAt: 0)
         for (what, driven, off) in [("scripted", false, false), ("driven", true, false), ("switched off", false, true)] {
             var rng = RNG(seed: 3)
-            var ch = Character(name: "Pet", race: .human, cls: cls, level: 35)
+            var ch = Character(name: "Pet", cls: cls, level: 35)
             ch.outfit(level: 35, rng: &rng); ch.autoSpend(); ch.ensureSkills()
             if off { ch.scriptOff = [spell] }
             let sim = Simulation(scenario: s, party: [ch], seed: 4)
@@ -1608,7 +1608,7 @@ if which == "mezwake" {
         var rng = RNG(seed: 5)
         var party: [Character] = []
         for (n, c) in [("Ench", ClassKind.enchanter), ("War", .warrior), ("Rog", .rogue), ("Mnk", .monk)] {
-            var ch = Character(name: n, race: .human, cls: c, level: 12)
+            var ch = Character(name: n, cls: c, level: 12)
             ch.outfit(level: 12, rng: &rng); ch.autoSpend(); ch.ensureSkills(); party.append(ch)
         }
         let sim = Simulation(scenario: World.duel(level: 12, hp: 6), party: party, seed: UInt64(sd))
@@ -1635,7 +1635,7 @@ if which == "mezwake" {
         if !mob.has(.mez) && taunted && mob.hp < hp { good += 1 }
     }
     print("mezwake: the monster was left asleep for 15 seconds, then when called the warrior taunted it and woke it, in \(good) of \(tried) tries")
-    var c = Character(name: "Solo", race: .human, cls: .wizard, level: 8)
+    var c = Character(name: "Solo", cls: .wizard, level: 8)
     c.xp = (c.xpToNext * 0.5).rounded()
     let before = c.xp
     let sim = Simulation(scenario: World.duel(level: 30), party: [c], seed: 1)

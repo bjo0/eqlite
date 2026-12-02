@@ -2,60 +2,32 @@ import Foundation
 
 public enum Stance: String, Codable, CaseIterable { case melee, ranged }
 
-// MARK: Races
+// MARK: Races (gone)
 
-public struct RaceInfo {
-    public let name: String
-    public let blurb: String
-    public let stats: Stats
-    public let classes: [ClassKind]
-    public var regen = 1.0      // hit point regeneration multiplier
-    public var ac = 0.0         // natural armor
-    public var xp = 1.0         // experience multiplier
-    public var stunResist = 0.0
-    public var hate = 1.0       // threat generated multiplier
-    public var mana = 1.0
-    public var speed = 1.0
-}
-
-public enum Race: String, CaseIterable, Codable, Identifiable {
+/// There are no races any more: what a character is good at comes from its class (`ClassKind.start`)
+/// and the points placed at creation. This is kept only so that a save from when a race set the
+/// starting stats can be read and carried over (`Character.rebase`).
+public enum Race: String, Codable {
     case human, barbarian, lorekin, woodElf, highElf, darkElf, halfElf, dwarf, halfling, gnome, ogre, troll, saurian
-    public var id: String { rawValue }
-    public var info: RaceInfo { Race.table[self]! }
 
-    static let table: [Race: RaceInfo] = [
-        .human: RaceInfo(name: "Human", blurb: "Average at everything, welcome everywhere. Can be nearly any class.",
-                         stats: Stats([75, 75, 75, 75, 75, 75, 75]),
-                         classes: [.warrior, .cleric, .paladin, .ranger, .shadowKnight, .druid, .monk, .bard, .rogue, .necromancer, .wizard, .magician, .enchanter]),
-        .barbarian: RaceInfo(name: "Barbarian", blurb: "Big northern folk. Strong and tough, not subtle.",
-                             stats: Stats([103, 95, 82, 70, 70, 60, 55]), classes: [.warrior, .rogue, .shaman]),
-        .lorekin: RaceInfo(name: "Lorekin", blurb: "Scholar-caste humans with towering intellect and frail bodies. +5% mana.",
-                           stats: Stats([60, 70, 70, 70, 83, 107, 70]),
-                           classes: [.cleric, .paladin, .shadowKnight, .necromancer, .wizard, .magician, .enchanter], mana: 1.05),
-        .woodElf: RaceInfo(name: "Wood Elf", blurb: "Quick forest dwellers. +5% run speed.",
-                           stats: Stats([65, 65, 95, 80, 80, 75, 75]), classes: [.warrior, .ranger, .druid, .bard, .rogue], speed: 1.05),
-        .highElf: RaceInfo(name: "High Elf", blurb: "Graceful, wise and charismatic casters. +5% mana.",
-                           stats: Stats([55, 65, 85, 70, 95, 92, 80]), classes: [.cleric, .paladin, .wizard, .magician, .enchanter], mana: 1.05),
-        .darkElf: RaceInfo(name: "Dark Elf", blurb: "Cunning and brilliant, disliked by most. Draw 5% less hate.",
-                           stats: Stats([60, 65, 90, 75, 83, 99, 60]),
-                           classes: [.warrior, .cleric, .shadowKnight, .rogue, .necromancer, .wizard, .magician, .enchanter], hate: 0.95),
-        .halfElf: RaceInfo(name: "Half Elf", blurb: "Agile wanderers between two worlds.",
-                           stats: Stats([70, 70, 90, 85, 60, 75, 75]), classes: [.warrior, .paladin, .ranger, .druid, .bard, .rogue]),
-        .dwarf: RaceInfo(name: "Dwarf", blurb: "Stout and stubborn. +6 natural armor.",
-                         stats: Stats([90, 90, 70, 90, 83, 60, 45]), classes: [.warrior, .cleric, .paladin, .rogue], ac: 6),
-        .halfling: RaceInfo(name: "Halfling", blurb: "Small, nimble and easy to overlook. Learn 5% faster, draw 10% less hate.",
-                            stats: Stats([70, 75, 95, 90, 80, 67, 50]), classes: [.warrior, .cleric, .druid, .ranger, .rogue], xp: 1.05, hate: 0.9),
-        .gnome: RaceInfo(name: "Gnome", blurb: "Tinkerers with sharp minds. +3% mana.",
-                         stats: Stats([60, 70, 85, 85, 67, 98, 60]),
-                         classes: [.warrior, .cleric, .rogue, .necromancer, .wizard, .magician, .enchanter], mana: 1.03),
-        .ogre: RaceInfo(name: "Ogre", blurb: "Enormous. Strongest and toughest race, shrugs off most stuns. Slow learners.",
-                        stats: Stats([130, 122, 70, 70, 67, 60, 37]), classes: [.warrior, .shadowKnight, .shaman], xp: 0.87, stunResist: 0.75),
-        .troll: RaceInfo(name: "Troll", blurb: "Regenerates wounds three times faster. Slow learners.",
-                         stats: Stats([108, 109, 83, 75, 60, 52, 40]), classes: [.warrior, .shadowKnight, .shaman], regen: 3, xp: 0.85),
-        .saurian: RaceInfo(name: "Saurian", blurb: "Scaled outcasts: regenerate twice as fast, +10 natural armor. Slow learners.",
-                           stats: Stats([70, 70, 90, 85, 80, 75, 55]),
-                           classes: [.warrior, .shadowKnight, .monk, .shaman, .necromancer], regen: 2, ac: 10, xp: 0.85),
-    ]
+    /// Strength, stamina, agility, dexterity, wisdom, intelligence, charisma, as each race gave them.
+    var oldStats: Stats {
+        switch self {
+        case .human: return Stats([75, 75, 75, 75, 75, 75, 75])
+        case .barbarian: return Stats([103, 95, 82, 70, 70, 60, 55])
+        case .lorekin: return Stats([60, 70, 70, 70, 83, 107, 70])
+        case .woodElf: return Stats([65, 65, 95, 80, 80, 75, 75])
+        case .highElf: return Stats([55, 65, 85, 70, 95, 92, 80])
+        case .darkElf: return Stats([60, 65, 90, 75, 83, 99, 60])
+        case .halfElf: return Stats([70, 70, 90, 85, 60, 75, 75])
+        case .dwarf: return Stats([90, 90, 70, 90, 83, 60, 45])
+        case .halfling: return Stats([70, 75, 95, 90, 80, 67, 50])
+        case .gnome: return Stats([60, 70, 85, 85, 67, 98, 60])
+        case .ogre: return Stats([130, 122, 70, 70, 67, 60, 37])
+        case .troll: return Stats([108, 109, 83, 75, 60, 52, 40])
+        case .saurian: return Stats([70, 70, 90, 85, 80, 75, 55])
+        }
+    }
 }
 
 // MARK: Classes
@@ -84,6 +56,20 @@ public enum ClassKind: String, CaseIterable, Codable, Identifiable {
     case warrior, cleric, paladin, ranger, shadowKnight, druid, monk, bard, rogue, shaman, necromancer, wizard, magician, enchanter
     public var id: String { rawValue }
     public var info: ClassInfo { ClassKind.table[self]! }
+
+    /// The body a class starts with, before its bonus: strength, stamina, agility, dexterity, wisdom,
+    /// intelligence, charisma. These are the bodies the zones were balanced against.
+    static let body: [ClassKind: Stats] = [
+        .warrior: Stats([130, 122, 70, 70, 67, 60, 37]), .cleric: Stats([90, 90, 70, 90, 83, 60, 45]),
+        .paladin: Stats([75, 75, 75, 75, 75, 75, 75]), .ranger: Stats([75, 75, 75, 75, 75, 75, 75]),
+        .shadowKnight: Stats([75, 75, 75, 75, 75, 75, 75]), .druid: Stats([65, 65, 95, 80, 80, 75, 75]),
+        .monk: Stats([75, 75, 75, 75, 75, 75, 75]), .bard: Stats([70, 70, 90, 85, 60, 75, 75]),
+        .rogue: Stats([70, 75, 95, 90, 80, 67, 50]), .shaman: Stats([108, 109, 83, 75, 60, 52, 40]),
+        .necromancer: Stats([60, 65, 90, 75, 83, 99, 60]), .wizard: Stats([60, 70, 70, 70, 83, 107, 70]),
+        .magician: Stats([60, 70, 70, 70, 83, 107, 70]), .enchanter: Stats([55, 65, 85, 70, 95, 92, 80]),
+    ]
+    /// The stats a new character of this class has.
+    public var start: Stats { ClassKind.body[self]! + info.bonus }
 
     /// Spell lines are learned at the level of their first real spell for the class; the levels
     /// written in `raw` only apply to skills and to lines without a ladder.

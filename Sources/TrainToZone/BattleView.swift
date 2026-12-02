@@ -132,7 +132,7 @@ struct HUD: View {
     static func writeShot(_ id: String, to path: String) {
         guard let s = World.scenario(id) else { print("No scenario \(id)"); return }
         let classes: [ClassKind] = s.classes.isEmpty ? [.warrior, .cleric, .wizard, .enchanter] : s.classes
-        let party = classes.map { Character(name: $0.info.name, race: .human, cls: $0, level: s.levels.lowerBound + 1) }
+        let party = classes.map { Character(name: $0.info.name, cls: $0, level: s.levels.lowerBound + 1) }
         let model = AppModel()
         let sim = Simulation(scenario: s, party: party, seed: 7)
         model.sim = sim

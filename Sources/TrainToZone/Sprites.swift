@@ -432,28 +432,15 @@ enum Sprites {
         return g
     }
 
-    static func skin(_ r: Race?) -> UInt32 {
-        switch r {
-        case .ogre: return 0xB8A070
-        case .troll: return 0x6F9A5A
-        case .saurian: return 0x5FA070
-        case .darkElf: return 0x7080B0
-        case .barbarian, .dwarf: return 0xD8A078
-        case .lorekin: return 0x8A5A3C
-        default: return 0xE8B88A
-        }
-    }
-
     private static var cache: [String: [SKTexture]] = [:]
 
     /// Three frames: standing, and a step with each foot.
     static func textures(for a: Actor) -> [SKTexture] {
-        var skinTone: UInt32 = 0xE8B88A
+        let skinTone: UInt32 = 0xE8B88A
         let key: String
         let build: () -> Grid
         if let c = a.character {
-            skinTone = skin(c.race)
-            key = "class-\(c.cls.rawValue)-\(skinTone)"
+            key = "class-\(c.cls.rawValue)"
             build = { partyGrid(c.cls) }
         } else if let t = a.tmpl {
             // Trial monsters are keyed "x.<art>": they borrow a sprite without borrowing a loot table.

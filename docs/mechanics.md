@@ -6,8 +6,7 @@ checked against a wiki or patch notes. Treat it as a description of the *feel* w
 as a citation. Where it matters, verify before leaning on it.
 
 **Naming rule.** We copy mechanics, not content. Class names are generic fantasy and kept. Zones,
-named monsters, spell names and the two lore-specific races are original
-(Erudite-like → Lorekin, Iksar-like → Saurian). Do not add EverQuest zone names, NPC names or maps.
+named monsters and spell names are original. Do not add EverQuest zone names, NPC names or maps.
 
 Code pointers are to `Sources/GameCore/`.
 
@@ -101,11 +100,11 @@ class tables: `Classes.swift`.
 
 ## Races
 
-Human, Barbarian, Lorekin, Wood Elf, High Elf, Dark Elf, Half Elf, Dwarf, Halfling, Gnome, Ogre,
-Troll, Saurian. Each has base stats, an allowed-class list, and at most one or two traits:
-Troll ×3 regeneration, Saurian ×2 regeneration and +10 AC, Ogre 75% stun resist, Dwarf +6 AC,
-Halfling +5% experience and −10% hate, Dark Elf −5% hate, Wood Elf +5% speed, High Elf and
-Lorekin +5% mana, Gnome +3% mana. Ogre, Troll and Saurian learn 13–15% slower.
+There are none. EverQuest's races earned their place through factions and home cities, which this
+game does not have; here they were a starting-stat choice with one right answer for each class.
+A character's starting stats come from its class (`ClassKind.start` in `Classes.swift`) plus the
+20 points placed at creation. Saves from when there were races are carried over on loading: the
+character takes its class's stats and keeps every point it had placed.
 
 ## Party control
 

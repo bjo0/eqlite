@@ -165,7 +165,8 @@ public enum Tactics: String, Codable, CaseIterable, Identifiable {
 public struct Character: Codable, Identifiable {
     public var id = UUID()
     public var name: String
-    public var race: Race
+    /// Only in a save from when there were races, until `rebase` has carried it over.
+    public var race: Race?
     public var cls: ClassKind
     public var level = 1
     public var xp = 0.0
@@ -213,10 +214,10 @@ public struct Character: Codable, Identifiable {
     public static let levelCap = 35
     public static let creationPoints = 20
 
-    public init(name: String, race: Race, cls: ClassKind, level: Int = 1) {
-        self.name = name; self.race = race; self.cls = cls
+    public init(name: String, cls: ClassKind, level: Int = 1) {
+        self.name = name; self.cls = cls
         self.level = max(1, min(Character.levelCap, level))
-        base = race.info.stats + cls.info.bonus
+        base = cls.start
         unspent = Character.creationPoints
         rules = defaultRules(cls)
         stance = cls.info.stance
@@ -258,11 +259,11 @@ public struct Character: Codable, Identifiable {
         let g = gear.values.reduce(0) { $0 + $1.mana }
         // EverQuest's own rule: (casting stat / 5 + 2) mana per level. Hybrids get 70% of it.
         let per = (Double(stats[cs]) / 5 + 2) * (i.mpl >= 10 ? 1 : 0.7)
-        return ((Double(level) * per + g) * race.info.mana).rounded()
+        return (Double(level) * per + g).rounded()
     }
     public var ac: Double {
         let g = gear.values.reduce(0) { $0 + $1.ac }
-        return (Double(level) * cls.info.acl + Double(stats[.agi]) / 8 + g + race.info.ac).rounded()
+        return (Double(level) * cls.info.acl + Double(stats[.agi]) / 8 + g).rounded()
     }
     public var weapon: (dmg: Double, delay: Double) {
         // Worn haste: only the best item counts, as in EverQuest.
@@ -394,8 +395,18 @@ public struct Character: Codable, Identifiable {
         return dinged
     }
 
-    /// Points already placed, beyond what race and class give.
-    public var placedPoints: Int { base.total - (race.info.stats + cls.info.bonus).total }
+    /// Points already placed, beyond what the class gives.
+    public var placedPoints: Int { base.total - cls.start.total }
+
+    /// Carries over a character saved when its race set its stats: it gets the stats of its class,
+    /// and keeps every point that was placed where it was placed.
+    public mutating func rebase() {
+        guard let r = race else { return }
+        let was = r.oldStats + cls.info.bonus
+        var now = cls.start
+        for s in Stat.allCases { now[s] += max(0, base[s] - was[s]) }
+        base = now; race = nil
+    }
 
     /// Fills every slot with plain gear of the given level. Used by the test harness.
     public mutating func outfit(level: Int, rng: inout RNG) {

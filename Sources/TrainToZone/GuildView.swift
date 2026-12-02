@@ -20,7 +20,7 @@ struct GuildView: View {
                                     Circle().fill(color(c.cls.info.color)).frame(width: 10, height: 10)
                                     VStack(alignment: .leading) {
                                         Text(c.name).bold()
-                                        Text("\(c.level) \(c.race.info.name) \(c.cls.info.name)").font(.caption).foregroundColor(.secondary)
+                                        Text("\(c.level) \(c.cls.info.name)").font(.caption).foregroundColor(.secondary)
                                     }
                                     Spacer()
                                     if c.unspent > 0 { Text("+\(c.unspent)").font(.caption).foregroundColor(.yellow) }
@@ -120,20 +120,16 @@ struct RecruitSheet: View {
     @EnvironmentObject var model: AppModel
     @Binding var open: Bool
     @State var name = ""
-    @State var race: Race = .human
     @State var cls: ClassKind = .warrior
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Recruit an adventurer").font(.title3).bold()
             TextField("Name", text: $name).textFieldStyle(.roundedBorder)
-            Picker("Race", selection: $race) { ForEach(Race.allCases) { Text($0.info.name).tag($0) } }
-                .onChange(of: race) { r in if !r.info.classes.contains(cls) { cls = r.info.classes[0] } }
-            Text(race.info.blurb).font(.caption).foregroundColor(.secondary)
             HStack(spacing: 10) {
-                ForEach(Stat.allCases) { s in Text("\(s.label) \(race.info.stats[s] + cls.info.bonus[s])").font(.caption).monospacedDigit() }
+                ForEach(Stat.allCases) { s in Text("\(s.label) \(cls.start[s])").font(.caption).monospacedDigit() }
             }
-            Picker("Class", selection: $cls) { ForEach(race.info.classes) { Text($0.info.name).tag($0) } }
+            Picker("Class", selection: $cls) { ForEach(ClassKind.allCases) { Text($0.info.name).tag($0) } }
             Text(cls.info.blurb).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
             Text(model.save.roster.isEmpty ? "Starts at level 1." :
                  "Joins at level 1. To bring them up quickly, take a veteran along as a helper (on the adventure screen) to buff and heal them: thorns, regeneration, run speed. Experience goes to whoever does most of the direct damage, and thorns count for nobody.")
@@ -142,7 +138,7 @@ struct RecruitSheet: View {
                 Button("Cancel") { open = false }
                 Spacer()
                 Button("Recruit") {
-                    let c = Character(name: name.trimmingCharacters(in: .whitespaces), race: race, cls: cls)
+                    let c = Character(name: name.trimmingCharacters(in: .whitespaces), cls: cls)
                     model.save.roster.append(c)
                     model.selected = c.id
                     model.persist()
@@ -166,7 +162,7 @@ struct CharacterDetail: View {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(c.name).font(.title).bold()
-                    Text("Level \(c.level) \(c.race.info.name) \(c.cls.info.name)").foregroundColor(.secondary)
+                    Text("Level \(c.level) \(c.cls.info.name)").foregroundColor(.secondary)
                     Spacer()
                     Picker("", selection: $c.stance) {
                         Text("Fights in melee").tag(Stance.melee)

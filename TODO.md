@@ -4,15 +4,18 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (43) and goes under the category it fits.
+takes the next number (44) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21, 39, 40, 41
+**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Content**
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
+
+**Saves**
+- 43. Several save files, so different eras of the game can be play-tested
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -25,6 +28,9 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **No more races (42).** Load your existing save: does every character still have sensible
+  stats and the points you placed? Recruit a new warrior and a new caster: do the first Tusk
+  camps feel fair, and are the warrior trials now too easy?
 - **The Sundered Reach (23).** Are the three places hard enough with the usual group and fair
   with the right one? Do the "Bring:" line, the yellow traits under a target and the field-book
   notes make it clear why? Listen to the nine new recordings.
@@ -78,6 +84,16 @@ with a crowd of the newly made, and whatever else turns up), work out which rule
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
 
+## Saves
+
+### 43. Several save files
+
+There is one save (`save.json`), so play-testing an early zone means giving up a late-game guild.
+Allow several saves side by side: pick one when the game starts, start a new one, copy one, name
+them, and switch without quitting. The point is play-testing different eras of the game (a fresh
+recruit, a level 12 party, a guild at the end), so a copy of a save at a chosen moment matters as
+much as an empty new one.
+
 ---
 
 # Done
@@ -86,8 +102,21 @@ thing here. Research and a plan first; building follows from the plan.
 
 ### 42. Is the variety of races worth having?
 
-Evaluated on 2 December 2026; nothing in the game was changed. The recommendation below waits on
-Barry's decision.
+Evaluated on 2 December 2026, then acted on the same day: **races are removed altogether.** Barry's
+reasoning went further than the recommendation below: races in the original earned their place
+through factions and hostile home cities (and perhaps as a way to spread players across starting
+zones), we have neither, so a race kept only as a look has no job either.
+
+What was built: a character's starting stats come from its class. Each class starts with the body
+the zones were balanced against (the warrior the old ogre's, the wizard the old lorekin's, and so
+on), so the stock test party is unchanged apart from losing its small traits. The race traits, the
+class limits, the picker on the recruit sheet and the skin tints are gone. An old save is carried
+over on loading: each character takes its class's stats and keeps the points it had placed.
+Checked by the test script: the story passes, the zones come out much as before, and the warrior
+trials are easier on stock scripts (they had been tested with the weak human warrior; the level
+30 one now passes). Not played.
+
+The evaluation as written, for the record:
 
 **Verdict: as rules, the races are useless complexity. As looks, they cost nothing. Keep the
 looks, drop the rules.**

@@ -194,18 +194,17 @@ public final class Actor {
     func refresh(from c: Character) {
         var c = c
         c.ensureSkills()
-        let i = c.cls.info, r = c.race.info
+        let i = c.cls.info
         character = c
         name = c.name; level = c.level
         maxHP = c.maxHP; maxMana = c.maxMana; ac = c.ac
         let w = c.weapon
         wdmg = w.dmg; wdelay = w.delay
         pierce = c[.weapon]?.weapon == .pierce
-        speed = 4.0 * r.speed
+        speed = 4.0
         dex = Double(c.stats[.dex]); agi = Double(c.stats[.agi])
         meleeFactor = i.melee
         dbl = min(0.6, i.dbl * Double(c.level))
-        hateMult = r.hate
         color = i.color
         abilities = c.loadout + c.itemAbilities
         rdmg = c[.ranged]?.dmg ?? 0; rdelay = c[.ranged]?.delay ?? 0
@@ -315,7 +314,7 @@ public final class Simulation {
         // Companions a trial supplies: outfitted the same way every time, and in the group.
         var kit = RNG(seed: 4242)
         for (i, w) in scenario.wards.enumerated() {
-            var c = Character(name: w.name, race: .human, cls: w.cls, level: w.level)
+            var c = Character(name: w.name, cls: w.cls, level: w.level)
             c.outfit(level: w.level, rng: &kit); c.autoSpend(); c.ensureSkills()
             let a = Actor(id: nextID, name: c.name); nextID += 1
             a.baseTeam = .party
@@ -478,9 +477,8 @@ public final class Simulation {
         // Regeneration
         var regen = a.mag(.regen)
         if a.baseTeam == .party {
-            let r = a.character?.race.info.regen ?? 1
             let resting = a.sitting || !a.isCharacter      // pets do not need to sit
-            regen += a.effMaxHP * (partyInCombat ? (resting ? 0.004 : 0.002) : (resting ? 0.02 : 0.006)) * r
+            regen += a.effMaxHP * (partyInCombat ? (resting ? 0.004 : 0.002) : (resting ? 0.02 : 0.006))
             if a.maxMana > 0 {
                 let base = 1 + Double(a.level) * 0.25
                 // Meditating means sitting down. On your feet you get a fifth of it.
@@ -881,7 +879,7 @@ public final class Simulation {
                 continue
             }
             // Within the group, a veteran who joins in the killing makes the monster trivial for everyone.
-            let gain = (pool * conMult(t.level - max(c.level, a.grouped ? m.topHitter : 0)) * c.race.info.xp).rounded()
+            let gain = (pool * conMult(t.level - max(c.level, a.grouped ? m.topHitter : 0))).rounded()
             if gain >= 1 && c.level < Character.levelCap {
                 gains.append(alive.count == 1 ? "\(Int(gain))" : "\(c.name) +\(Int(gain))")
                 fx.append(.text(a.id, "+\(Int(gain)) xp"))
@@ -1181,7 +1179,6 @@ public final class Simulation {
         case .status(let k, let dur, let m, let pl):
             guard t.alive else { return }
             if let im = t.tmpl?.immune, im.contains(k) { fx.append(.text(t.id, "immune")); hateFor(ab, a, t); return }
-            if k == .stun, let r = t.character?.race.info.stunResist, rng.chance(r) { fx.append(.text(t.id, "shrugs it off")); return }
             let mag = m + pl * L
             let dur = !ab.target.hostile && dur >= 60 && !ab.isItem ? dur * (1 + a.buffExtend) : dur
             let fresh = !t.effects.contains { $0.ability == ab.id && $0.kind == k }

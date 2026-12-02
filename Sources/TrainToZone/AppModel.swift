@@ -112,6 +112,7 @@ final class AppModel: ObservableObject {
             save = s
             // Saves from when levels granted stat points: keep what was placed, drop any unplaced excess.
             for i in save.roster.indices {
+                save.roster[i].rebase()
                 save.roster[i].unspent = max(0, min(save.roster[i].unspent, Character.creationPoints - save.roster[i].placedPoints))
                 save.roster[i].upgradeHealScript(); save.roster[i].upgradeTapScript(); save.roster[i].upgradeDotScript(); save.roster[i].upgradeRootScript()
             }
