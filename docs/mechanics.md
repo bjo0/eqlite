@@ -23,6 +23,7 @@ Code pointers are to `Sources/GameCore/`.
 | Debuffs generate a lot of hate | 12 + 3 × caster level per hostile status; 10 + 2 × level if resisted | `hateFor()`, `resolve()` |
 | Taunt puts you on top | 85% chance: your hate = current max + 10 + level | `.taunt` |
 | Monsters do not leash | None. They chase forever. Bosses flagged `summons` teleport a target that gets more than 7 tiles away (8s cooldown) | `mobThink()` |
+| Sitting draws aggro | A sitting character jumps to the top of the hate list of anything fighting nearby; see `formulas-and-status.md` |
 | Rooted monsters hit whoever is closest | A rooted monster prefers anything within melee reach over its top hate | `topHate()` |
 
 ## Pulling and splitting
@@ -108,6 +109,14 @@ Lorekin +5% mana, Gnome +3% mana. Ogre, Troll and Saurian learn 13–15% slower.
 - The **assist target** is chosen by the first tank in party order: casters and healers first,
   then lowest health. A player attack order overrides it in follow mode; `G` overrides explicitly.
 - With no rule firing, melee characters attack the assist target and casters hold position.
+
+## Power-leveling
+
+Source mechanic: a high-level character stands outside the group and keeps a low-level one alive
+with damage shields, regeneration, heals and run speed while the low-level one gets the kill
+credit. Druids were the classic choice. Ours: recruits start at level 1, and experience is judged
+against the highest-level character who damaged the monster, so the veteran must not attack.
+Details and test numbers in `formulas-and-status.md`.
 
 ## Content
 

@@ -72,6 +72,7 @@ struct HUD: View {
     func line(_ a: Actor) -> String {
         if !a.alive { return "DEAD" }
         if a.feigned { return "feigning death" }
+        if a.sitting { return "sitting" }
         if let c = a.cast { return "casting \(c.ability.name)" }
         var s = a.effects.filter { [.mez, .stun, .root, .snare, .fear, .slow, .dot].contains($0.kind) }.map { $0.kind.short }
         switch a.pull { case .going: s.append("pulling"); case .returning: s.append("bringing it back"); case .none: break }
@@ -130,7 +131,10 @@ struct HUD: View {
                 Click a party member to drive them · Q/E cycle
                 Right-click ground: move · right-click monster: attack
                 Click monster or Tab: target · 1–9: abilities
+                No target? Press the ability, then click a monster
+                Out of range? Your character runs in and fires
                 Heals and buffs land on whoever is under the cursor
+                Comma: sit to recover mana and health (monsters go for sitters)
                 G: everyone on my target · S: stop · X: stand up
                 Space: pause · − / =: speed · scroll: zoom
                 """)
@@ -149,17 +153,18 @@ struct HUD: View {
                         let cd = sim.cooldownLeft(a, ab)
                         let cost = sim.cost(a, ab)
                         let far = tooFar(a, ab)
-                        let ok = cd <= 0 && a.mana >= cost && !far
+                        let ok = cd <= 0 && a.mana >= cost
+                        let pending = model.armed == id || a.queued?.ability == id
                         Button { model.cast(i) } label: {
                             VStack(spacing: 1) {
                                 Text("\((i + 1) % 10)").font(.system(size: 9)).foregroundColor(.secondary)
                                 Text(ab.name).font(.system(size: 10, weight: .semibold)).multilineTextAlignment(.center).lineLimit(2)
-                                Text(cd > 0 ? "\(Int(cd.rounded(.up)))s" : far ? "too far" : cost > 0 ? "\(Int(cost))" : " ")
-                                    .font(.system(size: 9)).foregroundColor(cd > 0 ? .orange : far ? .red : .blue)
+                                Text(model.armed == id ? "click target" : a.queued?.ability == id ? "moving…" : cd > 0 ? "\(Int(cd.rounded(.up)))s" : far ? "will run in" : cost > 0 ? "\(Int(cost))" : " ")
+                                    .font(.system(size: 9)).foregroundColor(pending ? .green : cd > 0 ? .orange : far ? .yellow : .blue)
                             }
                             .frame(width: 74, height: 52)
                             .background(Color.black.opacity(0.7))
-                            .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.white.opacity(ok ? 0.5 : 0.15)))
+                            .overlay(RoundedRectangle(cornerRadius: 5).stroke(pending ? Color.green : Color.white.opacity(ok ? 0.5 : 0.15), lineWidth: pending ? 2 : 1))
                             .cornerRadius(5)
                             .opacity(ok ? 1 : 0.5)
                             .contentShape(Rectangle())

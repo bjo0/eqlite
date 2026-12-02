@@ -3,19 +3,37 @@ import Foundation
 public struct GameMap {
     public let w: Int, h: Int
     public var open: [Bool]          // true = walkable
+    public var low: [Bool]           // true = an obstacle you can see and cast over (tree, boulder)
 
-    public init(w: Int, h: Int) { self.w = w; self.h = h; open = Array(repeating: false, count: w * h) }
+    public init(w: Int, h: Int) {
+        self.w = w; self.h = h
+        open = Array(repeating: false, count: w * h)
+        low = Array(repeating: false, count: w * h)
+    }
 
     public func ok(_ x: Int, _ y: Int) -> Bool { x >= 0 && y >= 0 && x < w && y < h && open[y * w + x] }
     public func walk(_ p: Vec2) -> Bool { p.x >= 0 && p.y >= 0 && ok(Int(p.x), Int(p.y)) }
 
-    /// Straight line free of walls: used for line of sight and for skipping pathfinding.
+    /// Straight line free of anything you would bump into: used for skipping pathfinding.
     public func clear(_ a: Vec2, _ b: Vec2) -> Bool {
         let d = a.dist(b)
         let n = Int(d / 0.25) + 1
         for i in 0...n {
             let t = Double(i) / Double(n)
             if !walk(Vec2(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)) { return false }
+        }
+        return true
+    }
+
+    /// Line of sight: only real walls block it. Trees and boulders stop feet, not eyes or spells.
+    public func sees(_ a: Vec2, _ b: Vec2) -> Bool {
+        let d = a.dist(b)
+        let n = Int(d / 0.25) + 1
+        for i in 0...n {
+            let t = Double(i) / Double(n)
+            let x = Int(a.x + (b.x - a.x) * t), y = Int(a.y + (b.y - a.y) * t)
+            guard x >= 0, y >= 0, x < w, y < h else { return false }
+            if !open[y * w + x] && !low[y * w + x] { return false }
         }
         return true
     }
@@ -124,7 +142,10 @@ public struct MapBuilder {
 
     mutating func fill(_ x: Int, _ y: Int, _ w: Int, _ h: Int, _ v: Bool) {
         for yy in y..<(y + h) {
-            for xx in x..<(x + w) where xx > 0 && yy > 0 && xx < map.w - 1 && yy < map.h - 1 { map.open[yy * map.w + xx] = v }
+            for xx in x..<(x + w) where xx > 0 && yy > 0 && xx < map.w - 1 && yy < map.h - 1 {
+                map.open[yy * map.w + xx] = v
+                map.low[yy * map.w + xx] = false
+            }
         }
     }
     public mutating func room(_ x: Int, _ y: Int, _ w: Int, _ h: Int) { fill(x, y, w, h, true) }
@@ -141,6 +162,7 @@ public struct MapBuilder {
         for _ in 0..<n {
             let x = 2 + rng.int(map.w - 4), y = 2 + rng.int(map.h - 4)
             map.open[y * map.w + x] = false
+            map.low[y * map.w + x] = true
         }
     }
 

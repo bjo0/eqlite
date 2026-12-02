@@ -41,6 +41,7 @@ public enum Command {
     case cast(ActorID, String, ActorID?)
     case stop(ActorID)
     case stand(ActorID)
+    case sit(ActorID)       // toggle
     case control(ActorID?)
     case mode(GroupMode)
     case assist(ActorID)
@@ -61,6 +62,8 @@ public final class Actor {
     public var color: UInt32 = 0xFFFFFF
     public var pos = Vec2.zero, home = Vec2.zero
     public var alive = true, feigned = false
+    /// Sitting restores mana and health far faster, and makes you the first thing a monster goes for.
+    public var sitting = false
     public var target: ActorID?
     public var autoAttack = false, chase = false
     public var hate: [ActorID: Double] = [:]
@@ -74,6 +77,10 @@ public final class Actor {
     public var stance: Stance = .melee
     public var idle = 0.0
     public var pull: PullState = .none
+    /// An ability the player ordered that is waiting for the character to get into range.
+    public var queued: (ability: String, target: ActorID)?
+    /// Highest level among the characters who have damaged this monster. Experience is judged against it.
+    public var topHitter = 0
     public var roam = 0.0
     public var diedAt = 0.0
     var swingAt = 0.0, thinkAt = 0.0, gcdAt = 0.0, repathAt = 0.0, roamAt = 0.0, summonAt = 0.0, fleeUntil = 0.0, fearAt = 0.0
@@ -98,6 +105,8 @@ public final class Actor {
     public var named: Bool { tmpl?.named ?? false }
 
     func refresh(from c: Character) {
+        var c = c
+        c.ensureSkills()
         let i = c.cls.info, r = c.race.info
         character = c
         name = c.name; level = c.level
@@ -274,11 +283,13 @@ public final class Simulation {
         var regen = a.mag(.regen)
         if a.baseTeam == .party {
             let r = a.character?.race.info.regen ?? 1
-            regen += a.effMaxHP * (partyInCombat ? 0.002 : 0.02) * r
+            let resting = a.sitting || !a.isCharacter      // pets do not need to sit
+            regen += a.effMaxHP * (partyInCombat ? (resting ? 0.004 : 0.002) : (resting ? 0.02 : 0.006)) * r
             if a.maxMana > 0 {
                 let base = 1 + Double(a.level) * 0.25
-                let medding = a.idle >= 2 && a.cast == nil
-                a.mana = min(a.maxMana, a.mana + base * (medding ? 1 : 0.2) + a.mag(.manaRegen))
+                // Meditating means sitting down. On your feet you get a fifth of it.
+                if a.sitting && a.mana < a.maxMana { train(a, "meditate") }
+                a.mana = min(a.maxMana, a.mana + base * (a.sitting ? 1 + skillMod(a, "meditate", 0.8) : 0.2) + a.mag(.manaRegen))
             }
         } else if isEnemyMob(a) && a.ai == .idle {
             regen += a.effMaxHP * 0.05
@@ -291,7 +302,7 @@ public final class Simulation {
             if rng.chance(max(0.004, p)) { breakCharm(a) }
         }
         // Monsters in a fight keep shouting for help: drag one past its friends and they come too.
-        if isEnemyMob(a) && a.ai == .combat, let t = topHate(a) { callForHelp(a, t) }
+        if isEnemyMob(a) && (a.ai == .combat || a.ai == .fleeing), let t = topHate(a) { callForHelp(a, t) }
     }
 
     func think(_ a: Actor) {
@@ -327,6 +338,7 @@ public final class Simulation {
             if case .point = goal { a.moveGoal = nil }
             return
         }
+        a.sitting = false
         var wp = dest
         if map.clear(a.pos, dest) {
             a.path = []
@@ -373,6 +385,7 @@ public final class Simulation {
               let t = actor(a.target), t.alive, hostile(a, t) else { return }
         guard a.pos.dist(t.pos) <= meleeRange(a, t), time >= a.swingAt else { return }
         a.swingAt = time + a.wdelay / (1 + a.mag(.haste)) * (1 + a.mag(.slow))
+        a.sitting = false
         a.idle = 0
         swing(a, t)
         if a.alive && t.alive && rng.chance(a.dbl) { swing(a, t) }
@@ -387,7 +400,9 @@ public final class Simulation {
     }
 
     func swing(_ a: Actor, _ t: Actor, mult: Double = 1) {
-        let hit = clamp(0.8 + Double(a.level - t.level) * 0.03 + (a.dex - t.agi) / 1000, 0.25, 0.97)
+        train(a, "offense"); train(t, "defense")
+        let hit = clamp(0.8 + Double(a.level - t.level) * 0.03 + (a.dex - t.agi) / 1000
+                        + skillMod(a, "offense", 0.25) - skillMod(t, "defense", 0.25), 0.25, 0.97)
         if !rng.chance(hit) {
             fx.append(.text(t.id, "miss"))
             if isEnemyMob(t) && team(a) == .party { addHate(t, a, 1) }
@@ -412,7 +427,12 @@ public final class Simulation {
             if t.effects[i].mag <= 0 { t.effects.remove(at: i) }
         }
         amt = amt.rounded()
-        if let s = src, s !== t, isEnemyMob(t), team(s) == .party { addHate(t, s, max(1, amt) * s.hateMult) }
+        if let s = src, s !== t, isEnemyMob(t), team(s) == .party {
+            // Pets and charmed monsters count as their master. Thorns count as whoever is wearing them,
+            // not whoever cast them: that is what makes power-leveling work.
+            if amt > 0 { t.topHitter = max(t.topHitter, (s.character ?? actor(s.owner ?? s.charmedBy)?.character)?.level ?? 0) }
+            addHate(t, s, max(1, amt) * s.hateMult)
+        }
         guard amt > 0 else { return 0 }
         t.hp -= amt
         fx.append(.number(t.id, amt, kind))
@@ -421,7 +441,10 @@ public final class Simulation {
             fx.append(.text(t.id, "awakened"))
         }
         if kind == .spell && t.has(.root) && rng.chance(0.3) { t.effects.removeAll { $0.kind == .root } }
-        if kind != .dot, let c = t.cast, c.ability.spell, rng.chance(0.3) { interrupt(t) }
+        if kind != .dot, let c = t.cast, c.ability.spell {
+            train(t, "channeling")
+            if rng.chance(0.3 - skillMod(t, "channeling", 0.4)) { interrupt(t) }
+        }
         if t.hp <= 0 { kill(t, by: src) }
         return amt
     }
@@ -449,12 +472,26 @@ public final class Simulation {
         }
     }
 
-    /// Social aggro: idle monsters of the same faction within their assist radius join in.
+    /// Would this monster bother attacking this character at all? Monsters far beneath you
+    /// ("green") leave you alone, and animals leave druids and rangers alone.
+    func considersPrey(_ m: Actor, _ a: Actor) -> Bool {
+        if a.level - m.level > 8 { return false }
+        if m.kind == .animal, let c = a.character?.cls, c == .druid || c == .ranger { return false }
+        return true
+    }
+
+    /// A monster fighting or fleeing stirs up idle monsters it passes, depending on how they
+    /// consider its target:
+    /// - its own faction joins from anywhere inside their assist radius;
+    /// - any other hostile monster joins if the target is also within 1.5x its own aggro radius
+    ///   and in sight (the commotion makes it notice sooner than it otherwise would);
+    /// - nothing joins against a target it would not normally attack.
     func callForHelp(_ m: Actor, _ on: Actor) {
-        guard let f = m.tmpl?.faction, !f.isEmpty else { return }
-        for o in actors where o.alive && o !== m && isEnemyMob(o) && o.ai == .idle && o.tmpl?.faction == f
-            && !o.has(.lull) && !o.has(.mez) && o.pos.dist(m.pos) <= (o.tmpl?.assist ?? 0) {
-            addHate(o, on, 1)
+        let f = m.tmpl?.faction ?? ""
+        for o in actors where o.alive && o !== m && isEnemyMob(o) && o.ai == .idle && !o.has(.lull) && !o.has(.mez) {
+            guard let ot = o.tmpl, o.pos.dist(m.pos) <= ot.assist, considersPrey(o, on) else { continue }
+            let kin = !f.isEmpty && ot.faction == f
+            if kin || (o.pos.dist(on.pos) <= ot.aggro * 1.5 && map.sees(o.pos, on.pos)) { addHate(o, on, 1) }
         }
     }
 
@@ -479,7 +516,7 @@ public final class Simulation {
         let wasEnemy = isEnemyMob(t)
         t.alive = false; t.hp = 0; t.diedAt = time
         t.effects = []; t.cast = nil; t.moveGoal = nil; t.hate = [:]; t.feigned = false; t.autoAttack = false
-        t.charmedBy = nil; t.pull = .none
+        t.charmedBy = nil; t.pull = .none; t.queued = nil; t.sitting = false
         say("\(t.name) has been slain\(by.map { " by \($0.name)" } ?? "")!")
         fx.append(.sound(t.isCharacter ? "partyDeath" : "death"))
         for p in actors where p.alive && p.owner == t.id { kill(p, by: nil) }
@@ -508,10 +545,14 @@ public final class Simulation {
         if t.key == scenario.objective { objectiveDead = true }
         let living = actors.filter { $0.alive && $0.isCharacter }
         let n = Double(max(1, living.count))
-        let pool = 30 * Double(t.level * t.level) * t.xp * (1 + 0.05 * (n - 1)) / n
+        // Each member's share shrinks with the square root of group size, not linearly: a soloer
+        // levels faster per kill than a full group, but not six times faster.
+        let pool = 15 * Double(t.level * t.level) * t.xp / n.squareRoot()
         for a in living {
             guard var c = a.character else { continue }
-            let gain = pool * conMult(t.level - c.level) * c.race.info.xp
+            // A veteran doing the killing makes the monster trivial for everyone. A veteran who only
+            // buffs and heals does not.
+            let gain = pool * conMult(t.level - max(c.level, m.topHitter)) * c.race.info.xp
             if c.addXP(gain) {
                 let pct = a.hpPct
                 a.refresh(from: c)
@@ -576,9 +617,10 @@ public final class Simulation {
         if needsTarget && tgt !== a {
             let reach = ab.range + (ab.spell ? 0 : a.radius + tgt.radius - 0.7)
             if a.pos.dist(tgt.pos) > reach { return .outOfRange }
-            if !map.clear(a.pos, tgt.pos) { return .noLOS }
+            if !map.sees(a.pos, tgt.pos) { return .noLOS }
         }
         if a.feigned { a.feigned = false }
+        a.sitting = false
         a.moveGoal = nil
         a.idle = 0
         a.cast = Cast(ability: ab, target: tgt.id, start: time, done: time + ab.cast)
@@ -591,6 +633,18 @@ public final class Simulation {
         a.cast = nil
         let ab = c.ability
         guard let t = index[c.target], validTarget(a, ab, t) else { return }
+        if let ch = a.character {
+            let id = ab.spell ? Skills.school(ab, cls: ch.cls) : ab.id
+            if ab.spell || Skills.abilitySkills.contains(id) { train(a, id) }
+            // A spell cast with poor skill can fizzle: half the mana gone, nothing happens.
+            if ab.spell && rng.chance(clamp(0.30 - 0.36 * ratio(a, id), 0.01, 0.30)) {
+                a.mana -= (cost(a, ab) / 2).rounded()
+                a.gcdAt = time + 1.0
+                fx.append(.text(a.id, "fizzle"))
+                if a.id == controlled { say("\(a.name)'s \(ab.name) fizzles!") }
+                return
+            }
+        }
         a.mana -= cost(a, ab)
         if ab.cd > 0 { a.cooldowns[ab.id] = time + ab.cd }
         a.gcdAt = time + (ab.spell ? 1.0 : 0.4)
@@ -632,19 +686,21 @@ public final class Simulation {
 
     func applyEffect(_ e: Effect, _ a: Actor, _ t: Actor, _ ab: Ability) {
         let L = Double(a.level)
+        // Melee abilities with their own skill hit harder (or softer) with practice.
+        let knack = Skills.abilitySkills.contains(ab.id) ? 1 + skillMod(a, ab.id, 0.5) : 1
         switch e {
         case .dmg(let b, let pl):
-            damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), ab.spell ? .spell : .melee)
+            damage(a, t, (b + pl * L) * rng.range(0.85, 1.15) * knack, ab.spell ? .spell : .melee)
         case .dmgVs(let k, let b, let pl):
             if t.kind == k { damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), .spell) }
         case .weapon(let m, let backstab):
             let watched = t.target == a.id
             if backstab && watched { fx.append(.text(a.id, "it's watching you")) }
-            swing(a, t, mult: backstab && watched ? 1 : m)
+            swing(a, t, mult: backstab && watched ? 1 : m * knack)
         case .heal(let b, let pl):
             heal(a, t, (b + pl * L) * rng.range(0.95, 1.05))
         case .healPct(let p):
-            heal(a, t, t.effMaxHP * p)
+            heal(a, t, t.effMaxHP * p * knack)
         case .lifetap(let b, let pl):
             let d = damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), .spell)
             if a.alive { heal(a, a, d) }
@@ -665,15 +721,15 @@ public final class Simulation {
             if k != .lull && k != .dot || ab.target.hostile && k == .dot { hateFor(ab, a, t) }
         case .taunt:
             guard isEnemyMob(t) else { return }
-            if rng.chance(0.85) {
+            if rng.chance(0.85 + skillMod(a, "taunt", 0.5)) {
                 let mx = t.hate.values.max() ?? 0
                 t.hate[a.id] = mx + 10 + L
                 addHate(t, a, 0)
                 fx.append(.text(t.id, "taunted"))
             } else { fx.append(.text(t.id, "taunt failed")) }
         case .feign:
-            a.autoAttack = false; a.target = nil; a.moveGoal = nil; a.chase = false
-            if rng.chance(a.character?.cls == .monk ? 0.92 : 0.82) {
+            a.autoAttack = false; a.target = nil; a.moveGoal = nil; a.chase = false; a.sitting = false
+            if rng.chance((a.character?.cls == .monk ? 0.92 : 0.82) + skillMod(a, "feign", 0.4)) {
                 a.feigned = true; a.feignedAt = time
                 for m in actors where m.alive && isEnemyMob(m) && m.hate[a.id] != nil {
                     let p = 0.55 - Double(m.level - a.level) * 0.04 - (m.named ? 0.2 : 0)
@@ -758,22 +814,29 @@ public final class Simulation {
             guard let a = actor(id), a.alive, map.walk(p) else { return }
             if a.feigned { a.feigned = false }
             if a.cast != nil { interrupt(a) }
-            a.moveGoal = .point(p); a.chase = false; a.path = []
+            a.moveGoal = .point(p); a.chase = false; a.path = []; a.queued = nil
         case .attack(let id, let tid):
             guard let a = actor(id), a.alive, let t = actor(tid), t.alive, hostile(a, t) else { return }
             if a.feigned { a.feigned = false }
-            a.target = tid; a.autoAttack = true; a.chase = true
+            a.target = tid; a.autoAttack = true; a.chase = true; a.queued = nil
             if mode == .follow { assistOverride = tid }
         case .target(let id, let tid):
             actor(id)?.target = tid
         case .stop(let id):
             guard let a = actor(id) else { return }
-            a.moveGoal = nil; a.autoAttack = false; a.chase = false
+            a.moveGoal = nil; a.autoAttack = false; a.chase = false; a.queued = nil
             if a.cast != nil { interrupt(a) }
+        case .sit(let id):
+            guard let a = actor(id), a.alive, !a.feigned else { return }
+            if a.sitting { a.sitting = false; return }
+            if a.cast != nil { interrupt(a) }
+            a.sitting = true; a.moveGoal = nil; a.autoAttack = false; a.chase = false; a.queued = nil
         case .stand(let id):
+            actor(id)?.sitting = false
             if let a = actor(id), a.feigned { a.feigned = false; say("\(a.name) stands up.") }
         case .cast(let id, let abID, let tid):
             guard let a = actor(id), a.alive, let ab = Abilities.all[abID], a.abilities.contains(abID) else { return }
+            a.queued = nil
             var t = actor(tid)
             switch ab.target {
             case .enemy, .targetAE:
@@ -788,8 +851,9 @@ public final class Simulation {
             }
             switch tryCast(a, ab, t) {
             case .ok: break
-            case .outOfRange: say("\(ab.name): out of range.")
-            case .noLOS: say("\(ab.name): you cannot see your target.")
+            case .outOfRange, .noLOS:
+                // Walk into range and fire when we get there (see partyThink).
+                if let t = t, t !== a { a.queued = (ab.id, t.id); a.target = hostile(a, t) ? t.id : a.target; a.chase = false }
             case .invalid: say("\(ab.name): no valid target.")
             case .notReady: say("\(ab.name) is not ready.")
             }

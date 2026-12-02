@@ -142,7 +142,9 @@ final class BattleScene: SKScene {
             for x in 0..<m.w {
                 let open = m.ok(x, y)
                 let shade = CGFloat(rng.range(-0.035, 0.035))
-                let base = open ? floor : wall
+                // Low obstacles (trees, boulders) are drawn lighter than walls: you can see and cast over them.
+                let lowTile = !open && m.low[y * m.w + x]
+                let base = open ? floor : lowTile ? (wall.blended(withFraction: 0.45, of: floor) ?? wall) : wall
                 let c = NSColor(srgbRed: max(0, base.redComponent + shade), green: max(0, base.greenComponent + shade), blue: max(0, base.blueComponent + shade), alpha: 1)
                 ctx.setFillColor(c.cgColor)
                 let r = CGRect(x: x * px, y: (m.h - 1 - y) * px, width: px, height: px)
@@ -217,6 +219,8 @@ final class BattleScene: SKScene {
             } else { n.castBar.isHidden = true }
             var tags: [String] = []
             if a.feigned { tags.append("FEIGN") }
+            if a.sitting { tags.append("SIT") }
+            n.body.yScale = a.sitting ? 0.7 : 1
             for k in [StatusKind.mez, .stun, .root, .snare, .fear, .charm, .lull, .slow] where a.has(k) { tags.append(k.short) }
             if a.ai == .fleeing { tags.append("FLEE") }
             n.status.text = tags.joined(separator: " ")
@@ -243,11 +247,12 @@ final class BattleScene: SKScene {
         } else { aggroRing.isHidden = true }
 
         // Reach of the driven character's ranged opener, so you can walk up to the edge of it.
-        if let c = ctrl, c.alive, !c.feigned, let n = nodes[c.id], let ab = BattleScene.rangedOpener(c) {
+        if let c = ctrl, c.alive, !c.feigned, let n = nodes[c.id],
+           let ab = (model.armed ?? c.queued?.ability).flatMap({ Abilities.all[$0] }) ?? BattleScene.rangedOpener(c) {
             let sc = CGFloat(ab.range) * T
             let t = sim.actor(c.target)
             let hostileTarget = t.map { $0.alive && sim.hostile(c, $0) } ?? false
-            let inRange = hostileTarget && c.pos.dist(t!.pos) <= ab.range && sim.map.clear(c.pos, t!.pos)
+            let inRange = hostileTarget && c.pos.dist(t!.pos) <= ab.range && sim.map.sees(c.pos, t!.pos)
             let col: NSColor = inRange ? NSColor(red: 0.3, green: 1, blue: 0.4, alpha: 0.9) : NSColor(white: 1, alpha: hostileTarget ? 0.55 : 0.25)
             rangeRing.isHidden = false
             rangeRing.position = n.position
@@ -257,7 +262,8 @@ final class BattleScene: SKScene {
             rangeLabel.isHidden = false
             rangeLabel.position = CGPoint(x: n.position.x, y: n.position.y - 44)
             rangeLabel.fontColor = col
-            rangeLabel.text = inRange ? "\(ab.name): in range" : hostileTarget ? "\(ab.name): \(Int((c.pos.dist(t!.pos) - ab.range).rounded(.up))) too far" : "\(ab.name) range"
+            let pending = model.armed != nil ? "click a monster" : c.queued != nil ? "moving into range" : nil
+            rangeLabel.text = pending.map { "\(ab.name): \($0)" } ?? (inRange ? "\(ab.name): in range" : hostileTarget ? "\(ab.name): \(Int((c.pos.dist(t!.pos) - ab.range).rounded(.up))) too far" : "\(ab.name) range")
         } else { rangeRing.isHidden = true; rangeLabel.isHidden = true }
 
         let focus = (ctrl ?? sim.mainAssist ?? sim.characters.first)?.pos ?? sim.start
@@ -345,12 +351,19 @@ final class BattleScene: SKScene {
         if e.modifierFlags.contains(.control) { rightDown(e); return }
         let p = e.location(in: self)
         guard let a = actorAt(p) else { return }
-        if a.isCharacter { sim.enqueue(.control(a.id)) }
+        if let id = model.armed, let c = sim.actor(sim.controlled), c.alive, sim.hostile(c, a) {
+            model.armed = nil
+            sim.enqueue(.target(c.id, a.id))
+            sim.enqueue(.cast(c.id, id, a.id))
+            return
+        }
+        if a.isCharacter { model.armed = nil; sim.enqueue(.control(a.id)) }
         else if let c = sim.actor(sim.controlled) { sim.enqueue(.target(c.id, a.id)) }
     }
 
     func rightDown(_ e: NSEvent) {
         guard let c = sim.actor(sim.controlled), c.alive else { return }
+        model.armed = nil
         let p = e.location(in: self)
         if let a = actorAt(p), sim.hostile(c, a) {
             sim.enqueue(.attack(c.id, a.id))

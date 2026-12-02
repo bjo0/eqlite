@@ -39,6 +39,8 @@ extension Simulation {
             var v = h
             // A rooted monster hits whatever is in reach.
             if rooted && o.pos.dist(m.pos) <= meleeRange(m, o) { v += 1e9 }
+            // Anyone sitting down goes straight to the top of the list.
+            if o.sitting { v += 1e6 }
             if v > bh || (v == bh && id < (best?.id ?? Int.max)) { bh = v; best = o }
         }
         return best
@@ -52,9 +54,8 @@ extension Simulation {
         for a in actors where a.alive && !a.feigned && team(a) == .party {
             let d = a.pos.dist(m.pos)
             guard d <= r, d < bd else { continue }
-            if t.kind == .animal, let c = a.character?.cls, c == .druid || c == .ranger { continue }
-            if a.level - m.level > 8 { continue }
-            guard map.clear(m.pos, a.pos) else { continue }
+            guard considersPrey(m, a) else { continue }
+            guard map.sees(m.pos, a.pos) else { continue }
             best = a; bd = d
         }
         guard let b = best else { return false }
@@ -82,11 +83,14 @@ extension Simulation {
             if topHate(m) != nil { m.ai = .combat; return }
             if proximity(m) { return }
             if m.pos.dist(m.home) < 0.6 {
-                m.ai = .idle; m.hate = [:]; m.moveGoal = nil; m.fled = false
+                m.ai = .idle; m.hate = [:]; m.moveGoal = nil; m.fled = false; m.topHitter = 0
             } else { m.moveGoal = .point(m.home) }
         case .fleeing:
             fleeThink(m)
         case .combat:
+            // A monster in a fight notices anyone sitting nearby, whether or not they have done anything to it.
+            for a in actors where a.sitting && a.alive && a.isCharacter && m.hate[a.id] == nil
+                && a.pos.dist(m.pos) <= t.aggro + 2 && map.sees(m.pos, a.pos) { m.hate[a.id] = 1 }
             guard let tgt = topHate(m) else {
                 // Nobody left standing that it hates. Feigned players stay on the list until it gets home.
                 m.target = nil; m.autoAttack = false; m.ai = .returning; m.moveGoal = .point(m.home)
@@ -177,7 +181,22 @@ extension Simulation {
 
     func partyThink(_ a: Actor) {
         if a.id == controlled {
-            // The player drives this one. Only keep chasing what they told it to attack.
+            // The player drives this one. Finish an order that needed us to get closer first.
+            if let q = a.queued {
+                if let ab = Abilities.all[q.ability], let t = index[q.target], validTarget(a, ab, t), !a.feigned {
+                    if a.cast == nil {
+                        switch tryCast(a, ab, t) {
+                        case .ok: a.queued = nil
+                        case .outOfRange: a.moveGoal = .actor(t.id, max(1.2, ab.range - 0.6))
+                        case .noLOS: a.moveGoal = .actor(t.id, 1.5)
+                        case .notReady: break          // cooling down: keep the order
+                        case .invalid: a.queued = nil
+                        }
+                    }
+                    if a.queued != nil { return }
+                } else { a.queued = nil }
+            }
+            // Otherwise only keep chasing what they told it to attack.
             if a.autoAttack {
                 if let t = actor(a.target), t.alive, hostile(a, t) {
                     if a.chase && a.cast == nil { a.moveGoal = .actor(t.id, meleeRange(a, t) - 0.3) }
@@ -187,6 +206,7 @@ extension Simulation {
         }
         guard time >= a.thinkAt else { return }
         a.thinkAt = time + 0.25
+        if partyInCombat { a.sitting = false }      // incoming: on your feet
         if a.cast != nil { return }
         if a.feigned {
             for r in a.rules where r.action == Special.stand {
@@ -214,7 +234,7 @@ extension Simulation {
     func safeToStand(_ a: Actor) -> Bool {
         !actors.contains { m in
             m.alive && isEnemyMob(m) && m.hate[a.id] == nil && !m.has(.mez)
-                && m.pos.dist(a.pos) <= (m.tmpl?.aggro ?? 5) + 1.5 && map.clear(m.pos, a.pos)
+                && m.pos.dist(a.pos) <= (m.tmpl?.aggro ?? 5) + 1.5 && map.sees(m.pos, a.pos)
         }
     }
 
@@ -228,7 +248,7 @@ extension Simulation {
         a.target = t?.id
         a.autoAttack = false
         let leader = actor(controlled).flatMap { $0.alive ? $0 : nil } ?? mainAssist
-        if mode == .follow && leader === a { return }
+        if mode == .follow && leader === a { restIfIdle(a); return }
         let anchor = mode == .hold ? camp : (leader?.pos ?? a.pos)
         let chars = characters
         let i = chars.firstIndex { $0 === a } ?? 0
@@ -236,7 +256,13 @@ extension Simulation {
         let d = a.pos.dist(spot)
         // Casters mid-fight stay where they are rather than shuffling back and forth.
         if partyInCombat && a.stance == .ranged && t != nil && d < 14 { return }
-        if d > (mode == .hold ? 0.8 : 2.2) { a.moveGoal = .point(spot) }
+        if d > (mode == .hold ? 0.8 : 2.2) { a.moveGoal = .point(spot) } else { restIfIdle(a) }
+    }
+
+    /// Scripted characters sit to recover between fights and get up when they are full.
+    func restIfIdle(_ a: Actor) {
+        guard !partyInCombat, a.moveGoal == nil, a.cast == nil else { return }
+        a.sitting = a.manaPct < 99 || a.hpPct < 97
     }
 
     // MARK: Rules
@@ -246,8 +272,12 @@ extension Simulation {
         if r.action == Special.pull { return pullStep(a, r) }
         guard let ab = Abilities.all[r.action], a.abilities.contains(ab.id), ready(a, ab) else { return false }
         // A puller flopping right on top of the camp gains nothing: get some distance first.
-        if r.action == "feign", case .returning = a.pull, a.pos.dist(a.pullFrom) < 9, a.hpPct > 35 { return false }
         guard let tgt = ruleTarget(a, r, ab) else { return false }
+        if r.action == "feign" {
+            // Noticed on the way out: that counts as the pull. Turn around before even thinking about flopping.
+            if case .going = a.pull { a.pull = .returning; a.pullFrom = a.pos }
+            if case .returning = a.pull, a.pos.dist(a.pullFrom) < 9, a.hpPct > 35 { return false }
+        }
         switch tryCast(a, ab, tgt) {
         case .ok: return true
         case .outOfRange: a.moveGoal = .actor(tgt.id, max(1.2, ab.range - 1.5)); return true
@@ -383,7 +413,7 @@ extension Simulation {
                 return true
             }
             let ab = pullAbility(a)
-            if let ab = ab, a.pos.dist(m.pos) <= ab.range - 0.5, map.clear(a.pos, m.pos) {
+            if let ab = ab, a.pos.dist(m.pos) <= ab.range - 0.5, map.sees(a.pos, m.pos) {
                 tryCast(a, ab, m)
                 return true
             }

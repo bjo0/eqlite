@@ -33,7 +33,8 @@ The second builds `dist/Train to Zone.app`. Saves live in
 | F | follow me |
 | G | everyone attack my target |
 | A | release control: everyone runs their script |
-| X / S | stand up from feign death / stop |
+| , | sit / stand. Sitting restores mana and health far faster, and makes you the first thing monsters attack |
+| X / S | stand up / stop |
 | Space, − / = | pause, speed. Orders can be given while paused |
 | M | sound on / off |
 
@@ -55,3 +56,4 @@ swift run -c release simcheck all
 ```
 
 `simcheck <scenario> <level> <seed> <minutes> -v` prints the combat log; `-d` traces the party.
+`simcheck queue`, `simcheck range` and `simcheck pl` are focused checks for walking into range and for power-leveling.

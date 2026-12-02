@@ -78,6 +78,7 @@ struct AdventureView: View {
     @State var party: [UUID] = []
 
     var scenario: Scenario { World.scenario(scenarioID) ?? World.zones[0].scenarios[0] }
+    var cap: Int { model.partyCap(scenario) }
 
     var body: some View {
         HStack(alignment: .top, spacing: 14) {
@@ -87,7 +88,7 @@ struct AdventureView: View {
                         Panel(title: z.name) {
                             Text(z.blurb).font(.callout).foregroundColor(.secondary)
                             ForEach(z.scenarios) { s in
-                                Button { scenarioID = s.id; party = Array(party.prefix(s.maxParty)) } label: {
+                                Button { scenarioID = s.id; party = Array(party.prefix(model.partyCap(s))) } label: {
                                     HStack {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(s.name).bold()
@@ -96,7 +97,7 @@ struct AdventureView: View {
                                         Spacer()
                                         VStack(alignment: .trailing) {
                                             Text("Lv \(s.levels.lowerBound)–\(s.levels.upperBound)").font(.caption).monospacedDigit()
-                                            Text("\(s.maxParty) max").font(.caption2).foregroundColor(.secondary)
+                                            Text(s.maxParty > 6 ? "raid of \(s.maxParty)" : "up to \(model.partyCap(s))").font(.caption2).foregroundColor(.secondary)
                                             if model.save.cleared.contains(s.id) { Text("cleared").font(.caption2).foregroundColor(.green) }
                                         }
                                     }
@@ -111,12 +112,13 @@ struct AdventureView: View {
                 }.padding(14)
             }
             VStack(alignment: .leading, spacing: 10) {
-                Panel(title: "Party for \(scenario.name) — \(party.count)/\(scenario.maxParty)") {
+                Panel(title: "Party for \(scenario.name) — \(party.count)/\(cap)") {
+                    Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
                     Text("Order matters: the first tank listed leads. Click to add or remove.").font(.caption).foregroundColor(.secondary)
                     ForEach(model.save.roster) { c in
                         let n = party.firstIndex(of: c.id)
                         Button {
-                            if let i = n { party.remove(at: i) } else if party.count < scenario.maxParty { party.append(c.id) }
+                            if let i = n { party.remove(at: i) } else if party.count < cap { party.append(c.id) }
                         } label: {
                             HStack {
                                 Text(n.map { "\($0 + 1)" } ?? " ").frame(width: 18).monospacedDigit()
@@ -144,6 +146,13 @@ struct AdventureView: View {
             .frame(width: 380)
             .padding(14)
         }
-        .onAppear { if party.isEmpty { party = Array(model.save.roster.prefix(scenario.maxParty).map { $0.id }) } }
+        .onAppear { if party.isEmpty { party = Array(model.save.roster.sorted { $0.level > $1.level }.prefix(cap).map { $0.id }) } }
+    }
+
+    var capLine: String {
+        let top = model.topLevel
+        if scenario.maxParty > 6 && cap == scenario.maxParty { return "Raid: up to \(cap) adventurers." }
+        let next = GroupRules.nextTier(after: top).map { " The next slot opens at level \($0.level)." } ?? ""
+        return "Your highest character is level \(top), so you can take \(cap == 1 ? "one adventurer" : "up to \(cap)").\(next)"
     }
 }

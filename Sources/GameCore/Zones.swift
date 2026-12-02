@@ -80,46 +80,46 @@ public enum World {
         M("oleg", "Orc Veteran", 7, f: "orc", hp: 1.15, color: 0x4F7D3C),
         M("oshm2", "Orc Oracle", 7, f: "orc", hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0x7FB0A0),
         M("oguard", "Royal Guard", 8, f: "orc", hp: 1.3, dmg: 1.1, color: 0x2F5F7F),
-        M("krag", "Warlord Krag", 10, f: "orc", hp: 5, dmg: 1.4, flees: false, immune: bossImmune, named: true, color: 0xB03030, size: 0.6),
+        M("krag", "Warlord Krag", 10, f: "orc", hp: 4, dmg: 1.4, flees: false, immune: bossImmune, named: true, color: 0xB03030, size: 0.6),
     ])
 
     static let tuskhold = Zone(id: "tuskhold", name: "Tuskhold", blurb: "An orc hill fort above the farmlands. Where every adventurer learns to pull one at a time.", scenarios: [
-        Scenario(id: "tusk1", name: "The Lower Slope", blurb: "Lone pawns, wolves and a few pairs. Learn to pull singles back to camp. Kill Scout Rukk.",
+        Scenario(id: "tusk1", name: "The Lower Slope", blurb: "Lone pawns and wolves: you can start this alone. Scout Rukk has company, so bring a friend at level 3.",
                  levels: 1...3, maxParty: 6, objective: "rukk", templates: orcs, floor: 0x5C7A3E, wall: 0x2F4A22) {
             var b = MapBuilder(48, 30, open: true, seed: 11)
             b.scatter(45)
             b.mob("wolf", 9, 8, roam: 5); b.mob("wolf", 10, 22, roam: 5); b.mob("snake", 14, 15, roam: 3)
             b.mob("pawn", 16, 10); b.mob("pawn", 18, 21); b.mob("pawn", 22, 15, roam: 4)
-            b.camp(["pawn", "pawn"], 27, 8); b.camp(["grunt", "pawn"], 28, 23)
+            b.mob("pawn", 27, 8); b.mob("pawn", 28, 23)
             b.mob("grunt", 33, 15, roam: 5); b.mob("gwolf", 36, 6, roam: 5)
-            b.camp(["grunt", "grunt"], 38, 20)
-            b.camp(["rukk", "grunt", "pawn"], 44, 14, respawn: nil)
+            b.camp(["grunt", "pawn"], 38, 20)
+            b.camp(["rukk", "pawn"], 44, 14, respawn: nil)
             return b.finish(start: Vec2(3.5, 15.5))
         },
-        Scenario(id: "tusk2", name: "Trainer's Hill", blurb: "Camps of two and three with shamans who heal. Stun the healer, or kill it first. Kill Taskmaster Vorg.",
+        Scenario(id: "tusk2", name: "Trainer's Hill", blurb: "Pairs, some with shamans who heal. Stun the healer, or kill it first. Kill Taskmaster Vorg.",
                  levels: 3...6, maxParty: 6, objective: "vorg", templates: orcs, floor: 0x657F45, wall: 0x3A3A2A) {
             var b = MapBuilder(54, 34, open: true, seed: 23)
             b.scatter(40)
             b.block(20, 6, 2, 9); b.block(34, 19, 2, 9)
             b.mob("bear", 10, 8, roam: 5); b.mob("bear", 9, 26, roam: 5)
-            b.camp(["legion", "legion"], 15, 17)
-            b.camp(["legion", "cent", "oshm"], 27, 9); b.camp(["legion", "legion", "cent"], 27, 26)
+            b.mob("legion", 15, 17)
+            b.camp(["legion", "oshm"], 27, 9); b.camp(["legion", "legion"], 27, 26)
             b.mob("legion", 30, 17, roam: 7)
-            b.camp(["cent", "cent", "oshm"], 40, 8); b.camp(["cent", "legion", "oshm"], 42, 26)
-            b.camp(["vorg", "cent", "cent", "oshm"], 49, 17, respawn: nil)
+            b.camp(["cent", "oshm"], 40, 8); b.camp(["cent", "legion"], 42, 26)
+            b.camp(["vorg", "cent", "oshm"], 49, 17, respawn: nil)
             return b.finish(start: Vec2(3.5, 17.5))
         },
-        Scenario(id: "tusk3", name: "The Warlord's Hall", blurb: "Indoors. Tight rooms, a wanderer in the hall, and a warlord with four friends who cannot be mesmerized himself.",
+        Scenario(id: "tusk3", name: "The Warlord's Hall", blurb: "Indoors. Tight rooms, a wanderer in the hall, and a warlord with a healer and a guard who cannot be mesmerized himself.",
                  levels: 6...10, maxParty: 6, objective: "krag", templates: orcs, floor: 0x6B5B45, wall: 0x2A241C) {
             var b = MapBuilder(56, 36)
             b.room(2, 15, 7, 6); b.room(14, 14, 8, 8); b.room(27, 4, 9, 8); b.room(27, 24, 9, 8); b.room(40, 13, 13, 10)
             b.hall(8, 17, 14, 17); b.hall(21, 16, 31, 11); b.hall(21, 19, 31, 24); b.hall(31, 17, 40, 17)
-            b.camp(["ocent", "ocent", "oshm2"], 18, 18)
+            b.camp(["ocent", "oshm2"], 18, 18)
             b.mob("oleg", 26, 17, roam: 4)
-            b.camp(["oleg", "oleg", "ocent"], 31, 7); b.camp(["ocent", "oshm2"], 34, 9)
-            b.camp(["oleg", "oleg", "oshm2"], 31, 28); b.camp(["ocent", "ocent"], 34, 26)
+            b.camp(["oleg", "ocent"], 31, 7)
+            b.camp(["oleg", "oleg", "oshm2"], 31, 28)
             b.camp(["oguard", "oguard"], 42, 17)
-            b.camp(["krag", "oshm2", "oshm2", "oguard", "oguard"], 49, 17, respawn: nil)
+            b.camp(["krag", "oshm2", "oguard"], 49, 17, respawn: nil)
             return b.finish(start: Vec2(5.5, 18.5))
         },
     ])
@@ -147,17 +147,17 @@ public enum World {
     ])
 
     static let mirefang = Zone(id: "mirefang", name: "Mirefang Ruins", blurb: "A drowned city claimed by frogfolk, with something older and deader in the lower halls. Crowd control stops being optional here.", scenarios: [
-        Scenario(id: "mire1", name: "Upper Causeways", blurb: "Packs of three with healers, leeches in the corridors. Kill Tidecaller Oorb.",
+        Scenario(id: "mire1", name: "Upper Causeways", blurb: "Pairs and trios with healers, leeches in the corridors. Kill Tidecaller Oorb.",
                  levels: 8...12, maxParty: 6, objective: "oorb", templates: frogs, floor: 0x4A6A6A, wall: 0x1F2E33) {
             var b = MapBuilder(60, 36)
             b.room(2, 14, 7, 7); b.room(13, 5, 10, 9); b.room(13, 22, 10, 9); b.room(28, 13, 10, 10)
             b.room(43, 4, 10, 9); b.room(43, 23, 10, 9); b.room(50, 14, 8, 8)
             b.hall(8, 16, 17, 13); b.hall(8, 19, 17, 22); b.hall(22, 9, 32, 13); b.hall(22, 26, 32, 22)
             b.hall(37, 15, 47, 12); b.hall(37, 20, 47, 23); b.hall(37, 17, 50, 17)
-            b.camp(["forager", "forager", "fwar"], 17, 9); b.camp(["forager", "fwar", "mystic"], 17, 26)
+            b.camp(["forager", "fwar"], 17, 9); b.camp(["forager", "mystic"], 17, 26)
             b.mob("leech", 26, 9, roam: 3); b.mob("leech", 26, 26, roam: 3)
             b.camp(["fwar", "fwar", "mystic"], 31, 15); b.camp(["sentinel", "forager"], 35, 20)
-            b.camp(["sentinel", "sentinel", "mystic"], 48, 8); b.camp(["sentinel", "fwar", "fwar", "mystic"], 48, 27)
+            b.camp(["sentinel", "mystic"], 48, 8); b.camp(["sentinel", "fwar", "mystic"], 48, 27)
             b.camp(["oorb", "sentinel", "sentinel"], 54, 18, respawn: nil)
             return b.finish(start: Vec2(5.5, 17.5))
         },

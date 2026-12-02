@@ -4,6 +4,7 @@ import SwiftUI
 struct GuildView: View {
     @EnvironmentObject var model: AppModel
     @State var recruiting = false
+    @State var confirmNew = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -32,9 +33,12 @@ struct GuildView: View {
                         }
                     }
                 }
+                Text(groupLine).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                 Button("Recruit…") { recruiting = true }
                 Button("Adventure") { model.screen = .adventure }
                     .keyboardShortcut(.defaultAction)
+                    .disabled(model.save.roster.isEmpty)
+                Button("New game…") { confirmNew = true }.buttonStyle(.borderless).font(.caption)
             }
             .padding(14)
             .frame(width: 210)
@@ -44,7 +48,14 @@ struct GuildView: View {
                 CharacterDetail(c: $model.save.roster[i])
                     .id(model.save.roster[i].id)
             } else {
-                Spacer()
+                VStack(spacing: 12) {
+                    Spacer()
+                    Text("Every guild starts with one adventurer.").font(.title2).bold()
+                    Text("Create yours. You set out alone; companions join as you grow: a second at level 3, a third at 6, and a full group of six by level 15.")
+                        .foregroundColor(.secondary).multilineTextAlignment(.center).frame(maxWidth: 420)
+                    Button("Create your first adventurer") { recruiting = true }.keyboardShortcut(.defaultAction)
+                    Spacer()
+                }.frame(maxWidth: .infinity)
             }
 
             StashView()
@@ -52,6 +63,17 @@ struct GuildView: View {
                 .background(Color.black.opacity(0.25))
         }
         .sheet(isPresented: $recruiting) { RecruitSheet(open: $recruiting) }
+        .confirmationDialog("Start a new game? Every character and item will be deleted.", isPresented: $confirmNew) {
+            Button("Delete everything and start over", role: .destructive) { model.newGame() }
+        }
+    }
+
+    var groupLine: String {
+        guard !model.save.roster.isEmpty else { return "" }
+        let top = model.topLevel
+        let now = GroupRules.maxGroup(level: top)
+        let next = GroupRules.nextTier(after: top).map { " Group of \($0.size) at level \($0.level)." } ?? ""
+        return "Highest level \(top): you can adventure with \(now == 1 ? "one character" : "a group of \(now)").\(next)"
     }
 }
 
@@ -74,12 +96,14 @@ struct RecruitSheet: View {
             }
             Picker("Class", selection: $cls) { ForEach(race.info.classes) { Text($0.info.name).tag($0) } }
             Text(cls.info.blurb).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
-            Text("Joins at level \(model.recruitLevel).").font(.caption)
+            Text(model.save.roster.isEmpty ? "Starts at level 1." :
+                 "Joins at level 1. To bring them up quickly, send them out with a veteran who buffs and heals (thorns, regeneration, run speed) but lets the recruit do the killing: experience is judged against the highest-level character who damaged the monster.")
+                .font(.caption).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Button("Cancel") { open = false }
                 Spacer()
                 Button("Recruit") {
-                    let c = Character(name: name.trimmingCharacters(in: .whitespaces), race: race, cls: cls, level: model.recruitLevel)
+                    let c = Character(name: name.trimmingCharacters(in: .whitespaces), race: race, cls: cls)
                     model.save.roster.append(c)
                     model.selected = c.id
                     model.persist()
@@ -144,6 +168,22 @@ struct CharacterDetail: View {
                         }
                         Button("Equip best from stash") { equipBest() }
                     }
+                }
+
+                Panel(title: "Skills — improve with use, capped at \(Int(c.skillCap)) for level \(c.level)") {
+                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 5) {
+                        ForEach(Skills.relevant(c), id: \.self) { id in
+                            HStack(spacing: 6) {
+                                Text(Skills.name(id)).frame(width: 110, alignment: .leading)
+                                Bar(value: c.skill(id) / c.skillCap, color: c.skill(id) / c.skillCap >= Skills.par ? .green : .orange, height: 6)
+                                Text("\(Int(c.skill(id)))").monospacedDigit().frame(width: 30, alignment: .trailing)
+                            }
+                            .font(.callout)
+                            .help(Skills.help(id))
+                        }
+                    }
+                    Text("Green is at or above par (70% of cap) and gives a bonus; orange is below par and costs you. Hover a skill for what it does.")
+                        .font(.caption).foregroundColor(.secondary)
                 }
 
                 Panel(title: "Abilities") {

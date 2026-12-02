@@ -138,6 +138,8 @@ public struct Character: Codable, Identifiable {
     public var gear: [String: Item] = [:]     // keyed by Slot.rawValue
     public var rules: [Rule]
     public var stance: Stance
+    /// Use-based skills, by id. Optional so saves from before skills existed still load.
+    public var skills: [String: Double]?
 
     public static let levelCap = 35
 
@@ -152,6 +154,7 @@ public struct Character: Codable, Identifiable {
         let i = cls.info
         equip(Item.make(slot: .weapon, level: 1, rarity: 0, weapon: i.weapons[0], rng: &rng))
         equip(Item.make(slot: .chest, level: 1, rarity: 0, armor: i.armor, rng: &rng))
+        ensureSkills()
     }
 
     public subscript(slot: Slot) -> Item? { gear[slot.rawValue] }
@@ -196,6 +199,7 @@ public struct Character: Codable, Identifiable {
         while xp >= xpToNext && level < Character.levelCap {
             xp -= xpToNext; level += 1; unspent += 5; dinged = true
         }
+        if dinged { ensureSkills() }      // newly learned abilities get a starting skill
         return dinged
     }
 
@@ -217,6 +221,23 @@ public struct Character: Codable, Identifiable {
             else { base[unspent % 2 == 0 ? .sta : .str] += 1 }
             unspent -= 1
         }
+    }
+}
+
+/// How many adventurers you may take out, by the level of your highest character.
+/// You start alone and earn companions as the world gets more dangerous.
+public enum GroupRules {
+    /// (level reached, group size)
+    public static let tiers: [(level: Int, size: Int)] = [(1, 1), (3, 2), (6, 3), (9, 4), (12, 5), (15, 6)]
+
+    public static func maxGroup(level: Int) -> Int { tiers.last { level >= $0.level }?.size ?? 1 }
+    public static func nextTier(after level: Int) -> (level: Int, size: Int)? { tiers.first { $0.level > level } }
+
+    /// Party limit for a scenario. Raids open their full size once you are high enough to enter them.
+    public static func cap(for s: Scenario, topLevel: Int) -> Int {
+        let g = maxGroup(level: topLevel)
+        if s.maxParty > 6 { return topLevel >= s.levels.lowerBound ? s.maxParty : g }
+        return min(s.maxParty, g)
     }
 }
 
