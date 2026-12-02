@@ -25,6 +25,7 @@ struct TrainToZoneApp: App {
             RootView()
                 .environmentObject(model)
                 .frame(minWidth: 1180, minHeight: 760)
+                .gameMenus()
                 .preferredColorScheme(.dark)
         }
     }

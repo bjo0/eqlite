@@ -44,6 +44,14 @@ struct HUD: View {
     @AppStorage("controlsX") var panelX = 0.0
     @AppStorage("controlsY") var panelY = 0.0
     @GestureState var panelDrag = CGSize.zero
+    @State var spellsOpen = false
+    @State var spellSel: String?
+    @State var spellHover: String?
+    @State var menuFor: String?
+
+    func menuOpen(_ key: String) -> Binding<Bool> {
+        Binding(get: { menuFor == key }, set: { menuFor = $0 ? key : nil })
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -134,10 +142,13 @@ struct HUD: View {
                     .cornerRadius(5)
                     .contentShape(Rectangle())
                 }.buttonStyle(.plain)
-                .contextMenu {
-                    Text("When you are not driving \(a.name):")
-                    ForEach(Tactics.allCases) { t in
-                        Button((sim.tactics(a) == t ? "✓ " : "") + "\(t.label): \(t.help)") { sim.enqueue(.tactics(a.id, t)) }
+                .onRightClick { menuFor = "party\(a.id)" }
+                .gameMenu(isOpen: menuOpen("party\(a.id)")) { close in
+                    MenuPanel(width: 470) {
+                        MenuNote("When you are not driving \(a.name):")
+                        ForEach(Tactics.allCases) { t in
+                            MenuRow(text: "\(t.label): \(t.help)", on: sim.tactics(a) == t) { sim.enqueue(.tactics(a.id, t)); close() }
+                        }
                     }
                 }
             }
@@ -257,11 +268,15 @@ struct HUD: View {
             }
             HStack(spacing: 4) {
                 Text("Group attacks").font(.caption).foregroundColor(.secondary)
-                Picker("", selection: Binding(get: { sim.engageRule }, set: { model.setEngage($0) })) {
-                    Text(sim.mode == .hold ? "Automatic: what reaches camp" : "Automatic: when I attack").tag(EngageRule.auto)
-                    Text("As soon as I attack").tag(EngageRule.withMe)
-                    Text("Only on my call (G)").tag(EngageRule.onCall)
-                }.labelsHidden()
+                let names: [(EngageRule, String)] = [(.auto, sim.mode == .hold ? "Automatic: what reaches camp" : "Automatic: when I attack"),
+                                                     (.withMe, "As soon as I attack"), (.onCall, "Only on my call (G)")]
+                GameMenuButton(title: names.first { $0.0 == sim.engageRule }?.1 ?? "") { close in
+                    MenuPanel(width: 230) {
+                        ForEach(names, id: \.0) { rule, name in
+                            MenuRow(text: name, on: sim.engageRule == rule) { model.setEngage(rule); close() }
+                        }
+                    }
+                }
             }
             .help("When the rest of the group joins a fight you start. On your call: target a monster and press G. They still defend themselves if something turns on them.")
             HStack {
@@ -374,27 +389,31 @@ struct HUD: View {
                         }
                         .buttonStyle(.plain)
                         .help(ab.desc + "\nShift+number or right-click: auto-repeat. Right-click: cast as a lower level, or stop the script casting it.")
-                        .contextMenu {
-                            Button(auto ? "Stop auto-repeat" : "Auto-repeat when ready") { sim.enqueue(.autoUse(a.id, id)) }
-                            Button(off ? "Let the script cast this again" : "Never cast by itself (only when I press it)") { sim.enqueue(.scriptOff(a.id, id)) }
-                            Button(backup ? "✓ Back-up only (\(backupNote(a, ab)))" : "Back-up only: leave it to others who have it") { sim.enqueue(.scriptBackup(a.id, id)) }
-                            Button("Move to the spell menu") { sim.enqueue(.bar(a.id, id)) }
-                            if ab.isBuff {
-                                let plan = a.character?.buffPlan?[id] ?? []
-                                Divider()
-                                Button((plan.contains("*") ? "✓ " : "") + "Keep up on everyone") { sim.enqueue(.buffPlan(a.id, id, plan.contains("*") ? nil : ["*"])) }
-                                ForEach(sim.characters, id: \.id) { m in
-                                    Button((plan.contains(m.name) ? "✓ " : "") + "Keep up on \(m.name)") {
-                                        var p = plan.filter { $0 != "*" }
-                                        if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
-                                        sim.enqueue(.buffPlan(a.id, id, p))
+                        .onRightClick { menuFor = "bar\(id)" }
+                        .gameMenu(isOpen: menuOpen("bar\(id)")) { close in
+                            MenuPanel(width: 320) {
+                                MenuRow(text: "Auto-repeat when ready", on: auto) { sim.enqueue(.autoUse(a.id, id)) }
+                                MenuRow(text: "Never cast by itself (only when I press it)", on: off) { sim.enqueue(.scriptOff(a.id, id)) }
+                                MenuRow(text: backup ? "Back-up only (\(backupNote(a, ab)))" : "Back-up only: leave it to others who have it", on: backup) { sim.enqueue(.scriptBackup(a.id, id)) }
+                                MenuRow(text: "Move to the spell menu") { sim.enqueue(.bar(a.id, id)); close() }
+                                if ab.isBuff {
+                                    let plan = a.character?.buffPlan?[id] ?? []
+                                    MenuLine()
+                                    MenuRow(text: "Keep up on everyone", on: plan.contains("*")) { sim.enqueue(.buffPlan(a.id, id, plan.contains("*") ? nil : ["*"])) }
+                                    ForEach(sim.characters, id: \.id) { m in
+                                        MenuRow(text: "Keep up on \(m.name)", on: plan.contains(m.name)) {
+                                            var p = plan.filter { $0 != "*" }
+                                            if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
+                                            sim.enqueue(.buffPlan(a.id, id, p))
+                                        }
                                     }
                                 }
-                            }
-                            Divider()
-                            Button("Full power (level \(a.level))") { sim.enqueue(.rank(a.id, id, nil)) }
-                            ForEach(rankChoices(a, id), id: \.self) { l in
-                                Button("Cast as level \(l)") { sim.enqueue(.rank(a.id, id, l)) }
+                                MenuLine()
+                                let full = sim.castLevel(a, ab) >= a.level
+                                MenuRow(text: "Full power (level \(a.level))", on: full) { sim.enqueue(.rank(a.id, id, nil)); close() }
+                                ForEach(rankChoices(a, id), id: \.self) { l in
+                                    MenuRow(text: "Cast as level \(l)", on: sim.castLevel(a, ab) == l) { sim.enqueue(.rank(a.id, id, l)); close() }
+                                }
                             }
                         }
                     }
@@ -417,67 +436,122 @@ struct HUD: View {
         // Always there, even with nothing off the bar: then it lists what is on the bar, so every
         // spell and its buff options can be found in one place.
         let off = a.menu + a.bar.dropFirst(10)
-        let ids = off + a.bar.prefix(10)
+        let ids = (off + a.bar.prefix(10)).filter { Abilities.all[$0] != nil }
         if !ids.isEmpty {
-            Menu {
-                ForEach(ids, id: \.self) { id in
-                    if let ab = Abilities.all[id] {
-                        let sp = sim.spell(a, ab)
-                        let cd = sim.cooldownLeft(a, ab)
-                        let cost = sim.cost(a, ab)
-                        let plan = a.character?.buffPlan?[id] ?? []
-                        Menu((plan.isEmpty ? "" : "✓ ") + sp.name + (cd > 0 ? "  (\(Int(cd.rounded(.up)))s)" : cost > 0 ? "  \(Int(cost))" : "")) {
-                            if ab.target == .ally && !ab.petOnly {
-                                ForEach(sim.characters.filter { $0.alive }, id: \.id) { m in
-                                    Button("Cast on \(m.name)") { model.cast(id: id, on: m.id) }
-                                }
-                                ForEach(sim.pets(of: a), id: \.id) { p in
-                                    Button("Cast on \(p.name)") { model.cast(id: id, on: p.id) }
-                                }
-                            } else if ab.petOnly {
-                                ForEach(sim.pets(of: a), id: \.id) { p in
-                                    Button("Cast on \(p.name)") { model.cast(id: id, on: p.id) }
-                                }
-                            } else {
-                                Button("Cast") { model.cast(id: id) }
-                            }
-                            if ab.isBuff {
-                                Divider()
-                                if ab.target == .ally && !ab.petOnly {
-                                    Button((plan.contains("*") ? "✓ " : "") + "Keep up on everyone") { sim.enqueue(.buffPlan(a.id, id, plan.contains("*") ? nil : ["*"])) }
-                                    ForEach(sim.characters, id: \.id) { m in
-                                        Button((plan.contains(m.name) ? "✓ " : "") + "Keep up on \(m.name)") {
-                                            var p = plan.filter { $0 != "*" }
-                                            if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
-                                            sim.enqueue(.buffPlan(a.id, id, p))
-                                        }
-                                    }
-                                } else {
-                                    Button((plan.isEmpty ? "" : "✓ ") + "Keep up") { sim.enqueue(.buffPlan(a.id, id, plan.isEmpty ? ["*"] : nil)) }
-                                }
-                            }
-                            Divider()
-                            Button((a.character?.scriptBackup?.contains(id) ?? false) ? "✓ Back-up only (\(backupNote(a, ab)))" : "Back-up only: leave it to others who have it") { sim.enqueue(.scriptBackup(a.id, id)) }
-                            if !(a.character?.onBar(id) ?? true) { Button("Put on the bar") { sim.enqueue(.bar(a.id, id)) } }
-                            Text(ab.desc)
-                        }
-                    }
-                }
-            } label: {
+            Button { spellsOpen.toggle() } label: {
                 VStack(spacing: 1) {
-                    Text("Spells ▾").font(.system(size: 11, weight: .bold)).foregroundColor(.yellow)
+                    Text(spellsOpen ? "Spells ▴" : "Spells ▾").font(.system(size: 11, weight: .bold)).foregroundColor(.yellow)
                     Text("and buffs").font(.system(size: 9)).foregroundColor(.secondary)
                     Text(off.isEmpty ? "all on the bar" : "\(off.count) not on the bar").font(.system(size: 9)).foregroundColor(.blue)
                 }
                 .frame(width: 92, height: 52)
-                .background(Color.black.opacity(0.7))
-                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.yellow.opacity(0.8)))
+                .background(Color.black.opacity(spellsOpen ? 0.9 : 0.7))
+                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.yellow.opacity(0.8), lineWidth: spellsOpen ? 2 : 1))
                 .cornerRadius(5)
                 .contentShape(Rectangle())
             }
-            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-            .help("Every spell and buff this character has, those not on the numbered bar first. Pick one to cast it, or have it kept up. Right-click a bar button to move it off the bar.")
+            .buttonStyle(.plain)
+            .help("Every spell and buff this character has, those not on the numbered bar first. Point at one to see what you can do with it. Right-click a bar button to move it off the bar.")
+            .gameMenu(isOpen: $spellsOpen) { _ in spellPanel(a, ids) }
         }
+    }
+
+    /// The open spell menu: the list on the left, and what can be done with the pointed-at spell
+    /// on the right. Drawn by the game, so it stays open while the fight redraws underneath it.
+    func spellPanel(_ a: Actor, _ ids: [String]) -> some View {
+        let sel = spellSel.flatMap { ids.contains($0) ? $0 : nil } ?? ids[0]
+        return HStack(alignment: .bottom, spacing: 6) {
+            ScrollView {
+                VStack(spacing: 1) {
+                    ForEach(ids, id: \.self) { id in
+                        if let ab = Abilities.all[id] {
+                            let cd = sim.cooldownLeft(a, ab)
+                            let cost = sim.cost(a, ab)
+                            let kept = !(a.character?.buffPlan?[id] ?? []).isEmpty
+                            HStack(spacing: 4) {
+                                Text(kept ? "✓" : " ").font(.system(size: 10, weight: .bold)).foregroundColor(.green).frame(width: 10)
+                                Text(sim.spell(a, ab).name).font(.system(size: 11, weight: .semibold)).lineLimit(1)
+                                Spacer(minLength: 6)
+                                Text(cd > 0 ? "\(Int(cd.rounded(.up)))s" : cost > 0 ? "\(Int(cost))" : "")
+                                    .font(.system(size: 10)).foregroundColor(cd > 0 ? .orange : .blue)
+                                Text("▸").font(.system(size: 9)).foregroundColor(.secondary)
+                            }
+                            .padding(.horizontal, 6).frame(height: 22)
+                            .background(id == sel ? Color.yellow.opacity(0.25) : Color.clear)
+                            .cornerRadius(3)
+                            .contentShape(Rectangle())
+                            .onTapGesture { spellSel = id }
+                            .onHover { inside in
+                                if inside {
+                                    spellHover = id
+                                    // A short wait, so crossing other rows on the way to the options does not switch spell.
+                                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) { if spellHover == id { spellSel = id } }
+                                } else if spellHover == id { spellHover = nil }
+                            }
+                        }
+                    }
+                }
+                .padding(4)
+            }
+            .frame(width: 220, height: min(CGFloat(ids.count) * 23 + 8, 370))
+            .background(Color.black.opacity(0.9))
+            .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.yellow.opacity(0.7)))
+            .cornerRadius(6)
+            if let ab = Abilities.all[sel] { spellOptions(a, sel, ab) }
+        }
+    }
+
+    func spellOptions(_ a: Actor, _ id: String, _ ab: Ability) -> some View {
+        let plan = a.character?.buffPlan?[id] ?? []
+        let group = ab.target == .ally && !ab.petOnly
+        return VStack(alignment: .leading, spacing: 1) {
+            HStack {
+                Text(sim.spell(a, ab).name).font(.system(size: 12, weight: .bold)).foregroundColor(.yellow)
+                Spacer()
+                Text("✕").font(.system(size: 11, weight: .bold)).foregroundColor(.secondary)
+                    .frame(width: 20, height: 18).contentShape(Rectangle())
+                    .onTapGesture { spellsOpen = false }
+            }
+            .padding(.horizontal, 6)
+            Text(ab.desc).font(.system(size: 10)).foregroundColor(.secondary)
+                .fixedSize(horizontal: false, vertical: true).padding(.horizontal, 6).padding(.bottom, 3)
+            if group {
+                ForEach(sim.characters.filter { $0.alive }, id: \.id) { m in
+                    MenuRow(text: "Cast on \(m.name)") { model.cast(id: id, on: m.id); spellsOpen = false }
+                }
+            }
+            if group || ab.petOnly {
+                ForEach(sim.pets(of: a), id: \.id) { p in
+                    MenuRow(text: "Cast on \(p.name)") { model.cast(id: id, on: p.id); spellsOpen = false }
+                }
+            } else {
+                MenuRow(text: "Cast") { model.cast(id: id); spellsOpen = false }
+            }
+            if ab.isBuff {
+                MenuLine()
+                if group {
+                    MenuRow(text: "Keep up on everyone", on: plan.contains("*")) { sim.enqueue(.buffPlan(a.id, id, plan.contains("*") ? nil : ["*"])) }
+                    ForEach(sim.characters, id: \.id) { m in
+                        MenuRow(text: "Keep up on \(m.name)", on: plan.contains(m.name)) {
+                            var p = plan.filter { $0 != "*" }
+                            if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
+                            sim.enqueue(.buffPlan(a.id, id, p))
+                        }
+                    }
+                } else {
+                    MenuRow(text: "Keep up", on: !plan.isEmpty) { sim.enqueue(.buffPlan(a.id, id, plan.isEmpty ? ["*"] : nil)) }
+                }
+            }
+            MenuLine()
+            let backup = a.character?.scriptBackup?.contains(id) ?? false
+            MenuRow(text: backup ? "Back-up only (\(backupNote(a, ab)))" : "Back-up only: leave it to others who have it", on: backup) { sim.enqueue(.scriptBackup(a.id, id)) }
+            if !(a.character?.onBar(id) ?? true) { MenuRow(text: "Put on the bar") { sim.enqueue(.bar(a.id, id)) } }
+        }
+        .padding(.vertical, 6).padding(.horizontal, 4)
+        .frame(width: 270)
+        .background(Color.black.opacity(0.9))
+        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.yellow.opacity(0.7)))
+        .cornerRadius(6)
     }
 
     /// Up to eight lower levels to offer, from just below your own down to where you learned it.

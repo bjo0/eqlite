@@ -242,21 +242,21 @@ struct CharacterDetail: View {
                                     Text(abilityStats(ab)).font(.caption2).foregroundColor(.secondary).monospacedDigit()
                                     if lv <= c.level && ab.isBuff {
                                         let plan = c.buffPlan?[id] ?? []
-                                        Menu(plan.isEmpty ? "auto-buff: off" : plan.contains("*") ? "auto-buff: everyone" : "auto-buff: " + plan.joined(separator: ", ")) {
-                                            Button("Off") { setPlan(id, []) }
-                                            Button((plan.contains("*") ? "✓ " : "") + "Everyone who comes along") { setPlan(id, ["*"]) }
-                                            Divider()
-                                            ForEach(model.save.roster) { m in
-                                                Button((plan.contains(m.name) ? "✓ " : "") + m.name) {
-                                                    var p = plan.filter { $0 != "*" }
-                                                    if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
-                                                    setPlan(id, p)
+                                        GameMenuButton(title: plan.isEmpty ? "auto-buff: off" : plan.contains("*") ? "auto-buff: everyone" : "auto-buff: " + plan.joined(separator: ", "),
+                                                       color: plan.isEmpty ? .gray : .green) { close in
+                                            MenuPanel(width: 230, rows: model.save.roster.count + 2) {
+                                                MenuRow(text: "Off", on: plan.isEmpty) { setPlan(id, []); close() }
+                                                MenuRow(text: "Everyone who comes along", on: plan.contains("*")) { setPlan(id, ["*"]); close() }
+                                                MenuLine()
+                                                ForEach(model.save.roster) { m in
+                                                    MenuRow(text: m.name, on: plan.contains(m.name)) {
+                                                        var p = plan.filter { $0 != "*" }
+                                                        if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
+                                                        setPlan(id, p)
+                                                    }
                                                 }
                                             }
                                         }
-                                        .menuStyle(.borderlessButton).fixedSize()
-                                        .font(.caption2)
-                                        .foregroundColor(plan.isEmpty ? .secondary : .green)
                                     }
                                     if lv < c.level && (ab.spell || ab.mpl > 0) {
                                         Stepper(c.castLevel(id) < c.level ? "cast as level \(c.castLevel(id))" : "full power",
@@ -341,16 +341,19 @@ struct RulesEditor: View {
                 let mine = c.scriptBackup ?? []
                 Text(mine.isEmpty ? "Back-up only for: nothing" : "Back-up only for: " + mine.map { Abilities.all[$0]?.name ?? $0 }.joined(separator: ", "))
                     .font(.caption).foregroundColor(mine.isEmpty ? .secondary : .orange)
-                Menu("Change") {
-                    ForEach(c.cls.info.abilities.filter { $0.1 <= c.level }, id: \.0) { id, _ in
-                        Button((mine.contains(id) ? "✓ " : "") + (Abilities.all[id]?.name ?? id)) {
-                            var list = mine
-                            if let i = list.firstIndex(of: id) { list.remove(at: i) } else { list.append(id); c.scriptOff?.removeAll { $0 == id } }
-                            c.scriptBackup = list.isEmpty ? nil : list
-                            model.persist()
+                let known = c.cls.info.abilities.filter { $0.1 <= c.level }
+                GameMenuButton(title: "Change") { _ in
+                    MenuPanel(width: 240, rows: known.count) {
+                        ForEach(known, id: \.0) { id, _ in
+                            MenuRow(text: Abilities.all[id]?.name ?? id, on: mine.contains(id)) {
+                                var list = mine
+                                if let i = list.firstIndex(of: id) { list.remove(at: i) } else { list.append(id); c.scriptOff?.removeAll { $0 == id } }
+                                c.scriptBackup = list.isEmpty ? nil : list
+                                model.persist()
+                            }
                         }
                     }
-                }.fixedSize()
+                }
                 Text("Left to another member who has the same spell and can cast it; yours when nobody can.").font(.caption).foregroundColor(.secondary)
             }
             ForEach(Array(c.rules.enumerated()), id: \.element.id) { i, r in
