@@ -46,10 +46,12 @@ final class ActorNode: SKNode {
     var step = 0
     var walked = 0.0        // distance covered, in points: the walk steps with the ground, not the clock
     var fallen = false
+    let mark: StatusMark
 
     init(actor a: Actor, tile: CGFloat) {
         let r = CGFloat(a.radius) * tile
         let isMob = a.baseTeam == .enemy
+        mark = StatusMark(radius: r * 1.5)
         frames = Sprites.textures(for: a)
         body = SKSpriteNode(texture: frames[0])
         body.size = CGSize(width: r * 3.3, height: r * 3.3)
@@ -77,6 +79,8 @@ final class ActorNode: SKNode {
             addChild(halo)
         }
         addChild(body)
+        mark.position = CGPoint(x: 0, y: r * 0.1); mark.zPosition = 2
+        addChild(mark)
 
         ring.strokeColor = .white; ring.lineWidth = 2; ring.fillColor = .clear; ring.isHidden = true
         ring.setScale(max(1, r * 1.35 / 16))
@@ -131,6 +135,8 @@ final class BattleScene: SKScene {
     var announcedEnd = false
     let fog = SKSpriteNode()
     var propNodes: [String: SKNode] = [:]
+    /// Where the last blow at each actor came from, so the slash can be drawn across the right side.
+    var struckFrom: [ActorID: CGPoint] = [:]
 
     init(model: AppModel, sim: Simulation) {
         self.model = model; self.sim = sim
@@ -250,12 +256,14 @@ final class BattleScene: SKScene {
                 }
                 n.hpBar.isHidden = true; n.hpBack.isHidden = true; n.castBar.isHidden = true; n.castBack.isHidden = true; n.ring.isHidden = true; n.nose.isHidden = true; n.con.isHidden = true
                 n.status.text = a.isCharacter ? "DEAD" : ""
+                n.mark.isHidden = true
                 continue
             }
             if n.fallen { n.fallen = false; n.removeAllActions(); n.body.zRotation = 0 }
             n.alpha = a.feigned ? 0.6 : a.hidden ? 0.4 : 1; n.zPosition = 10
             if a.feigned { n.body.zRotation = .pi / 2 } else if n.body.zRotation != 0 { n.body.zRotation = 0 }
             n.hpBar.isHidden = false; n.hpBack.isHidden = false
+            n.mark.show(a)
             let f = CGFloat(max(0, min(1, a.hp / max(1, a.effMaxHP))))
             n.hpBar.xScale = f
             let friendly = sim.team(a) == .party
@@ -373,6 +381,14 @@ final class BattleScene: SKScene {
             let friendly = a.baseTeam == .party
             let color: NSColor = friendly ? .red : (kind == .spell ? .yellow : kind == .dot ? .orange : .white)
             float("\(Int(amt))", at: n.position, color: color, size: amt > 100 ? 15 : 12)
+            switch kind {
+            case .melee:
+                slash(at: n.position, from: struckFrom[id] ?? CGPoint(x: n.position.x - 10, y: n.position.y + 6))
+                burst(at: n.position, color: friendly ? nsColor(0xFF5040) : nsColor(0xFFE9A0), count: amt > 100 ? 7 : 4, reach: 14, size: 2.5, life: 0.22)
+            case .spell:
+                ripple(at: n.position, color: nsColor(0xFFD84A), radius: 15)
+            case .dot: break
+            }
             if kind != .dot {
                 // Flash and recoil on a hit.
                 n.body.run(.sequence([.colorize(with: friendly ? .red : .white, colorBlendFactor: 0.75, duration: 0.03),
@@ -387,6 +403,7 @@ final class BattleScene: SKScene {
         case .heal(let id, let amt):
             guard let n = nodes[id] else { return }
             float("+\(Int(amt))", at: n.position, color: .green, size: 12)
+            mend(at: n.position)
             Audio.shared.play("heal", gap: 0.15)
         case .text(let id, let s):
             guard let n = nodes[id] else { return }
@@ -403,9 +420,11 @@ final class BattleScene: SKScene {
             }
         case .sound(let name):
             Audio.shared.play(name, gap: name == "aggro" ? 0.6 : 0.07)
-        case .swing(let a, let b, _):
+        case .swing(let a, let b, let ranged):
             // A short lunge at whoever is being hit.
             guard let na = nodes[a], let nb = nodes[b] else { return }
+            struckFrom[b] = na.position
+            if ranged { shot(from: na.position, to: nb.position) }
             let dx = nb.position.x - na.position.x, dy = nb.position.y - na.position.y, d = max(1, hypot(dx, dy))
             let reach = min(7, d * 0.3)
             let out = SKAction.moveBy(x: dx / d * reach, y: dy / d * reach, duration: 0.05), back = SKAction.moveBy(x: -dx / d * reach, y: -dy / d * reach, duration: 0.12)
@@ -413,21 +432,27 @@ final class BattleScene: SKScene {
             if na.body.action(forKey: "lunge") == nil { na.body.run(.sequence([out, back]), withKey: "lunge") }
         case .beam(let a, let b, let hostile):
             guard let na = nodes[a], let nb = nodes[b] else { return }
-            let p = CGMutablePath(); p.move(to: na.position); p.addLine(to: nb.position)
-            let l = SKShapeNode(path: p)
-            l.strokeColor = hostile ? NSColor(red: 1, green: 0.6, blue: 0.2, alpha: 0.9) : NSColor(red: 0.4, green: 1, blue: 0.6, alpha: 0.9)
-            l.lineWidth = 2; l.zPosition = 20
-            addChild(l)
-            l.run(.sequence([.fadeOut(withDuration: 0.3), .removeFromParent()]))
+            bolt(from: CGPoint(x: na.position.x, y: na.position.y + 6), to: nb.position,
+                 color: hostile ? nsColor(0xFF9A30) : nsColor(0x66FF99))
         }
     }
 
+    /// A number or a word that pops up off someone and drifts away, edged in black so it reads on any ground.
     func float(_ s: String, at p: CGPoint, color: NSColor, size: CGFloat) {
         let l = SKLabelNode(fontNamed: "HelveticaNeue-Bold")
         l.text = s; l.fontSize = size; l.fontColor = color; l.zPosition = 30
+        for (dx, dy) in [(1, -1), (-1, -1), (1, 1), (-1, 1)] as [(CGFloat, CGFloat)] {
+            let e = SKLabelNode(fontNamed: "HelveticaNeue-Bold")
+            e.text = s; e.fontSize = size; e.fontColor = NSColor(white: 0, alpha: 0.8); e.zPosition = -1
+            e.position = CGPoint(x: dx, y: dy)
+            l.addChild(e)
+        }
         l.position = CGPoint(x: p.x + CGFloat.random(in: -10...10), y: p.y + 18)
+        l.setScale(0.6)
         addChild(l)
-        l.run(.sequence([.group([.moveBy(x: 0, y: 28, duration: 0.9), .fadeOut(withDuration: 0.9)]), .removeFromParent()]))
+        let pop = SKAction.sequence([.scale(to: 1.25, duration: 0.07), .scale(to: 1, duration: 0.1)])
+        let drift = SKAction.sequence([.moveBy(x: 0, y: 12, duration: 0.35), .group([.moveBy(x: 0, y: 18, duration: 0.6), .fadeOut(withDuration: 0.6)])])
+        l.run(.sequence([.group([pop, drift]), .removeFromParent()]))
     }
 
     /// Scaling a small SKShapeNode up blurs it badly, so rings are rebuilt at their true size instead.
