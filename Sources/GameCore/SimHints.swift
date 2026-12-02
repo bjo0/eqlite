@@ -15,6 +15,7 @@ public struct Hint: Identifiable {
         case kills(Int)
         case object                // near something that can be used
         case death                 // someone in the party has died
+        case group(Int)            // this many kills, out of combat, with more than one of you along
     }
     public let id: String
     public let who: String         // npc id of the writer
@@ -55,6 +56,15 @@ extension Story {
              "If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down."),
         Hint("death", "edda", "", .death,
              "So that's dying. It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. But it costs. Past your fifth level every death takes back a little of what you've learned. And if all of you fall, whatever you were carrying stays where you dropped it."),
+        // Leading more than one: the controls that are easy to miss.
+        Hint("drive", "edda", "", .group(1),
+             "There's more than one of you now, and you can only be one at a time. Click a face at the top left and you are that one; the rest get on with what they know. R lets go of everyone, and then they all do."),
+        Hint("engage", "edda", "", .group(2),
+             "The others pile in the moment you start swinging. If you'd rather choose the moment, find Group attacks in the Controls corner and set it to only on your call. Then nobody moves until you pick a target and press G. F has them follow you again after a camp."),
+        Hint("tactics", "edda", "", .group(4),
+             "Right-click a face and you can say how much that one does unasked: everything they know, healing and helping only, or nothing but what you've told them. A healer who only heals has the breath for it when it counts."),
+        Hint("auto", "edda", "", .group(6),
+             "Right-click a spell on your bar to have it cast itself whenever it's ready, or never unless you press it. The Spells button holds everything that isn't on the bar, and any blessing in there can be kept up on whoever you name."),
         // Orlenne: the ferryman who has carried the bodies, and the priest whose order drowned it.
         Hint("three", "pell", "mire1", .enter, 
              "They come in threes down here, with a mystic in every three. More than one shield can hold. I've carried back plenty who thought otherwise. Whoever among you can still a mind, that's who decides how this goes."),
@@ -99,6 +109,7 @@ extension Simulation {
             case .crowd(let n): now = engaged.count >= n
             case .kills(let n): now = kills >= n && !partyInCombat
             case .death: now = deaths > 0
+            case .group(let n): now = kills >= n && !partyInCombat && characters.count > 1
             case .object: now = props.contains { p in p.kind != .door && characters.contains { $0.alive && $0.pos.dist(p.pos) < 7 && map.sees($0.pos, p.pos) } }
             }
             guard now else { continue }

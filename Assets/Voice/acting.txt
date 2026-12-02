@@ -60,6 +60,10 @@
 [quiet, plain, not unkind] So that's dying. [steadier] It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. [flat] But it costs. Past your fifth level every death takes back a little of what you've learned. [dry] And if all of you fall, whatever you were carrying stays where you dropped it.
 [sharp, urgent] Too many, and nobody here can hold one still. Everyone on the same target, {G|the G key} calls it, and the weakest first: every one that drops is one fewer hitting your healer.
 [low, careful, teaching] Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press {H|the H key} to camp there, and bring them to you one room at a time. [firm] Never fight in a doorway you haven't cleared both sides of.
+[dry, patient, teaching] There's more than one of you now, and you can only be one at a time. Click a face at the top left and you are that one; the rest get on with what they know. {R|The R key} lets go of everyone, [wry] and then they all do.
+[level, practical] The others pile in the moment you start swinging. If you'd rather choose the moment, find Group attacks in the Controls corner and set it to only on your call. [firm] Then nobody moves until you pick a target and press {G.|the G key.} {F|The F key} has them follow you again after a camp.
+[low, teaching] Right-click a face and you can say how much that one does unasked: everything they know, healing and helping only, or nothing but what you've told them. [knowing] A healer who only heals has the breath for it when it counts.
+[brisk, practical] Right-click a spell on your bar to have it cast itself whenever it's ready, or never unless you press it. The Spells button holds everything that isn't on the bar, and any blessing in there can be kept up on whoever you name.
 
 ## tam
 [breathless, overcome with relief] All four. Oh, you good— give them here. Give them here, please.

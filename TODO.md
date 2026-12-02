@@ -22,7 +22,7 @@ takes the next number (20) and goes under the category it fits.
 - 19. Hear a spoken line again
 
 **Tutorial**
-- 18. Tutorial text and speech for the group controls
+- 18. Tutorial text and speech for the group controls (written; recordings left)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 1. Rogues: pick pockets, locks and traps, disarm, instill doubt, corpse dragging, scouting
@@ -83,6 +83,11 @@ text and on entries in the journal.
 
 Check that there is a field-book note, with a recording, for each of the less obvious controls,
 such as setting how the group attacks (the engage rule). Add the ones that are missing.
+
+Written: four notes from Edda that appear once there is more than one of you, after 1, 2, 4 and 6
+kills: switching who you drive (and R), the Group attacks setting with G and F, right-clicking a
+face for how much someone does unasked, and right-clicking a bar spell plus the Spells button.
+Their voice direction is in acting.txt. Left: recording them (about 1,000 credits).
 
 ---
 
