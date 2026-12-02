@@ -11,7 +11,6 @@ takes the next number (35) and goes under the category it fits.
 **Content**
 - 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
-- 26. The field book tip on splitting a pair does not work as written
 - 33. The people of Fordwatch should not all appear at once
 
 **Classes**
@@ -54,14 +53,6 @@ above 30 until it rises.
 Some of the great set-piece fights, in the manner of EverQuest's: the level 50 dragon fights, all
 the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
 Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
-
-### 26. The field book tip on splitting a pair does not work as written
-
-In the first zone, Edda's note says of two at one fire: hit the near one from as far off as you
-can reach and back away round a corner, since they take a breath to notice you. Tried as written
-(Throw Stone on the nearer one, then run), the second, a level 2, still comes. Either the tip is
-wrong or the rule it describes is: find out which, then fix the note or the pull so that doing
-what it says works.
 
 ### 33. The people of Fordwatch should not all appear at once
 
@@ -351,3 +342,15 @@ its properties laid out (slot, stats, who can use it), so you know what you were
 whether it is worth wearing. Not the same as 30, which is about picking up what a quest asks for.
 
 Done: an item paid out by a quest (or handed over in talk) now stops the screen with a card: the quest, the item in its rarity colour, its slot and level, each property on its own line, the level it needs, which classes can use it, and for everyone in the guild who can, whether it betters what they wear (`RewardCard` in `ItemViews.swift`). Not yet seen in the running game.
+
+## Content
+
+### 26. The field book tip on splitting a pair does not work as written
+
+In the first zone, Edda's note says of two at one fire: hit the near one from as far off as you
+can reach and back away round a corner, since they take a breath to notice you. Tried as written
+(Throw Stone on the nearer one, then run), the second, a level 2, still comes. Either the tip is
+wrong or the rule it describes is: find out which, then fix the note or the pull so that doing
+what it says works.
+
+Done: the rule was at fault: a camp mate joined the instant its friend was hit, from anywhere inside its assist radius, so nothing you did could split them. A called monster now takes the same breath to look up as one that spots you (`answerCall` in `Sim.swift`), and joins only if its friend is still within 1.2 times its assist radius, or you are close and in sight. Hit the near one from full range and it is gone from the fire before the other looks up; hit it from close, or hit the far one, and both come. The note now says that, without the corner, which the open hillside does not have. `simcheck split` checks the three cases (10 of 10, 0 of 10, 0 of 10). The scripted runs get a little easier in the first zones (one seed each: the level 5 pair now wins Trainer's Hill) and are about the same above. The new wording of the note has no voice recording yet.

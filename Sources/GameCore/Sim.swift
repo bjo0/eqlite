@@ -117,6 +117,8 @@ public final class Actor {
     public var facing = Vec2(0, 1)
     /// An idle monster that has spotted someone: when it will act on it. 0 = has not.
     public var noticeAt = 0.0
+    /// A friend has called for help: when the breath it takes to look up is over, who called and who they are fighting.
+    var helpAt = 0.0, helpBy = 0, helpOn = 0
     /// Hidden: monsters that are not already after you do not notice you. Sneaking: slow, quiet movement.
     public var hidden = false, sneaking = false
     /// A monster whose pockets have already been picked.
@@ -236,6 +238,8 @@ public final class Simulation {
     /// How long an idle monster takes between spotting someone and coming for them. Break its line
     /// of sight or back out of its notice range before then and it loses interest.
     public static var noticeDelay = 1.2
+    /// How far past its assist radius a called monster still answers once it has looked up.
+    public static var answerReach = 1.2
     public var loot: [Item] = []
     /// Levers, doors, inscriptions and the like, and the puzzles made of them (see SimProps.swift).
     public internal(set) var props: [Prop] = []
@@ -709,7 +713,7 @@ public final class Simulation {
 
     func addHate(_ m: Actor, _ on: Actor, _ amt: Double) {
         m.hate[on.id, default: 0] += amt
-        m.noticeAt = 0
+        m.noticeAt = 0; m.helpAt = 0
         if m.ai != .combat && m.ai != .fleeing {
             m.ai = .combat
             m.path = []
@@ -728,7 +732,9 @@ public final class Simulation {
 
     /// A monster fighting or fleeing stirs up idle monsters it passes, depending on how they
     /// consider its target:
-    /// - its own faction joins from anywhere inside their assist radius;
+    /// - its own faction joins from anywhere inside their assist radius, after the breath it takes
+    ///   them to look up, and only if their friend or its target is still near enough by then
+    ///   (`answerCall`): a monster hit from far off and drawn straight away leaves its camp behind;
     /// - any other hostile monster joins if the target is also within 1.5x its own aggro radius
     ///   and in sight (the commotion makes it notice sooner than it otherwise would);
     /// - nothing joins against a target it would not normally attack.
@@ -737,8 +743,31 @@ public final class Simulation {
         for o in actors where o.alive && o !== m && isEnemyMob(o) && o.ai == .idle && !o.has(.lull) && !o.has(.mez) {
             guard let ot = o.tmpl, o.pos.dist(m.pos) <= ot.assist, considersPrey(o, on) else { continue }
             let kin = !f.isEmpty && ot.faction == f
-            if kin || (o.pos.dist(on.pos) <= ot.aggro * 1.5 && map.sees(o.pos, on.pos)) { addHate(o, on, 1) }
+            if kin && Simulation.noticeDelay > 0 {
+                if o.helpAt == 0 {
+                    o.helpAt = time + Simulation.noticeDelay; o.helpBy = m.id; o.helpOn = on.id
+                    o.moveGoal = nil; o.path = []
+                    let d = (m.pos - o.pos).norm
+                    if d != .zero { o.facing = d }
+                    fx.append(.text(o.id, "?"))
+                }
+            } else if kin || (o.pos.dist(on.pos) <= ot.aggro * 1.5 && map.sees(o.pos, on.pos)) { addHate(o, on, 1) }
         }
+    }
+
+    /// The breath is over: an idle monster that heard a friend call joins if the friend is still
+    /// fighting within reach of it (a little past its assist radius), or if it can see the one
+    /// being fought close by. Otherwise it goes back to what it was doing.
+    func answerCall(_ o: Actor) -> Bool {
+        guard o.helpAt > 0, time >= o.helpAt else { return false }
+        o.helpAt = 0
+        guard let ot = o.tmpl, !o.has(.lull), !o.has(.mez), let m = index[o.helpBy], m.alive, m.ai == .combat || m.ai == .fleeing,
+              let on = index[o.helpOn], on.alive, !on.feigned, team(on) == .party, considersPrey(o, on) else { return false }
+        let near = o.pos.dist(m.pos) <= ot.assist * Simulation.answerReach
+        let sees = o.pos.dist(on.pos) <= ot.aggro * 1.5 && map.sees(o.pos, on.pos)
+        guard near || sees else { return false }
+        addHate(o, on, 1)
+        return true
     }
 
     func interrupt(_ a: Actor) {

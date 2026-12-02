@@ -124,8 +124,9 @@ extension Simulation {
         }
         switch m.ai {
         case .idle:
+            if answerCall(m) { return }
             if proximity(m) { return }
-            if m.noticeAt > 0 { return }      // staring at someone: no wandering off
+            if m.noticeAt > 0 || m.helpAt > 0 { return }      // staring at someone: no wandering off
             if m.roam > 0 && m.moveGoal == nil && time >= m.roamAt {
                 m.roamAt = time + rng.range(3, 9)
                 let p = m.home + Vec2(rng.range(-m.roam, m.roam), rng.range(-m.roam, m.roam))

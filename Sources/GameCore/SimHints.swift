@@ -41,7 +41,7 @@ extension Story {
         Hint("lull", "edda", "", .camp(2), has: ["lull"],
              "Two at one fire come as two. Lull the one you don't want: its world shrinks to arm's length and it won't follow its friend. Then pull the other. Cast it from as far back as you can, in case it doesn't take."),
         Hint("split", "edda", "", .camp(2), lacks: ["lull"],
-             "Two at one fire come as two, and you've nobody who can lull. So hit the near one from as far off as you can reach and back away round a corner. They take a breath to notice you. A breath is enough to be out of sight of the second."),
+             "Two at one fire come as two, and you've nobody who can lull. So stand with the near one between you and its friend, hit it from as far off as you can reach, and keep backing away. The friend takes a breath to look up. If the first is already well gone from the fire by then, it shrugs and stays. Stand close, or hit the far one, and you get both."),
         Hint("healer", "edda", "tusk", .sees(["oshm", "oshm2"]),
              "That one in the bone necklace is a shaman, and it will heal everything you do. Kill it first, or stagger it when its hands come up: a bash, a kick, a stun, anything that rattles it breaks the spell."),
         Hint("runner", "edda", "", .fleeing, 

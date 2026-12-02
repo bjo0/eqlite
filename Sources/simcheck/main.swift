@@ -1432,6 +1432,47 @@ if which == "petattack" {
     exit(0)
 }
 
+// simcheck split: Edda's tip on two at one fire. A stone on the near one from as far off as it
+// reaches, with the near one between you and its friend, and backing away: the friend stays. The
+// same stone from close up, or on the far one, brings both.
+if which == "split", let s = World.scenario("tusk1") {
+    func pull(_ what: String, range: Double, far: Bool, back: Bool) {
+        var alone = 0
+        let tries = 10
+        for sd in 1...tries {
+            var rng = RNG(seed: 2)
+            var ch = Character(name: "Puller", race: .human, cls: .warrior, level: 3)
+            ch.outfit(level: 3, rng: &rng); ch.autoSpend(); ch.ensureSkills()
+            let sim = Simulation(scenario: s, party: [ch], seed: UInt64(sd))
+            let me = sim.characters[0]
+            sim.enqueue(.control(me.id)); sim.step(0.1)
+            let camp = sim.actors.filter { $0.alive && $0.baseTeam == .enemy && $0.pos.dist(Vec2(38.5, 20.5)) < 3 }
+            guard camp.count == 2 else { print("split: no camp of two at 38,20"); exit(1) }
+            // Stand on the line through both, on the side of the one to be hit (or the other side, to hit the far one).
+            let a = camp.min { $0.pos.x < $1.pos.x }!, b = camp.max { $0.pos.x < $1.pos.x }!   // the map ends just east of the camp
+            let dir = (a.pos - b.pos).norm
+            let hit = far ? b : a, other = far ? a : b
+            me.pos = hit.pos + dir * range
+            sim.enqueue(.cast(me.id, "throw", hit.id))
+            var t = 0.0
+            while t < 12 {
+                sim.step(0.1); t += 0.1
+                if sd == 1 && CommandLine.arguments.contains("-v") && t < 3 { print(String(format: "  %.1f a %@ %.1f from b; b %@ helpAt; me-a %.1f", t, "\(hit.ai)", hit.pos.dist(other.pos), "\(other.ai)", hit.pos.dist(me.pos))) }
+                if back && hit.ai == .combat { sim.enqueue(.move(me.id, me.pos + (me.pos - hit.pos).norm * 3)) }
+                if hit.ai == .combat && hit.pos.dist(me.pos) < 2 && t > 6 { break }
+            }
+            if sd == 1 && CommandLine.arguments.contains("-v") { print("  a \(hit.name) \(hit.ai) at \(hit.pos) b \(other.name) \(other.ai) at \(other.pos) me \(me.pos) alive \(me.alive) t \(t)") }
+            if hit.ai == .combat && other.ai == .idle { alone += 1 }
+        }
+        print("split: \(what): the one hit came alone in \(alone) of \(tries)")
+    }
+    pull("near one, from 10.5, backing away", range: 10.5, far: false, back: true)
+    pull("near one, from 10.5, standing still", range: 10.5, far: false, back: false)
+    pull("near one, from 4, standing still", range: 4, far: false, back: false)
+    pull("far one, from 10.5, backing away", range: 10.5, far: true, back: true)
+    exit(0)
+}
+
 // simcheck pets: every caster with a pet spell calls its pet unasked, driven or scripted, and again
 // when it dies; "never cast by itself" stops it.
 if which == "pets", let s = World.scenario("tusk1") {
