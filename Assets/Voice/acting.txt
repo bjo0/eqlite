@@ -1,0 +1,214 @@
+# The acting pass. One line per spoken paragraph: the same words as the script, with direction added.
+#
+#   [bracketed direction]   performed, never spoken: how it is said, or a sound the speaker makes
+#   ...                     a pause with weight
+#   CAPITALS                stress on that word
+#
+# scripts/voices.py matches each line here to its script line by its words alone (letters only), so
+# direction, punctuation and capitals can change freely, but a word cannot. `voices.py plan` lists
+# any line here that matches nothing, and any script line with no direction. Direction must be
+# something you can hear. Keep it to what the voice can do: nobody here shouts.
+
+## edda
+[dry, quietly incredulous] Five. Singly. And all of you walked back. [pause] Do you know how many I've sent up that slope who brought me five at once and called it a good day?
+[brisk, covering it] Take this off the wall. It's stopped more than it looks like it has. [warmer, almost a smile] You're on the ledger now. Ask me about work when you want some.
+[flat, thinking aloud] Well, it isn't orcish. Orcs write like they're carving a threat into a door. [slower] This is small. Somebody PATIENT wrote this.
+[uneasy, low] And I don't care for that seal. [brisk again] Take it across to Maren at the archive. She reads things nobody's had the decency to forget.
+[very quietly, after a silence] It's still standing, then. [exhales] I thought the orcs might have had it down for the stone.
+[low, exact, holding it steady] I was the puller. That's all it is. I went up for one and came back with the hill behind me, and I ran straight to the only people I trusted to save me. [pause] And they stood up. [voice catching] That's the part I can't— [almost a whisper] they stood up.
+[gently, worn out, a breath of a laugh] Best boots I ever owned. They've outrun everything but that. [pause] You have them. [quiet, settled] I've nowhere left I need to get away from.
+[soft, relieved, the dryness gone] Krag's dead and you're all here. That's the whole of what I want from any day. [warm] Sit. Somebody else can light the lamps tonight.
+[wry, low] You've the look of someone carrying something that isn't theirs. I've been carrying things for twenty years, I know the walk.
+[level, giving them room] If it's those tally sticks half the hill's been whispering about, you can put them on my table or you can keep walking to Tam's. [quietly] I'll not make you.
+[dry, brisk, deadpan] Lamplighters' Hall. We used to walk the ford road at dusk and light the way-lamps, so travellers could find the crossing. Now we go up the hill and put out what's coming down it. [flat] Same job. Worse hours.
+[amused, flat] You'll be wanting work. Everyone who comes through that door wants work, right up until I explain it.
+[deadpan] Still alive. Good. I had you down in pencil.
+[dry, easy] There's work if you want it, and if you only came in to get warm, ask me about the Lamplighters and I'll bore you out again.
+[brisk, businesslike] Tuskhold. Orc fort on the hill above the farms. The Lower Slope is all pawns and wolves, and every one of them will come if you let them.
+[firm, measured, teaching] So don't let them. Bring me five pawns, taken one at a time. Not five in a heap. ONE... and then you sit down and get your breath... and then one.
+[dry] I'm not asking whether you can fight. I'm asking whether you can count to one. Will you take it?
+[brisk, a little wary] Scout Rukk, top of the Lower Slope. He's got a strongbox by his fire and he's been writing things down, which is new, and I don't like new.
+[practical] The key's on one of the grunts or pawns below him. Get the key, get what's in the box, and you needn't touch Rukk at all if you're clever. Will you take it?
+[grim, low] Krag. He's been paid for his digging and there's nothing left to dig, and a paid orc with idle hands looks downhill.
+[level, serious] The Warlord's Hall is rooms and corners. He has a healer and a guard who can't be put to sleep. I want him dead and I want every one of you back. [dry, quiet] In that order of difficulty. Will you take it?
+[dry, unbothered] Nothing on the board I'd put your name to today. Go and get a little better, or a little older. Tam, Pell and the Sister have always got something that wants doing.
+[firm] One at a time. If it goes wrong, run for the zone line, and run AWAY from your friends, not to them. [quieter, closing the subject] I'll explain that some other day.
+[deadpan] Bring me paper, not ears. I've a drawer full of ears.
+[quiet, steady] Then I'll leave the ledger open.
+[flat, mildly puzzled] Take what? Ask me about work first.
+[dry, fond] Maren Quill. Keeps the archive, which is to say what's left of Orlenne's papers that the river didn't want. Clever as a knife and about as restful.
+[slower, thoughtful] She came here at nineteen to read for a season. That was eleven years ago. Nobody reads for eleven years. [low] Something in there's got hold of her.
+[matter-of-fact, then softening] Forty years of names in this ledger. Most of them have a line through. Not all the lines are deaths. Some just went home, got fat. [warm] I like those lines.
+[plain, certain] I teach one thing. You pull one, you fight one. Everything else you can learn from anybody. [guarded] Ask me about the hill if you want to know why I teach it.
+[quiet, simple] You've read it. There's no more to it than what's cut there. [pause] Thank you for going. I mean that as much as I've meant anything.
+[tight, controlled, not looking up] Trainer's Hill. There's a cairn up there, east side, past the first big rock. I've not been up in twenty years and I'm not going now.
+[quietly, with effort] I'd like to know it's standing. That's all. You needn't tell me what it says. [barely audible] I know what it says. [steadier] Will you look for it?
+[shutting the door on it, dry] No. Not yet. You come back when you've a few more levels on you and I've a few more drinks in me.
+[curt, quiet] Another time.
+[slow, remembering] Two winters back. I remember that winter. We ate, here. [pause, low] I never asked how.
+[firm, fair, then rueful] He'll answer for it. To me, not to a mob, and he'll keep his stall. He fed this town with one hand and those animals with the other, and I'm not certain I'd have had the nerve for either. [brisk] Take this. The guild pays for hard news.
+[flat, giving nothing away] I've heard there are some. I've not seen any.
+[dry, patient, teaching] Right-click the ground to walk. T picks the nearest thing that wants you dead, A starts you swinging. Pick the one standing alone. [knowing] There is always one standing alone, if you wait.
+[brisk, no nonsense] Now sit down. Comma. You mend five times faster sitting than standing about looking pleased. [warning, lower] But never sit with something awake nearby: they go for whoever is sitting first.
+[level, instructing] Two at one fire come as two. Lull the one you don't want: its world shrinks to arm's length and it won't follow its friend. Then pull the other. [dry] Cast it from as far back as you can, in case it doesn't take.
+[level, instructing] Two at one fire come as two, and you've nobody who can lull. So hit the near one from as far off as you can reach and back away round a corner. They take a breath to notice you. [quietly certain] A breath is enough to be out of sight of the second.
+[sharp, practical] That one in the bone necklace is a shaman, and it will heal everything you do. Kill it first, or stagger it when its hands come up: a bash, a kick, a stun, anything that rattles it breaks the spell.
+[urgent, low] They run when they're nearly done, and they run to their friends and bring them back. Snare it, root it, or drop it before it gets there. Don't chase it into a camp. [quiet, flat] That's how I did it.
+[sharp, urgent] Too many. Don't fight four. Put the spares to sleep or root them where they stand, and kill ONE. Nobody hits a sleeper: the first scratch wakes it. G calls everyone onto your target.
+[sharp, urgent] Too many, and nobody here can hold one still. Everyone on the same target, G calls it, and the weakest first: every one that drops is one fewer hitting your healer.
+[low, careful, teaching] Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press H to camp there, and bring them to you one room at a time. [firm] Never fight in a doorway you haven't cleared both sides of.
+
+## tam
+[breathless, overcome with relief] All four. Oh, you good— give them here. Give them here, please.
+[nervous, quick, pleading under it] You'll want to know, and you've a right. It was that winter. Or you can just hand them over and I'll say thank you and we'll neither of us ever speak of it. [small, hopeful] I'd take that, if it's offered. Will you give them to me?
+[warm, bustling, a real laugh] Take it. No, take it. [wondering, soft] I sleep now, do you know that? Right through.
+[subdued, careful, no laugh at all] She had me in. An hour. She didn't shout, I'd have liked it better if she'd shouted. I'm to supply the Hall at cost till I'm dead. It's fair. [quietly] It's more than fair.
+[slowly, surprised at himself] I thought I'd hate you for it. Turns out I've just stopped listening for the door.
+[anxious, lowered voice] Any luck on the hill? The legionnaires carry them, and the centurions. Four sticks. [quick, uneasy] Don't— you needn't read them.
+[cheerful, hurried, laughing as he talks] Morning, morning! Bread's yesterday's but so am I. What can I do you for?
+[the cheer thinning, a nervous half-laugh] You're with the Hall? You'd be going up Trainer's Hill, then, sooner or later. There's a small favour I might ask. [too lightly] Small.
+[careful, picking his words, uneasy] The orcs on the hill keep count of things on notched sticks. Tally sticks. The legionnaires and centurions carry them. There's four that I'd— [swallows] that concern a matter of business of mine.
+[low, urgent, trying to sound casual] I'd like them brought to me. Not read out, not shown about. Brought to me. I'll see you right for it. Will you fetch them?
+[breezy, deflecting, chuckling] Oh, it's nothing, it's nothing. You'd need a bit more seasoning for the hill anyway. Have a bun.
+[quiet, sincere] You've done me the only favour I ever needed. One way or the other.
+[relieved, then a laugh that dies] Bless you. Four. And— quietly, eh?
+[soft, settled] It's seen to. It's all seen to.
+[flat, steady, the laugh gone] River froze. No barges. I'd a store full of grain I'd bought on credit and a town that couldn't pay till spring, and the note came due at midwinter.
+[reasoning it out again, too fast] The orcs had silver. I don't know where from. They'd have come down and taken the grain anyway, that's what I told myself, at least this way there's no one killed and the note's paid and the town eats what's left.
+[anguished, voice cracking] And it was true! That's the worst of it. Every word was true, and I've not had one night since that I didn't lie there hearing those carts go up the hill. [exhales, small] Will you give them to me?
+[closed, quiet] We don't talk about that winter. Nobody here does. That's how you know everyone remembers it.
+[long exhale, shaky with relief] There. There. Now I'm only a man who did it, and not a man who can be shown to have. [wondering] You'd be surprised how much lighter that is.
+[quiet, earnest] This was my father's. He was an honest factor. [pause] Somebody honest ought to wear it.
+[mild, genuinely puzzled] Give me what, friend?
+
+## pell
+[slow, a long breath let go] Whole, you say. And running. [fond, creaky chuckle] That's his mother in him, she could run. Sixteen and thinks orcs are a thing you go and look at.
+[musing, darkening] Red-handed little folk, and sledges. I've carried a few of them over at night, hooded, paid in good steel nails. Never asked. A ferryman doesn't. [low, slow] I'm asking myself now.
+[slow, content, half to himself] Five. That's five more that'll leave the boat alone. They only want remembering, you know. Same as anyone.
+[kindly, creaky] Here, this one was mine. Kept me dry forty years. [dry chuckle] You'll be going wetter places than I am.
+[unhurried, amused, a waterman's drawl] Fordwatch ferry. Up the hill for orcs, down the water for Orlenne, and I'll take you either way and bring back what's left.
+[sly, slow] I'm not a man to ask. But if you were going up, or down, there's errands an old man can't run.
+[hushed, uneasy, slow] The water dropped a hand's breadth the night you did it. All at once. Three hundred years I'd have said that river had no moods. [low] It's got one now.
+[storytelling, relishing it, slow] The drowned city. Down past the second bend, where the water goes green. Great place once. Paid a dragon to sit quiet, so they say, and grew fat on what the giants forged.
+[lower, the relish going out of it] Then one spring the tide-priests opened every sluice in the lower town with the court still in it. Nobody's ever said why. Priests don't drown a king for nothing. [pause, quiet] I carried some of those priests upriver, after. Not one of them would look back at it.
+[gruff, worried, trying to be offhand] My daughter's boy. Jory. Went up Trainer's Hill four days gone to watch the orcs drill, because he is sixteen and a fool, and he's not come down.
+[slow, steadying himself] They keep a stockade back of the Taskmaster's camp. If he's anywhere he's there. If he's nowhere— [rough, quiet] then you tell me that, straight, and don't dress it. Will you look for him?
+[slow, matter-of-fact] The frogfolk down in the ruins plait charms out of reed. I hang them on the rail for the drowned. The old ones have rotted and the crossing's got loud.
+[easy, unhurried] Five would do it. The foragers and warriors carry them, upper causeways. Will you bring some?
+[dry, slow, amused] Nothing today. River's quiet. Enjoy it, it isn't a habit.
+[gruff, thick with feeling] Then I'll have the boat this side at dusk. [quieter] Every dusk.
+[dry, pleased] He's found. I've got him mending nets till he's forty.
+[confiding, slow, half-serious] Wet ones are best. And don't mock them down there. They hear better underwater than you'd think.
+[short, content] Rail's full.
+[slow, dry, a warning told as gossip] They come in threes down here, with a mystic in every three. More than one shield can hold. I've carried back plenty who thought otherwise. [knowing] Whoever among you can still a mind, that's who decides how this goes.
+
+## jory
+[shouting back over his shoulder, breathless] I'm going, I'm going! Tell Grandad I wasn't scared. [smaller] Tell him I was a bit scared.
+[giddy with relief, too fast] You're Lamplighters! I knew it'd be Lamplighters. I told them, I said you'd come, they don't speak trade-tongue but I think they got the gist.
+[urgent, tumbling over himself, half whispering] Listen, listen. They're not just drilling. They've got the old marker stones, the big ones with the writing, dozens, and at night these little fellows come with sledges. Red hands, like they've been at the beetroot. And the orcs LOAD the stones for them and get paid in steel bars. [incredulous, voice cracking] Orcs! Doing as they're told!
+[hurried, already moving, then sheepish] I'm off down the hill before the horn goes. Tell Grandad I'm— tell him I'm sorry about the boat.
+
+## ilse
+[hushed, slow, a confession] We lost the Office of Slack. Did you know? My order. We have Ebb and Flood by heart and Slack we mumble through, because the last sister who knew it died before she taught it. [tired] I have mumbled it every dawn for forty years.
+[wondering, voice unsteady] And a frog has it whole. And sings it over the dead every tide, with no shrine and no congregation and no one to tell him he's doing it properly.
+[quiet, a breath of a laugh, tears close] I thought I was the last of something. I find I am only the worst at it. [pause] You cannot imagine what a relief that is.
+[soft, almost content, precise] I have been down to the water's edge at the turn, to listen. They sing. I sing. We are a quarter-tone apart and neither of us will give way. [gently] It is the nearest I have come to worship in years.
+[tired, dry, precise] The shrine is open. It is always open. That is rather the difficulty with it.
+[measured, a little wistful] You have the look of people who go down to the ruins. If you do, there is something I should like to know, and have not the knees to learn for myself.
+[precise, schoolroom calm, a thread of bitterness] My order kept the tides of Orlenne. Ebb, Flood, and Slack: three offices, sung at the sluices. Then we drowned the city with them, and came away, and have been dwindling politely ever since.
+[lower, intent] The frogfolk who live there now sing at the turn of the tide. Travellers say croaking. I have stood on the bank and listened, and it is not croaking. [hushed] It is the Office of Flood... and they have the cadence right.
+[quiet, needing it] The offices were cut into the walls of the upper causeways. If they are still there, and still kept, then someone is keeping them. I would know who. Will you go and read them?
+[closed, careful] Orlenne. We do not say what was done there, in my order. We say 'the closing.' Come back when you are fit to go down, and I may say more.
+[soft, at peace] The water is held. That is all my order ever asked of anyone.
+[precise, a warning given gently] Three inscriptions. And four tide stones in the middle hall, which the offices will tell you how to set. Do not guess at the stones. [dry, quiet] The water there has had a long time to learn to dislike mistakes.
+[warm, rueful] You have read them. Better than I had.
+[cool, exact, advising] The ones in pale blue are arcanists. They stand off and throw fire, and they are made of paper. Do not walk your whole party across a hall to reach one. Step out of its sight and let it come round the pillar to you.
+[grave, measured] The dead do not tire and they do not run, so you will get no easy ending. But my order's prayers do to them what fire does to straw. A cleric's banishing is worth three swords here. [lower] Mind the shades: they put fear in people.
+[grave, then pitying] He calls back anyone who runs from him. So nobody runs. Stand, and keep the bone knights off your healer. If you lit his vigil he is the weaker for it... [softly] poor man.
+
+## oolu
+[deep, slow, each sentence set down] You set the stones right. So I do not sing against you. Go quietly. [lower] Below us they are listening for feet.
+[deep, slow, unsurprised] Dry-skins. You sang the stones. Ebb. Low. Flood. High. [pause] No dry-skin has sung them since the first-mother's teacher.
+[deep, plain, without self-pity] I am Oolu. I am unsung: the Froglord sings for war, I will not, so I have no name in the court. I keep the holding. [pause] Someone must.
+[deep, even] Uggul says: the dry-skins come, so we fight. He is not wrong that you come.
+[slow, patient, a teacher counting] But each warrior who dies is one fewer to sing the turn. Uggul counts spears. I count voices. We have enough spears. [quietly] We do not have enough voices.
+[low, grave] Under us is the old king of this place, who will not finish dying. His people with him. They want up.
+[slow, reciting something handed down] A dry-skin in blue came to the first-mother, when the city was new-drowned. She was the last of hers. She said: I cannot stay, and it must be sung every tide, forever. Will you? [pause] The first-mother said yes. So we are here.
+[firm, then gentle] We did not take this city. We were asked to mind it. Tell that to your blue one at the ford. Tell her the Office of Slack is not lost.
+
+## maren
+[rapid, absorbed, delighted] Goblin court hand. Emberdeep, and good, somebody was trained. It's a work order. 'Lift the grant-stones whole. Nine for each lifted, seven more for each delivered. Paid in steel.'
+[puzzled, thinking fast, trailing off] Grant-stones. The boundary markers of Orlenne. Nobody's wanted those for three hundred years, they don't mark anything, the city's a pond. Why would—
+[distracted, suddenly careful] I'll need to look something up. If you want work in the meantime, I do have a question that needs legs.
+[tight, precise, an unhappy little laugh first] A flame inside a chain. That is the mark of the Ember Compact. The treaty between the House of Marrane and the wyrm under the mountain. It was struck on tithe-steel and nothing else, and the dies were lost when the city drowned.
+[working it out, quickening, uneasy] So either someone has found the dies, or someone under that mountain never lost them. And they are paying to have the first clause dug out of the ground. 'Stone marked.' [low] You unmake a wall from the bottom.
+[rueful, quiet] There's more work. I'm sorry. There's going to keep being more.
+[hushed, very still] That's his. Halvard Marrane's. River over flame: the river on top, because the city thought it had the better of the bargain.
+[low, exact, a chill in it] And the leaf. Five clauses. 'For as long as a Marrane reigns in Orlenne.' REIGNS. Not lives. Whoever drafted that was either very careless or very frightened.
+[guarded, level, deciding to say it] I know what's in the lower halls. I've known for some time. Ask me about work when you're ready to hear it.
+[hollow, a shaky half-laugh] You felt it too, then. Good. I was hoping I'd imagined it.
+[quiet, steadying herself, confessing] My name is Maren Marrane. I found it in a baptismal roll when I was nineteen, a cadet line, a great-aunt who married upriver before the closing. I am the last of his blood. He was asking for me. You read it. [barely holding] 'Would someone of my blood come.'
+[fast, unsparing, voice breaking on it] And I sent you. I told myself it was mercy, and it was, it WAS mercy. I also read the clause. Eleven years ago. 'For as long as a Marrane reigns.' I decided it was a figure of speech. [bitter, exact] I am an archivist. I know precisely how much weight a figure of speech will bear, and I leaned on it anyway... [small] because I wanted him to stop.
+[drained, then resolve hardening] So. He's stopped. And the thing the Compact held is waking under Emberdeep, and that is mine, all of it. Take his ring. I can't have it in the room. [firm] I'm going to find out how a debt like this gets paid.
+[quiet, awed, a little shaky] It's dead. I heard the bells from here. I don't know how. Nobody else did.
+[steady, honest, tired] I've spent eleven years cataloguing a city my family killed, as if a good enough index would count as an apology. It doesn't. This might begin to. [warm] You did the paying. I only found the bill.
+[gently, sure of it] These were in the Regent's strongroom inventory. The clapper of the tithe bell, and the mantle a Marrane wore to ring it. They aren't mine to keep. I think they may be yours.
+[bright again, lighter than before, wry] Come in, mind the boxes. I'm writing it all down. The true one this time, with our name in it. Someone will want to forget it eventually, and I intend to make that as difficult as possible.
+[exhausted but clear, brisk] Hesk says the giants' forge is the lock on the thing. Go and listen to him. Then come and ask me about work.
+[startled, flustered, quick] Oh! People. Sorry. Mind the boxes, those are in an order, it's just not an obvious one.
+[bright, rattling it off, enthusiastic] Maren Quill, I keep the archive. What the river left of Orlenne's papers, mostly: the drowned city, tithe rolls, a great many complaints about drains. If you're with the Hall, I sometimes have work.
+[deliberate, trying the words] Orlenne. Say it properly: my family's city. [dry, small] I'm practising.
+[delighted, lecturing happily] Orlenne! Richest city on the river for two hundred years. The House of Marrane held it under a grant from, well, from a dragon, which sounds like a fable and is in fact a contract. I have the abstracts.
+[quick, enjoying it, then slowing] The wyrm slept. Its fire ran the giants' forge under Emberdeep. The forge made steel like nothing since. The city paid a tithe. Everyone prospered, and then in one spring it all went under, with the last Regent and his whole court inside.
+[abruptly formal, clipped, flat] The circumstances of the closing are not well documented.
+[keen, quick] Krag was paid in steel. Steel's the one thing that can't lie about where it's from. I want a piece of it.
+[brisk, a little amused] He'll keep it in the hall, somewhere he can gloat. Orc warlords hang banners for their victories and they are extremely particular about the order. I'd look at how he boasts. Will you take it?
+[intent, businesslike] The Regent's seal. He held audience in the great hall, what the frogfolk have made their Drowned Court, and the seal lived in the petitioners' vault beside it.
+[thinking aloud, quick] The ushers' manual says the vault opened 'to the tread of a full petition.' I think the floor is the lock, and I think it wants more than one foot at a time, or one very quick pair. Will you take it?
+[low, to the table, flat with effort] Regent Halvard Marrane had no heir, and the Compact holds only while a Marrane reigns. So he arranged not to stop. The court went with him. [quietly] I don't believe they were asked.
+[hushed, slow, horror kept on a short rein] The tide-priests drowned the lower halls to keep them in. He is still there. He has been there three hundred years, on his throne, reigning over the dead, in the dark. The frogfolk call him the Ghoul Lord.
+[controlled, then the control slipping] His oratory opens to the seal's motto, and I've read it now: say 'the river on top' at the door. See what he left there before you see him. And then end it. [almost a whisper] Please. [steadier] Will you take it?
+[urgent, alight with it] I've found it. Fifth clause. 'The bell may be rung, by which either party calls the debt.' EITHER party. It was never only the wyrm's to call.
+[fast, precise, laying it out] There are three tithe bells in the antechamber of the Roost. Ring what was paid, in the order it was paid, and quickly. He told us the order himself. It's cut into his altar. A called debt binds the wyrm to its name, and a thing that answers to a name can't make you forget your own.
+[sober, level] It will still take a dozen of you to kill it. But they'll be a dozen who can stand in front of it. Will you take it?
+[strained, driven, tired] I'm reading. There's a way to call a debt like this, there has to be, nobody drafts five clauses and leaves no remedy. Help Hesk with the forge. Come back when you're fit to face the thing itself.
+[distracted, wry] Nothing I can send anyone after yet. I'm reading. It's slower than fighting and people thank you less.
+[quick, slightly embarrassed] Bring it warm, if you can. I know that sounds odd.
+[eager, hungry for it] And if there are papers with it, any papers at all, I want those more than the seal.
+[small, quick, grateful] Thank you. [tight] Don't tell me what he looks like.
+[low, intent, steady] Grain, then gold, then the name. Don't linger between. I'll be listening.
+[flustered, quick] Take what? Ask about work, I've lost my place.
+[bright, earnest, a little bossy] If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down.
+
+## narrator
+[close, quiet, unhurried] She counts on her fingers as you talk: one, two, three, four, five. She stops at five and looks at the hand.
+[quiet, dry] She breaks the seal with her thumbnail, reads the first line, and turns the page the other way up. Then back.
+[hushed, slow] You tell her what is cut in the stone. All of it. [pause] She does not stop you at the last line.
+[very quiet, gentle] She unlaces her boots under the table, one and then the other, and sets them in front of you.
+[quiet, warm] She writes one line in the ledger, blots it, and closes the book for the first time since you met her.
+[dry, close] She looks you over the way a farmer looks at weather.
+[low, still] Her hand goes flat on the ledger.
+[quiet, slow] She nods once and goes back to the ledger. She does not turn the page for a long while.
+[quiet, observant] She turns one of the sticks over in her fingers, counting notches without seeming to.
+[quiet, slow] He sees the sticks before he sees you. The colour goes out of him and then, slowly, comes back.
+[quiet, careful] He is weighing flour with enormous care and does not look up at once.
+[dry, quiet] He wipes his hands for much longer than they need.
+[slow, hushed] He snaps each stick across his knee and feeds the pieces into the bread oven, and stands watching until there is nothing to watch.
+[slow, gentle] He hears you out with his eyes on the water. When you finish he breathes, once, like a man setting down a load at the top of a stair.
+[quiet, unhurried] He takes the charms one at a time and ties each to the rail with a knot you don't recognise.
+[dry, amused] He nods at you, then at the river, as if making introductions.
+[hushed, slow] She is very still while you tell her. At the part about the three-fingered hand recutting the letters, she closes her eyes.
+[quick, quiet] She has the orders flat under a lens before you have finished saying Edda's name.
+[quiet, wry] She weighs the ingot in her hand, turns it to the window, and laughs once, not happily.
+[hushed, still] She does not touch the seal. She looks at it on the table between you with her hands in her lap.
+[hushed, slow] She is standing at the archive window. Every lamp on the table has gone over; she has not picked them up.
+[quiet, warm, a little amused] The archive door has a new brass plate on it. MAREN MARRANE, ARCHIVIST. The screws are not quite straight; she put it up herself.
+[light, quick] He is out of the cage before the door has finished swinging.
+[low, wary, slow] The frog does not rise, or reach for a weapon. It looks at the tide stones behind you, then at you.
+[quiet, rueful, unhurried] The Lower Slope. Sheep used to graze here. You can still see the folds, and what was done to them.
+[low, close] Somewhere above, an orc is hitting something metal in a slow, bored rhythm. Nearer, to the north of the track, a squared stone stands in a ring of fresh-turned earth.
+[quiet, heavy] Trainer's Hill. The path is the same one Edda Rourke ran down twenty years ago, and you find you are looking at it the way she must have: for the way out.
+[hushed, a little awed] Orlenne. The causeways still stand a hand above the water, and the carving on them is finer than anything in Fordwatch.
+[slow, quiet, listening] From deeper in comes a sound you take at first for frogs. It rises... holds... and falls, and you realise it is keeping time with the water against the stone.
+[very low, slow] The water is gone from these halls, but the walls remember it to shoulder height.
+[hushed, slow, with pity] Nothing here breathes. Something here is waiting, with the terrible patience of a man who has told himself that the next footstep will be family.

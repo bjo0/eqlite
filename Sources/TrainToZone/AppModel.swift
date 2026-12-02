@@ -24,7 +24,11 @@ final class AppModel: ObservableObject {
     /// Ability waiting for the player to click a monster to use it on.
     @Published var armed: String?
     /// Someone being spoken to, something being read, and the journal: each pauses a battle while it is up.
-    @Published var talk: Conversation?
+    @Published var talk: Conversation? {
+        didSet { if let t = talk { Voice.shared.speak(t.lines.map { $0.id }) } else { Voice.shared.stop() } }
+    }
+    /// The last field-book note read aloud.
+    var hintSpoken: String?
     @Published var note: Note?
     @Published var journal = false
     /// The field-book note the player has dismissed, so it does not come back.
@@ -40,7 +44,7 @@ final class AppModel: ObservableObject {
         didSet { UserDefaults.standard.set(!hints, forKey: "noHints"); Simulation.hintsOn = hints }
     }
     @Published var muted = UserDefaults.standard.bool(forKey: "muted") {
-        didSet { UserDefaults.standard.set(muted, forKey: "muted"); Audio.shared.muted = muted }
+        didSet { UserDefaults.standard.set(muted, forKey: "muted"); Audio.shared.muted = muted; Voice.shared.muted = muted }
     }
 
     var sim: Simulation?
@@ -65,6 +69,7 @@ final class AppModel: ObservableObject {
         }
         // No save: the roster starts empty and the player builds their own first adventurer.
         selected = save.roster.first?.id
+        Voice.shared.muted = muted
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] e in
             guard let self = self, self.screen == .battle, self.summary == nil else { return e }
             if e.type == .keyUp {

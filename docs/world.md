@@ -183,16 +183,67 @@ woman who will not go back up the hill still goes up it with every party. Her no
 the bodies home, Ilse as the priest whose order's prayers still work on the dead, Hesk as someone
 who grew up dodging giants. Seventeen notes; they are in `Sources/GameCore/SimHints.swift`.
 
-## Voices, when they come
+## Voices
 
-Nothing is recorded yet, but the game is ready for it:
+Speech is generated with ElevenLabs by `scripts/voices.py` and played by the game when a line is
+shown: dialogue, zone-entry narration and field-book notes. A line with no recording is silent, so
+the game works the same with none, some or all of the voices made. M mutes voices with the rest.
 
-- Every spoken paragraph is a line with a speaker and an id. The id is a hash of the speaker and
-  the words, so a recording stays attached to its line until the line is rewritten.
-- `swift run simcheck story export voice-script.tsv` writes all 216 lines (about 5,700 words),
-  field-book notes included, as `id, speaker, scene, text`: the input a speech service needs.
-- Narration is its own speaker with its own casting note.
-- Zone-entry narration already plays as a short scene the first time you walk in. Longer cutscenes
-  can be written the same way: a topic whose paragraphs switch speaker with `@id`.
+**Continuity** rests on three things:
 
-What is not built: playing audio files, and any call to a speech service.
+- **One cast file.** `Assets/Voice/cast.json` fixes each character's voice id, model, settings and
+  seed. Every line a character ever speaks is generated from that entry, so lines made months apart
+  match. It is the only place a voice is chosen.
+- **Stable line ids.** A recording is named by a hash of its speaker and words, the same id the
+  game computes. Rewriting a line orphans its recording and nothing else.
+- **A manifest.** `Assets/Voice/manifest.json` records what each file was made from and what it
+  cost. The generator makes a line only if it has no file, or its words or its speaker's cast entry
+  changed. Changing Edda's voice regenerates Edda and nobody else. Nothing is paid for twice.
+
+Each request also carries the same speaker's previous and next paragraph as context, so a reply
+split over several files is delivered as one speech. Stage directions (`*She closes the book.*`)
+inside a spoken paragraph are not sent; whole paragraphs of narration go to the narrator.
+
+**Acting** is written by hand in `Assets/Voice/acting.txt`: one directed version of each spoken
+line, grouped by speaker. The model performs bracketed direction instead of reading it, so the
+file is where a line gets its delivery:
+
+- `[bracketed direction]` says how the next words are said, or names a sound the speaker makes
+  (`[exhales]`, `[voice catching]`, `[a breath of a laugh]`). It has to be something you can hear.
+- `...` is a pause with weight; CAPITALS stress a word.
+- Direction changes inside a line where the feeling turns, which is where most of the acting is:
+  Edda goes brisk to cover a kindness, Tam's laugh dies, Maren's control slips on "Please."
+- Each character keeps a register across the file (Edda dry and level, Tam laughing over nerves,
+  Pell slow, Ilse precise, Oolu set down a sentence at a time, the narrator close and quiet), so
+  the big moments are departures from it.
+
+The generator matches a directed line to its script line by its letters alone, so direction can be
+rewritten freely without touching the story, and it reports any directed line that matches nothing
+and any script line with no direction. The direction is part of what a recording was made from:
+change one line's direction and only that line is made again. Direction is billed as characters,
+which adds roughly a quarter to a line's cost.
+
+| Character | Voice (ElevenLabs stock) | Why |
+|---|---|---|
+| Narrator | George | British, warm, storyteller |
+| Edda | Lily | British, middle-aged, low and assured |
+| Tam | Chris | warm, down-to-earth |
+| Pell | Bill | the one old voice in the stock set |
+| Ilse | Alice | British, clear, precise |
+| Maren | Laura | young, quick, quirky |
+| Hesk | Callum | husky trickster |
+| Jory | Liam | young, energetic |
+| Oolu | Brian | deep and slow |
+
+These are stock voices, chosen from what the account already had. The accents are a compromise
+(Tam and Pell should be West-country and river-drawl; the stock set has neither). Designing a
+custom voice per character from the casting notes above is the obvious next step, and with this
+setup costs only that character's lines again.
+
+```
+scripts/voices.py plan --only act1|pre20|all      # what is left to make, and its size
+scripts/voices.py make --only pre20 --budget N    # make it, stopping before N credits
+scripts/voices.py make --who edda --budget N      # one character
+```
+
+The API key is read from the login keychain (service `traintozone-elevenlabs`), never from the repo.

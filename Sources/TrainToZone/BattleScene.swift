@@ -224,6 +224,10 @@ final class BattleScene: SKScene {
         last = now
         if let r = sim.reading { sim.reading = nil; model.note = Story.note[r] }
         if let t = sim.talkTo { sim.talkTo = nil; model.say(t) }
+        if let id = sim.hint, id != model.hintSpoken, model.hints, model.talk == nil, let h = Story.hint[id] {
+            model.hintSpoken = id
+            Voice.shared.speak([Story.lineID(h.who, h.text)])
+        }
         if !model.paused && model.summary == nil && !model.storyOpen {
             acc += dt * model.speed
             var n = 0

@@ -1,0 +1,56 @@
+import AVFoundation
+
+/// Recorded speech for dialogue, narration and field-book notes. A line's file is `<line id>.mp3`
+/// (see Story.lineID and scripts/voices.py); a line with no file is simply silent, so the game
+/// plays the same with none, some or all of the voices made.
+final class Voice: NSObject, AVAudioPlayerDelegate {
+    static let shared = Voice()
+
+    var muted = false { didSet { if muted { stop() } } }
+    private var queue: [URL] = []
+    private var player: AVAudioPlayer?
+
+    /// In the app bundle when built with scripts/make-app.sh; beside the sources when run with `swift run`.
+    private lazy var dir: URL? = {
+        let fm = FileManager.default
+        let places = [Bundle.main.resourceURL?.appendingPathComponent("Voice"),
+                      URL(fileURLWithPath: fm.currentDirectoryPath).appendingPathComponent("Assets/Voice")]
+        return places.compactMap { $0 }.first { fm.fileExists(atPath: $0.path) }
+    }()
+
+    private func url(_ id: String) -> URL? {
+        guard let u = dir?.appendingPathComponent(id + ".mp3"), FileManager.default.fileExists(atPath: u.path) else { return nil }
+        return u
+    }
+
+    /// Says these lines one after another, replacing whatever was being said.
+    func speak(_ ids: [String]) {
+        stop()
+        guard !muted else { return }
+        queue = ids.compactMap(url)
+        next()
+    }
+
+    func stop() {
+        queue = []
+        player?.stop()
+        player = nil
+    }
+
+    private func next() {
+        guard !queue.isEmpty else { player = nil; return }
+        let u = queue.removeFirst()
+        guard let p = try? AVAudioPlayer(contentsOf: u) else { next(); return }
+        p.delegate = self
+        player = p
+        p.play()
+    }
+
+    func audioPlayerDidFinishPlaying(_ p: AVAudioPlayer, successfully ok: Bool) {
+        // A short breath between paragraphs.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+            guard let self = self, self.player === p else { return }
+            self.next()
+        }
+    }
+}

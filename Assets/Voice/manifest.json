@@ -1,0 +1,1258 @@
+{
+ "spent": 14607,
+ "lines": {
+  "narrator-1d35c226b6b8b60b": {
+   "speaker": "narrator",
+   "scene": "scene/tusk1/0",
+   "sig": "c82e8fba395e",
+   "cost": 55,
+   "text": "[quiet, rueful, unhurried] The Lower Slope. Sheep used to graze here. You can still see the folds, and what was done to them."
+  },
+  "narrator-e255afdc93512e27": {
+   "speaker": "narrator",
+   "scene": "scene/tusk1/0",
+   "sig": "c2afa2760b47",
+   "cost": 79,
+   "text": "[low, close] Somewhere above, an orc is hitting something metal in a slow, bored rhythm. Nearer, to the north of the track, a squared stone stands in a ring of fresh-turned earth."
+  },
+  "narrator-d83e3cc073f901c9": {
+   "speaker": "narrator",
+   "scene": "scene/tusk2/1",
+   "sig": "c18ccaf3ce3e",
+   "cost": 74,
+   "text": "[quiet, heavy] Trainer's Hill. The path is the same one Edda Rourke ran down twenty years ago, and you find you are looking at it the way she must have: for the way out."
+  },
+  "narrator-7fe0cd20c30cabd1": {
+   "speaker": "narrator",
+   "scene": "edda/hail/0",
+   "sig": "4ee41e26bfbf",
+   "cost": 59,
+   "text": "[close, quiet, unhurried] She counts on her fingers as you talk: one, two, three, four, five. She stops at five and looks at the hand."
+  },
+  "edda-a8acccc3f2b0e53": {
+   "speaker": "edda",
+   "scene": "edda/hail/0",
+   "sig": "5d709b344b40",
+   "cost": 77,
+   "text": "[dry, quietly incredulous] Five. Singly. And all of you walked back. [pause] Do you know how many I've sent up that slope who brought me five at once and called it a good day?"
+  },
+  "edda-5b60b832306e5077": {
+   "speaker": "edda",
+   "scene": "edda/hail/0",
+   "sig": "e91f907b5b18",
+   "cost": 78,
+   "text": "[brisk, covering it] Take this off the wall. It's stopped more than it looks like it has. [warmer, almost a smile] You're on the ledger now. Ask me about work when you want some."
+  },
+  "narrator-f5e3373029627f87": {
+   "speaker": "narrator",
+   "scene": "edda/hail/1",
+   "sig": "d4216155e35b",
+   "cost": 54,
+   "text": "[quiet, dry] She breaks the seal with her thumbnail, reads the first line, and turns the page the other way up. Then back."
+  },
+  "edda-154cb665b3acdab7": {
+   "speaker": "edda",
+   "scene": "edda/hail/1",
+   "sig": "46003f9d405a",
+   "cost": 67,
+   "text": "[flat, thinking aloud] Well, it isn't orcish. Orcs write like they're carving a threat into a door. [slower] This is small. Somebody PATIENT wrote this."
+  },
+  "edda-aa923c6f8fda1d0a": {
+   "speaker": "edda",
+   "scene": "edda/hail/1",
+   "sig": "fc56da2a5241",
+   "cost": 67,
+   "text": "[uneasy, low] And I don't care for that seal. [brisk again] Take it across to Maren at the archive. She reads things nobody's had the decency to forget."
+  },
+  "narrator-15e8c049fd146740": {
+   "speaker": "narrator",
+   "scene": "edda/hail/2",
+   "sig": "6aef7a39299f",
+   "cost": 49,
+   "text": "[hushed, slow] You tell her what is cut in the stone. All of it. [pause] She does not stop you at the last line."
+  },
+  "edda-3dc03847cf106f0b": {
+   "speaker": "edda",
+   "scene": "edda/hail/2",
+   "sig": "39e2104cf813",
+   "cost": 55,
+   "text": "[very quietly, after a silence] It's still standing, then. [exhales] I thought the orcs might have had it down for the stone."
+  },
+  "edda-f5aa583b6943e5ee": {
+   "speaker": "edda",
+   "scene": "edda/hail/2",
+   "sig": "fb34c2df5295",
+   "cost": 126,
+   "text": "[low, exact, holding it steady] I was the puller. That's all it is. I went up for one and came back with the hill behind me, and I ran straight to the only people I trusted to save me. [pause] And they stood up. [voice catching] That's the part I can't— [almost a whisper] they stood up."
+  },
+  "narrator-b95a0811f038142d": {
+   "speaker": "narrator",
+   "scene": "edda/hail/2",
+   "sig": "725cb53920c5",
+   "cost": 50,
+   "text": "[very quiet, gentle] She unlaces her boots under the table, one and then the other, and sets them in front of you."
+  },
+  "edda-dbb709a141fa9ed9": {
+   "speaker": "edda",
+   "scene": "edda/hail/2",
+   "sig": "69e5ac80e69b",
+   "cost": 81,
+   "text": "[gently, worn out, a breath of a laugh] Best boots I ever owned. They've outrun everything but that. [pause] You have them. [quiet, settled] I've nowhere left I need to get away from."
+  },
+  "narrator-e7d84d11864377eb": {
+   "speaker": "narrator",
+   "scene": "edda/hail/3",
+   "sig": "11b087969aa9",
+   "cost": 51,
+   "text": "[quiet, warm] She writes one line in the ledger, blots it, and closes the book for the first time since you met her."
+  },
+  "edda-13994f1798384d54": {
+   "speaker": "edda",
+   "scene": "edda/hail/3",
+   "sig": "f48cfe1d8f84",
+   "cost": 74,
+   "text": "[soft, relieved, the dryness gone] Krag's dead and you're all here. That's the whole of what I want from any day. [warm] Sit. Somebody else can light the lamps tonight."
+  },
+  "edda-4c4d6ec4ef5e3c88": {
+   "speaker": "edda",
+   "scene": "edda/hail/4",
+   "sig": "f7df90d3127b",
+   "cost": 60,
+   "text": "[wry, low] You've the look of someone carrying something that isn't theirs. I've been carrying things for twenty years, I know the walk."
+  },
+  "edda-868559caaa67f871": {
+   "speaker": "edda",
+   "scene": "edda/hail/4",
+   "sig": "0415bee4abaf",
+   "cost": 81,
+   "text": "[level, giving them room] If it's those tally sticks half the hill's been whispering about, you can put them on my table or you can keep walking to Tam's. [quietly] I'll not make you."
+  },
+  "narrator-30fa7494e39bf60": {
+   "speaker": "narrator",
+   "scene": "edda/hail/5",
+   "sig": "d7e9bd931056",
+   "cost": 29,
+   "text": "[dry, close] She looks you over the way a farmer looks at weather."
+  },
+  "edda-6079e30460cc23b": {
+   "speaker": "edda",
+   "scene": "edda/hail/5",
+   "sig": "46c9b2172d44",
+   "cost": 101,
+   "text": "[dry, brisk, deadpan] Lamplighters' Hall. We used to walk the ford road at dusk and light the way-lamps, so travellers could find the crossing. Now we go up the hill and put out what's coming down it. [flat] Same job. Worse hours."
+  },
+  "edda-502a6c3ffc4aa8c7": {
+   "speaker": "edda",
+   "scene": "edda/hail/5",
+   "sig": "fa736efa3d1e",
+   "cost": 51,
+   "text": "[amused, flat] You'll be wanting work. Everyone who comes through that door wants work, right up until I explain it."
+  },
+  "edda-e1fd794767470b60": {
+   "speaker": "edda",
+   "scene": "edda/hail/6",
+   "sig": "fa9e64ed83e4",
+   "cost": 24,
+   "text": "[deadpan] Still alive. Good. I had you down in pencil."
+  },
+  "edda-663c72f6efaaef16": {
+   "speaker": "edda",
+   "scene": "edda/hail/6",
+   "sig": "d2379b30de61",
+   "cost": 60,
+   "text": "[dry, easy] There's work if you want it, and if you only came in to get warm, ask me about the Lamplighters and I'll bore you out again."
+  },
+  "edda-fa70feee50572692": {
+   "speaker": "edda",
+   "scene": "edda/work/7",
+   "sig": "61181b955547",
+   "cost": 70,
+   "text": "[brisk, businesslike] Tuskhold. Orc fort on the hill above the farms. The Lower Slope is all pawns and wolves, and every one of them will come if you let them."
+  },
+  "edda-ce1f796023703ddd": {
+   "speaker": "edda",
+   "scene": "edda/work/7",
+   "sig": "371afeee593b",
+   "cost": 76,
+   "text": "[firm, measured, teaching] So don't let them. Bring me five pawns, taken one at a time. Not five in a heap. ONE... and then you sit down and get your breath... and then one."
+  },
+  "edda-5d69ec47073af2ee": {
+   "speaker": "edda",
+   "scene": "edda/work/7",
+   "sig": "f759562dd3b6",
+   "cost": 45,
+   "text": "[dry] I'm not asking whether you can fight. I'm asking whether you can count to one. Will you take it?"
+  },
+  "edda-bc4493d2a642c6cb": {
+   "speaker": "edda",
+   "scene": "edda/work/8",
+   "sig": "4772257f31b8",
+   "cost": 71,
+   "text": "[brisk, a little wary] Scout Rukk, top of the Lower Slope. He's got a strongbox by his fire and he's been writing things down, which is new, and I don't like new."
+  },
+  "edda-d34b5690d6b77287": {
+   "speaker": "edda",
+   "scene": "edda/work/8",
+   "sig": "e8fc7a589f75",
+   "cost": 74,
+   "text": "[practical] The key's on one of the grunts or pawns below him. Get the key, get what's in the box, and you needn't touch Rukk at all if you're clever. Will you take it?"
+  },
+  "edda-c2c8caeca3ea5808": {
+   "speaker": "edda",
+   "scene": "edda/work/9",
+   "sig": "9a6ae0675a00",
+   "cost": 56,
+   "text": "[grim, low] Krag. He's been paid for his digging and there's nothing left to dig, and a paid orc with idle hands looks downhill."
+  },
+  "edda-a81a7ae85ec18523": {
+   "speaker": "edda",
+   "scene": "edda/work/9",
+   "sig": "633b7c50a541",
+   "cost": 98,
+   "text": "[level, serious] The Warlord's Hall is rooms and corners. He has a healer and a guard who can't be put to sleep. I want him dead and I want every one of you back. [dry, quiet] In that order of difficulty. Will you take it?"
+  },
+  "edda-479c5aa264e51e1c": {
+   "speaker": "edda",
+   "scene": "edda/work/10",
+   "sig": "88c8be0f2223",
+   "cost": 80,
+   "text": "[dry, unbothered] Nothing on the board I'd put your name to today. Go and get a little better, or a little older. Tam, Pell and the Sister have always got something that wants doing."
+  },
+  "edda-915c2aa68e6afd2": {
+   "speaker": "edda",
+   "scene": "edda/take it/11",
+   "sig": "74d529c5db43",
+   "cost": 76,
+   "text": "[firm] One at a time. If it goes wrong, run for the zone line, and run AWAY from your friends, not to them. [quieter, closing the subject] I'll explain that some other day."
+  },
+  "edda-ba383d3ac30e4f4f": {
+   "speaker": "edda",
+   "scene": "edda/take it/12",
+   "sig": "1fe6bbe8f971",
+   "cost": 28,
+   "text": "[deadpan] Bring me paper, not ears. I've a drawer full of ears."
+  },
+  "edda-b4f6b1033f1c4d85": {
+   "speaker": "edda",
+   "scene": "edda/take it/13",
+   "sig": "d01d57b56efa",
+   "cost": 21,
+   "text": "[quiet, steady] Then I'll leave the ledger open."
+  },
+  "edda-730a085f392f601c": {
+   "speaker": "edda",
+   "scene": "edda/take it/14",
+   "sig": "b5c4bc2b169c",
+   "cost": 26,
+   "text": "[flat, mildly puzzled] Take what? Ask me about work first."
+  },
+  "edda-6e73986ed3692899": {
+   "speaker": "edda",
+   "scene": "edda/maren/15",
+   "sig": "c0708c604acb",
+   "cost": 70,
+   "text": "[dry, fond] Maren Quill. Keeps the archive, which is to say what's left of Orlenne's papers that the river didn't want. Clever as a knife and about as restful."
+  },
+  "edda-6aa47f752d3976d0": {
+   "speaker": "edda",
+   "scene": "edda/maren/15",
+   "sig": "4661a80a84a1",
+   "cost": 75,
+   "text": "[slower, thoughtful] She came here at nineteen to read for a season. That was eleven years ago. Nobody reads for eleven years. [low] Something in there's got hold of her."
+  },
+  "edda-c4210c2f772aae4d": {
+   "speaker": "edda",
+   "scene": "edda/the lamplighters/16",
+   "sig": "6784912ee161",
+   "cost": 84,
+   "text": "[matter-of-fact, then softening] Forty years of names in this ledger. Most of them have a line through. Not all the lines are deaths. Some just went home, got fat. [warm] I like those lines."
+  },
+  "edda-3bcc9d0094a63f88": {
+   "speaker": "edda",
+   "scene": "edda/the lamplighters/16",
+   "sig": "28f68b006c34",
+   "cost": 77,
+   "text": "[plain, certain] I teach one thing. You pull one, you fight one. Everything else you can learn from anybody. [guarded] Ask me about the hill if you want to know why I teach it."
+  },
+  "edda-85cacce54999d27c": {
+   "speaker": "edda",
+   "scene": "edda/the hill/17",
+   "sig": "be03db2e7524",
+   "cost": 66,
+   "text": "[quiet, simple] You've read it. There's no more to it than what's cut there. [pause] Thank you for going. I mean that as much as I've meant anything."
+  },
+  "narrator-eba0087d52305b04": {
+   "speaker": "narrator",
+   "scene": "edda/the hill/18",
+   "sig": "324595fdff1d",
+   "cost": 20,
+   "text": "[low, still] Her hand goes flat on the ledger."
+  },
+  "edda-4f96e1bd82372946": {
+   "speaker": "edda",
+   "scene": "edda/the hill/18",
+   "sig": "7ce033ff7529",
+   "cost": 74,
+   "text": "[tight, controlled, not looking up] Trainer's Hill. There's a cairn up there, east side, past the first big rock. I've not been up in twenty years and I'm not going now."
+  },
+  "edda-5db8d06ad419b55b": {
+   "speaker": "edda",
+   "scene": "edda/the hill/18",
+   "sig": "4f69b502d4fd",
+   "cost": 75,
+   "text": "[quietly, with effort] I'd like to know it's standing. That's all. You needn't tell me what it says. [barely audible] I know what it says. [steadier] Will you look for it?"
+  },
+  "edda-c9a838ca446726b5": {
+   "speaker": "edda",
+   "scene": "edda/the hill/19",
+   "sig": "4054c0e3b020",
+   "cost": 56,
+   "text": "[shutting the door on it, dry] No. Not yet. You come back when you've a few more levels on you and I've a few more drinks in me."
+  },
+  "narrator-496ed5b8e25f6e8e": {
+   "speaker": "narrator",
+   "scene": "edda/look for it/20",
+   "sig": "4fa1ba896f28",
+   "cost": 44,
+   "text": "[quiet, slow] She nods once and goes back to the ledger. She does not turn the page for a long while."
+  },
+  "edda-7e1a8580ab0a8629": {
+   "speaker": "edda",
+   "scene": "edda/look for it/21",
+   "sig": "e8fc05c3ad25",
+   "cost": 12,
+   "text": "[curt, quiet] Another time."
+  },
+  "narrator-9a412c8c483e0b81": {
+   "speaker": "narrator",
+   "scene": "edda/tally sticks/22",
+   "sig": "b00244baa547",
+   "cost": 46,
+   "text": "[quiet, observant] She turns one of the sticks over in her fingers, counting notches without seeming to."
+  },
+  "edda-6d9b0bd826e7853d": {
+   "speaker": "edda",
+   "scene": "edda/tally sticks/22",
+   "sig": "694233bef051",
+   "cost": 47,
+   "text": "[slow, remembering] Two winters back. I remember that winter. We ate, here. [pause, low] I never asked how."
+  },
+  "edda-c073b602511341ca": {
+   "speaker": "edda",
+   "scene": "edda/tally sticks/22",
+   "sig": "2901294b69bf",
+   "cost": 115,
+   "text": "[firm, fair, then rueful] He'll answer for it. To me, not to a mob, and he'll keep his stall. He fed this town with one hand and those animals with the other, and I'm not certain I'd have had the nerve for either. [brisk] Take this. The guild pays for hard news."
+  },
+  "edda-cf330d31b15642ef": {
+   "speaker": "edda",
+   "scene": "edda/tally sticks/23",
+   "sig": "af3d64677eee",
+   "cost": 32,
+   "text": "[flat, giving nothing away] I've heard there are some. I've not seen any."
+  },
+  "narrator-3c95e092014f52c6": {
+   "speaker": "narrator",
+   "scene": "tam/hail/0",
+   "sig": "a7bdfb9a7cc1",
+   "cost": 48,
+   "text": "[quiet, slow] He sees the sticks before he sees you. The colour goes out of him and then, slowly, comes back."
+  },
+  "tam-784e2269cdee371": {
+   "speaker": "tam",
+   "scene": "tam/hail/0",
+   "sig": "915720ea8af8",
+   "cost": 43,
+   "text": "[breathless, overcome with relief] All four. Oh, you good— give them here. Give them here, please."
+  },
+  "tam-ee1d68296dbd3b65": {
+   "speaker": "tam",
+   "scene": "tam/hail/0",
+   "sig": "4e898fddd7d4",
+   "cost": 117,
+   "text": "[nervous, quick, pleading under it] You'll want to know, and you've a right. It was that winter. Or you can just hand them over and I'll say thank you and we'll neither of us ever speak of it. [small, hopeful] I'd take that, if it's offered. Will you give them to me?"
+  },
+  "tam-f3451e6f84df34e9": {
+   "speaker": "tam",
+   "scene": "tam/hail/1",
+   "sig": "17745ac05039",
+   "cost": 51,
+   "text": "[warm, bustling, a real laugh] Take it. No, take it. [wondering, soft] I sleep now, do you know that? Right through."
+  },
+  "narrator-92f9dad616df0083": {
+   "speaker": "narrator",
+   "scene": "tam/hail/2",
+   "sig": "d2be075629be",
+   "cost": 38,
+   "text": "[quiet, careful] He is weighing flour with enormous care and does not look up at once."
+  },
+  "tam-295dc77f7d704530": {
+   "speaker": "tam",
+   "scene": "tam/hail/2",
+   "sig": "5e711c85c4fc",
+   "cost": 92,
+   "text": "[subdued, careful, no laugh at all] She had me in. An hour. She didn't shout, I'd have liked it better if she'd shouted. I'm to supply the Hall at cost till I'm dead. It's fair. [quietly] It's more than fair."
+  },
+  "tam-e28c21d1896a6997": {
+   "speaker": "tam",
+   "scene": "tam/hail/2",
+   "sig": "7d85f3170aba",
+   "cost": 50,
+   "text": "[slowly, surprised at himself] I thought I'd hate you for it. Turns out I've just stopped listening for the door."
+  },
+  "tam-38a652eb36884b77": {
+   "speaker": "tam",
+   "scene": "tam/hail/3",
+   "sig": "f3bc4d8c507f",
+   "cost": 68,
+   "text": "[anxious, lowered voice] Any luck on the hill? The legionnaires carry them, and the centurions. Four sticks. [quick, uneasy] Don't— you needn't read them."
+  },
+  "tam-a064e29dedeb1bc7": {
+   "speaker": "tam",
+   "scene": "tam/hail/4",
+   "sig": "8ebf34fcca74",
+   "cost": 51,
+   "text": "[cheerful, hurried, laughing as he talks] Morning, morning! Bread's yesterday's but so am I. What can I do you for?"
+  },
+  "tam-c5818505b7e1ba0f": {
+   "speaker": "tam",
+   "scene": "tam/hail/4",
+   "sig": "48ebb7522da9",
+   "cost": 78,
+   "text": "[the cheer thinning, a nervous half-laugh] You're with the Hall? You'd be going up Trainer's Hill, then, sooner or later. There's a small favour I might ask. [too lightly] Small."
+  },
+  "narrator-2f113fb3682bdbb1": {
+   "speaker": "narrator",
+   "scene": "tam/favour/5",
+   "sig": "f63f6bcc54e4",
+   "cost": 28,
+   "text": "[dry, quiet] He wipes his hands for much longer than they need."
+  },
+  "tam-d0dbe43c0464990a": {
+   "speaker": "tam",
+   "scene": "tam/favour/5",
+   "sig": "210d70c76009",
+   "cost": 102,
+   "text": "[careful, picking his words, uneasy] The orcs on the hill keep count of things on notched sticks. Tally sticks. The legionnaires and centurions carry them. There's four that I'd— [swallows] that concern a matter of business of mine."
+  },
+  "tam-e6e0ac5e4bd831b4": {
+   "speaker": "tam",
+   "scene": "tam/favour/5",
+   "sig": "006a32d2efe8",
+   "cost": 70,
+   "text": "[low, urgent, trying to sound casual] I'd like them brought to me. Not read out, not shown about. Brought to me. I'll see you right for it. Will you fetch them?"
+  },
+  "tam-a7d953ec7b7970d4": {
+   "speaker": "tam",
+   "scene": "tam/favour/6",
+   "sig": "6cbbb979a547",
+   "cost": 56,
+   "text": "[breezy, deflecting, chuckling] Oh, it's nothing, it's nothing. You'd need a bit more seasoning for the hill anyway. Have a bun."
+  },
+  "tam-58a56610941be7b1": {
+   "speaker": "tam",
+   "scene": "tam/favour/7",
+   "sig": "70ee8b4c9adf",
+   "cost": 37,
+   "text": "[quiet, sincere] You've done me the only favour I ever needed. One way or the other."
+  },
+  "tam-7726eedddbb5a69c": {
+   "speaker": "tam",
+   "scene": "tam/fetch them/8",
+   "sig": "2fce2ba71cfe",
+   "cost": 30,
+   "text": "[relieved, then a laugh that dies] Bless you. Four. And— quietly, eh?"
+  },
+  "tam-3af8cac6f05e4eac": {
+   "speaker": "tam",
+   "scene": "tam/fetch them/9",
+   "sig": "ad7d77c733f3",
+   "cost": 21,
+   "text": "[soft, settled] It's seen to. It's all seen to."
+  },
+  "tam-12c1b6f2a737292b": {
+   "speaker": "tam",
+   "scene": "tam/that winter/10",
+   "sig": "0c9cc9457bb3",
+   "cost": 79,
+   "text": "[flat, steady, the laugh gone] River froze. No barges. I'd a store full of grain I'd bought on credit and a town that couldn't pay till spring, and the note came due at midwinter."
+  },
+  "tam-b1277a0a04da5354": {
+   "speaker": "tam",
+   "scene": "tam/that winter/10",
+   "sig": "5b1adf3dbb40",
+   "cost": 109,
+   "text": "[reasoning it out again, too fast] The orcs had silver. I don't know where from. They'd have come down and taken the grain anyway, that's what I told myself, at least this way there's no one killed and the note's paid and the town eats what's left."
+  },
+  "tam-d35a70efebbe56a1": {
+   "speaker": "tam",
+   "scene": "tam/that winter/10",
+   "sig": "0667aba089ba",
+   "cost": 99,
+   "text": "[anguished, voice cracking] And it was true! That's the worst of it. Every word was true, and I've not had one night since that I didn't lie there hearing those carts go up the hill. [exhales, small] Will you give them to me?"
+  },
+  "tam-2fbba2398dc4f0c5": {
+   "speaker": "tam",
+   "scene": "tam/that winter/11",
+   "sig": "dc6afed0c75a",
+   "cost": 48,
+   "text": "[closed, quiet] We don't talk about that winter. Nobody here does. That's how you know everyone remembers it."
+  },
+  "narrator-f9c182f5cd1e2556": {
+   "speaker": "narrator",
+   "scene": "tam/give them/12",
+   "sig": "5f8cbb73c89a",
+   "cost": 64,
+   "text": "[slow, hushed] He snaps each stick across his knee and feeds the pieces into the bread oven, and stands watching until there is nothing to watch."
+  },
+  "tam-cd9a463768b48e08": {
+   "speaker": "tam",
+   "scene": "tam/give them/12",
+   "sig": "786ae91be660",
+   "cost": 77,
+   "text": "[long exhale, shaky with relief] There. There. Now I'm only a man who did it, and not a man who can be shown to have. [wondering] You'd be surprised how much lighter that is."
+  },
+  "tam-3a503f881aa275c2": {
+   "speaker": "tam",
+   "scene": "tam/give them/12",
+   "sig": "62c3b7d5a1de",
+   "cost": 46,
+   "text": "[quiet, earnest] This was my father's. He was an honest factor. [pause] Somebody honest ought to wear it."
+  },
+  "tam-c2ae275641c56f97": {
+   "speaker": "tam",
+   "scene": "tam/give them/13",
+   "sig": "664c7249eefa",
+   "cost": 21,
+   "text": "[mild, genuinely puzzled] Give me what, friend?"
+  },
+  "jory-45f39da408d277f0": {
+   "speaker": "jory",
+   "scene": "jory/hail/0",
+   "sig": "22e82533d3c3",
+   "cost": 60,
+   "text": "[shouting back over his shoulder, breathless] I'm going, I'm going! Tell Grandad I wasn't scared. [smaller] Tell him I was a bit scared."
+  },
+  "narrator-861c2bd6ac98d37": {
+   "speaker": "narrator",
+   "scene": "jory/hail/1",
+   "sig": "5ba0820bf8de",
+   "cost": 33,
+   "text": "[light, quick] He is out of the cage before the door has finished swinging."
+  },
+  "jory-fbe6dc7b089813df": {
+   "speaker": "jory",
+   "scene": "jory/hail/1",
+   "sig": "7f92c681406d",
+   "cost": 76,
+   "text": "[giddy with relief, too fast] You're Lamplighters! I knew it'd be Lamplighters. I told them, I said you'd come, they don't speak trade-tongue but I think they got the gist."
+  },
+  "jory-cd6b446760da01ee": {
+   "speaker": "jory",
+   "scene": "jory/hail/1",
+   "sig": "72564891e7c9",
+   "cost": 171,
+   "text": "[urgent, tumbling over himself, half whispering] Listen, listen. They're not just drilling. They've got the old marker stones, the big ones with the writing, dozens, and at night these little fellows come with sledges. Red hands, like they've been at the beetroot. And the orcs LOAD the stones for them and get paid in steel bars. [incredulous, voice cracking] Orcs! Doing as they're told!"
+  },
+  "jory-b880cc4783627fc6": {
+   "speaker": "jory",
+   "scene": "jory/hail/1",
+   "sig": "b3857061f23a",
+   "cost": 60,
+   "text": "[hurried, already moving, then sheepish] I'm off down the hill before the horn goes. Tell Grandad I'm— tell him I'm sorry about the boat."
+  },
+  "narrator-d0b548bf2ae221fb": {
+   "speaker": "narrator",
+   "scene": "pell/hail/0",
+   "sig": "cdd0667a02cb",
+   "cost": 65,
+   "text": "[slow, gentle] He hears you out with his eyes on the water. When you finish he breathes, once, like a man setting down a load at the top of a stair."
+  },
+  "pell-63894ed165c5450c": {
+   "speaker": "pell",
+   "scene": "pell/hail/0",
+   "sig": "0d41037ba3c9",
+   "cost": 78,
+   "text": "[slow, a long breath let go] Whole, you say. And running. [fond, creaky chuckle] That's his mother in him, she could run. Sixteen and thinks orcs are a thing you go and look at."
+  },
+  "pell-f3cb76d873c41ce": {
+   "speaker": "pell",
+   "scene": "pell/hail/0",
+   "sig": "532d1b26a162",
+   "cost": 88,
+   "text": "[musing, darkening] Red-handed little folk, and sledges. I've carried a few of them over at night, hooded, paid in good steel nails. Never asked. A ferryman doesn't. [low, slow] I'm asking myself now."
+  },
+  "narrator-df7413b21abd159": {
+   "speaker": "narrator",
+   "scene": "pell/hail/2",
+   "sig": "8709a97ca509",
+   "cost": 33,
+   "text": "[dry, amused] He nods at you, then at the river, as if making introductions."
+  },
+  "pell-61e0b0d993533e97": {
+   "speaker": "pell",
+   "scene": "pell/hail/2",
+   "sig": "91e88b10c206",
+   "cost": 72,
+   "text": "[unhurried, amused, a waterman's drawl] Fordwatch ferry. Up the hill for orcs, down the water for Orlenne, and I'll take you either way and bring back what's left."
+  },
+  "pell-40c3758b953eb482": {
+   "speaker": "pell",
+   "scene": "pell/hail/2",
+   "sig": "ccdb333a8146",
+   "cost": 47,
+   "text": "[sly, slow] I'm not a man to ask. But if you were going up, or down, there's errands an old man can't run."
+  },
+  "pell-935063400b856520": {
+   "speaker": "pell",
+   "scene": "pell/orlenne/4",
+   "sig": "de039c59b3f7",
+   "cost": 91,
+   "text": "[storytelling, relishing it, slow] The drowned city. Down past the second bend, where the water goes green. Great place once. Paid a dragon to sit quiet, so they say, and grew fat on what the giants forged."
+  },
+  "pell-b265a2d4883df2c5": {
+   "speaker": "pell",
+   "scene": "pell/orlenne/4",
+   "sig": "f02284845da1",
+   "cost": 132,
+   "text": "[lower, the relish going out of it] Then one spring the tide-priests opened every sluice in the lower town with the court still in it. Nobody's ever said why. Priests don't drown a king for nothing. [pause, quiet] I carried some of those priests upriver, after. Not one of them would look back at it."
+  },
+  "pell-1d82477cc58975c8": {
+   "speaker": "pell",
+   "scene": "pell/errands/5",
+   "sig": "a4460c221822",
+   "cost": 81,
+   "text": "[gruff, worried, trying to be offhand] My daughter's boy. Jory. Went up Trainer's Hill four days gone to watch the orcs drill, because he is sixteen and a fool, and he's not come down."
+  },
+  "pell-3ebed4095f8b7d8e": {
+   "speaker": "pell",
+   "scene": "pell/errands/5",
+   "sig": "aa1a9b29c9c3",
+   "cost": 94,
+   "text": "[slow, steadying himself] They keep a stockade back of the Taskmaster's camp. If he's anywhere he's there. If he's nowhere— [rough, quiet] then you tell me that, straight, and don't dress it. Will you look for him?"
+  },
+  "pell-a151ebd8e3e104f3": {
+   "speaker": "pell",
+   "scene": "pell/errands/7",
+   "sig": "75ed79229cbe",
+   "cost": 34,
+   "text": "[dry, slow, amused] Nothing today. River's quiet. Enjoy it, it isn't a habit."
+  },
+  "pell-78922cee113f9a79": {
+   "speaker": "pell",
+   "scene": "pell/look for him/8",
+   "sig": "76cfaf07d895",
+   "cost": 40,
+   "text": "[gruff, thick with feeling] Then I'll have the boat this side at dusk. [quieter] Every dusk."
+  },
+  "pell-a72d19427a21c5ca": {
+   "speaker": "pell",
+   "scene": "pell/look for him/9",
+   "sig": "a5f4cffb34ed",
+   "cost": 30,
+   "text": "[dry, pleased] He's found. I've got him mending nets till he's forty."
+  },
+  "narrator-ca7271ab55311470": {
+   "speaker": "narrator",
+   "scene": "maren/hail/0",
+   "sig": "ee4379ccefdc",
+   "cost": 42,
+   "text": "[quick, quiet] She has the orders flat under a lens before you have finished saying Edda's name."
+  },
+  "maren-e0340d13b0447b53": {
+   "speaker": "maren",
+   "scene": "maren/hail/0",
+   "sig": "e37e2ba1e0d5",
+   "cost": 92,
+   "text": "[rapid, absorbed, delighted] Goblin court hand. Emberdeep, and good, somebody was trained. It's a work order. 'Lift the grant-stones whole. Nine for each lifted, seven more for each delivered. Paid in steel.'"
+  },
+  "maren-1ae278034d3926dd": {
+   "speaker": "maren",
+   "scene": "maren/hail/0",
+   "sig": "2d6c9b2eee24",
+   "cost": 83,
+   "text": "[puzzled, thinking fast, trailing off] Grant-stones. The boundary markers of Orlenne. Nobody's wanted those for three hundred years, they don't mark anything, the city's a pond. Why would—"
+  },
+  "maren-8e09f91bb8610c11": {
+   "speaker": "maren",
+   "scene": "maren/hail/0",
+   "sig": "ae3b4fb1b48a",
+   "cost": 59,
+   "text": "[distracted, suddenly careful] I'll need to look something up. If you want work in the meantime, I do have a question that needs legs."
+  },
+  "narrator-5f6482ff2e04d88f": {
+   "speaker": "narrator",
+   "scene": "maren/hail/1",
+   "sig": "4adb402cd841",
+   "cost": 44,
+   "text": "[quiet, wry] She weighs the ingot in her hand, turns it to the window, and laughs once, not happily."
+  },
+  "maren-8c71a8804837ef35": {
+   "speaker": "maren",
+   "scene": "maren/hail/1",
+   "sig": "662983bf26ec",
+   "cost": 121,
+   "text": "[tight, precise, an unhappy little laugh first] A flame inside a chain. That is the mark of the Ember Compact. The treaty between the House of Marrane and the wyrm under the mountain. It was struck on tithe-steel and nothing else, and the dies were lost when the city drowned."
+  },
+  "maren-76619ac343fc5e8f": {
+   "speaker": "maren",
+   "scene": "maren/hail/1",
+   "sig": "74fe68d150b7",
+   "cost": 109,
+   "text": "[working it out, quickening, uneasy] So either someone has found the dies, or someone under that mountain never lost them. And they are paying to have the first clause dug out of the ground. 'Stone marked.' [low] You unmake a wall from the bottom."
+  },
+  "maren-aee0f6861a139c0": {
+   "speaker": "maren",
+   "scene": "maren/hail/1",
+   "sig": "d21d66fd2d62",
+   "cost": 35,
+   "text": "[rueful, quiet] There's more work. I'm sorry. There's going to keep being more."
+  },
+  "maren-db2f317241874ce1": {
+   "speaker": "maren",
+   "scene": "maren/hail/7",
+   "sig": "38402b037155",
+   "cost": 51,
+   "text": "[startled, flustered, quick] Oh! People. Sorry. Mind the boxes, those are in an order, it's just not an obvious one."
+  },
+  "maren-94b162cd775b4cc4": {
+   "speaker": "maren",
+   "scene": "maren/hail/7",
+   "sig": "7e0add16c370",
+   "cost": 105,
+   "text": "[bright, rattling it off, enthusiastic] Maren Quill, I keep the archive. What the river left of Orlenne's papers, mostly: the drowned city, tithe rolls, a great many complaints about drains. If you're with the Hall, I sometimes have work."
+  },
+  "maren-84b3f999d2a64ea2": {
+   "speaker": "maren",
+   "scene": "maren/the drowned city/9",
+   "sig": "cc2cce656c48",
+   "cost": 103,
+   "text": "[delighted, lecturing happily] Orlenne! Richest city on the river for two hundred years. The House of Marrane held it under a grant from, well, from a dragon, which sounds like a fable and is in fact a contract. I have the abstracts."
+  },
+  "maren-2c18a1bb1fe0e470": {
+   "speaker": "maren",
+   "scene": "maren/the drowned city/9",
+   "sig": "795fc0765710",
+   "cost": 120,
+   "text": "[quick, enjoying it, then slowing] The wyrm slept. Its fire ran the giants' forge under Emberdeep. The forge made steel like nothing since. The city paid a tithe. Everyone prospered, and then in one spring it all went under, with the last Regent and his whole court inside."
+  },
+  "maren-b62c0d5b6f480d94": {
+   "speaker": "maren",
+   "scene": "maren/the drowned city/9",
+   "sig": "e79b6345838a",
+   "cost": 40,
+   "text": "[abruptly formal, clipped, flat] The circumstances of the closing are not well documented."
+  },
+  "maren-d25635b30491d4fd": {
+   "speaker": "maren",
+   "scene": "maren/work/10",
+   "sig": "d6a324d52b60",
+   "cost": 52,
+   "text": "[keen, quick] Krag was paid in steel. Steel's the one thing that can't lie about where it's from. I want a piece of it."
+  },
+  "maren-e623239efb2e3aec": {
+   "speaker": "maren",
+   "scene": "maren/work/10",
+   "sig": "b002a50250bc",
+   "cost": 95,
+   "text": "[brisk, a little amused] He'll keep it in the hall, somewhere he can gloat. Orc warlords hang banners for their victories and they are extremely particular about the order. I'd look at how he boasts. Will you take it?"
+  },
+  "maren-134d2f313be0186d": {
+   "speaker": "maren",
+   "scene": "maren/work/15",
+   "sig": "70a8d82119d2",
+   "cost": 53,
+   "text": "[distracted, wry] Nothing I can send anyone after yet. I'm reading. It's slower than fighting and people thank you less."
+  },
+  "maren-ac376eede0d0d30": {
+   "speaker": "maren",
+   "scene": "maren/take it/16",
+   "sig": "6fd4cad52e58",
+   "cost": 35,
+   "text": "[quick, slightly embarrassed] Bring it warm, if you can. I know that sounds odd."
+  },
+  "maren-3a140050a64cad8b": {
+   "speaker": "maren",
+   "scene": "maren/take it/20",
+   "sig": "b39f802f68be",
+   "cost": 29,
+   "text": "[flustered, quick] Take what? Ask about work, I've lost my place."
+  },
+  "edda-77ff5b8e04adee6f": {
+   "speaker": "edda",
+   "scene": "hint/tusk1/walk",
+   "sig": "49efc7674ddf",
+   "cost": 94,
+   "text": "[dry, patient, teaching] Right-click the ground to walk. T picks the nearest thing that wants you dead, A starts you swinging. Pick the one standing alone. [knowing] There is always one standing alone, if you wait."
+  },
+  "edda-2653e9b36e3d56b3": {
+   "speaker": "edda",
+   "scene": "hint/tusk/sit",
+   "sig": "a2d909f1e876",
+   "cost": 93,
+   "text": "[brisk, no nonsense] Now sit down. Comma. You mend five times faster sitting than standing about looking pleased. [warning, lower] But never sit with something awake nearby: they go for whoever is sitting first."
+  },
+  "edda-c8f85e4de46532a8": {
+   "speaker": "edda",
+   "scene": "hint/tusk/healer",
+   "sig": "023000f41ef5",
+   "cost": 95,
+   "text": "[sharp, practical] That one in the bone necklace is a shaman, and it will heal everything you do. Kill it first, or stagger it when its hands come up: a bash, a kick, a stun, anything that rattles it breaks the spell."
+  },
+  "edda-6d644c73a9c59d66": {
+   "speaker": "edda",
+   "scene": "hint/tusk3/camp",
+   "sig": "500dd53cf264",
+   "cost": 107,
+   "text": "[low, careful, teaching] Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press H to camp there, and bring them to you one room at a time. [firm] Never fight in a doorway you haven't cleared both sides of."
+  },
+  "edda-496072c348ed0bcf": {
+   "speaker": "edda",
+   "scene": "hint//lull",
+   "sig": "290ad645b002",
+   "cost": 103,
+   "text": "[level, instructing] Two at one fire come as two. Lull the one you don't want: its world shrinks to arm's length and it won't follow its friend. Then pull the other. [dry] Cast it from as far back as you can, in case it doesn't take."
+  },
+  "edda-8d82ea6f33560a23": {
+   "speaker": "edda",
+   "scene": "hint//split",
+   "sig": "5bf7acc72e91",
+   "cost": 118,
+   "text": "[level, instructing] Two at one fire come as two, and you've nobody who can lull. So hit the near one from as far off as you can reach and back away round a corner. They take a breath to notice you. [quietly certain] A breath is enough to be out of sight of the second."
+  },
+  "edda-d3e578d88850fe05": {
+   "speaker": "edda",
+   "scene": "hint//runner",
+   "sig": "334e7bc6b639",
+   "cost": 94,
+   "text": "[urgent, low] They run when they're nearly done, and they run to their friends and bring them back. Snare it, root it, or drop it before it gets there. Don't chase it into a camp. [quiet, flat] That's how I did it."
+  },
+  "edda-22578bfa3ec41371": {
+   "speaker": "edda",
+   "scene": "hint//crowd",
+   "sig": "6b3cb5adc3ea",
+   "cost": 87,
+   "text": "[sharp, urgent] Too many. Don't fight four. Put the spares to sleep or root them where they stand, and kill ONE. Nobody hits a sleeper: the first scratch wakes it. G calls everyone onto your target."
+  },
+  "edda-5151c4331a6e284a": {
+   "speaker": "edda",
+   "scene": "hint//crowd2",
+   "sig": "10848582efd2",
+   "cost": 79,
+   "text": "[sharp, urgent] Too many, and nobody here can hold one still. Everyone on the same target, G calls it, and the weakest first: every one that drops is one fewer hitting your healer."
+  },
+  "maren-2acecb3a22f758b1": {
+   "speaker": "maren",
+   "scene": "hint//object",
+   "sig": "6162213d98ad",
+   "cost": 114,
+   "text": "[bright, earnest, a little bossy] If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down."
+  },
+  "narrator-dd754ecc1a5980f3": {
+   "speaker": "narrator",
+   "scene": "scene/mire1/2",
+   "sig": "c14f2e65586c",
+   "cost": 63,
+   "text": "[hushed, a little awed] Orlenne. The causeways still stand a hand above the water, and the carving on them is finer than anything in Fordwatch."
+  },
+  "narrator-263de4ba99a25a9b": {
+   "speaker": "narrator",
+   "scene": "scene/mire1/2",
+   "sig": "ed6b523723c5",
+   "cost": 81,
+   "text": "[slow, quiet, listening] From deeper in comes a sound you take at first for frogs. It rises... holds... and falls, and you realise it is keeping time with the water against the stone."
+  },
+  "narrator-64ca7e7ac0069c63": {
+   "speaker": "narrator",
+   "scene": "scene/mire3/3",
+   "sig": "51aa20c35ae0",
+   "cost": 43,
+   "text": "[very low, slow] The water is gone from these halls, but the walls remember it to shoulder height."
+  },
+  "narrator-5c38ffc329cd852a": {
+   "speaker": "narrator",
+   "scene": "scene/mire3/3",
+   "sig": "cd41b7a4c943",
+   "cost": 75,
+   "text": "[hushed, slow, with pity] Nothing here breathes. Something here is waiting, with the terrible patience of a man who has told himself that the next footstep will be family."
+  },
+  "narrator-83b33fb979b65bbf": {
+   "speaker": "narrator",
+   "scene": "pell/hail/1",
+   "sig": "d445b84505f5",
+   "cost": 49,
+   "text": "[quiet, unhurried] He takes the charms one at a time and ties each to the rail with a knot you don't recognise."
+  },
+  "pell-4a15badc4a0125d6": {
+   "speaker": "pell",
+   "scene": "pell/hail/1",
+   "sig": "1c1dc2601916",
+   "cost": 61,
+   "text": "[slow, content, half to himself] Five. That's five more that'll leave the boat alone. They only want remembering, you know. Same as anyone."
+  },
+  "pell-f9d14ae269394bdb": {
+   "speaker": "pell",
+   "scene": "pell/hail/1",
+   "sig": "5326e30a2a5c",
+   "cost": 53,
+   "text": "[kindly, creaky] Here, this one was mine. Kept me dry forty years. [dry chuckle] You'll be going wetter places than I am."
+  },
+  "pell-40ab28bc4b7bae34": {
+   "speaker": "pell",
+   "scene": "pell/errands/6",
+   "sig": "27a57165523b",
+   "cost": 77,
+   "text": "[slow, matter-of-fact] The frogfolk down in the ruins plait charms out of reed. I hang them on the rail for the drowned. The old ones have rotted and the crossing's got loud."
+  },
+  "pell-a0356cc10b245bf3": {
+   "speaker": "pell",
+   "scene": "pell/errands/6",
+   "sig": "a93bb1c0be09",
+   "cost": 49,
+   "text": "[easy, unhurried] Five would do it. The foragers and warriors carry them, upper causeways. Will you bring some?"
+  },
+  "pell-d8bcc94f4ab608e8": {
+   "speaker": "pell",
+   "scene": "pell/bring some/10",
+   "sig": "c47cfe2973b3",
+   "cost": 56,
+   "text": "[confiding, slow, half-serious] Wet ones are best. And don't mock them down there. They hear better underwater than you'd think."
+  },
+  "pell-f3a87c1d9f92190d": {
+   "speaker": "pell",
+   "scene": "pell/bring some/11",
+   "sig": "b1527be5cab1",
+   "cost": 13,
+   "text": "[short, content] Rail's full."
+  },
+  "narrator-b3b5d644f188a174": {
+   "speaker": "narrator",
+   "scene": "ilse/hail/0",
+   "sig": "dd2c3e853967",
+   "cost": 61,
+   "text": "[hushed, slow] She is very still while you tell her. At the part about the three-fingered hand recutting the letters, she closes her eyes."
+  },
+  "ilse-16a0e026fbfd5f71": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/0",
+   "sig": "06cde9aa382e",
+   "cost": 114,
+   "text": "[hushed, slow, a confession] We lost the Office of Slack. Did you know? My order. We have Ebb and Flood by heart and Slack we mumble through, because the last sister who knew it died before she taught it. [tired] I have mumbled it every dawn for forty years."
+  },
+  "ilse-85fc86937b9870bc": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/0",
+   "sig": "1a5835ad3a98",
+   "cost": 76,
+   "text": "[wondering, voice unsteady] And a frog has it whole. And sings it over the dead every tide, with no shrine and no congregation and no one to tell him he's doing it properly."
+  },
+  "ilse-79a47f7efb48a6e0": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/0",
+   "sig": "6ae16599ea49",
+   "cost": 72,
+   "text": "[quiet, a breath of a laugh, tears close] I thought I was the last of something. I find I am only the worst at it. [pause] You cannot imagine what a relief that is."
+  },
+  "ilse-5c8ad5424bd4588b": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/1",
+   "sig": "eca946eceeb2",
+   "cost": 102,
+   "text": "[soft, almost content, precise] I have been down to the water's edge at the turn, to listen. They sing. I sing. We are a quarter-tone apart and neither of us will give way. [gently] It is the nearest I have come to worship in years."
+  },
+  "ilse-137cad89d4034aec": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/2",
+   "sig": "4f008e98b4b3",
+   "cost": 44,
+   "text": "[tired, dry, precise] The shrine is open. It is always open. That is rather the difficulty with it."
+  },
+  "ilse-490cb457680d200f": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/2",
+   "sig": "2b58fdff80c6",
+   "cost": 79,
+   "text": "[measured, a little wistful] You have the look of people who go down to the ruins. If you do, there is something I should like to know, and have not the knees to learn for myself."
+  },
+  "ilse-8a66786ae3f80f1e": {
+   "speaker": "ilse",
+   "scene": "ilse/the ruins/3",
+   "sig": "619eb79e65e8",
+   "cost": 106,
+   "text": "[precise, schoolroom calm, a thread of bitterness] My order kept the tides of Orlenne. Ebb, Flood, and Slack: three offices, sung at the sluices. Then we drowned the city with them, and came away, and have been dwindling politely ever since."
+  },
+  "ilse-a560ccc4e812cfd2": {
+   "speaker": "ilse",
+   "scene": "ilse/the ruins/3",
+   "sig": "2337537926d0",
+   "cost": 104,
+   "text": "[lower, intent] The frogfolk who live there now sing at the turn of the tide. Travellers say croaking. I have stood on the bank and listened, and it is not croaking. [hushed] It is the Office of Flood... and they have the cadence right."
+  },
+  "ilse-3cbb94f6a0fb4eee": {
+   "speaker": "ilse",
+   "scene": "ilse/the ruins/3",
+   "sig": "6d45d677cab5",
+   "cost": 86,
+   "text": "[quiet, needing it] The offices were cut into the walls of the upper causeways. If they are still there, and still kept, then someone is keeping them. I would know who. Will you go and read them?"
+  },
+  "ilse-97a0a8c5a4ff1e6a": {
+   "speaker": "ilse",
+   "scene": "ilse/the ruins/4",
+   "sig": "abb0325e4819",
+   "cost": 68,
+   "text": "[closed, careful] Orlenne. We do not say what was done there, in my order. We say 'the closing.' Come back when you are fit to go down, and I may say more."
+  },
+  "ilse-4c920492269ef0e6": {
+   "speaker": "ilse",
+   "scene": "ilse/the ruins/5",
+   "sig": "fa02cfc5f219",
+   "cost": 34,
+   "text": "[soft, at peace] The water is held. That is all my order ever asked of anyone."
+  },
+  "ilse-2c7910dfebf7f78c": {
+   "speaker": "ilse",
+   "scene": "ilse/go and read them/6",
+   "sig": "693e403d0711",
+   "cost": 108,
+   "text": "[precise, a warning given gently] Three inscriptions. And four tide stones in the middle hall, which the offices will tell you how to set. Do not guess at the stones. [dry, quiet] The water there has had a long time to learn to dislike mistakes."
+  },
+  "ilse-d2caca4e9a8647c0": {
+   "speaker": "ilse",
+   "scene": "ilse/go and read them/7",
+   "sig": "a3e5e270d05c",
+   "cost": 23,
+   "text": "[warm, rueful] You have read them. Better than I had."
+  },
+  "oolu-a7baca826b451f92": {
+   "speaker": "oolu",
+   "scene": "oolu/hail/0",
+   "sig": "f73b4cb0d6d6",
+   "cost": 66,
+   "text": "[deep, slow, each sentence set down] You set the stones right. So I do not sing against you. Go quietly. [lower] Below us they are listening for feet."
+  },
+  "narrator-2e564b5a0ba622df": {
+   "speaker": "narrator",
+   "scene": "oolu/hail/1",
+   "sig": "e384fb8a8e8d",
+   "cost": 51,
+   "text": "[low, wary, slow] The frog does not rise, or reach for a weapon. It looks at the tide stones behind you, then at you."
+  },
+  "oolu-ae3daf5fb9eb1e46": {
+   "speaker": "oolu",
+   "scene": "oolu/hail/1",
+   "sig": "17dc32f5a0b0",
+   "cost": 65,
+   "text": "[deep, slow, unsurprised] Dry-skins. You sang the stones. Ebb. Low. Flood. High. [pause] No dry-skin has sung them since the first-mother's teacher."
+  },
+  "oolu-eb6046aed6a62465": {
+   "speaker": "oolu",
+   "scene": "oolu/hail/1",
+   "sig": "c62a9e647424",
+   "cost": 75,
+   "text": "[deep, plain, without self-pity] I am Oolu. I am unsung: the Froglord sings for war, I will not, so I have no name in the court. I keep the holding. [pause] Someone must."
+  },
+  "oolu-b90cc8753eaa0f3e": {
+   "speaker": "oolu",
+   "scene": "oolu/unsung/2",
+   "sig": "7b71b6a5264a",
+   "cost": 39,
+   "text": "[deep, even] Uggul says: the dry-skins come, so we fight. He is not wrong that you come."
+  },
+  "oolu-b01c34a7d150fa30": {
+   "speaker": "oolu",
+   "scene": "oolu/unsung/2",
+   "sig": "533e2435a733",
+   "cost": 84,
+   "text": "[slow, patient, a teacher counting] But each warrior who dies is one fewer to sing the turn. Uggul counts spears. I count voices. We have enough spears. [quietly] We do not have enough voices."
+  },
+  "oolu-10e2bf73600053c": {
+   "speaker": "oolu",
+   "scene": "oolu/the holding/3",
+   "sig": "a1e51960dc4b",
+   "cost": 50,
+   "text": "[low, grave] Under us is the old king of this place, who will not finish dying. His people with him. They want up."
+  },
+  "oolu-7bfe2ad9b25d40d5": {
+   "speaker": "oolu",
+   "scene": "oolu/the holding/3",
+   "sig": "aac625046343",
+   "cost": 117,
+   "text": "[slow, reciting something handed down] A dry-skin in blue came to the first-mother, when the city was new-drowned. She was the last of hers. She said: I cannot stay, and it must be sung every tide, forever. Will you? [pause] The first-mother said yes. So we are here."
+  },
+  "oolu-11bd8bc573e30b35": {
+   "speaker": "oolu",
+   "scene": "oolu/the holding/3",
+   "sig": "bee3964e13aa",
+   "cost": 68,
+   "text": "[firm, then gentle] We did not take this city. We were asked to mind it. Tell that to your blue one at the ford. Tell her the Office of Slack is not lost."
+  },
+  "narrator-a991846987cbfbd8": {
+   "speaker": "narrator",
+   "scene": "maren/hail/2",
+   "sig": "db492dcc0942",
+   "cost": 49,
+   "text": "[hushed, still] She does not touch the seal. She looks at it on the table between you with her hands in her lap."
+  },
+  "maren-7fd815e4af4d3fd3": {
+   "speaker": "maren",
+   "scene": "maren/hail/2",
+   "sig": "dbc27a5aff7c",
+   "cost": 64,
+   "text": "[hushed, very still] That's his. Halvard Marrane's. River over flame: the river on top, because the city thought it had the better of the bargain."
+  },
+  "maren-866b11929b3793ca": {
+   "speaker": "maren",
+   "scene": "maren/hail/2",
+   "sig": "f94e1f60e946",
+   "cost": 82,
+   "text": "[low, exact, a chill in it] And the leaf. Five clauses. 'For as long as a Marrane reigns in Orlenne.' REIGNS. Not lives. Whoever drafted that was either very careless or very frightened."
+  },
+  "maren-2ad199b1b346536c": {
+   "speaker": "maren",
+   "scene": "maren/hail/2",
+   "sig": "b89185680e52",
+   "cost": 63,
+   "text": "[guarded, level, deciding to say it] I know what's in the lower halls. I've known for some time. Ask me about work when you're ready to hear it."
+  },
+  "maren-79ea705fe63d30e2": {
+   "speaker": "maren",
+   "scene": "maren/work/11",
+   "sig": "eb63ebe15a79",
+   "cost": 80,
+   "text": "[intent, businesslike] The Regent's seal. He held audience in the great hall, what the frogfolk have made their Drowned Court, and the seal lived in the petitioners' vault beside it."
+  },
+  "maren-16df2f317bc3f490": {
+   "speaker": "maren",
+   "scene": "maren/work/11",
+   "sig": "aae0ed739019",
+   "cost": 98,
+   "text": "[thinking aloud, quick] The ushers' manual says the vault opened 'to the tread of a full petition.' I think the floor is the lock, and I think it wants more than one foot at a time, or one very quick pair. Will you take it?"
+  },
+  "maren-727f62e1271ace8": {
+   "speaker": "maren",
+   "scene": "maren/work/12",
+   "sig": "0f12bfcf9473",
+   "cost": 97,
+   "text": "[low, to the table, flat with effort] Regent Halvard Marrane had no heir, and the Compact holds only while a Marrane reigns. So he arranged not to stop. The court went with him. [quietly] I don't believe they were asked."
+  },
+  "maren-cd9ec8482ab5074f": {
+   "speaker": "maren",
+   "scene": "maren/work/12",
+   "sig": "d74658bf71c7",
+   "cost": 110,
+   "text": "[hushed, slow, horror kept on a short rein] The tide-priests drowned the lower halls to keep them in. He is still there. He has been there three hundred years, on his throne, reigning over the dead, in the dark. The frogfolk call him the Ghoul Lord."
+  },
+  "maren-664937057c701f86": {
+   "speaker": "maren",
+   "scene": "maren/work/12",
+   "sig": "c69c76550e00",
+   "cost": 111,
+   "text": "[controlled, then the control slipping] His oratory opens to the seal's motto, and I've read it now: say 'the river on top' at the door. See what he left there before you see him. And then end it. [almost a whisper] Please. [steadier] Will you take it?"
+  },
+  "maren-cca55be6ea094fb": {
+   "speaker": "maren",
+   "scene": "maren/take it/17",
+   "sig": "31069cc077d9",
+   "cost": 47,
+   "text": "[eager, hungry for it] And if there are papers with it, any papers at all, I want those more than the seal."
+  },
+  "maren-7c580d3e463de894": {
+   "speaker": "maren",
+   "scene": "maren/take it/18",
+   "sig": "35d72fad9432",
+   "cost": 34,
+   "text": "[small, quick, grateful] Thank you. [tight] Don't tell me what he looks like."
+  },
+  "narrator-4ee7ac48493a8489": {
+   "speaker": "narrator",
+   "scene": "maren/hail/3",
+   "sig": "c739075d9cdb",
+   "cost": 53,
+   "text": "[hushed, slow] She is standing at the archive window. Every lamp on the table has gone over; she has not picked them up."
+  },
+  "maren-44212f3ea6a30597": {
+   "speaker": "maren",
+   "scene": "maren/hail/3",
+   "sig": "c803a61a4b9f",
+   "cost": 38,
+   "text": "[hollow, a shaky half-laugh] You felt it too, then. Good. I was hoping I'd imagined it."
+  },
+  "maren-f4be08a37ea2ff5e": {
+   "speaker": "maren",
+   "scene": "maren/hail/3",
+   "sig": "161cdfe62e51",
+   "cost": 131,
+   "text": "[quiet, steadying herself, confessing] My name is Maren Marrane. I found it in a baptismal roll when I was nineteen, a cadet line, a great-aunt who married upriver before the closing. I am the last of his blood. He was asking for me. You read it. [barely holding] 'Would someone of my blood come.'"
+  },
+  "maren-f5756133c916455a": {
+   "speaker": "maren",
+   "scene": "maren/hail/3",
+   "sig": "9327c26ec508",
+   "cost": 171,
+   "text": "[fast, unsparing, voice breaking on it] And I sent you. I told myself it was mercy, and it was, it WAS mercy. I also read the clause. Eleven years ago. 'For as long as a Marrane reigns.' I decided it was a figure of speech. [bitter, exact] I am an archivist. I know precisely how much weight a figure of speech will bear, and I leaned on it anyway... [small] because I wanted him to stop."
+  },
+  "maren-1198e3016a052ea1": {
+   "speaker": "maren",
+   "scene": "maren/hail/3",
+   "sig": "43c1349b17d7",
+   "cost": 107,
+   "text": "[drained, then resolve hardening] So. He's stopped. And the thing the Compact held is waking under Emberdeep, and that is mine, all of it. Take his ring. I can't have it in the room. [firm] I'm going to find out how a debt like this gets paid."
+  },
+  "maren-674ab9162f9c23b2": {
+   "speaker": "maren",
+   "scene": "maren/hail/6",
+   "sig": "b018bc84f8bc",
+   "cost": 60,
+   "text": "[exhausted but clear, brisk] Hesk says the giants' forge is the lock on the thing. Go and listen to him. Then come and ask me about work."
+  },
+  "maren-4755c0c8e1d75312": {
+   "speaker": "maren",
+   "scene": "maren/the drowned city/8",
+   "sig": "b7f52676e75e",
+   "cost": 45,
+   "text": "[deliberate, trying the words] Orlenne. Say it properly: my family's city. [dry, small] I'm practising."
+  },
+  "maren-139aea0f3f4a4c77": {
+   "speaker": "maren",
+   "scene": "maren/work/14",
+   "sig": "cc4a78d8fddd",
+   "cost": 98,
+   "text": "[strained, driven, tired] I'm reading. There's a way to call a debt like this, there has to be, nobody drafts five clauses and leaves no remedy. Help Hesk with the forge. Come back when you're fit to face the thing itself."
+  },
+  "pell-faf2ed4caf5b6502": {
+   "speaker": "pell",
+   "scene": "pell/orlenne/3",
+   "sig": "c06fd2ea4fd4",
+   "cost": 77,
+   "text": "[hushed, uneasy, slow] The water dropped a hand's breadth the night you did it. All at once. Three hundred years I'd have said that river had no moods. [low] It's got one now."
+  },
+  "pell-237937a02ced7a53": {
+   "speaker": "pell",
+   "scene": "hint/mire1/three",
+   "sig": "09c9e1188cfa",
+   "cost": 113,
+   "text": "[slow, dry, a warning told as gossip] They come in threes down here, with a mystic in every three. More than one shield can hold. I've carried back plenty who thought otherwise. [knowing] Whoever among you can still a mind, that's who decides how this goes."
+  },
+  "ilse-308f9bf0bf1aaa6e": {
+   "speaker": "ilse",
+   "scene": "hint/mire2/arcanist",
+   "sig": "d6436e038c06",
+   "cost": 105,
+   "text": "[cool, exact, advising] The ones in pale blue are arcanists. They stand off and throw fire, and they are made of paper. Do not walk your whole party across a hall to reach one. Step out of its sight and let it come round the pillar to you."
+  },
+  "ilse-3c8a309594631538": {
+   "speaker": "ilse",
+   "scene": "hint/mire3/undead",
+   "sig": "99bbf2e867aa",
+   "cost": 110,
+   "text": "[grave, measured] The dead do not tire and they do not run, so you will get no easy ending. But my order's prayers do to them what fire does to straw. A cleric's banishing is worth three swords here. [lower] Mind the shades: they put fear in people."
+  },
+  "ilse-17a38f1c588e5f31": {
+   "speaker": "ilse",
+   "scene": "hint/mire3/lord",
+   "sig": "fac6721c2dbc",
+   "cost": 85,
+   "text": "[grave, then pitying] He calls back anyone who runs from him. So nobody runs. Stand, and keep the bone knights off your healer. If you lit his vigil he is the weaker for it... [softly] poor man."
+  }
+ }
+}

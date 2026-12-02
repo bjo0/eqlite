@@ -842,6 +842,8 @@ Checked by `swift run simcheck story`: content references, every object reachabl
 solvable (logic puzzles by trying every combination), every quest played through its dialogue from
 offer to reward, and a live run confirming kills and drops are counted.
 
-Not built: recorded or synthesized voices (see the end of `docs/world.md` for what is ready),
-cutscenes beyond the entry narration, reputation, and any penalty for killing the frogfolk the
+Voices: generated with ElevenLabs and played when a line is shown; see the Voices section of
+`docs/world.md` for the cast, the continuity scheme and the generator.
+
+Not built: cutscenes beyond the entry narration, reputation, and any penalty for killing the frogfolk the
 story asks you to think twice about.
