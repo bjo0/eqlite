@@ -17,6 +17,23 @@ public struct MobTemplate {
     public let aggro: Double, assist: Double
     public let speed: Double
     public let xp: Double
+    /// The share of a blow's damage it takes, and of a spell's. 1 is ordinary; a stone thing takes
+    /// little from weapons, a mirrored one little from spells.
+    public var weapon = 1.0, magic = 1.0
+    /// Health it gets back every second, fighting or not, for each of its levels.
+    public var mend = 0.0
+
+    /// What the one looking at it should know before choosing who to bring, in plain words.
+    public var traits: [String] {
+        var t: [String] = []
+        if weapon < 0.75 { t.append("weapons barely mark it") }
+        if magic < 0.75 { t.append("spells slide off it") }
+        if mend > 0 { t.append("closes its own wounds") }
+        let names: [(StatusKind, String)] = [(.mez, "mesmerized"), (.slow, "slowed"), (.root, "rooted"), (.snare, "snared"), (.stun, "stunned"), (.fear, "frightened"), (.charm, "charmed")]
+        let no = names.filter { immune.contains($0.0) }.map { $0.1 }
+        if !no.isEmpty { t.append("cannot be " + no.joined(separator: ", ")) }
+        return t
+    }
 }
 
 public struct Scenario: Identifiable {
@@ -36,6 +53,8 @@ public struct Scenario: Identifiable {
     public var wards: [Ward] = []
     /// Loot item id of the class gear a solo trial gives for winning it. Found nowhere else.
     public var reward: String?
+    /// Classes this place is kinder to than most, for the adventure screen. Empty: nothing out of the ordinary.
+    public var suits: [ClassKind] = []
     public let build: () -> Layout
     public var solo: Bool { classes.count == 1 }
     public var objectiveName: String { templates[objective]?.name ?? objective }
@@ -77,16 +96,19 @@ let bossImmune: Set<StatusKind> = [.mez, .charm, .fear, .root, .stun]
 
 func M(_ key: String, _ name: String, _ lv: Int, _ kind: MobKind = .humanoid, f: String, hp: Double = 1, dmg: Double = 1,
                ab: [String] = [], flees: Bool = true, immune: Set<StatusKind> = [], named: Bool = false, summons: Bool = false,
-               color: UInt32, size: Double = 0.38, aggro: Double = 5.5, assist: Double = 5, speed: Double = 4.3) -> MobTemplate {
-    MobTemplate(key: key, name: name, level: lv, kind: kind, faction: f, hp: hp, dmg: dmg, abilities: ab,
+               color: UInt32, size: Double = 0.38, aggro: Double = 5.5, assist: Double = 5, speed: Double = 4.3,
+               weapon: Double = 1, magic: Double = 1, mend: Double = 0) -> MobTemplate {
+    var t = MobTemplate(key: key, name: name, level: lv, kind: kind, faction: f, hp: hp, dmg: dmg, abilities: ab,
                 flees: flees && kind != .undead, immune: immune, named: named, summons: summons, color: color,
                 size: named ? max(size, 0.48) : size, aggro: aggro, assist: assist, speed: speed, xp: named ? 4 : 1)
+    t.weapon = weapon; t.magic = magic; t.mend = mend
+    return t
 }
 
 func table(_ t: [MobTemplate]) -> [String: MobTemplate] { Dictionary(uniqueKeysWithValues: t.map { ($0.key, $0) }) }
 
 public enum World {
-    public static let zones: [Zone] = [tuskhold, mirefang, emberdeep]
+    public static let zones: [Zone] = [tuskhold, mirefang, emberdeep, reach]
 
     public static func scenario(_ id: String) -> Scenario? {
         for z in zones + trials { if let s = z.scenarios.first(where: { $0.id == id }) { return s } }
@@ -350,6 +372,79 @@ public enum World {
                      solve: [.strip("vaskyr", "dragonfear"), .say("The third bell is answered from the dark: a sound like a name being admitted to. Vaskyr's roar will hold no terror for you now.")],
                      fail: [.say("The bells jangle and die. Wings shift in the dark."), .spawn("drake", 27, 19)])
             return b.finish(start: Vec2(5.5, 20.5))
+        },
+    ])
+
+    // MARK: The Sundered Reach — three places off the main road that the usual group is wrong for, levels 10-29
+
+    static let wildOnes: Set<StatusKind> = [.mez, .slow]
+    static let stoneOnes: Set<StatusKind> = [.mez, .charm, .fear, .slow]
+    static let glassOnes: Set<StatusKind> = [.mez, .slow, .root, .snare, .charm]
+
+    static let sundered = table([
+        M("stag", "Antler Stag", 10, .animal, f: "herd", flees: true, immune: wildOnes, color: 0xA8845A, size: 0.42, speed: 5.0),
+        M("boar", "Tusked Boar", 11, .animal, f: "herd", hp: 1.25, dmg: 2.6, flees: false, immune: wildOnes, color: 0x6A4A3A, size: 0.4, speed: 4.8),
+        M("dwolf", "Dire Wolf", 11, .animal, f: "pack", hp: 0.9, dmg: 2.8, flees: false, immune: wildOnes, color: 0x5A5A66, size: 0.38, speed: 5.4),
+        M("gbear", "Grizzled Bear", 12, .animal, f: "", hp: 1.5, dmg: 1.15, flees: false, immune: wildOnes, color: 0x7A5230, size: 0.5),
+        M("lynx", "Wood Lynx", 12, .animal, f: "pack", hp: 0.8, dmg: 3.2, flees: false, immune: wildOnes, color: 0xC0A070, size: 0.32, speed: 5.6),
+        M("greymane", "Old Greymane", 14, .animal, f: "pack", hp: 4.5, dmg: 1.6, flees: false, immune: bossImmune, named: true, color: 0xB8B8C8, size: 0.6, speed: 5.4),
+
+        M("shard", "Slag Shard", 16, .summoned, f: "slag", hp: 1.0, flees: false, immune: stoneOnes, color: 0x8A8078, size: 0.3, speed: 3.8, weapon: 0.08, mend: 1.1),
+        M("golem", "Quarry Golem", 17, .summoned, f: "slag", hp: 1.4, dmg: 1.0, flees: false, immune: stoneOnes, color: 0x9A9088, size: 0.5, speed: 3.3, weapon: 0.08, mend: 1.1),
+        M("cutter", "Stonecutter", 18, .summoned, f: "slag", hp: 1.2, dmg: 1.15, flees: false, immune: stoneOnes, color: 0xB0A090, size: 0.44, speed: 3.5, weapon: 0.08, mend: 1.1),
+        M("hulk", "Basalt Hulk", 19, .summoned, f: "slag", hp: 1.8, dmg: 1.1, ab: ["stomp"], flees: false, immune: stoneOnes, color: 0x5A5560, size: 0.6, speed: 3.0, weapon: 0.08, mend: 1.1),
+        M("heart", "The Quarry Heart", 21, .summoned, f: "slag", hp: 2.4, dmg: 1.05, flees: false, immune: bossImmune.union(stoneOnes), named: true, color: 0xE0B060, size: 0.7, speed: 3.0, weapon: 0.08, mend: 1.1),
+
+        M("page", "Glasswrought Page", 24, f: "glass", hp: 0.85, dmg: 1.3, flees: false, immune: glassOnes, color: 0xA8D0E0, magic: 0.2, mend: 2.2),
+        M("duelist", "Glasswrought Duelist", 25, f: "glass", dmg: 1.55, flees: false, immune: glassOnes, color: 0x88B8D8, magic: 0.2, mend: 2.2),
+        M("chanter", "Glasswrought Chanter", 25, f: "glass", hp: 0.75, ab: ["mobheal", "mobnuke"], flees: false, immune: glassOnes, color: 0xD0C0F0, magic: 0.2, mend: 2.2),
+        M("warden", "Mirror Warden", 27, f: "glass", hp: 1.3, dmg: 1.6, flees: false, immune: glassOnes, color: 0x6090B0, size: 0.44, magic: 0.2, mend: 2.2),
+        M("queen", "The Silvered Queen", 29, f: "glass", hp: 4, dmg: 1.3, ab: ["mobnuke"], flees: false, immune: bossImmune.union(glassOnes), named: true, color: 0xF0F0FF, size: 0.6, magic: 0.2, mend: 2.2),
+    ])
+
+    static let reach = Zone(id: "reach", name: "The Sundered Reach", blurb: "Three places off the main road where the usual group is the wrong one. Look at what lives there before you choose who goes.", scenarios: [
+        Scenario(id: "reach1", name: "The Antler Wood", blurb: "Beasts in packs, too wild to mesmerize and too quick to outrun. They leave druids and rangers alone until provoked, and an animal can be charmed, snared or rooted. Kill Old Greymane.",
+                 levels: 10...14, maxParty: 6, objective: "greymane", templates: sundered, floor: 0x4E6A3A, wall: 0x263A1E,
+                 suits: [.druid, .ranger]) {
+            var b = MapBuilder(56, 34, open: true, seed: 41)
+            b.scatter(70)
+            b.block(18, 10, 3, 6); b.block(30, 20, 3, 6); b.block(40, 6, 2, 7)
+            b.mob("stag", 11, 9, roam: 5, respawn: 900); b.mob("stag", 12, 25, roam: 5, respawn: 900)
+            b.camp(["boar", "boar", "boar"], 17, 19, respawn: 900); b.camp(["dwolf", "dwolf", "dwolf", "lynx"], 24, 8, respawn: 900)
+            b.mob("gbear", 25, 24, roam: 4, respawn: 900)
+            b.camp(["dwolf", "dwolf", "lynx", "lynx"], 33, 14, respawn: 900); b.camp(["boar", "boar", "boar", "stag"], 36, 28, respawn: 900)
+            b.mob("gbear", 42, 18, roam: 4, respawn: 900)
+            b.camp(["lynx", "lynx", "dwolf", "dwolf"], 45, 8, respawn: 900); b.camp(["dwolf", "dwolf", "dwolf", "lynx"], 46, 27, respawn: 900)
+            b.camp(["greymane", "dwolf", "dwolf", "lynx"], 52, 17, respawn: nil)
+            return b.finish(start: Vec2(3.5, 17.5))
+        },
+        Scenario(id: "reach2", name: "The Slag Quarry", blurb: "Walking stone. Weapons barely mark it and it cannot be slowed or mesmerized, but it is slow on its feet and spells bite it as deep as anything. Root it, burn it, keep moving. Kill the Quarry Heart.",
+                 levels: 16...21, maxParty: 6, objective: "heart", templates: sundered, floor: 0x6A6660, wall: 0x2C2A28,
+                 suits: [.wizard, .magician, .necromancer, .druid]) {
+            var b = MapBuilder(60, 36)
+            b.room(2, 14, 8, 8); b.room(14, 4, 14, 12); b.room(14, 21, 14, 12); b.room(33, 11, 12, 14); b.room(49, 12, 9, 12)
+            b.hall(9, 16, 14, 12); b.hall(9, 19, 14, 24); b.hall(27, 10, 33, 15); b.hall(27, 26, 33, 21); b.hall(44, 18, 49, 18, w: 3)
+            b.block(20, 9, 2, 2); b.block(20, 26, 2, 2); b.block(38, 17, 2, 2)
+            b.mob("shard", 17, 7, roam: 3, respawn: 900); b.camp(["golem", "shard"], 23, 12, respawn: 900)
+            b.mob("shard", 17, 30, roam: 3, respawn: 900); b.camp(["golem", "cutter"], 23, 24, respawn: 900)
+            b.camp(["cutter", "shard", "shard"], 36, 14, respawn: 900); b.camp(["hulk", "golem"], 41, 21, respawn: 900)
+            b.mob("cutter", 36, 22, roam: 3, respawn: 900)
+            b.camp(["heart", "cutter"], 54, 18, respawn: nil)
+            return b.finish(start: Vec2(5.5, 18.5))
+        },
+        Scenario(id: "reach3", name: "The Mirror Halls", blurb: "A court of living glass. Spells slide off it: no mesmerizing, no slowing, no rooting, and a fire bolt does a fifth of its work. What is left is steel, fists and someone to hold the second one. Kill the Silvered Queen.",
+                 levels: 24...29, maxParty: 6, objective: "queen", templates: sundered, floor: 0x586878, wall: 0x1C2630,
+                 suits: [.monk, .rogue, .ranger, .paladin, .shadowKnight, .warrior]) {
+            var b = MapBuilder(60, 36)
+            b.room(2, 15, 7, 7); b.room(13, 12, 12, 12); b.room(29, 3, 11, 10); b.room(29, 23, 11, 10); b.room(44, 12, 14, 12)
+            b.hall(8, 18, 13, 18); b.hall(24, 15, 31, 12); b.hall(24, 20, 31, 23); b.hall(39, 8, 46, 12); b.hall(39, 28, 46, 23)
+            b.block(18, 17, 2, 2); b.block(50, 17, 2, 2)
+            b.camp(["page", "duelist"], 16, 14, respawn: 900); b.camp(["page", "chanter"], 21, 21, respawn: 900)
+            b.camp(["duelist", "duelist", "chanter"], 34, 7, respawn: 900); b.mob("page", 28, 15.5, roam: 2, respawn: 900)
+            b.camp(["warden", "duelist", "page"], 34, 28, respawn: 900); b.mob("duelist", 28, 20.5, roam: 2, respawn: 900)
+            b.camp(["warden", "warden", "chanter"], 47, 15, respawn: 900)
+            b.camp(["queen", "warden", "chanter"], 55, 19, respawn: nil)
+            return b.finish(start: Vec2(5.5, 18.5))
         },
     ])
 }

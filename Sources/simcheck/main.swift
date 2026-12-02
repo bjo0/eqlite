@@ -24,7 +24,13 @@ func makeParty(level: Int, size: Int) -> [Character] {
         ("Pip", .halfling, .rogue), ("Lyre", .halfElf, .bard), ("Zeth", .darkElf, .necromancer),
     ]
     var rng = RNG(seed: 99)
-    return (six + more).prefix(size).map { n, r, c in
+    // --party WAR,CLR,DRU: the classes to take, by short name, in place of the stock six.
+    var picks = Array((six + more).prefix(size))
+    if let i = args.firstIndex(of: "--party"), i + 1 < args.count {
+        picks = args[i + 1].split(separator: ",").compactMap { k in ClassKind.allCases.first { $0.info.short.lowercased() == k.lowercased() } }
+            .map { c in (c.info.name, Race.allCases.first { $0.info.classes.contains(c) } ?? .human, c) }
+    }
+    return picks.map { n, r, c in
         var ch = Character(name: n, race: r, cls: c, level: level)
         ch.outfit(level: level, rng: &rng)
         ch.autoSpend()

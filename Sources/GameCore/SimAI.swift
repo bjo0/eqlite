@@ -784,6 +784,8 @@ extension Simulation {
             }
         }
         guard longest > 0, !(direct && longest < 10) else { return false }
+        // Nothing to gain from a spell the monster shrugs off entirely: treat it as already done.
+        if !direct, let im = t.tmpl?.immune, !ab.statusKinds.isEmpty, ab.statusKinds.allSatisfy({ im.contains($0) }) { return true }
         return covered(a, t, ab, minLeft: ab.cast + 0.5)
     }
 
@@ -912,7 +914,9 @@ extension Simulation {
             }
         case .targetLacksEffect:
             guard let m = assist, !covered(a, m, ab, minLeft: 0) else { return nil }
-        case .targetHPBelow: guard let m = assist, m.hpPct < v else { return nil }
+        case .targetHPBelow:
+            // "Wait until it is hurt" would wait for ever on something that closes its own wounds: there, one blow landed is enough.
+            guard let m = assist, m.hpPct < v || ((m.tmpl?.mend ?? 0) > 0 && m.hurt > 0) else { return nil }
         case .targetHPAbove: guard let m = assist, m.hpPct > v else { return nil }
         case .adds:
             let adds = looseAdds()

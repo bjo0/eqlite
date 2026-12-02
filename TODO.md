@@ -12,9 +12,6 @@ takes the next number (36) and goes under the category it fits.
 - 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
 
-**Classes**
-- 23. More reasons to try other classes
-
 **Experience**
 - 35. The "French dating rule" for experience in a group
 
@@ -52,14 +49,6 @@ Some of the great set-piece fights, in the manner of EverQuest's: the level 50 d
 the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
 Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
 
-## Classes
-
-### 23. More reasons to try other classes
-
-As it stands the best group is always the same one: cleric, warrior, shaman, enchanter, bard and
-one damage dealer, so there is no reason to play the rest. Invent reasons to bring the others:
-places, monsters or rewards that favour a different make-up. To be scoped.
-
 ## Experience
 
 ### 35. The "French dating rule" for experience in a group
@@ -94,6 +83,26 @@ kind of spell, which needs the core to say what was cast.
 # Done
 
 ## Classes
+
+### 23. More reasons to try other classes
+
+As it stood the best group was always the same one: cleric, warrior, shaman, enchanter, bard and
+one damage dealer, so there was no reason to play the rest.
+
+Done: monsters can now take only a share of weapon damage or of spell damage, close their own
+wounds every second, and be immune to slowing as well as the rest (`weapon`, `magic`, `mend` and
+`immune` on `MobTemplate`); what a monster shrugs off is written under its health when you target
+it. Beasts of one pack answer a packmate at once, except when the one who struck is a druid or
+ranger. A new zone, the Sundered Reach, has three places built on this: the Antler Wood (10-14,
+wants a druid or ranger to pull), the Slag Quarry (16-21, wants spell damage) and the Mirror Halls
+(24-29, wants melee damage and a second tank). Each says who to bring on the adventure screen, and
+the field book warns you on the way in if you have not, and says where to go instead. With stock
+tactics the usual group fails all three and a suited group wins all three (`simcheck reach2 "" 1 40
+--party WAR,CLR,WIZ,MAG,NEC,DRU` and the like).
+
+Left: recordings for the eight new field-book notes; a play-through, since the harness cannot judge
+charming, kiting or feign-death pulls (a monk can still split a pack that way); nothing yet makes
+anyone leave the cleric or the warrior at home; no rewards of their own for these places.
 
 ### 1. Rogue mechanics
 

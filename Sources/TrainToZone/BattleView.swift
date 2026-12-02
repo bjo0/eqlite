@@ -286,6 +286,9 @@ struct HUD: View {
                     }
                     Bar(value: t.hp / max(1, t.effMaxHP), color: sim.team(t) == .party ? .green : .red, height: 10)
                     if let c = conOf(t) { Text(c.phrase).font(.caption2).foregroundColor(con(t)) }
+                    if let tr = t.tmpl?.traits, !tr.isEmpty, sim.team(t) != .party {
+                        Text(tr.joined(separator: " · ")).font(.caption2).foregroundColor(.yellow).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+                    }
                     Text(effects(t)).font(.caption2).foregroundColor(.cyan)
                 }
                 .padding(8).frame(width: 300)

@@ -176,6 +176,9 @@ struct AdventureView: View {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(s.name).bold()
                                             Text(s.blurb).font(.caption).foregroundColor(.secondary).multilineTextAlignment(.leading)
+                                            if !s.suits.isEmpty {
+                                                Text("Bring: " + s.suits.map { $0.info.name }.joined(separator: ", ")).font(.caption2).foregroundColor(.green)
+                                            }
                                         }
                                         Spacer()
                                         VStack(alignment: .trailing) {

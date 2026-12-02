@@ -16,6 +16,7 @@ public struct Hint: Identifiable {
         case object                // near something that can be used
         case death                 // someone in the party has died
         case group(Int)            // this many kills, out of combat, with more than one of you along
+        case mending               // you have dealt something its whole health in damage and it is still nearly whole
     }
     public let id: String
     public let who: String         // npc id of the writer
@@ -23,9 +24,11 @@ public struct Hint: Identifiable {
     public let when: When
     public let has: [String]       // only if someone in the party has one of these abilities
     public let lacks: [String]     // only if nobody has any of these
+    public let with: [ClassKind]   // only if one of these classes is along
+    public let without: [ClassKind] // only if none of these is
     public let text: String
-    init(_ id: String, _ who: String, _ place: String, _ when: When, has: [String] = [], lacks: [String] = [], _ text: String) {
-        self.id = id; self.who = who; self.place = place; self.when = when; self.has = has; self.lacks = lacks; self.text = text
+    init(_ id: String, _ who: String, _ place: String, _ when: When, has: [String] = [], lacks: [String] = [], with: [ClassKind] = [], without: [ClassKind] = [], _ text: String) {
+        self.id = id; self.who = who; self.place = place; self.when = when; self.has = has; self.lacks = lacks; self.with = with; self.without = without; self.text = text
     }
 }
 
@@ -81,6 +84,23 @@ extension Story {
              "When a giant stamps, everyone near it falls over, healer included. So the healer stands well back. And slow it, if you've anyone who can: a slowed giant swings near half as often, and each swing it doesn't take is a week of your life."),
         Hint("wyrm", "maren", "ember3", .enter,
              "Ring the bells before anything else: without them its roar will scatter all twelve of you. Its breath falls on everyone at once, so the healers must take turns, one great heal landing after another. And nobody stands in front of it who is not meant to."),
+        // The Sundered Reach: three places the usual group is wrong for. Each writer says who to bring, and where to go if you have not.
+        Hint("pack", "pell", "reach1", .enter, without: [.druid, .ranger],
+             "You've no druid and no ranger, and this is the wrong wood to be without one. Touch one wolf and the whole pack is on you in the same breath, and there's no singing a beast to sleep or slowing its jaws. Go back and fetch a woodsman, or go and hunt frogs instead."),
+        Hint("woodsman", "pell", "reach1", .enter, with: [.druid, .ranger],
+             "A beast won't come for a druid or a ranger, not even when its packmate yelps. So your woodsman does the fetching here, and nobody else. One arrow, one wolf, walk it back. Anyone else throws the first stone and you get all four."),
+        Hint("packcame", "pell", "reach1", .crowd(3), without: [.druid, .ranger],
+             "That's the pack, all of it, and that's how it will come every time. Beasts don't stop to think the way orcs do. Only a druid or a ranger can lift one out of a pack without the rest following. Run for the road if you still can."),
+        Hint("stone", "hesk", "reach2", .sees(["shard", "golem", "cutter", "hulk"]),
+             "That's quarry stone that got up and walked. A sword takes a chip off it and the chip grows back. Fire, frost, rot, anything out of a spellbook goes in as deep as ever. It's slow on its feet and it can be rooted, so hold it still and burn it down in one go."),
+        Hint("nocasters", "hesk", "reach2", .enter, without: [.wizard, .magician, .necromancer, .druid],
+             "Who's doing the burning? I count nobody. Wizard, magician, necromancer, druid: you want two of those in here, and I'd take three. Steel won't do it. If they're not grown yet, take them down the Cinder Tunnels with a stronger friend walking beside as a helper."),
+        Hint("glass", "maren", "reach3", .sees(["page", "duelist", "chanter", "warden"]),
+             "Living glass. Whatever you cast at it slides off: it will not sleep, will not slow, will not be rooted, and a bolt does a fifth of its work. It heals over if you dawdle. What breaks it is plain force and plenty of it: fists, knives, arrows, and a second shield to hold the one you are not hitting."),
+        Hint("nomelee", "maren", "reach3", .enter, without: [.monk, .rogue, .ranger],
+             "I would not go further as you are. There is no one here who breaks things for a living. A monk, a rogue, a ranger: two of them at least, and a paladin or shadow knight to stand beside your shield. Your enchanter can stay home for once. If they are too green, the Giants' Forge will season them."),
+        Hint("mending", "hesk", "", .mending,
+             "Look at it. You've hit it for all it's worth and it's still whole. It mends faster than you're hurting it, and it'll do that all day. Either everyone hits it at once with the thing it can't shrug off, or you walk away now. The name under its health tells you which thing that is."),
     ]
 }
 
@@ -97,6 +117,9 @@ extension Simulation {
         for h in Story.hints where !quests.has("hint." + h.id) && scenario.id.hasPrefix(h.place) {
             if !h.has.isEmpty && !partyHas(h.has) { continue }
             if !h.lacks.isEmpty && partyHas(h.lacks) { continue }
+            let along = Set(characters.compactMap { $0.character?.cls })
+            if !h.with.isEmpty && along.isDisjoint(with: h.with) { continue }
+            if !along.isDisjoint(with: h.without) { continue }
             let now: Bool
             switch h.when {
             case .enter: now = time > 2
@@ -110,6 +133,7 @@ extension Simulation {
             case .kills(let n): now = kills >= n && !partyInCombat
             case .death: now = deaths > 0
             case .group(let n): now = kills >= n && !partyInCombat && characters.count > 1
+            case .mending: now = engaged.contains { ($0.tmpl?.mend ?? 0) > 0 && $0.hurt >= $0.maxHP && $0.hpPct > 60 }
             case .object: now = props.contains { p in p.kind != .door && characters.contains { $0.alive && $0.pos.dist(p.pos) < 7 && map.sees($0.pos, p.pos) } }
             }
             guard now else { continue }

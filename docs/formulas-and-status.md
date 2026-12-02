@@ -36,6 +36,13 @@ druid 9, cloth casters 7. A level-30 caster with 100 in the casting stat has 660
 | Damage per swing | (3 + 2 × L) × multiplier × rand(0.6–1.2), 2.0s delay |
 | Armor class | 3 × L |
 | Double attack | 5%, named 20% |
+| Damage taken | × `weapon` for blows, × `magic` for spells and lingering damage (both 1 unless the template says otherwise) |
+| Mending | `mend` × L health a second, fighting or not (0 unless the template says otherwise) |
+| Pack animals | kin of an animal join at once, with no notice delay; never against a druid or ranger |
+
+The Sundered Reach uses these: stone takes 8% from weapons and mends 1.1 × L; glass takes 20% from
+spells and mends 2.2 × L; neither can be slowed or mesmerized. A scripted "wait until it is hurt"
+rule fires on a mending monster as soon as one blow has landed.
 
 Pets use the monster formulas at owner level − 1: elemental 0.75 HP / 0.6 damage,
 skeleton 0.55 / 0.6, spirit wolf 0.5 / 0.55.

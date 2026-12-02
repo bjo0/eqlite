@@ -483,6 +483,8 @@ public final class Simulation {
         } else if isEnemyMob(a) && a.ai == .idle {
             regen += a.effMaxHP * 0.05
         }
+        // Stone and glass close their own wounds: hurt them faster than that, or not at all.
+        if let m = a.tmpl, m.mend > 0, a.charmedBy == nil { regen += m.mend * Double(a.level) }
         if regen > 0 && a.hp < a.effMaxHP { a.hp = min(a.effMaxHP, a.hp + regen) }
         // Charm is never safe.
         if let cid = a.charmedBy, let c = index[cid] {
@@ -663,6 +665,8 @@ public final class Simulation {
         guard t.alive else { return 0 }
         if let s = src, kind != .dot { autoTarget(victim: t, attacker: s) }
         var amt = t.has(.invuln) ? 0 : raw * (1 - t.mag(.mitigate))
+        // Some monsters are made of the wrong stuff for a blade, or for a spell.
+        if let m = t.tmpl, src !== t { amt *= kind == .melee ? m.weapon : m.magic }
         if amt > 0, let i = t.effects.firstIndex(where: { $0.kind == .rune }) {
             let ab = min(amt, t.effects[i].mag)
             t.effects[i].mag -= ab; amt -= ab
@@ -743,7 +747,8 @@ public final class Simulation {
         for o in actors where o.alive && o !== m && isEnemyMob(o) && o.ai == .idle && !o.has(.lull) && !o.has(.mez) {
             guard let ot = o.tmpl, o.pos.dist(m.pos) <= ot.assist, considersPrey(o, on) else { continue }
             let kin = !f.isEmpty && ot.faction == f
-            if kin && Simulation.noticeDelay > 0 {
+            // Beasts of one pack do not stop to think: they come at once. (They never come for a druid or ranger: see considersPrey.)
+            if kin && Simulation.noticeDelay > 0 && ot.kind != .animal {
                 if o.helpAt == 0 {
                     o.helpAt = time + Simulation.noticeDelay; o.helpBy = m.id; o.helpOn = on.id
                     o.moveGoal = nil; o.path = []
