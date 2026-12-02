@@ -49,7 +49,9 @@ final class AppModel: ObservableObject {
         didSet {
             if quietTalk { return }
             ticker = nil
-            if let t = talk { Voice.shared.speak(t.lines.map { $0.id }) } else { Voice.shared.stop() }
+            // Only a conversation closing stops the voice: clearing one that was never open (as a
+            // wipe or a new zone does) leaves a field-book note being read to finish.
+            if let t = talk { Voice.shared.speak(t.lines.map { $0.id }) } else if oldValue != nil { Voice.shared.stop() }
         }
     }
     /// Set while the text of a conversation is folded away or brought back, so the voice is left alone.
@@ -227,6 +229,7 @@ final class AppModel: ObservableObject {
     func leaveBattle() {
         victory = false
         sim = nil; scene = nil; summary = nil; talk = nil; note = nil; journal = false
+        Voice.shared.stop()     // what was being said in the zone stays there
         screen = .guild
         tune()
     }
