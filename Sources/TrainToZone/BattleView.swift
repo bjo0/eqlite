@@ -11,7 +11,6 @@ struct BattleView: View {
                 HUD(sim: sim, tick: model.battleTick)
             }
             if let sim = model.sim, model.summary == nil {
-                QuestTracker(sim: sim, tick: model.battleTick).padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                 if let id = sim.hint, let h = Story.hint[id], model.hints, model.hintClosed != id {
                     FieldNote(hint: h).padding(.top, 86).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 }
@@ -92,6 +91,7 @@ struct HUD: View {
 
     // The controls panel can be folded away; where it sits is the pane's business (Panes.swift).
     @AppStorage("controlsCollapsed") var collapsed = false
+    @State var arranging = CommandLine.arguments.contains("--arrange")   // the flag is for --hud pictures
     @State var spellsOpen = false
     @State var spellSel: String?
     @State var spellHover: String?
@@ -104,27 +104,71 @@ struct HUD: View {
     var body: some View {
         GeometryReader { geo in
             ZStack {
-                VStack(spacing: 0) {
-                    HStack(alignment: .top) {
-                        partyFrames
-                        Spacer()
-                        targetFrame
-                        Spacer()
-                        Spacer().frame(width: 200)
+                // Every pane hangs from its own anchor and can be moved and resized (Controls: Arrange panes).
+                pane("party", "Party", 0, 0, geo) { partyFrames }
+                pane("target", "Target", 0, 0, geo, x: 296) { targetFrame }
+                pane("bar", "Abilities", 1, 2, geo) { abilityBar }
+                pane("log", "Log", 2, 2, geo) { logView }
+                pane("quests", "Quests here", 0, 2, geo) { QuestTracker(sim: sim, tick: tick) }
+                Pane("controls", name: "Controls", home: PaneSpot(2, 0), arranging: arranging, bounds: geo.size) { grip in controls(grip) }
+                if arranging {
+                    VStack(spacing: 6) {
+                        Text("Arranging panes").font(.headline)
+                        Text("Drag a pane to move it. Drag its yellow corner mark to resize it.").font(.caption).foregroundColor(.secondary)
+                        HStack {
+                            Button("Put everything back") { for id in HUD.paneIDs { UserDefaults.standard.removeObject(forKey: "pane." + id) } }
+                            Button("Done") { arranging = false }.keyboardShortcut(.defaultAction)
+                        }
                     }
-                    Spacer()
-                    HStack(alignment: .bottom) {
-                        Spacer().frame(width: 200)
-                        Spacer()
-                        abilityBar
-                        Spacer()
-                        logView
-                    }
+                    .padding(12).background(Color.black.opacity(0.88))
+                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.yellow.opacity(0.7)))
+                    .cornerRadius(8)
                 }
-                Pane("controls", name: "Controls", home: PaneSpot(2, 0), arranging: false, bounds: geo.size) { grip in controls(grip) }
             }
         }
         .padding(10)
+    }
+
+    /// `TrainToZone --hud <scenario> out.png [--arrange]`: the panes of the battle screen over a
+    /// plain ground, with a fight a few seconds old, to look at the layout without playing.
+    static func writeShot(_ id: String, to path: String) {
+        guard let s = World.scenario(id) else { print("No scenario \(id)"); return }
+        let classes: [ClassKind] = s.classes.isEmpty ? [.warrior, .cleric, .wizard, .enchanter] : s.classes
+        let party = classes.map { Character(name: $0.info.name, race: .human, cls: $0, level: s.levels.lowerBound + 1) }
+        let model = AppModel()
+        let sim = Simulation(scenario: s, party: party, seed: 7)
+        model.sim = sim
+        Audio.shared.muted = true
+        sim.step(0.1)
+        if let w = sim.characters.first, let m = sim.actors.filter({ sim.isEnemyMob($0) }).min(by: { $0.pos.dist(w.pos) < $1.pos.dist(w.pos) }) {
+            sim.enqueue(.control(w.id)); sim.enqueue(.attack(w.id, m.id))
+        }
+        for _ in 0..<150 { sim.step(0.1) }
+        let size = CGSize(width: 1280, height: 800)
+        let host = NSHostingView(rootView: ZStack { Color(red: 0.3, green: 0.4, blue: 0.25); HUD(sim: sim, tick: 1) }
+            .frame(width: size.width, height: size.height).environmentObject(model).preferredColorScheme(.dark))
+        host.frame = CGRect(origin: .zero, size: size)
+        let win = NSWindow(contentRect: host.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        win.contentView = host
+        host.layoutSubtreeIfNeeded()
+        // Sizes are measured on the first pass and used on the second.
+        RunLoop.main.run(until: Date().addingTimeInterval(0.5))
+        host.layoutSubtreeIfNeeded()
+        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { print("Could not render"); return }
+        host.cacheDisplay(in: host.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
+    }
+
+    static let paneIDs = ["party", "target", "bar", "log", "quests", "controls"]
+
+    /// A pane with no handle of its own: it is moved and resized while arranging. One that is
+    /// empty just now (no target, no quest here) shows a stand-in then, so it can still be placed.
+    func pane<V: View>(_ id: String, _ name: String, _ h: Int, _ v: Int, _ geo: GeometryProxy, x: Double = 0, @ViewBuilder _ content: @escaping () -> V) -> some View {
+        var home = PaneSpot(h, v)
+        home.x = x
+        return Pane(id, name: name, home: home, arranging: arranging, bounds: geo.size) { _ in
+            ZStack { content() }.frame(minWidth: arranging ? 150 : nil, minHeight: arranging ? 56 : nil)
+        }
     }
 
     static let keys: [(String, String)] = [
@@ -364,10 +408,13 @@ struct HUD: View {
                 Button(model.hints ? "Field book on" : "Field book off") { model.hints.toggle() }
                     .help("Notes from the people of Fordwatch on how to handle what is in front of you. Each appears once; all are kept in the journal.")
                 Button("Journal (J)") { model.journal = true }
+                Button("Arrange panes") { arranging = true }
+                    .help("Move and resize every pane on this screen: party, target, abilities, log, quests and these controls. Where you leave them is remembered.")
             }
             if model.showKeys {
                 VStack(alignment: .leading, spacing: 2) {
-                    ForEach(HUD.keys, id: \.0) { k, what in
+                    ForEach(Array(HUD.keys.enumerated()), id: \.offset) { _, row in
+                        let (k, what) = row
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(k).font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundColor(.yellow)
                                 .frame(width: 92, alignment: .trailing)

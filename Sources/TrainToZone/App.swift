@@ -17,6 +17,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                   after: i + 3 < CommandLine.arguments.count ? Double(CommandLine.arguments[i + 3]) ?? 20 : 20)
             exit(0)
         }
+        if let i = CommandLine.arguments.firstIndex(of: "--hud"), i + 2 < CommandLine.arguments.count {
+            HUD.writeShot(CommandLine.arguments[i + 1], to: CommandLine.arguments[i + 2])
+            exit(0)
+        }
         // Needed when launched as a bare executable (swift run) rather than from an app bundle.
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)

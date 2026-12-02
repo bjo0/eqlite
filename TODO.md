@@ -20,9 +20,6 @@ takes the next number (35) and goes under the category it fits.
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
 - 32. Icons for items
 
-**Interface**
-- 29. Resize panes, and move the others
-
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element
 
@@ -92,13 +89,6 @@ kind of spell, which needs the core to say what was cast.
 Items are shown by name only. Give each an icon, drawn in code like the sprites and objects
 (a text grid per kind of item, tinted), and show it wherever an item appears: loot, inventory,
 equipment, quest rewards.
-
-## Interface
-
-### 29. Resize panes, and move the others
-
-Only the control pane can be moved, and no pane can be resized. Let every pane in the battle
-view be moved and resized, and remember where each was left.
 
 ---
 
@@ -342,6 +332,13 @@ its properties laid out (slot, stats, who can use it), so you know what you were
 whether it is worth wearing. Not the same as 30, which is about picking up what a quest asks for.
 
 Done: an item paid out by a quest (or handed over in talk) now stops the screen with a card: the quest, the item in its rarity colour, its slot and level, each property on its own line, the level it needs, which classes can use it, and for everyone in the guild who can, whether it betters what they wear (`RewardCard` in `ItemViews.swift`). Not yet seen in the running game.
+
+### 29. Resize panes, and move the others
+
+Only the control pane can be moved, and no pane can be resized. Let every pane in the battle
+view be moved and resized, and remember where each was left.
+
+Done: every pane of the battle screen (party, target, abilities, log, quests here, controls) is now a `Pane` (`Panes.swift`). Controls has a new button, Arrange panes: each pane turns yellow, drags to move, and has a corner mark that drags to resize it (0.6 to 2 times); "Put back" on a pane or "Put everything back" undoes it. Places and sizes are remembered. Resizing scales the whole pane. `TrainToZone --hud <scenario> out.png [--arrange]` draws the panes without playing; dragging itself has not been tried in the running game.
 
 ## Content
 
