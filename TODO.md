@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (33) and goes under the category it fits.
+takes the next number (34) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -12,6 +12,7 @@ takes the next number (33) and goes under the category it fits.
 - 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
 - 26. The field book tip on splitting a pair does not work as written
+- 33. The people of Fordwatch should not all appear at once
 
 **Classes**
 - 23. More reasons to try other classes
@@ -67,6 +68,12 @@ can reach and back away round a corner, since they take a breath to notice you. 
 (Throw Stone on the nearer one, then run), the second, a level 2, still comes. Either the tip is
 wrong or the rule it describes is: find out which, then fix the note or the pull so that doing
 what it says works.
+
+### 33. The people of Fordwatch should not all appear at once
+
+Everyone in Fordwatch is there from the start. They should come in a few at a time instead.
+How is to be decided: the likely reading is that each is introduced as the story or your level
+reaches them, so the town fills up as you go and each arrival is noticed.
 
 ## Classes
 
