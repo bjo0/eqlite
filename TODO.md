@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (30) and goes under the category it fits.
+takes the next number (31) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -25,6 +25,7 @@ takes the next number (30) and goes under the category it fits.
 - 27. Beating a zone's boss should offer the way out, not force it
 - 28. The control pane does not stay where it is put
 - 29. Resize panes, and move the others
+- 30. Getting a quest item should be more noticeable
 
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element
@@ -122,6 +123,11 @@ there: it never seems to keep the place it was anchored to. Find out when it los
 
 Only the control pane can be moved, and no pane can be resized. Let every pane in the battle
 view be moved and resized, and remember where each was left.
+
+### 30. Getting a quest item should be more noticeable
+
+When something a quest asks for comes into your hands, it is easy to miss. Make it stand out
+from ordinary loot: its own message, sound or mark on the screen, and how many are still needed.
 
 ---
 
