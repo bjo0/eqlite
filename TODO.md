@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (38) and goes under the category it fits.
+takes the next number (39) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -13,6 +13,9 @@ takes the next number (38) and goes under the category it fits.
 **Content**
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
+
+**Bugs**
+- 38. A spoken line starts and stops twice at the entrance to the Warlord's Hall
 
 **Graphics**
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
@@ -66,6 +69,19 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
+
+## Bugs
+
+### 38. A spoken line starts and stops at the entrance to the Warlord's Hall
+
+Reported from play: standing at the entrance to the Warlord's Hall while the group was only casting
+its buffs, a voice started and was cut off, twice. The words heard began "if it had…".
+
+Not yet looked into beyond a first read. No recorded line or note in the sources begins with those
+words, so the first step is to find which line it was (the field-book notes for `tusk3`, the quest
+dialogue that plays on entering, the ticker). Leads: `Voice.speak` stops whatever is being said
+before it starts, so anything that calls it twice in a row cuts the first line off; and
+`BattleScene.update` speaks a field-book note whenever `sim.hint` differs from the last one spoken.
 
 ## Graphics
 
