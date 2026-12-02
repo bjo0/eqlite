@@ -1,5 +1,5 @@
 {
- "spent": 14774,
+ "spent": 15562,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -781,16 +781,16 @@
   "edda-77ff5b8e04adee6f": {
    "speaker": "edda",
    "scene": "hint/tusk1/walk",
-   "sig": "49efc7674ddf",
-   "cost": 94,
-   "text": "[dry, patient, teaching] Right-click the ground to walk. T picks the nearest thing that wants you dead, A starts you swinging. Pick the one standing alone. [knowing] There is always one standing alone, if you wait."
+   "sig": "10d94cdca408",
+   "cost": 101,
+   "text": "[dry, patient, teaching] Right-click the ground to walk. The T key picks the nearest thing that wants you dead, the A key starts you swinging. Pick the one standing alone. [knowing] There is always one standing alone, if you wait."
   },
   "edda-2653e9b36e3d56b3": {
    "speaker": "edda",
    "scene": "hint/tusk/sit",
-   "sig": "a2d909f1e876",
-   "cost": 93,
-   "text": "[brisk, no nonsense] Now sit down. Comma. You mend five times faster sitting than standing about looking pleased. [warning, lower] But never sit with something awake nearby: they go for whoever is sitting first."
+   "sig": "de2ede5356e8",
+   "cost": 96,
+   "text": "[brisk, no nonsense] Now sit down. The comma key. You mend five times faster sitting than standing about looking pleased. [warning, lower] But never sit with something awake nearby: they go for whoever is sitting first."
   },
   "edda-c8f85e4de46532a8": {
    "speaker": "edda",
@@ -802,9 +802,9 @@
   "edda-6d644c73a9c59d66": {
    "speaker": "edda",
    "scene": "hint/tusk3/camp",
-   "sig": "500dd53cf264",
-   "cost": 107,
-   "text": "[low, careful, teaching] Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press H to camp there, and bring them to you one room at a time. [firm] Never fight in a doorway you haven't cleared both sides of."
+   "sig": "08c11e0cd784",
+   "cost": 111,
+   "text": "[low, careful, teaching] Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press the H key to camp there, and bring them to you one room at a time. [firm] Never fight in a doorway you haven't cleared both sides of."
   },
   "edda-496072c348ed0bcf": {
    "speaker": "edda",
@@ -830,23 +830,23 @@
   "edda-22578bfa3ec41371": {
    "speaker": "edda",
    "scene": "hint//crowd",
-   "sig": "6b3cb5adc3ea",
-   "cost": 87,
-   "text": "[sharp, urgent] Too many. Don't fight four. Put the spares to sleep or root them where they stand, and kill ONE. Nobody hits a sleeper: the first scratch wakes it. G calls everyone onto your target."
+   "sig": "5c41580a97ca",
+   "cost": 91,
+   "text": "[sharp, urgent] Too many. Don't fight four. Put the spares to sleep or root them where they stand, and kill ONE. Nobody hits a sleeper: the first scratch wakes it. The G key calls everyone onto your target."
   },
   "edda-5151c4331a6e284a": {
    "speaker": "edda",
    "scene": "hint//crowd2",
-   "sig": "10848582efd2",
-   "cost": 79,
-   "text": "[sharp, urgent] Too many, and nobody here can hold one still. Everyone on the same target, G calls it, and the weakest first: every one that drops is one fewer hitting your healer."
+   "sig": "4e6c91e02db5",
+   "cost": 83,
+   "text": "[sharp, urgent] Too many, and nobody here can hold one still. Everyone on the same target, the G key calls it, and the weakest first: every one that drops is one fewer hitting your healer."
   },
   "maren-2acecb3a22f758b1": {
    "speaker": "maren",
    "scene": "hint//object",
-   "sig": "6162213d98ad",
-   "cost": 114,
-   "text": "[bright, earnest, a little bossy] If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down."
+   "sig": "ee3cf176797c",
+   "cost": 121,
+   "text": "[bright, earnest, a little bossy] If it has a name over it, it can be used: click it, or press the E key beside it. And read everything, please. Whatever you read goes in the journal, the J key, and half of what's locked out there is locked with something somebody wrote down."
   },
   "narrator-dd754ecc1a5980f3": {
    "speaker": "narrator",
@@ -1260,6 +1260,27 @@
    "sig": "810172041155",
    "cost": 167,
    "text": "[quiet, plain, not unkind] So that's dying. [steadier] It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. [flat] But it costs. Past your fifth level every death takes back a little of what you've learned. [dry] And if all of you fall, whatever you were carrying stays where you dropped it."
+  },
+  "narrator-3816b5bcd39e3afe": {
+   "speaker": "narrator",
+   "scene": "scene/intro/0",
+   "sig": "78c06f10ddd6",
+   "cost": 67,
+   "text": "[close, quiet, unhurried] Fordwatch, the last toll town on the Orl. Across the square a door stands open, with a lamp burning over it in broad daylight."
+  },
+  "edda-7c13ce66ffbabee7": {
+   "speaker": "edda",
+   "scene": "scene/intro/0",
+   "sig": "b60d23b75e61",
+   "cost": 48,
+   "text": "[dry, unhurried, sizing you up] You'll be the new one. Edda Rourke. I keep the Lamplighters, such as we are."
+  },
+  "edda-b841b666ca642c49": {
+   "speaker": "edda",
+   "scene": "scene/intro/0",
+   "sig": "22c3c294b843",
+   "cost": 70,
+   "text": "[brisk, plain] Put your name on the roster, then come and find me in the hall, here in Fordwatch. [drier] There's work, and I'd sooner explain it to your face."
   }
  }
 }

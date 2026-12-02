@@ -48,6 +48,8 @@
 [slow, remembering] Two winters back. I remember that winter. We ate, here. [pause, low] I never asked how.
 [firm, fair, then rueful] He'll answer for it. To me, not to a mob, and he'll keep his stall. He fed this town with one hand and those animals with the other, and I'm not certain I'd have had the nerve for either. [brisk] Take this. The guild pays for hard news.
 [flat, giving nothing away] I've heard there are some. I've not seen any.
+[dry, unhurried, sizing you up] You'll be the new one. Edda Rourke. I keep the Lamplighters, such as we are.
+[brisk, plain] Put your name on the roster, then come and find me in the hall, here in Fordwatch. [drier] There's work, and I'd sooner explain it to your face.
 [dry, patient, teaching] Right-click the ground to walk. {T|The T key} picks the nearest thing that wants you dead, {A|the A key} starts you swinging. Pick the one standing alone. [knowing] There is always one standing alone, if you wait.
 [brisk, no nonsense] Now sit down. {Comma.|The comma key.} You mend five times faster sitting than standing about looking pleased. [warning, lower] But never sit with something awake nearby: they go for whoever is sitting first.
 [level, instructing] Two at one fire come as two. Lull the one you don't want: its world shrinks to arm's length and it won't follow its friend. Then pull the other. [dry] Cast it from as far back as you can, in case it doesn't take.
@@ -182,6 +184,7 @@
 [bright, earnest, a little bossy] If it has a name over it, it can be used: click it, or press {E|the E key} beside it. And read everything, please. Whatever you read goes in the journal, {J,|the J key,} and half of what's locked out there is locked with something somebody wrote down.
 
 ## narrator
+[close, quiet, unhurried] Fordwatch, the last toll town on the Orl. Across the square a door stands open, with a lamp burning over it in broad daylight.
 [close, quiet, unhurried] She counts on her fingers as you talk: one, two, three, four, five. She stops at five and looks at the hand.
 [quiet, dry] She breaks the seal with her thumbnail, reads the first line, and turns the page the other way up. Then back.
 [hushed, slow] You tell her what is cut in the stone. All of it. [pause] She does not stop you at the last line.
