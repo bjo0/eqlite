@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the game's spoken lines with ElevenLabs.
 
-  scripts/voices.py plan  [--only act1|pre20|all]             what would be made, and roughly what it costs
+  scripts/voices.py plan  [--only act1|pre20|reach|all]             what would be made, and roughly what it costs
   scripts/voices.py make  --budget N [--only ...] [--who id]   make lines, stopping before N credits are spent
 
 Continuity: Assets/Voice/cast.json fixes each character's voice, model, settings and seed. A line's
@@ -30,7 +30,7 @@ ACT1 = ["scene/intro", "scene/tusk", "edda/", "tam/", "jory/", "pell/hail/0", "p
         "hint/tusk", "hint//"]
 ACT2 = ["scene/mire", "pell/hail/1", "pell/errands/6", "pell/bring some", "ilse/", "oolu/", "maren/hail/2", "maren/work/11", "maren/work/12",
         "maren/take it/17", "maren/take it/18", "maren/hail/3", "maren/hail/6", "maren/the drowned city/8", "maren/work/14", "pell/orlenne/3", "hint/mire"]
-GROUPS = {"act1": ACT1, "pre20": ACT1 + ACT2, "all": ACT1 + ACT2 + [""]}
+GROUPS = {"act1": ACT1, "pre20": ACT1 + ACT2, "reach": ["hint/reach", "hint//mending"], "all": ACT1 + ACT2 + [""]}
 
 def script():
     tsv = os.path.join(OUT, ".script.tsv")

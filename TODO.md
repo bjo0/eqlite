@@ -100,7 +100,10 @@ the field book warns you on the way in if you have not, and says where to go ins
 tactics the usual group fails all three and a suited group wins all three (`simcheck reach2 "" 1 40
 --party WAR,CLR,WIZ,MAG,NEC,DRU` and the like).
 
-Left: recordings for the eight new field-book notes; a play-through, since the harness cannot judge
+The eight new field-book notes are recorded (`scripts/voices.py make --only reach`), without acting
+directions.
+
+Left: a play-through, since the harness cannot judge
 charming, kiting or feign-death pulls (a monk can still split a pack that way); nothing yet makes
 anyone leave the cleric or the warrior at home; no rewards of their own for these places.
 
