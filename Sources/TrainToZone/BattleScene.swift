@@ -286,6 +286,10 @@ final class BattleScene: SKScene {
         if let r = sim.reading { sim.reading = nil; model.note = Story.note[r] }
         if let t = sim.talkTo { sim.talkTo = nil; model.say(t) }
         if model.ticker != nil && !Voice.shared.speaking { model.ticker = nil }
+        // The gap between notes is counted in game time, which at 4x is a quarter as long as the
+        // voice needs: while anything is being said, the next note is held back, and for three
+        // real seconds after.
+        if Voice.shared.speaking { sim.holdHints(for: 3 * max(1, model.speed)) }
         if let id = sim.hint, id != model.hintSpoken, model.hints, model.talk == nil, model.ticker == nil, let h = Story.hint[id] {
             model.hintSpoken = id
             Voice.shared.speak([Story.lineID(h.who, h.text)])

@@ -254,6 +254,9 @@ public final class Simulation {
     /// A field-book note that has just come to mind (see SimHints.swift); shown by the front end, not cleared by it.
     public var hint: String?
     var hintAt = 0.0
+    /// No new field-book note before this much game time has passed. The front end calls it while a
+    /// voice is speaking, so the next note waits for the last to finish instead of cutting it off.
+    public func holdHints(for seconds: Double) { hintAt = max(hintAt, time + seconds) }
     /// Weapon procs that went off, by name, for the harness.
     public var procs: [String: Int] = [:]
     public var outcome: Outcome?

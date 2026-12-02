@@ -17,9 +17,6 @@ takes the next number (40) and goes under the category it fits.
 **Voice and speech**
 - 39. Read aloud the notes you find (the Pay Chest and the like), in the voice of whoever wrote them
 
-**Bugs**
-- 38. A spoken line starts and stops twice at the entrance to the Warlord's Hall
-
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
 
@@ -87,19 +84,6 @@ still get read; pick the voice that fits whoever would have written them.
 
 Recording costs ElevenLabs credits: list the notes, their writers and the estimate, and ask before
 spending.
-
-## Bugs
-
-### 38. A spoken line starts and stops at the entrance to the Warlord's Hall
-
-Reported from play: standing at the entrance to the Warlord's Hall while the group was only casting
-its buffs, a voice started and was cut off, twice. The words heard began "if it had…".
-
-Not yet looked into beyond a first read. The line is almost certainly Maren Quill's field-book note
-"If it has a name over it, it can be used…", which fires when the party first stands near an object
-(`When.object` in `SimHints.swift`). Leads: `Voice.speak` stops whatever is being said
-before it starts, so anything that calls it twice in a row cuts the first line off; and
-`BattleScene.update` speaks a field-book note whenever `sim.hint` differs from the last one spoken.
 
 ---
 
@@ -304,6 +288,17 @@ Done: the tracker was never redrawn during a fight. It now follows the fight, an
 of a step that has something to do in the zone, so "Report to Edda Rourke" is there to see.
 
 ## Voice and speech
+
+### 38. A spoken note cut off by the next one
+
+Reported from play: at the entrance to the Warlord's Hall a voice started and was cut off, twice
+(Maren's "If it has a name over it…" among them).
+
+Done: the pause between field-book notes was 25 seconds of game time, which at 4x speed is six
+real seconds, and shorter than some notes even at 1x. Edda's note on entering was cut off by
+Maren's on objects, and that one by the next. Now no new note comes while any voice is speaking,
+nor for three real seconds after (`Simulation.holdHints`, called from `BattleScene.update`). The
+note on screen waits with it, so the text is not swapped mid-sentence either. Not heard in play.
 
 ### 11. Voices read key names and punctuation aloud
 
