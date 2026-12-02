@@ -8,6 +8,27 @@ public enum GroupMode { case follow, hold }
 /// withMe: as soon as you attack, in either mode. onCall: only what you call, or what turns on one of them.
 public enum EngageRule: String, CaseIterable { case auto, withMe, onCall }
 public enum Outcome { case victory, defeat }
+
+/// How a monster "considers" against a character, by the gap in level. The same gaps set the
+/// experience it is worth (`conMult`): green is worth nothing.
+public enum Con: CaseIterable {
+    case green, lightBlue, blue, white, yellow, red
+
+    public init(diff: Int) {
+        self = diff >= 3 ? .red : diff >= 1 ? .yellow : diff == 0 ? .white : diff >= -3 ? .blue : diff >= -5 ? .lightBlue : .green
+    }
+
+    public var phrase: String {
+        switch self {
+        case .green: return "no match for you, and worth no experience"
+        case .lightBlue: return "an easy fight, worth a little experience"
+        case .blue: return "a fight you should win"
+        case .white: return "an even fight"
+        case .yellow: return "a hard fight"
+        case .red: return "far beyond you: you stand no chance alone"
+        }
+    }
+}
 public enum DmgKind { case melee, spell, dot }
 public enum FX {
     case number(ActorID, Double, DmgKind)
@@ -764,7 +785,7 @@ public final class Simulation {
         case -3: return 0.5
         case -4: return 0.3
         case -5: return 0.15
-        default: return 0.03
+        default: return 0   // green: nothing to learn
         }
     }
 

@@ -180,6 +180,7 @@ struct HUD: View {
                         if let c = t.cast { Text("casting \(c.ability.name)").font(.caption).foregroundColor(.orange) }
                     }
                     Bar(value: t.hp / max(1, t.effMaxHP), color: sim.team(t) == .party ? .green : .red, height: 10)
+                    if let c = conOf(t) { Text(c.phrase).font(.caption2).foregroundColor(con(t)) }
                     Text(effects(t)).font(.caption2).foregroundColor(.cyan)
                 }
                 .padding(8).frame(width: 300)
@@ -203,10 +204,22 @@ struct HUD: View {
         }
     }
 
+    /// The consider colour of a monster, against whoever you are driving (else the main assist).
     func con(_ t: Actor) -> Color {
-        guard sim.team(t) == .enemy, let me = ctrl ?? sim.mainAssist else { return .white }
-        let d = t.level - me.level
-        return d >= 3 ? .red : d >= 1 ? .yellow : d == 0 ? .white : d >= -4 ? Color(red: 0.4, green: 0.6, blue: 1) : .green
+        guard let c = conOf(t) else { return .white }
+        switch c {
+        case .green: return .green
+        case .lightBlue: return Color(red: 0.45, green: 0.85, blue: 1)
+        case .blue: return Color(red: 0.35, green: 0.5, blue: 1)
+        case .white: return .white
+        case .yellow: return .yellow
+        case .red: return .red
+        }
+    }
+
+    func conOf(_ t: Actor) -> Con? {
+        guard sim.team(t) == .enemy, let me = ctrl ?? sim.mainAssist else { return nil }
+        return Con(diff: t.level - me.level)
     }
 
     static let harmful: Set<StatusKind> = [.mez, .stun, .root, .snare, .fear, .slow, .dot, .vuln, .lull, .charm]

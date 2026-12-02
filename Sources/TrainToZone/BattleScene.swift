@@ -37,6 +37,8 @@ final class ActorNode: SKNode {
     let castBack = SKSpriteNode(color: NSColor(white: 0, alpha: 0.8), size: CGSize(width: 40, height: 7))
     let castBar = SKSpriteNode(color: NSColor(red: 0.35, green: 0.85, blue: 1, alpha: 1), size: CGSize(width: 38, height: 5))
     let ring = SKShapeNode(circleOfRadius: 16)
+    /// The consider colour of a monster, as a small disc under its feet.
+    let con = SKShapeNode()
     /// Small arrowhead on the side a monster is looking, so you can tell where "behind" is.
     let nose = SKShapeNode()
     var reach: CGFloat = 16
@@ -57,6 +59,12 @@ final class ActorNode: SKNode {
         shadow.fillColor = NSColor(white: 0, alpha: 0.35); shadow.strokeColor = .clear
         shadow.position = CGPoint(x: 0, y: -r * 1.2); shadow.zPosition = -2
         addChild(shadow)
+        if isMob {
+            con.path = CGPath(ellipseIn: CGRect(x: -r * 0.55, y: -r * 0.22, width: r * 1.1, height: r * 0.44), transform: nil)
+            con.strokeColor = NSColor(white: 0, alpha: 0.7); con.lineWidth = 1
+            con.position = CGPoint(x: 0, y: -r * 1.2); con.zPosition = -1.5; con.isHidden = true
+            addChild(con)
+        }
         if a.named {
             let halo = SKShapeNode(circleOfRadius: r * 1.5)
             halo.strokeColor = NSColor(red: 1, green: 0.85, blue: 0.2, alpha: 0.9); halo.lineWidth = 2
@@ -267,7 +275,7 @@ final class BattleScene: SKScene {
             if abs(dx) + abs(dy) > 4 * T { n.position = target } else { n.position = CGPoint(x: n.position.x + dx * k, y: n.position.y + dy * k) }
             if !a.alive {
                 n.alpha = 0.35; n.zPosition = 5; n.body.zRotation = .pi / 2
-                n.hpBar.isHidden = true; n.hpBack.isHidden = true; n.castBar.isHidden = true; n.castBack.isHidden = true; n.ring.isHidden = true; n.nose.isHidden = true
+                n.hpBar.isHidden = true; n.hpBack.isHidden = true; n.castBar.isHidden = true; n.castBack.isHidden = true; n.ring.isHidden = true; n.nose.isHidden = true; n.con.isHidden = true
                 n.status.text = a.isCharacter ? "DEAD" : ""
                 continue
             }
@@ -308,6 +316,17 @@ final class BattleScene: SKScene {
             if a.ai == .fleeing { tags.append("FLEE") }
             n.status.text = tags.joined(separator: " ")
             n.body.alpha = a.has(.mez) ? 0.5 : 1
+            if a.baseTeam == .enemy, let me = ctrl ?? sim.mainAssist, sim.team(a) == .enemy {
+                n.con.isHidden = false
+                switch Con(diff: a.level - me.level) {
+                case .green: n.con.fillColor = NSColor(red: 0.2, green: 0.85, blue: 0.25, alpha: 1)
+                case .lightBlue: n.con.fillColor = NSColor(red: 0.45, green: 0.85, blue: 1, alpha: 1)
+                case .blue: n.con.fillColor = NSColor(red: 0.25, green: 0.4, blue: 1, alpha: 1)
+                case .white: n.con.fillColor = .white
+                case .yellow: n.con.fillColor = NSColor(red: 1, green: 0.9, blue: 0.15, alpha: 1)
+                case .red: n.con.fillColor = NSColor(red: 1, green: 0.15, blue: 0.1, alpha: 1)
+                }
+            } else { n.con.isHidden = true }
             // Selection rings
             if a.id == sim.controlled { n.ring.isHidden = false; n.ring.strokeColor = .white }
             else if a.id == ctrl?.target { n.ring.isHidden = false; n.ring.strokeColor = friendly ? .green : .red }

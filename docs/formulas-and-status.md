@@ -97,10 +97,27 @@ of a skill is (skill/cap − 0.7) × scale, so par is neutral. Monsters and pets
 
 The harness sets test parties to 85% of cap.
 
+## Consider
+
+Every monster has a small disc under its feet in its consider colour, judged against the character
+you are driving (the main assist when you drive nobody). The target frame says the same in words.
+
+| Colour | Monster's level against yours | Meaning |
+|---|---|---|
+| Red | 3 or more above | you stand no chance alone |
+| Yellow | 1 or 2 above | a hard fight |
+| White | the same | an even fight |
+| Blue | 1 to 3 below | a fight you should win |
+| Light blue | 4 or 5 below | easy, a little experience |
+| Green | 6 or more below | no experience at all |
+
+The colour is information only: what makes a red monster deadly is the existing level gap in the
+hit, damage and resist formulas. Green used to be worth 3% of the experience and is now worth none.
+
 ## Rewards and penalties
 
 - Experience per kill, per member of whoever earns the credit (see "Power-leveling and kill credit"): 15 × L² × (4 if named) / √n, × con multiplier (1.0 at
-  even level, up to 1.5 above, 0.85 / 0.7 / 0.5 / 0.3 / 0.15 for 1–5 levels below, 0.03 beyond)
+  even level, up to 1.5 above, 0.85 / 0.7 / 0.5 / 0.3 / 0.15 for 1–5 levels below, nothing beyond: see "Consider")
   × racial multiplier. One even-level solo kill is worth 15 × L², so the curve above means about
   1 solo kill for level 2, 4 per level at 10, 7 at 20 and 13 at 35: roughly 220 solo kills from
   1 to 35. Dividing by √n rather than n means each member of a group of six needs about 2.4
