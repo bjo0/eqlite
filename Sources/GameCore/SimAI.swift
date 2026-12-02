@@ -310,6 +310,7 @@ extension Simulation {
             // What the player set to repeat keeps going when they look away, ahead of the script.
             if runAutos(a, enemy: assist, mayMove: true) { return }
             if tactics(a) != .manual { for r in a.rules where runRule(a, r) { return } }
+            if tactics(a) != .manual && runGear(a) { return }
             if partyInCombat && plannedBuff(a, mayMove: true) { return }
         } else if case .none = a.pull {} else { return }   // mid-pull: do not drift back to formation between actions
         // Nothing better to start: carry on with the song already going.
@@ -574,6 +575,26 @@ extension Simulation {
         // Casters mid-fight stay where they are rather than shuffling back and forth.
         if partyInCombat && a.stance == .ranged && t != nil && d < 14 { return }
         if d > (mode == .hold ? 0.8 : 2.2) { a.moveGoal = .point(spot) } else { restIfIdle(a) }
+    }
+
+    /// What the gear lets a scripted character do that no rule of theirs mentions: a click effect
+    /// that protects them is kept up, one that hurts goes on the party's target, and a bow or
+    /// thrown weapon is used on the party's target while it is still out of reach.
+    func runGear(_ a: Actor) -> Bool {
+        guard let c = a.character else { return false }
+        for id in c.itemAbilities where !a.rules.contains(where: { $0.action == id }) {
+            guard let ab = Abilities.all[id], a.abilities.contains(id), scriptMay(a, ab), ready(a, ab) else { continue }
+            if id == "shoot" || ab.target.hostile {
+                guard tactics(a) == .full, let t = assist, t.alive, hostile(a, t), !wouldWake(a, ab, t), map.sees(a.pos, t.pos) else { continue }
+                let d = a.pos.dist(t.pos)
+                // In reach of a blade, the blade is better.
+                if id == "shoot" && (a.stance != .melee || d < meleeRange(a, t) + 3 || d > ab.range) { continue }
+                if case .ok = tryCast(a, ab, t) { return true }
+            } else if ab.target == .me, case .status(let k, _, _, _)? = ab.effects.first, !a.has(k) {
+                if case .ok = tryCast(a, ab, a) { return true }
+            }
+        }
+        return false
     }
 
     /// Scripted characters sit to recover between fights and get up when they are full.

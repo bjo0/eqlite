@@ -19,7 +19,7 @@ takes the next number (22) and goes under the category it fits.
 - 18. Tutorial text and speech for the group controls (written; recordings left)
 
 **Leftovers from finished items** (pick up only if wanted)
-- 7. Loot: resists, ammunition, scripted use of bows and click effects
+- 7. Loot: resists by element, ammunition
 
 ---
 
@@ -140,9 +140,14 @@ were not changed: they already wait for a debuff to run out. Item 5 has since ti
 
 Every monster now drops from a table taken from its EverQuest counterpart; see "Loot tables" in
 `docs/formulas-and-status.md`. Weapon procs, the one useful click effect, spell focus effects,
-a ranged slot with bows and thrown weapons, and real plain gear are in too. Left out: resists
-(nothing resists by element), ammunition, and scripted characters using bows or click effects
-without a rule telling them to.
+a ranged slot with bows and thrown weapons, and real plain gear are in too.
+
+Since added: scripted characters use what their gear gives them without a rule (`runGear`): a
+protective click effect is kept up, and a melee character shoots the party's target while it is
+still more than a few steps out of reach.
+
+Still out: resists by element (spells have no element, and neither monsters nor items carry resist
+numbers, so it is a system of its own) and ammunition (bows never run out).
 
 ### 8. Discard trash gear in bulk
 
