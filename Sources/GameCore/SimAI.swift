@@ -420,7 +420,7 @@ extension Simulation {
             let theirs = o.abilities.compactMap { Abilities.all[$0] }.first { $0.id == ab.id }
                 ?? o.abilities.compactMap { Abilities.all[$0] }.first { ab.stack != nil && $0.stack == ab.stack }
             guard let line = theirs, !(c.scriptBackup?.contains(line.id) ?? false) else { return false }
-            guard cooldownLeft(o, line) <= 6, o.mana >= cost(o, line), manaFor(o, spell(o, line)) else { return false }
+            guard cooldownLeft(o, line) <= 6, o.mana >= cost(o, line), manaFor(o, line) else { return false }
             if o.id == controlled { return c.autoUse?.contains(line.id) ?? false }
             return scriptMay(o, line)
         }
@@ -437,6 +437,8 @@ extension Simulation {
         for id in autos {
             guard let ab = Abilities.all[id], a.abilities.contains(id), ready(a, ab), let t = autoTarget(a, ab, enemy: enemy),
                   !wouldWake(a, ab, t) else { continue }
+            // A reserve set by hand holds auto-repeat too; the usual one for a class does not.
+            if a.character?.reserve != nil && !manaFor(a, ab) { continue }
             switch tryCast(a, ab, t) {
             case .ok: return true
             case .outOfRange where mayMove: a.moveGoal = .actor(t.id, max(1.2, ab.range - 1.5)); return true
@@ -621,7 +623,7 @@ extension Simulation {
         if ab.isBackstab && !canBackstab(a, tgt) { return false }
         // Saving mana: heals, crowd control and debuffs still go out, plain damage waits.
         if a.meditating && onlyDamage(spell(a, ab)) { return false }
-        if !manaFor(a, spell(a, ab)) { return false }
+        if !manaFor(a, ab) { return false }
         // Told to wait for the call, with nothing called yet: no crowd control or taunts either.
         if ab.target.hostile && engageRule == .onCall && assist == nil && actor(controlled) != nil { return false }
         // Whatever the rule's condition, a debuff or damage-over-time spell still running is left alone.
@@ -643,12 +645,41 @@ extension Simulation {
     /// damage only above the higher mark. Nobody else holds back, and neither does a priest alone.
     public static var priestDotMana = 70.0, priestNukeMana = 80.0
 
-    func manaFor(_ a: Actor, _ ab: Ability) -> Bool {
-        guard let cls = a.character?.cls, [.cleric, .druid, .shaman].contains(cls), characters.count > 1 else { return true }
-        if ab.isDotLine { return a.manaPct >= Simulation.priestDotMana }
-        if onlyDamage(ab) { return a.manaPct >= Simulation.priestNukeMana }
-        return true
+    /// Enchanters in a group keep half their mana for mesmerize unless told otherwise.
+    public static var enchanterReserve = 50.0
+
+    /// Does this ability wait for the mana reserve? Damage and damage over time do unless switched
+    /// by hand; everything else (heals, crowd control, debuffs, buffs) does not unless switched.
+    public func waitsForReserve(_ a: Actor, _ line: Ability) -> Bool {
+        let ab = spell(a, line)
+        guard cost(a, ab) > 0 else { return false }
+        return (ab.isDotLine || onlyDamage(ab)) != (a.character?.reserveFlip?.contains(line.id) ?? false)
     }
+
+    /// The share of mana (percent) below which this ability is not cast unasked. Zero: no limit.
+    /// A reserve set by hand counts everywhere; the usual one for a class only in a group.
+    public func reserveLine(_ a: Actor, _ line: Ability) -> Double {
+        guard let c = a.character, waitsForReserve(a, line) else { return 0 }
+        if let r = c.reserve { return Double(r) }
+        guard characters.count > 1 else { return 0 }
+        switch c.cls {
+        case .cleric, .druid, .shaman: return spell(a, line).isDotLine ? Simulation.priestDotMana : Simulation.priestNukeMana
+        case .enchanter: return Simulation.enchanterReserve
+        default: return 0
+        }
+    }
+
+    /// The reserve as shown to the player: what was set, or the usual for the class.
+    public func usualReserve(_ a: Actor) -> Int {
+        guard characters.count > 1, let cls = a.character?.cls else { return 0 }
+        switch cls {
+        case .cleric, .druid, .shaman: return Int(Simulation.priestDotMana)
+        case .enchanter: return Int(Simulation.enchanterReserve)
+        default: return 0
+        }
+    }
+
+    func manaFor(_ a: Actor, _ line: Ability) -> Bool { a.manaPct >= reserveLine(a, line) }
 
     /// Puts each damage-over-time spell the script may use on the group's target, one at a time, and
     /// keeps them up. Only the target everyone is on: an add is likely to be mesmerized, and damage
@@ -657,7 +688,7 @@ extension Simulation {
         guard !a.meditating, let m = assist, m.alive, !m.has(.mez), hostile(a, m) else { return false }
         guard m.hpPct > 30 || m.named else { return false }
         for line in scriptAbilities(a).compactMap({ Abilities.all[$0] }) where line.isDotLine {
-            guard ready(a, line), manaFor(a, spell(a, line)), !debuffHolding(a, m, line) else { continue }
+            guard ready(a, line), manaFor(a, line), !debuffHolding(a, m, line) else { continue }
             switch tryCast(a, line, m) {
             case .ok: return true
             case .outOfRange: a.moveGoal = .actor(m.id, max(1.2, line.range - 1.5)); return true

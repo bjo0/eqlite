@@ -12,9 +12,6 @@ takes the next number (23) and goes under the category it fits.
 - 2. Challenges: new problems for level 30 (now the level 20 ones scaled), duos at 30, a play-through
 - 20. Epic dungeon and dragon fights
 
-**Scripts and tactics**
-- 22. A mana reserve for the spells that matter
-
 **Graphics**
 - 21. A graphics upgrade
 
@@ -48,15 +45,6 @@ above 30 until it rises.
 Some of the great set-piece fights, in the manner of EverQuest's: the level 50 dragon fights, all
 the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
 Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
-
-## Scripts and tactics
-
-### 22. A mana reserve for the spells that matter
-
-There is no good control over how a scripted caster spends mana. An enchanter runs itself dry
-casting damage over time, when it should hold a large reserve for mesmerize; a druid does the same
-when it should keep a reserve for heals. Wanted: a way to say how much mana is kept back and for
-what, so the lesser spells stop once the reserve is reached.
 
 ## Graphics
 
@@ -124,6 +112,18 @@ and any ability can be marked "never cast by itself". See "Tactics" in
 Scripts, buff plans, auto-repeat and a bard's melody now start a buff, debuff or song only so late
 that it lands as the old one lapses (long buffs: 10 seconds before, between fights). See
 "Recasting only when due" in `docs/formulas-and-status.md`.
+
+### 22. A mana reserve for the spells that matter
+
+There is no good control over how a scripted caster spends mana. An enchanter runs itself dry
+casting damage over time, when it should hold a large reserve for mesmerize; a druid does the same
+when it should keep a reserve for heals. Wanted: a way to say how much mana is kept back and for
+what, so the lesser spells stop once the reserve is reached.
+
+Done: a reserve per character (right-click a face: the usual for the class, none, 25, 50 or 75%),
+which damage cast unasked waits for, and a tick on any spell's menu to move it to the other side.
+An enchanter in a group now keeps 50% unless told otherwise. See "The mana reserve" in
+docs/formulas-and-status.md.
 
 ### 9. Helper druid chain-casts snare
 

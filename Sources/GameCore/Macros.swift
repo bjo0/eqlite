@@ -43,6 +43,7 @@ public struct Macro: Codable, Identifiable, Equatable {
         /scriptoff <ability> [on|off]   the script never casts it by itself
         /backup <ability> [on|off]      the script casts it only when nobody else who has it can
         /tactics full | support | manual | default   how much this character does when not driven
+        /reserve <percent> | default    mana kept back from damage spells cast unasked
         /sit   /stand   /stop
         /duck [on|off]           breaks your cast; no spells until you stand
         /pause <seconds>
@@ -209,6 +210,12 @@ extension Simulation {
             if low == "default" || low.isEmpty { apply(.tactics(a.id, nil)); return .done }
             guard let t = Tactics(rawValue: low) else { return .fail("tactics are full, support, manual or default.") }
             apply(.tactics(a.id, t))
+            return .done
+
+        case "reserve":
+            if low == "default" || low.isEmpty { apply(.reserve(a.id, nil)); return .done }
+            guard let n = Int(low.replacingOccurrences(of: "%", with: "")), (0...95).contains(n) else { return .fail("reserve is a percent from 0 to 95, or default.") }
+            apply(.reserve(a.id, n))
             return .done
 
         case "scriptoff":

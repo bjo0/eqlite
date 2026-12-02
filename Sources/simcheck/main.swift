@@ -1371,6 +1371,45 @@ if which == "gear", let s = World.scenario("ember1") {
     let dup = Dictionary(grouping: Loot.list, by: { $0.name }).filter { $0.value.count > 1 }.keys
     if !dup.isEmpty { print("gear: DUPLICATE NAMES", dup) }
 }
+// simcheck reserve: a scripted caster holds damage spells back while its mana is under the reserve.
+if which == "reserve" {
+    func run(_ cls: ClassKind, mana: Double, reserve: Int?, flipAll: Bool = false) -> (lesser: Int, other: Int) {
+        var rng = RNG(seed: 7)
+        var party: [Character] = []
+        for (n, c) in [("Cast", cls), ("War", ClassKind.warrior)] {
+            var ch = Character(name: n, race: .human, cls: c, level: 20)
+            ch.outfit(level: 20, rng: &rng); ch.autoSpend(); ch.ensureSkills(); party.append(ch)
+        }
+        party[0].reserve = reserve
+        let sim = Simulation(scenario: World.duel(level: 20, hp: 60), party: party, seed: 3)
+        let me = sim.characters[0], war = sim.characters[1]
+        let dmg = Set(me.abilities.filter { Abilities.all[$0].map { sim.waitsForReserve(me, $0) } ?? false })
+        if flipAll { for id in dmg { sim.enqueue(.reserveFlip(me.id, id)) } }
+        sim.enqueue(.control(war.id))
+        let mob = sim.actors.first { $0.alive && $0.baseTeam == .enemy }!
+        sim.enqueue(.target(war.id, mob.id)); sim.step(0.1); sim.enqueue(.autoAttack(war.id))
+        var lesser = 0, other = 0, last = -1.0
+        for _ in 0..<900 {
+            me.mana = me.maxMana * mana / 100; war.hp = war.maxHP
+            sim.step(0.1)
+            if let c = me.cast, c.start != last {
+                last = c.start
+                if dmg.contains(where: { sim.spell(me, Abilities.all[$0]!).id == c.ability.id }) { lesser += 1 } else { other += 1 }
+            }
+        }
+        return (lesser, other)
+    }
+    var bad = 0
+    for cls in [ClassKind.enchanter, .druid] {
+        let held = run(cls, mana: 40, reserve: nil), free = run(cls, mana: 40, reserve: 0)
+        let low = run(cls, mana: 40, reserve: 25), high = run(cls, mana: 40, reserve: 75), flipped = run(cls, mana: 40, reserve: 75, flipAll: true)
+        let ok = held.lesser == 0 && free.lesser > 0 && low.lesser > 0 && high.lesser == 0 && flipped.lesser > 0
+        if !ok { bad += 1 }
+        print("\(cls) at 40% mana, damage casts / other casts in 90s: usual \(held), none kept \(free), keep 25% \(low), keep 75% \(high), keep 75% with damage let through \(flipped): \(ok ? "ok" : "FAIL")")
+    }
+    exit(bad == 0 ? 0 : 1)
+}
+
 // simcheck petattack: a pet goes for what its owner starts swinging at, before that monster has noticed anyone, under every engage rule.
 if which == "petattack" {
     for hold in [false, true] { for rule in EngageRule.allCases {

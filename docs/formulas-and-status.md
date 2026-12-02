@@ -412,6 +412,23 @@ only at 70% mana or more and direct damage only at 80% or more (`Simulation.prie
 `priestNukeMana`), whatever the rule's own condition says. A priest alone does not hold back, and
 nothing stops you casting by hand. `simcheck dots` checks all of this.
 
+### The mana reserve
+
+That holding back is a setting per character (right-click a face in the party list, or
+`/reserve <percent> | default`): the share of mana kept for the spells that matter. Spells that
+wait for it are not cast unasked while mana is below it. By default those are damage over time and
+plain damage; heals, crowd control, debuffs and buffs never wait. Any spell can be moved to the
+other side from its own menu ("Waits for the mana reserve"), kept per character in `reserveFlip`.
+
+- The usual, when nothing is set, applies only in a group: priests as above (70% and 80%), an
+  enchanter 50% (`Simulation.enchanterReserve`) so there is mana for mesmerize, everyone else none.
+- A reserve set by hand is one number for every waiting spell, applies alone as well, and holds
+  auto-repeat too. The usual one does not hold auto-repeat.
+- Nothing stops a spell you cast yourself. `simcheck reserve` checks an enchanter and a druid.
+- In the standard runs the enchanter's 50% left the small groups about level (tusk3 62 to 60
+  kills, mire1 78 to 82, ember1 51 to 59); the 12-member ember3 run went from 8 deaths in 40
+  minutes to a wipe at 14 minutes. One seed each, so not settled either way.
+
 ### Scripted healing ("@heal")
 
 One script action, "Heal as needed", replaces the fixed "ally below N% → this spell" rules for

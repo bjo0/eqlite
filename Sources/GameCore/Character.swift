@@ -203,6 +203,12 @@ public struct Character: Codable, Identifiable {
     /// Abilities this character is only the back-up for: the script leaves them to another member
     /// who has the same spell and can cast it now, and steps in when nobody can. Optional for old saves.
     public var scriptBackup: [String]?
+    /// Percent of mana kept back for the spells that matter; lesser spells cast unasked wait until
+    /// mana is at or above it. Absent means the usual for the class. Optional for old saves.
+    public var reserve: Int?
+    /// Abilities whose side of the reserve was switched by hand: damage that may dip into it, or
+    /// anything else that must wait for it. Optional for old saves.
+    public var reserveFlip: [String]?
 
     public static let levelCap = 35
     public static let creationPoints = 20

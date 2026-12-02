@@ -73,6 +73,8 @@ public enum Command {
     case tactics(ActorID, Tactics?)   // how much it does by itself; nil = the usual for where it stands
     case scriptOff(ActorID, String)   // toggle: the script leaves this ability alone
     case scriptBackup(ActorID, String) // toggle: the script casts it only when nobody else with it can
+    case reserve(ActorID, Int?)       // percent of mana kept back from lesser spells; nil = the usual for the class
+    case reserveFlip(ActorID, String) // toggle: whether this ability waits for the reserve
     case bar(ActorID, String)         // toggle: on the numbered bar, or in the spell menu
     case buffPlan(ActorID, String, [String]?)   // keep this buff up on these names ("*" = everyone); nil = stop
     case steer(ActorID, Vec2?)      // walk in a direction until told otherwise (keyboard movement); nil stops
@@ -1282,6 +1284,16 @@ public final class Simulation {
             }
             c.scriptOff = list.isEmpty ? nil : list
             if c.scriptBackup != nil { c.scriptBackup?.removeAll { $0 == abID }; if c.scriptBackup?.isEmpty ?? true { c.scriptBackup = nil } }
+            a.character = c
+        case .reserve(let id, let pct):
+            guard let a = actor(id), var c = a.character else { return }
+            c.reserve = pct.map { max(0, min(95, $0)) }
+            a.character = c
+        case .reserveFlip(let id, let abID):
+            guard let a = actor(id), var c = a.character else { return }
+            var list = c.reserveFlip ?? []
+            if let i = list.firstIndex(of: abID) { list.remove(at: i) } else { list.append(abID) }
+            c.reserveFlip = list.isEmpty ? nil : list
             a.character = c
         case .scriptBackup(let id, let abID):
             guard let a = actor(id), var c = a.character else { return }

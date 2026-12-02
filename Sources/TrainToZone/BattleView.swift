@@ -150,6 +150,14 @@ struct HUD: View {
                         ForEach(Tactics.allCases) { t in
                             MenuRow(text: "\(t.label): \(t.help)", on: sim.tactics(a) == t) { sim.enqueue(.tactics(a.id, t)); close() }
                         }
+                        if a.maxMana > 0 {
+                            MenuLine()
+                            MenuNote("Mana kept back for heals, crowd control and debuffs. Damage cast unasked waits until mana is above it; a spell's own menu can move it to the other side.")
+                            MenuRow(text: "The usual for a \(a.character?.cls.rawValue ?? "caster") (\(sim.usualReserve(a))%)", on: a.character?.reserve == nil) { sim.enqueue(.reserve(a.id, nil)); close() }
+                            ForEach([0, 25, 50, 75], id: \.self) { p in
+                                MenuRow(text: p == 0 ? "Nothing kept back" : "Keep \(p)%", on: a.character?.reserve == p) { sim.enqueue(.reserve(a.id, p)); close() }
+                            }
+                        }
                     }
                 }
             }
@@ -410,6 +418,7 @@ struct HUD: View {
                                 MenuRow(text: "Auto-repeat when ready", on: auto) { sim.enqueue(.autoUse(a.id, id)) }
                                 MenuRow(text: "Never cast by itself (only when I press it)", on: off) { sim.enqueue(.scriptOff(a.id, id)) }
                                 MenuRow(text: backup ? "Back-up only (\(backupNote(a, ab)))" : "Back-up only: leave it to others who have it", on: backup) { sim.enqueue(.scriptBackup(a.id, id)) }
+                                if sim.cost(a, ab) > 0 { MenuRow(text: "Waits for the mana reserve", on: sim.waitsForReserve(a, ab)) { sim.enqueue(.reserveFlip(a.id, id)) } }
                                 MenuRow(text: "Move to the spell menu") { sim.enqueue(.bar(a.id, id)); close() }
                                 if ab.isBuff {
                                     let plan = a.character?.buffPlan?[id] ?? []
@@ -560,6 +569,7 @@ struct HUD: View {
             MenuLine()
             let backup = a.character?.scriptBackup?.contains(id) ?? false
             MenuRow(text: backup ? "Back-up only (\(backupNote(a, ab)))" : "Back-up only: leave it to others who have it", on: backup) { sim.enqueue(.scriptBackup(a.id, id)) }
+            if sim.cost(a, ab) > 0 { MenuRow(text: "Waits for the mana reserve", on: sim.waitsForReserve(a, ab)) { sim.enqueue(.reserveFlip(a.id, id)) } }
             if !(a.character?.onBar(id) ?? true) { MenuRow(text: "Put on the bar") { sim.enqueue(.bar(a.id, id)) } }
         }
         .padding(.vertical, 6).padding(.horizontal, 4)
