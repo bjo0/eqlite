@@ -120,9 +120,7 @@ struct HUD: View {
                             Button("Done") { arranging = false }.keyboardShortcut(.defaultAction)
                         }
                     }
-                    .padding(12).background(Color.black.opacity(0.88))
-                    .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.yellow.opacity(0.7)))
-                    .cornerRadius(8)
+                    .padding(12).plaque(Color.yellow.opacity(0.7), radius: 8)
                 }
             }
         }
@@ -234,9 +232,7 @@ struct HUD: View {
                     }
                     .padding(5)
                     .frame(width: 180)
-                    .background(Color.black.opacity(0.65))
-                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(a.id == sim.controlled ? Color.white : Color.clear, lineWidth: 1.5))
-                    .cornerRadius(5)
+                    .plaque(a.id == sim.controlled ? Color.white : Plaque.bronze, lineWidth: a.id == sim.controlled ? 1.5 : 1, radius: 5)
                     .contentShape(Rectangle())
                 }.buttonStyle(.plain)
                 .onRightClick { menuFor = "party\(a.id)" }
@@ -292,7 +288,7 @@ struct HUD: View {
                     Text(effects(t)).font(.caption2).foregroundColor(.cyan)
                 }
                 .padding(8).frame(width: 300)
-                .background(Color.black.opacity(0.65)).cornerRadius(6)
+                .plaque(radius: 6)
             } else if let c = ctrl, c.alive {
                 // Nothing targeted: say how to get a target, right where the target would be.
                 HStack(spacing: 6) {
@@ -307,7 +303,7 @@ struct HUD: View {
                 }
                 .font(.caption)
                 .padding(8)
-                .background(Color.black.opacity(0.65)).cornerRadius(6)
+                .plaque(radius: 6)
             }
         }
     }
@@ -431,7 +427,7 @@ struct HUD: View {
         }
         .padding(8)
         .fixedSize()
-        .background(Color.black.opacity(0.65)).cornerRadius(6)
+        .plaque(radius: 6)
     }
 
     var abilityBar: some View {
@@ -446,9 +442,7 @@ struct HUD: View {
                                 if m.trigger != .none { Text("⚡").font(.system(size: 9)) }
                             }
                             .padding(.horizontal, 8).frame(height: 22)
-                            .background(Color.black.opacity(0.7))
-                            .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.yellow.opacity(0.4)))
-                            .cornerRadius(5)
+                            .plaque(Color.yellow.opacity(0.4), radius: 5)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
@@ -470,9 +464,7 @@ struct HUD: View {
                         Text(a.autoAttack ? "ON" : "off").font(.system(size: 9, weight: .bold)).foregroundColor(a.autoAttack ? .red : .secondary)
                     }
                     .frame(width: 56, height: 52)
-                    .background(Color.black.opacity(0.7))
-                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(a.autoAttack ? Color.red : Color.white.opacity(0.3), lineWidth: a.autoAttack ? 2 : 1))
-                    .cornerRadius(5)
+                    .plaque(a.autoAttack ? Color.red : Color.white.opacity(0.3), lineWidth: a.autoAttack ? 2 : 1, radius: 5)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
@@ -505,9 +497,7 @@ struct HUD: View {
                                     .font(.system(size: 9)).foregroundColor(pending ? .green : cd > 0 ? .orange : far ? .yellow : shots == 0 ? .red : .blue)
                             }
                             .frame(width: 74, height: 52)
-                            .background(Color.black.opacity(0.7))
-                            .overlay(RoundedRectangle(cornerRadius: 5).stroke(pending ? Color.green : Color.white.opacity(ok ? 0.5 : 0.15), lineWidth: pending ? 2 : 1))
-                            .cornerRadius(5)
+                            .plaque(pending ? Color.green : Color.white.opacity(ok ? 0.5 : 0.15), lineWidth: pending ? 2 : 1, radius: 5)
                             .opacity(ok ? 1 : 0.5)
                             .contentShape(Rectangle())
                         }
@@ -545,7 +535,7 @@ struct HUD: View {
                 }
             } else {
                 Text(sim.controlled == nil ? "Everyone is following their script. Click a party member to take over." : "Dead. Click another party member.")
-                    .font(.caption).padding(8).background(Color.black.opacity(0.65)).cornerRadius(6)
+                    .font(.caption).padding(8).plaque(radius: 6)
             }
         }
     }
@@ -570,9 +560,7 @@ struct HUD: View {
                     Text(off.isEmpty ? "all on the bar" : "\(off.count) not on the bar").font(.system(size: 9)).foregroundColor(.blue)
                 }
                 .frame(width: 92, height: 52)
-                .background(Color.black.opacity(spellsOpen ? 0.9 : 0.7))
-                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.yellow.opacity(0.8), lineWidth: spellsOpen ? 2 : 1))
-                .cornerRadius(5)
+                .plaque(Color.yellow.opacity(0.8), lineWidth: spellsOpen ? 2 : 1, radius: 5)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -619,9 +607,7 @@ struct HUD: View {
                 .padding(4)
             }
             .frame(width: 220, height: min(CGFloat(ids.count) * 23 + 8, 370))
-            .background(Color.black.opacity(0.9))
-            .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.yellow.opacity(0.7)))
-            .cornerRadius(6)
+            .plaque(Color.yellow.opacity(0.7), radius: 6)
             if let ab = Abilities.all[sel] { spellOptions(a, sel, ab) }
         }
     }
@@ -675,9 +661,7 @@ struct HUD: View {
         }
         .padding(.vertical, 6).padding(.horizontal, 4)
         .frame(width: 270)
-        .background(Color.black.opacity(0.9))
-        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.yellow.opacity(0.7)))
-        .cornerRadius(6)
+        .plaque(Color.yellow.opacity(0.7), radius: 6)
     }
 
     /// Up to eight lower levels to offer, from just below your own down to where you learned it.
@@ -705,7 +689,7 @@ struct HUD: View {
         }
         .padding(6)
         .frame(width: 330, alignment: .leading)
-        .background(Color.black.opacity(0.65)).cornerRadius(6)
+        .plaque(radius: 6)
     }
 
     func logColor(_ l: String) -> Color {

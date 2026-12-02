@@ -77,9 +77,9 @@ thing here. Research and a plan first; building follows from the plan.
 Reported from play: standing at the entrance to the Warlord's Hall while the group was only casting
 its buffs, a voice started and was cut off, twice. The words heard began "if it had…".
 
-Not yet looked into beyond a first read. No recorded line or note in the sources begins with those
-words, so the first step is to find which line it was (the field-book notes for `tusk3`, the quest
-dialogue that plays on entering, the ticker). Leads: `Voice.speak` stops whatever is being said
+Not yet looked into beyond a first read. The line is almost certainly Maren Quill's field-book note
+"If it has a name over it, it can be used…", which fires when the party first stands near an object
+(`When.object` in `SimHints.swift`). Leads: `Voice.speak` stops whatever is being said
 before it starts, so anything that calls it twice in a row cuts the first line off; and
 `BattleScene.update` speaks a field-book note whenever `sim.hint` differs from the last one spoken.
 

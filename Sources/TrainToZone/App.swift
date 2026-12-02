@@ -102,12 +102,17 @@ struct Bar: View {
     var body: some View {
         GeometryReader { g in
             ZStack(alignment: .leading) {
-                Rectangle().fill(Color.black.opacity(0.6))
-                Rectangle().fill(color).frame(width: g.size.width * CGFloat(max(0, min(1, value))))
+                Rectangle().fill(Color.black.opacity(0.7))
+                // Lit from above: pale along the top edge, darker underneath, like a rounded rod.
+                Rectangle().fill(color)
+                    .overlay(LinearGradient(stops: [.init(color: .white.opacity(0.38), location: 0), .init(color: .clear, location: 0.45),
+                                                    .init(color: .black.opacity(0.35), location: 1)], startPoint: .top, endPoint: .bottom))
+                    .frame(width: g.size.width * CGFloat(max(0, min(1, value))))
             }
         }
         .frame(height: height)
         .clipShape(RoundedRectangle(cornerRadius: 2))
+        .overlay(RoundedRectangle(cornerRadius: 2).stroke(Color.black.opacity(0.8), lineWidth: 1))
     }
 }
 
@@ -116,13 +121,12 @@ struct Panel<Content: View>: View {
     @ViewBuilder var content: Content
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(title.uppercased()).font(.caption).bold().foregroundColor(.secondary)
+            Text(title.uppercased()).font(.caption).bold().kerning(1).foregroundColor(Plaque.bronze)
             content
         }
         .padding(10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.white.opacity(0.05))
-        .cornerRadius(8)
+        .plaque(Plaque.bronze.opacity(0.45), radius: 8, fill: 0.55)
     }
 }
 
@@ -314,5 +318,34 @@ struct AdventureView: View {
         if scenario.maxParty > 6 && cap == scenario.maxParty { return "Raid: up to \(cap) adventurers." }
         let next = GroupRules.nextTier(after: top).map { " The next slot opens at level \($0.level)." } ?? ""
         return "Your highest character is level \(top), so you can take \(cap == 1 ? "one adventurer" : "up to \(cap)").\(next)"
+    }
+}
+
+/// The one frame every panel wears: dark warm slate lit from above, a bronze edge, a hairline of
+/// black outside it and a soft shadow, so panels sit on the zone instead of floating as grey boxes.
+struct Plaque: ViewModifier {
+    static let bronze = Color(red: 0.62, green: 0.5, blue: 0.3)
+    var edge: Color = Plaque.bronze.opacity(0.7)
+    var lineWidth: CGFloat = 1
+    var radius: CGFloat = 6
+    var fill = 0.86
+    func body(content: Content) -> some View {
+        let shape = RoundedRectangle(cornerRadius: radius)
+        return content
+            .background(
+                ZStack {
+                    shape.fill(LinearGradient(colors: [Color(red: 0.15, green: 0.13, blue: 0.11), Color(red: 0.06, green: 0.05, blue: 0.05)],
+                                              startPoint: .top, endPoint: .bottom)).opacity(fill)
+                    shape.strokeBorder(LinearGradient(colors: [.white.opacity(0.12), .clear], startPoint: .top, endPoint: .center), lineWidth: 1).padding(1)
+                })
+            .overlay(shape.stroke(edge, lineWidth: lineWidth))
+            .overlay(shape.stroke(Color.black.opacity(0.7), lineWidth: 1).padding(-lineWidth))
+            .clipShape(RoundedRectangle(cornerRadius: radius + 1))
+            .shadow(color: .black.opacity(0.45), radius: 3, y: 1)
+    }
+}
+extension View {
+    func plaque(_ edge: Color = Plaque.bronze.opacity(0.7), lineWidth: CGFloat = 1, radius: CGFloat = 6, fill: Double = 0.86) -> some View {
+        modifier(Plaque(edge: edge, lineWidth: lineWidth, radius: radius, fill: fill))
     }
 }

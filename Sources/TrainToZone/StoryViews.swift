@@ -350,7 +350,7 @@ struct QuestTracker: View {
                 }
             }
             .padding(7).frame(width: 250, alignment: .leading)
-            .background(Color.black.opacity(0.55)).cornerRadius(6)
+            .plaque(radius: 6)
         }
     }
 }

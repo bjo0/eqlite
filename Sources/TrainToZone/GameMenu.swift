@@ -90,9 +90,7 @@ struct MenuPanel<C: View>: View {
         }
         .frame(width: width)
         .foregroundColor(.white)
-        .background(Color(white: 0.05).opacity(0.96))
-        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color.yellow.opacity(0.7)))
-        .cornerRadius(6)
+        .plaque(Color.yellow.opacity(0.7), radius: 6)
     }
 
     var list: some View {
@@ -150,9 +148,7 @@ struct GameMenuButton<C: View>: View {
             }
             .font(.system(size: 11, weight: .semibold)).foregroundColor(color)
             .padding(.horizontal, 7).frame(height: 20)
-            .background(Color.black.opacity(0.7))
-            .overlay(RoundedRectangle(cornerRadius: 4).stroke(color.opacity(0.6)))
-            .cornerRadius(4)
+            .plaque(color.opacity(0.6), radius: 4)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
