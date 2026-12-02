@@ -564,6 +564,8 @@ extension Simulation {
         a.autoAttack = false
         let leader = actor(controlled).flatMap { $0.alive ? $0 : nil } ?? mainAssist
         if mode == .follow && leader === a { restIfIdle(a); return }
+        // The rest wait where they are while the one in front scouts ahead unseen.
+        if mode == .follow, let l = leader, l.hidden || l.sneaking, !partyInCombat { restIfIdle(a); return }
         let anchor = mode == .hold ? camp : (leader?.pos ?? a.pos)
         let chars = characters
         let i = chars.firstIndex { $0 === a } ?? 0

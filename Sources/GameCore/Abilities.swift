@@ -61,6 +61,7 @@ public enum Effect {
     case selfDmg(Double, Double)
     case dropHate(Double)
     case hide, sneak
+    case pickPocket
 
     static func st(_ k: StatusKind, _ dur: Double, _ mag: Double = 1, _ pl: Double = 0) -> Effect { .status(k, dur, mag, pl) }
 }
@@ -216,6 +217,9 @@ public enum Abilities {
         A("evade", "Evade", cd: 10, tgt: .me, spell: false, [.dropHate(0.5)], "Duck out of the fight for a moment: every monster after you loses a third to two thirds of its hate for you. Works less often with a low Hide skill. Shares its timer with Hide.")
         A("hide", "Hide", cd: 10, tgt: .me, spell: false, [.hide], "Vanish from view while nothing is after you: monsters do not notice you. Moving breaks it unless you are sneaking; so does attacking, using an ability or being hurt. In a fight it is an Evade instead.")
         A("sneak", "Sneak", cd: 2, tgt: .me, spell: false, [.sneak], "Move slowly and quietly, on or off. Monsters you come up behind do not notice you, and you can move while hidden.")
+        A("pickpocket", "Pick Pockets", cd: 8, range: 2, spell: false, [.pickPocket], "Lift something from a humanoid that is not watching you: come up behind it, sneaking or hidden. Each can be robbed once. Get caught and it turns on you.")
+        A("disarm", "Disarm", cd: 20, range: 2, spell: false, [st(.slow, 12, 0.3)], "Knock the weapon out of its grip: it swings about a quarter less often for 12 seconds while it fumbles it back.")
+        A("doubt", "Instill Doubt", cd: 30, range: 2, spell: false, [st(.fear, 5)], "A look that says you know something it does not. It backs off in a panic for 5 seconds. It may run into friends.")
         A("envenom", "Envenom", cd: 20, range: 2, spell: false, [st(.dot, 18, 2, 0.6)], "Poisoned strike: damage over 18 seconds.")
         A("aimedshot", "Aimed Shot", cast: 1, cd: 5, range: 13, spell: false, [.shot(1.6)], "A carefully placed arrow. Uses your bow if you carry one.")
         A("shoot", "Shoot", cast: 0.5, range: 13, spell: false, [.shot(1)], "Fire the weapon in your ranged slot. It is ready again after the weapon's delay.")

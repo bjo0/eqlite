@@ -56,6 +56,27 @@ extension Simulation {
     /// Would a backstab count right now?
     public func canBackstab(_ a: Actor, _ t: Actor) -> Bool { (a.pierce || !a.isCharacter) && behind(a, t) }
 
+    /// Rob a humanoid that is not watching: from behind it, or unseen while it is idle. One go per
+    /// monster. 75% at even level, 5% either way per level of difference; caught, it turns on you.
+    func pickPocket(_ a: Actor, _ t: Actor) {
+        guard isEnemyMob(t), t.kind == .humanoid else { say("\(t.name) has no pockets."); return }
+        guard !t.picked else { say("\(t.name) has nothing left worth taking."); return }
+        guard behind(a, t) || (t.ai == .idle && a.hidden) else { say("\(t.name) is watching \(a.name)'s hands."); return }
+        let p = max(0.1, min(0.95, 0.75 + 0.05 * Double(a.level - t.level)))
+        if rng.chance(p) {
+            t.picked = true
+            let it = Loot.roll(t.tmpl?.key ?? "", level: t.level, rng: &rng)?.first ?? Item.generate(level: t.level, rarity: 0, rng: &rng)
+            loot.append(it)
+            say("\(a.name) lifts \(it.name) from \(t.name).")
+            fx.append(.text(a.id, "lifted")); fx.append(.sound("loot"))
+        } else {
+            reveal(a); a.sneaking = false
+            say("\(t.name) catches \(a.name)'s hand in its pocket.")
+            fx.append(.text(a.id, "caught"))
+            addHate(t, a, 20 + Double(t.level) * 5)
+        }
+    }
+
     func reveal(_ a: Actor) {
         guard a.hidden else { return }
         a.hidden = false

@@ -19,7 +19,6 @@ takes the next number (22) and goes under the category it fits.
 - 18. Tutorial text and speech for the group controls (written; recordings left)
 
 **Leftovers from finished items** (pick up only if wanted)
-- 1. Rogues: pick pockets, locks and traps, disarm, instill doubt, corpse dragging, scouting
 - 7. Loot: resists, ammunition, scripted use of bows and click effects
 
 ---
@@ -77,9 +76,9 @@ Their voice direction is in acting.txt. Left: recording them (about 1,000 credit
 ### 1. Rogue mechanics
 
 Backstab from behind, evade, hide and sneak are in; see "Rogues" in `docs/formulas-and-status.md`.
-Left out, to pick up if wanted: pick pockets, lock picking and traps (nothing in the game to use
-them on), disarm, instill doubt, corpse dragging, and a party that waits while the rogue scouts
-in follow mode.
+Since added: pick pockets, disarm, instill doubt, picking the lock of a chest, and a party that
+waits in follow mode while the one in front is hidden or sneaking. Still out: traps and corpse
+dragging, which have nothing in the game to act on.
 
 ### 3. Lifetap logic for shadow knights and necromancers
 

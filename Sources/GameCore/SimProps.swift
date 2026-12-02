@@ -143,7 +143,11 @@ extension Simulation {
     public func use(_ id: String, by a: Actor) {
         guard let i = props.firstIndex(where: { $0.id == id }) else { return }
         let p = props[i]
-        if let c = p.needs, !Story.test(c, quests, level: level) {
+        if let c = p.needs, !Story.test(c, quests, level: level), p.kind == .chest, a.character?.cls == .rogue {
+            // A rogue needs no key for a strongbox.
+            say("\(a.name) picks the lock on \(p.name).")
+            fx.append(.text(a.id, "lock picked"))
+        } else if let c = p.needs, !Story.test(c, quests, level: level) {
             say(p.refusal.isEmpty ? "\(p.name) will not budge." : p.refusal)
             fx.append(.text(a.id, "locked"))
             return

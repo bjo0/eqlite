@@ -723,10 +723,26 @@ Not supported, and where we differ:
   2 + skill x 0.02; double backstab (55) is beyond the level cap.
 - Evade does not need attack switched off first.
 - Rogue Hide/Sneak only: no racial versions for other classes, no monsters that see through sneak.
-- In follow mode the rest of the party still walks after a hidden rogue and gets noticed. Hold a
-  camp before scouting.
-- Pick pockets, pick lock, sense/disarm traps, disarm and instill doubt are absent (there is
-  no coin, doors or traps). Poison exists only as the Envenom strike. No corpse dragging.
+- Sense and disarm traps are absent (there are no traps), and there is no corpse dragging (there
+  are no corpses to recover). Poison exists only as the Envenom strike.
+
+**Scouting.** In follow mode the rest of the party stays where it is while the one they follow is
+hidden or sneaking, until a fight starts.
+
+**Pick Pockets** (level 6). On a humanoid, from behind it, or on an idle one while hidden. 75% at
+even level, 5% more or less per level of difference (10% to 95%). Success takes one item from the
+monster's own loot table (a plain item of its level if it has none) and does not break Hide; each
+monster can be robbed once. Failure reveals the rogue and the monster attacks. There is no coin.
+
+**Disarm** (level 14). The monster swings about a quarter less often for 12 seconds (a 30% slow;
+it does not add to a shaman's slow). EverQuest removes the weapon; here monsters have none to drop.
+
+**Instill Doubt** (level 18). A 5 second fear, every 30 seconds. EverQuest's version often fails;
+this one is treated like any other fear.
+
+**Pick lock.** A rogue opens a locked chest without its key. Doors and puzzle locks are not picked.
+
+None of these four is used by a rogue's script, and none has a scripted check.
 
 `simcheck rogue` (level 12 rogue, 20 seeds): backstab from behind averages 52, from the front
 16, without a piercing weapon 16. A scripted rogue next to a tank is behind the monster 95% of

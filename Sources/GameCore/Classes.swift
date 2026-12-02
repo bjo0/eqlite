@@ -169,7 +169,7 @@ public enum ClassKind: String, CaseIterable, Codable, Identifiable {
             blurb: "Backstabber. Enormous damage from behind a monster with a piercing weapon. Evade sheds hate when it turns round, and Hide with Sneak walks past monsters unseen.",
             armor: .chain, hpl: 12, mpl: 0, acl: 2.6, castStat: nil, melee: 0.45, dbl: 0.018, stance: .melee, tank: false,
             bonus: Stats([0, 0, 10, 10, 0, 0, 0]), weapons: [.pierce, .blade, .blunt], shield: false, color: 0xFFF569,
-            abilities: [("backstab", 1), ("throw", 1), ("sneak", 1), ("hide", 3), ("evade", 8), ("envenom", 12)]),
+            abilities: [("backstab", 1), ("throw", 1), ("sneak", 1), ("hide", 3), ("pickpocket", 6), ("evade", 8), ("envenom", 12), ("disarm", 14), ("doubt", 18)]),
         .shaman: ClassInfo(
             name: "Shaman", short: "SHM",
             blurb: "Tribal priest. Slows monster attacks dramatically, which is worth more than any heal. Also heals, poisons, buffs, and trades its own health for mana.",

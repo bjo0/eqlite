@@ -114,6 +114,8 @@ public final class Actor {
     public var noticeAt = 0.0
     /// Hidden: monsters that are not already after you do not notice you. Sneaking: slow, quiet movement.
     public var hidden = false, sneaking = false
+    /// A monster whose pockets have already been picked.
+    public var picked = false
     /// Wielding a piercing weapon (needed to backstab).
     public var pierce = false
     /// Recent damage taken, fading by a quarter each second: a quarter of it is damage per second.
@@ -931,7 +933,7 @@ public final class Simulation {
             if !map.sees(a.pos, tgt.pos) { return .noLOS }
         }
         if a.feigned { a.feigned = false }
-        if ab.id != "hide" && ab.id != "sneak" { reveal(a) }
+        if ab.id != "hide" && ab.id != "sneak" && ab.id != "pickpocket" { reveal(a) }
         a.sitting = false
         if !isSong(a, ab) { a.moveGoal = nil }
         a.idle = 0
@@ -1154,6 +1156,8 @@ public final class Simulation {
             hide(a)
         case .sneak:
             sneak(a)
+        case .pickPocket:
+            pickPocket(a, t)
         }
     }
 
