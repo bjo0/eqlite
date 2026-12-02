@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (39) and goes under the category it fits.
+takes the next number (40) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -13,6 +13,9 @@ takes the next number (39) and goes under the category it fits.
 **Content**
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
+
+**Voice and speech**
+- 39. Read aloud the notes you find (the Pay Chest and the like), in the voice of whoever wrote them
 
 **Bugs**
 - 38. A spoken line starts and stops twice at the entrance to the Warlord's Hall
@@ -68,6 +71,22 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
+
+## Voice and speech
+
+### 39. Read found notes aloud, in the writer's voice
+
+When using an object puts up text to read (opening the Pay Chest in the Warlord's Hall, a slate, an
+inscription), the game should read it aloud as it does dialogue and field-book notes.
+
+The voice is the writer's, not necessarily the quest-giver's. For each note, work out who is
+supposed to have written it and use that voice: an orc scribe's ledger in an orc voice, a letter
+from the quest-giver's lost companion in the companion's voice, and so on. Writers who are not yet
+characters with a voice (the orc scribe, say) will need one chosen. Notes that belong to no quest
+still get read; pick the voice that fits whoever would have written them.
+
+Recording costs ElevenLabs credits: list the notes, their writers and the estimate, and ask before
+spending.
 
 ## Bugs
 
