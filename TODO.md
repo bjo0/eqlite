@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (46) and goes under the category it fits.
+takes the next number (48) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -12,6 +12,10 @@ takes the next number (46) and goes under the category it fits.
 
 **Content**
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
+
+**Multiplayer**
+- 46. Local network multiplayer
+- 47. Internet multiplayer
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -88,6 +92,17 @@ with a crowd of the newly made, and whatever else turns up), work out which rule
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
 
+## Multiplayer
+
+### 46. Local network multiplayer
+
+Let two or more people on the same network play in one guild's adventure together, each on their
+own Mac.
+
+### 47. Internet multiplayer
+
+The same over the internet, for people who are not on the same network.
+
 ---
 
 # Done
@@ -116,8 +131,8 @@ Built on 2 December 2026:
 - `simcheck lair` puts twelve straight in front of each raid's dragon. In harness gear the five
   lesser dragons fall about as Vaskyr does in the same test; Athravane is won two times in four.
 
-Not done: no quests or people for the new places (six things to read only), no recordings for
-those six notes, no trials at 40 or 50, and the dungeons' guards were not tuned beyond "six
+Not done: no quests or people for the new places (six things to read only; their
+recordings were made afterwards), no trials at 40 or 50, and the dungeons' guards were not tuned beyond "six
 survive them". Kunark and Velious are each stood for by one place, not by every fight they had.
 
 ## Characters
