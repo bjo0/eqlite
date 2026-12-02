@@ -16,7 +16,6 @@ takes the next number (35) and goes under the category it fits.
 
 **Classes**
 - 23. More reasons to try other classes
-- 34. Casters should keep their pets up unless told not to
 
 **Graphics**
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
@@ -80,11 +79,6 @@ As it stands the best group is always the same one: cleric, warrior, shaman, enc
 one damage dealer, so there is no reason to play the rest. Invent reasons to bring the others:
 places, monsters or rewards that favour a different make-up. To be scoped.
 
-### 34. Casters should keep their pets up unless told not to
-
-A caster with a pet spell should summon the pet when it has none, and again when it dies, without
-being asked. It should be possible to tell one not to.
-
 ## Graphics
 
 ### 21. A graphics upgrade
@@ -145,6 +139,13 @@ dragging, which have nothing in the game to act on.
 
 Their scripts now use "Lifetap as needed" (`@tap`, `smartTap` in `SimHealing.swift`) in place of
 the fixed health and mana thresholds. See "Lifetap" in `docs/formulas-and-status.md`.
+
+### 34. Casters should keep their pets up unless told not to
+
+A caster with a pet spell should summon the pet when it has none, and again when it dies, without
+being asked. It should be possible to tell one not to.
+
+Done: anyone with a pet spell (enchanter, magician, necromancer, shadow knight, shaman) calls the pet when they have none: between fights straight away, mid-fight once nothing in their script wanted doing first. The one you are driving does it too, between fights while standing still. A charmed monster counts as the pet. To stop it, right-click the spell and choose "Never cast by itself" (`keepPet` in `SimAI.swift`). `simcheck pets` checks it.
 
 ## Pets and mesmerize
 

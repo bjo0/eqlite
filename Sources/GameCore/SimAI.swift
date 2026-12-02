@@ -257,6 +257,8 @@ extension Simulation {
             // A bard can sing on the move; everyone else has to be standing free.
             let free = (a.steer == nil && a.moveGoal == nil) || a.character?.cls == .bard
             if a.cast == nil, time >= a.gcdAt, !a.sitting, !a.ducking, !a.feigned, free { _ = plannedBuff(a, mayMove: false) }
+            // The same goes for a pet: called between fights when there is none.
+            if a.cast == nil, time >= a.gcdAt, !a.sitting, !a.ducking, !a.feigned, free, !partyInCombat, a.steer == nil, a.moveGoal == nil { _ = keepPet(a) }
             // Abilities the player has set to repeat fire as soon as they are ready and make sense.
             if a.cast == nil, time >= a.gcdAt, !a.sitting, !a.feigned { _ = runAutos(a, enemy: actor(a.target), mayMove: false) }
             // Otherwise only keep chasing what they told it to attack.
@@ -307,10 +309,13 @@ extension Simulation {
             // Planned buffs go up between fights before anything else; short ones (songs) are refreshed
             // mid-fight too, but only once nothing more urgent wants doing.
             if !partyInCombat && plannedBuff(a, mayMove: true) { return }
+            if !partyInCombat && keepPet(a) { return }
             // What the player set to repeat keeps going when they look away, ahead of the script.
             if runAutos(a, enemy: assist, mayMove: true) { return }
             if tactics(a) != .manual { for r in a.rules where runRule(a, r) { return } }
             if tactics(a) != .manual && runGear(a) { return }
+            // Mid-fight a lost pet is called back only once nothing in the script wanted doing first.
+            if keepPet(a) { return }
             if partyInCombat && plannedBuff(a, mayMove: true) { return }
         } else if case .none = a.pull {} else { return }   // mid-pull: do not drift back to formation between actions
         // Nothing better to start: carry on with the song already going.
@@ -446,6 +451,19 @@ extension Simulation {
             default: continue
             }
         }
+        return false
+    }
+
+    /// A caster with a pet spell calls the pet when it has none, and again when it dies, without
+    /// being asked. A charmed monster counts as the pet. "Never cast by itself" on the spell, or
+    /// doing nothing unasked, turns it off.
+    func keepPet(_ a: Actor) -> Bool {
+        guard a.isCharacter, !a.hidden, !a.sneaking, pets(of: a).isEmpty else { return false }
+        let line = a.abilities.compactMap { Abilities.all[$0] }.first { ab in
+            ab.effects.contains { if case .pet = $0 { return true }; return false }
+        }
+        guard let ab = line, scriptMay(a, ab), ready(a, ab), manaFor(a, ab) else { return false }
+        if case .ok = tryCast(a, ab, a) { return true }
         return false
     }
 

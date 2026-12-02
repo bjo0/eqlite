@@ -1432,6 +1432,33 @@ if which == "petattack" {
     exit(0)
 }
 
+// simcheck pets: every caster with a pet spell calls its pet unasked, driven or scripted, and again
+// when it dies; "never cast by itself" stops it.
+if which == "pets", let s = World.scenario("tusk1") {
+    let spells: [(ClassKind, String)] = [(.enchanter, "animation"), (.magician, "elemental"), (.necromancer, "skeleton"), (.shadowKnight, "skeleton"), (.shaman, "spirit")]
+    for (cls, spell) in spells {
+        var line = "\(cls)".padding(toLength: 13, withPad: " ", startingAt: 0)
+        for (what, driven, off) in [("scripted", false, false), ("driven", true, false), ("switched off", false, true)] {
+            var rng = RNG(seed: 3)
+            var ch = Character(name: "Pet", race: .human, cls: cls, level: 35)
+            ch.outfit(level: 35, rng: &rng); ch.autoSpend(); ch.ensureSkills()
+            if off { ch.scriptOff = [spell] }
+            let sim = Simulation(scenario: s, party: [ch], seed: 4)
+            let me = sim.characters[0]
+            sim.enqueue(.control(driven ? me.id : nil)); sim.enqueue(.mode(.hold))
+            func pet() -> Actor? { sim.actors.first { $0.alive && $0.owner == me.id } }
+            for _ in 0..<300 where pet() == nil { sim.step(0.1) }
+            let first = pet() != nil
+            // Kill it: a second one should follow.
+            if let p = pet() { p.hp = 0; p.alive = false; p.diedAt = sim.time }
+            for _ in 0..<600 where pet() == nil { sim.step(0.1) }
+            line += "  \(what): \(first ? "called" : "none"), \(pet() != nil ? "called again" : "not again")"
+        }
+        print(line)
+    }
+    exit(0)
+}
+
 // simcheck mezwake: with only a mesmerized monster left, scripted members leave it alone until the
 // warrior has taunted it. Also: a death above level 5 costs experience.
 if which == "mezwake" {
