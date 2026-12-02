@@ -89,8 +89,8 @@ death means here. Above level 5, each death should cost a small amount of experi
 disincentive that adds stakes. Check what the rules do today (see "Rewards and penalties" in
 docs/formulas-and-status.md) and settle the size of the loss and whether it can cost a level.
 
-## 14. Enchanter animations only attack when their owner is hit
+## 14. Enchanter animations only attack when their owner is hit (done)
 
-An enchanter's animation stands idle until a monster hits the enchanter, and only then joins the
-fight. It should behave like other pets: attack what its owner attacks or is told to attack, and
-defend the owner or itself when either is struck.
+With the engage rule on "on my call", a pet ignored the monster its owner was auto-attacking until
+that monster turned on the owner. A pet now goes for what its owner is swinging at straight away,
+under every rule (`simcheck petattack`). Casting on a monster or calling a target (G) already sent it.

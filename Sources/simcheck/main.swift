@@ -1364,3 +1364,24 @@ if which == "gear", let s = World.scenario("ember1") {
     let dup = Dictionary(grouping: Loot.list, by: { $0.name }).filter { $0.value.count > 1 }.keys
     if !dup.isEmpty { print("gear: DUPLICATE NAMES", dup) }
 }
+// simcheck petattack: a pet goes for what its owner starts swinging at, before that monster has noticed anyone, under every engage rule.
+if which == "petattack" {
+    for hold in [false, true] { for rule in EngageRule.allCases {
+        var rng = RNG(seed: 99)
+        var ch = Character(name: "Ench", race: .human, cls: .enchanter, level: 10)
+        ch.outfit(level: 10, rng: &rng); ch.autoSpend(); ch.ensureSkills()
+        let sim = Simulation(scenario: World.duel(level: 7), party: [ch], seed: 1)
+        let me = sim.characters[0]
+        sim.enqueue(.control(me.id)); sim.enqueue(.cast(me.id, "animation", nil))
+        if hold { sim.enqueue(.mode(.hold)) }
+        sim.enqueue(.engage(rule))
+        for _ in 0..<150 { sim.step(0.1) }
+        let mob = sim.actors.first { $0.alive && $0.baseTeam == .enemy }!
+        let pet = sim.pets(of: me).first
+        sim.enqueue(.target(me.id, mob.id)); sim.step(0.1); sim.enqueue(.autoAttack(me.id))
+        var sent = false
+        for _ in 0..<600 where mob.ai == .idle && !sent { sim.step(0.1); sent = pet?.target == mob.id }
+        print("\(hold ? "camp" : "follow") \(rule): \(sent ? "ok" : "FAIL: the pet waited for the monster to come")")
+    } }
+    exit(0)
+}

@@ -198,7 +198,10 @@ extension Simulation {
         p.thinkAt = time + 0.25
         guard let o = actor(p.charmedBy ?? p.owner), o.alive else { return }
         var t: Actor?
-        if let ot = actor(o.target), ot.alive, hostile(p, ot), !ot.has(.mez), ot.ai == .combat || ot.ai == .fleeing { t = ot }
+        // What its owner is fighting: a monster already in the fight, or one the owner has started
+        // swinging at, even before that monster has noticed anybody.
+        if let ot = actor(o.target), ot.alive, hostile(p, ot), !ot.has(.mez),
+           ot.ai == .combat || ot.ai == .fleeing || (o.autoAttack && isEnemyMob(ot)) { t = ot }
         if t == nil, let a = assist, a.alive, !a.has(.mez) { t = a }
         if t == nil { t = engaged.first { ($0.hate[o.id] != nil || $0.hate[p.id] != nil) && !$0.has(.mez) } }
         if let t = t {

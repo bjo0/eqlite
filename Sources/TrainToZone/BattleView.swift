@@ -70,6 +70,7 @@ struct HUD: View {
         ("T / F8", "target nearest monster"),
         ("Y / Tab", "cycle through nearby monsters"),
         ("U", "cycle through friends (for heals and buffs)"),
+        ("Buffs", "the \"Buffs & spells\" button at the end of the bar: cast one, or have it kept up"),
         ("E", "use the nearest lever, chest, inscription or person (or click it)"),
         ("J", "journal: quests, and everything you have read"),
         ("Click", "target a monster, or drive a party member"),
@@ -461,10 +462,10 @@ struct HUD: View {
             } label: {
                 VStack(spacing: 1) {
                     Text("▾").font(.system(size: 9)).foregroundColor(.secondary)
-                    Text("Spells").font(.system(size: 10, weight: .semibold))
+                    Text(ids.contains { Abilities.all[$0]?.isBuff ?? false } ? "Buffs & spells" : "More spells").font(.system(size: 10, weight: .semibold))
                     Text("\(ids.count)").font(.system(size: 9)).foregroundColor(.blue)
                 }
-                .frame(width: 56, height: 52)
+                .frame(width: 92, height: 52)
                 .background(Color.black.opacity(0.7))
                 .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.white.opacity(0.5)))
                 .cornerRadius(5)
