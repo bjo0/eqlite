@@ -202,6 +202,7 @@ struct CharacterDetail: View {
                             HStack(alignment: .top) {
                                 Text(s.label).font(.caption).foregroundColor(.secondary).frame(width: 56, alignment: .leading)
                                 if let it = c[s] {
+                                    ItemIcon(item: it, size: 24)
                                     VStack(alignment: .leading, spacing: 0) {
                                         Text(it.name).foregroundColor(rarityColor(it.rarity))
                                         Text(it.summary).font(.caption2).foregroundColor(.secondary)
@@ -536,6 +537,7 @@ struct StashView: View {
                         let tooLow = c.map { it.usable(by: $0.cls) && $0.level < it.requiredLevel } ?? false
                         let g = c.map { gain(it, $0) } ?? 0
                         HStack(alignment: .top) {
+                            ItemIcon(item: it, size: 28)
                             VStack(alignment: .leading, spacing: 0) {
                                 HStack(spacing: 4) {
                                     Text(it.name).foregroundColor(rarityColor(it.rarity))

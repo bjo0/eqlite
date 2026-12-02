@@ -199,8 +199,11 @@ struct AdventureView: View {
                 Panel(title: "Party for \(scenario.name) — \(party.count)/\(cap)") {
                     Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
                     if let it = prize(scenario) {
-                        Text("Reward: \(it.name) (\(it.summary)). Found nowhere else, and given once to each adventurer.")
-                            .font(.caption).foregroundColor(.green).fixedSize(horizontal: false, vertical: true)
+                        HStack(alignment: .top, spacing: 6) {
+                            ItemIcon(item: it, size: 26)
+                            Text("Reward: \(it.name) (\(it.summary)). Found nowhere else, and given once to each adventurer.")
+                                .font(.caption).foregroundColor(.green).fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     Text(cap == 1 ? "Click a character to take them instead." : "Click to add or remove. When the party is full, clicking someone new swaps out the last one added. The first tank listed leads.").font(.caption).foregroundColor(.secondary)
                     ForEach(model.save.roster) { c in

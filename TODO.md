@@ -17,7 +17,6 @@ takes the next number (35) and goes under the category it fits.
 
 **Graphics**
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
-- 32. Icons for items
 
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element
@@ -76,12 +75,6 @@ Left: a play-through to judge the effects in motion (the screenshot shows them f
 the sprite grids at a higher resolution; a softer edge to the fog and flicker of light near
 braziers; restyling the panels (party frames, ability bar, guild screens); bolts coloured by the
 kind of spell, which needs the core to say what was cast.
-
-### 32. Icons for items
-
-Items are shown by name only. Give each an icon, drawn in code like the sprites and objects
-(a text grid per kind of item, tinted), and show it wherever an item appears: loot, inventory,
-equipment, quest rewards.
 
 ---
 
@@ -352,3 +345,13 @@ How is to be decided: the likely reading is that each is introduced as the story
 reaches them, so the town fills up as you go and each arrival is noticed.
 
 Done: my reading of a note that was cut short, so say if you meant otherwise. Only Edda is there at the start. Tam comes at level 3, Pell at 4, Maren at 5 (or once the strongbox is done), Sister Ilse at 7, Hesk at 16 as before: each a little before or as their first work opens. Nobody leaves: anyone you have met, whose work you have taken, or whom a quest sends you to is always there. A new face carries a green NEW tag in town until spoken to, and puts a green + on the Fordwatch button. In a game already under way everyone not yet spoken to since this change shows as new once.
+
+## Graphics
+
+### 32. Icons for items
+
+Items are shown by name only. Give each an icon, drawn in code like the sprites and objects
+(a text grid per kind of item, tinted), and show it wherever an item appears: loot, inventory,
+equipment, quest rewards.
+
+Done: every piece of equipment has an icon (`ItemArt.swift`): one for each kind of weapon, shield, orb, bow, each armour slot, mask, earring, necklace and ring. Armour takes the colour of its material (cloth, leather, chain, plate); weapons and jewellery take their rarity on the hilt or stone; the tile is edged in the rarity colour. Shown in the stash, on worn equipment, in the loot summary, on a trial's reward and large on the reward card. `--sheet` draws them all. Quest items (the things quests ask for) have no icons yet, and battle-log loot lines stay text.

@@ -20,6 +20,7 @@ struct RewardCard: View {
         VStack(spacing: 10) {
             Text(found.detail.isEmpty ? "REWARD" : "QUEST REWARD").font(.caption).bold().foregroundColor(gold)
             if !found.detail.isEmpty { Text(found.detail).font(.callout).foregroundColor(.secondary) }
+            ItemIcon(item: item, size: 72)
             Text(item.name).font(.title).bold().foregroundColor(rarityColor(item.rarity)).multilineTextAlignment(.center)
             Text(([item.slot.label] + (item.rarity >= 2 ? ["Rare"] : item.rarity == 1 ? ["Magic"] : []) + ["Level \(item.level)"]).joined(separator: " · "))
                 .font(.callout).foregroundColor(.secondary)

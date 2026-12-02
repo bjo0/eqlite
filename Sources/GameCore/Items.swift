@@ -12,6 +12,13 @@ public enum ArmorType: Int, Codable, Comparable {
     public var label: String { ["Cloth", "Leather", "Chain", "Plate"][rawValue] }
 }
 
+extension Item {
+    /// A bare item of a kind, for the front end to draw samples of.
+    public init(id: UInt64, name: String, slot: Slot, level: Int, rarity: Int) {
+        self.init(id: id, name: name, slot: slot, level: level, rarity: rarity, armor: nil, weapon: nil)
+    }
+}
+
 public enum WeaponKind: String, Codable, CaseIterable { case blade, blunt, pierce, great, staff, fist }
 
 public struct Item: Codable, Identifiable, Equatable {
