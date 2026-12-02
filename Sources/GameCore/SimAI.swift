@@ -63,9 +63,23 @@ extension Simulation {
             if rooted && o.pos.dist(m.pos) <= meleeRange(m, o) { v += 1e9 }
             // Sitting down looks like weakness: your hate counts double, plus a flat bonus.
             if o.sitting { v = v * Simulation.sitHateMult + Simulation.sitHateBase + Simulation.sitHatePerLevel * Double(m.level) }
+            // So does being far below the rest of your group: the runt gets picked off.
+            let over = outclassed(o)
+            if over > 0 {
+                v = v * min(Simulation.runtHateCap, 1 + Simulation.runtHateMult * Double(over)) + Simulation.runtHatePerLevel * Double(over) * Double(m.level)
+            }
             if v > bh || (v == bh && id < (best?.id ?? Int.max)) { bh = v; best = o }
         }
         return best
+    }
+
+    /// How many levels a group member is below the point where monsters single them out: more than
+    /// `runtGap` levels under the highest in the group. Helpers outside the group neither count
+    /// towards the highest nor are singled out, so power-levelling is untouched.
+    func outclassed(_ a: Actor) -> Int {
+        guard a.isCharacter, a.grouped else { return 0 }
+        let top = characters.filter { $0.alive && $0.grouped }.map { $0.level }.max() ?? a.level
+        return max(0, top - a.level - Simulation.runtGap)
     }
 
     func proximity(_ m: Actor) -> Bool {
@@ -75,7 +89,9 @@ extension Simulation {
         var bd = Double.infinity
         for a in actors where a.alive && !a.feigned && team(a) == .party {
             let d = a.pos.dist(m.pos)
-            guard d <= r, d < bd else { continue }
+            // The runt of a group is noticed from further off.
+            let reach = m.has(.lull) ? r : r * min(2, 1 + 0.1 * Double(outclassed(a)))
+            guard d <= reach, d < bd else { continue }
             guard considersPrey(m, a) else { continue }
             guard notices(m, a) else { continue }
             guard map.sees(m.pos, a.pos) else { continue }
@@ -126,7 +142,7 @@ extension Simulation {
             fleeThink(m)
         case .combat:
             // A monster in a fight notices anyone sitting nearby, whether or not they have done anything to it.
-            for a in actors where a.sitting && a.alive && a.isCharacter && m.hate[a.id] == nil && notices(m, a)
+            for a in actors where a.alive && a.isCharacter && (a.sitting || outclassed(a) > 0) && m.hate[a.id] == nil && notices(m, a)
                 && a.pos.dist(m.pos) <= t.aggro && map.sees(m.pos, a.pos) { m.hate[a.id] = 1 }
             guard let tgt = topHate(m) else {
                 // Nobody left standing that it hates. Feigned players stay on the list until it gets home.

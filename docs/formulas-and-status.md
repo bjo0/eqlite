@@ -114,6 +114,22 @@ you are driving (the main assist when you drive nobody). The target frame says t
 The colour is information only: what makes a red monster deadly is the existing level gap in the
 hit, damage and resist formulas. Green used to be worth 3% of the experience and is now worth none.
 
+## Out of your depth: the low-level aggro penalty
+
+A group member more than 4 levels under the highest living member of the group is singled out.
+With n the number of levels beyond those 4:
+
+- their hate on every monster is multiplied by 1 + 0.5 × n (at most 6) and gets a flat
+  2 × n × the monster's level on top, the way sitting does;
+- an idle monster notices them from 1 + 0.1 × n times its usual range (at most double);
+- a monster already fighting adds them to its list if they are within its aggro range and in sight,
+  whether or not they have done anything.
+
+A level 1 among level 50s has n = 45: six times the hate plus 90 × the monster's level, so they are
+attacked first. Helpers outside the group are not counted when finding the group's highest level and
+are never penalised, so power-levelling a low group with a high helper works as before. Constants:
+`runtGap`, `runtHateMult`, `runtHateCap`, `runtHatePerLevel` in Sim.swift. Not checked by a scripted test.
+
 ## Rewards and penalties
 
 - Experience per kill, per member of whoever earns the credit (see "Power-leveling and kill credit"): 15 × L² × (4 if named) / √n, × con multiplier (1.0 at

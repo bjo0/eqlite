@@ -856,6 +856,12 @@ public final class Simulation {
     /// Sitting: a monster weighs a sitter's hate at `sitHateMult` times its value, plus
     /// `sitHateBase + sitHatePerLevel` x the monster's level. Tempting, not automatic.
     static let sitHateMult = 1.5
+    /// A group member more than this many levels under the group's highest is singled out. Each
+    /// level beyond it multiplies their hate (to a cap), adds flat hate, and widens the range they are noticed at.
+    static let runtGap = 4
+    static let runtHateMult = 0.5
+    static let runtHateCap = 6.0
+    static let runtHatePerLevel = 2.0
     static let sitHateBase = 1.0
     static let sitHatePerLevel = 0.25
 

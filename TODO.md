@@ -11,9 +11,6 @@ takes the next number (20) and goes under the category it fits.
 **Content**
 - 2. Solo, duo and trio challenges: level 20 gear, tiers at 30 and up, more trios (part done)
 
-**Combat rules**
-- 15. Aggro penalty for being far below your companions' level
-
 **Tutorial**
 - 18. Tutorial text and speech for the group controls (written; recordings left)
 
@@ -40,14 +37,6 @@ at 10. See "Solo trials, duos and trios" in docs/formulas-and-status.md.
 
 Left: gear for the level 20 solos, the tiers at 30 and up to the level cap, more trios, and a
 play-through of the caster trials at 3, which the test script cannot judge.
-
-## Combat rules
-
-### 15. Aggro penalty for being far below your companions' level
-
-Someone much lower in level than the rest of the group should draw monsters onto themselves: a
-level 1 brought along with level 50s gets picked off straight away. Settle how the penalty grows
-with the gap, and how it sits with helpers, who come along outside the group to power-level.
 
 ## Tutorial
 
@@ -207,3 +196,12 @@ straight there, without backing out to the guild hall first.
 
 Done: in Fordwatch, each unfinished goal in the journal that names a zone has a "Go to …" button
 that opens the party screen on that zone.
+
+### 15. Aggro penalty for being far below your companions' level
+
+Someone much lower in level than the rest of the group should draw monsters onto themselves: a
+level 1 brought along with level 50s gets picked off straight away. Settle how the penalty grows
+with the gap, and how it sits with helpers, who come along outside the group to power-level.
+
+Done: see "Out of your depth" in docs/formulas-and-status.md. It starts 5 levels under the group's
+highest; helpers outside the group are neither counted nor penalised.
