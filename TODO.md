@@ -26,7 +26,7 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 
 - **Introductions (44).** Start a new save and hail Edda, then someone out in a zone (Jory on
   Trainer's Hill). Does "Name, title." and the description before their first words read well, and
-  only the once? It is silent until the 20 lines are recorded.
+  only the once?
 - **The Fordwatch key (45).** Is "! work  ? report  NEW not yet met" under the town list clear at
   a glance, and does it fit the column?
 - **Past the Roost (20).** The level cap is 50 and there are three new places: Rimefall,
@@ -34,7 +34,7 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   36 to 50 arrive at a good pace? Are the three dungeons fair for six? For each of the six raids:
   is the dragon's one trick clear, does gear from the dungeon before it make its breath bearable,
   and do the two puzzles (three horns, four censers) read from their clues? Athravane is meant to
-  be a coin-toss for twelve at 50 in ordinary gear: is she? The new notes have no recordings yet.
+  be a coin-toss for twelve at 50 in ordinary gear: is she?
 - **Several saves (43).** Does your old guild appear as "First guild" with everything in it? Copy
   it, play the copy, and check the original is untouched. Make a new save, rename one, delete
   one (it should be in the Trash). Is opening on the Saves screen each time welcome or a nuisance?
@@ -409,7 +409,7 @@ of a step that has something to do in the zone, so "Report to Edda Rourke" is th
 When you enter a conversation with someone for the first time, the default narrator should
 introduce them: read who they are, read their description, and so on, before they speak.
 
-Done: the first time the guild hails someone, in town or out in a zone, two narrator lines come before their own: "Name, title." and their description (`Story.introduction`, used by `say` in `StoryViews.swift`). It happens once per person per save (`intro.<id>` in the quest log); people already met in town by an older save are taken as introduced. In town the description that sits above the conversation is left off for that first meeting, since the narrator's line carries it. `simcheck story export` lists the 20 lines as `intro/<id>` so `scripts/voices.py` can record them. Not done: the 20 lines have no recordings yet, so the introduction is shown but silent; nothing was looked at in the app.
+Done: the first time the guild hails someone, in town or out in a zone, two narrator lines come before their own: "Name, title." and their description (`Story.introduction`, used by `say` in `StoryViews.swift`). It happens once per person per save (`intro.<id>` in the quest log); people already met in town by an older save are taken as introduced. In town the description that sits above the conversation is left off for that first meeting, since the narrator's line carries it. `simcheck story export` lists the 20 lines as `intro/<id>` so `scripts/voices.py` can record them. The 20 lines are recorded. Not done: nothing was looked at or listened to in the app.
 
 ### 39. Read found notes aloud, in the writer's voice
 

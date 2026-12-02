@@ -1,5 +1,5 @@
 {
- "spent": 51455,
+ "spent": 53007,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -4256,6 +4256,251 @@
    "sig": "0247149f0d64",
    "cost": 140,
    "text": "[quiet, tired, exact] I have written 'the archivist' throughout, as though she were someone else. [plainly] I mean me. I did not choose, this time; I had chosen once already. I do not know if it was right. [very quietly] I know that it is finished, and that I had begun to think nothing my family started ever would be."
+  },
+  "narrator-e686a1269e62e693": {
+   "speaker": "narrator",
+   "scene": "intro/edda",
+   "sig": "4b055ca5007b",
+   "cost": 21,
+   "text": "Edda Rourke, Guildmistress of the Lamplighters."
+  },
+  "narrator-ffe92859608bed42": {
+   "speaker": "narrator",
+   "scene": "intro/edda",
+   "sig": "a532b0a89863",
+   "cost": 62,
+   "text": "Fifty, rangy, a runner gone to sinew. She keeps the guild ledger open on the table and one hand flat on it, like a woman holding a door shut."
+  },
+  "narrator-2969e2053cbcdb9b": {
+   "speaker": "narrator",
+   "scene": "intro/tam",
+   "sig": "f8a1c0abcd47",
+   "cost": 11,
+   "text": "Tam Berrow, Grain Factor."
+  },
+  "narrator-6e7763f42be8b36e": {
+   "speaker": "narrator",
+   "scene": "intro/tam",
+   "sig": "714a4aa4c4d7",
+   "cost": 58,
+   "text": "A big soft man with flour to the elbows who gives every child at the stall a heel of bread and then looks round to see who noticed."
+  },
+  "narrator-dbb1f59eaeafd653": {
+   "speaker": "narrator",
+   "scene": "intro/pell",
+   "sig": "ba23785aba90",
+   "cost": 7,
+   "text": "Pell, Ferryman."
+  },
+  "narrator-a57100a8880fb278": {
+   "speaker": "narrator",
+   "scene": "intro/pell",
+   "sig": "1f0b97f68e68",
+   "cost": 49,
+   "text": "Old as the landing stage and the same colour. He talks to the river between passengers and seems to get answers."
+  },
+  "narrator-fda511a74c7bd3e0": {
+   "speaker": "narrator",
+   "scene": "intro/ilse",
+   "sig": "2f5dbadaefbb",
+   "cost": 19,
+   "text": "Sister Ilse Varn, Keeper of the Ford Shrine."
+  },
+  "narrator-5ef18fe9d7bc22b": {
+   "speaker": "narrator",
+   "scene": "intro/ilse",
+   "sig": "d114c68fc1ad",
+   "cost": 59,
+   "text": "A thin grey woman in a tide-priest's blue gone nearly white with washing. She keeps the shrine swept and does not appear to pray in it."
+  },
+  "narrator-f950630938d2f6ea": {
+   "speaker": "narrator",
+   "scene": "intro/maren",
+   "sig": "3acecaafb90f",
+   "cost": 16,
+   "text": "Maren Quill, Archivist of Fordwatch."
+  },
+  "narrator-c7091722097db81d": {
+   "speaker": "narrator",
+   "scene": "intro/maren",
+   "sig": "4c3077ec9835",
+   "cost": 54,
+   "text": "Thirty, ink to the wrist, a river-and-flame signet on a cord round her neck that she tucks away when she sees you looking."
+  },
+  "narrator-d8927dbdde0f1044": {
+   "speaker": "narrator",
+   "scene": "intro/hesk",
+   "sig": "f62f09cfac96",
+   "cost": 14,
+   "text": "Hesk, Tinker, late of Emberdeep."
+  },
+  "narrator-ee6d1b1c8df34cad": {
+   "speaker": "narrator",
+   "scene": "intro/hesk",
+   "sig": "72d52a6624d7",
+   "cost": 94,
+   "text": "A goblin in a town coat two sizes large, mending kettles at the edge of the market where he can see every way out. His hands are stained red to the wrist: forge-rust, not blood. He will tell you so before you ask."
+  },
+  "narrator-ab3a4dc0bdcd51e3": {
+   "speaker": "narrator",
+   "scene": "intro/jory",
+   "sig": "cc05292d1585",
+   "cost": 7,
+   "text": "Jory, Farmhand."
+  },
+  "narrator-3dd4d2d0ca2793e5": {
+   "speaker": "narrator",
+   "scene": "intro/jory",
+   "sig": "a7840ff9a38c",
+   "cost": 56,
+   "text": "Sixteen, all elbows, with a split lip and the unsteady grin of someone who has been brave for four days and would like to stop."
+  },
+  "narrator-50c633ffa3a13826": {
+   "speaker": "narrator",
+   "scene": "intro/oolu",
+   "sig": "6f3286c53123",
+   "cost": 17,
+   "text": "Oolu the Unsung, Keeper of the Cistern."
+  },
+  "narrator-6283ac008fc5d723": {
+   "speaker": "narrator",
+   "scene": "intro/oolu",
+   "sig": "d419dfb69ad4",
+   "cost": 75,
+   "text": "A frog mystic, old enough that the green has gone to grey at the throat, squatting at the cistern's edge with one three-fingered hand in the water as if taking its pulse."
+  },
+  "narrator-e415b2fdd28d0a1f": {
+   "speaker": "narrator",
+   "scene": "intro/sela",
+   "sig": "31efd0ee619f",
+   "cost": 18,
+   "text": "Sela Alder, Woodward of the Antler Wood."
+  },
+  "narrator-c2a0bfd614db2271": {
+   "speaker": "narrator",
+   "scene": "intro/sela",
+   "sig": "15dbcfd35897",
+   "cost": 89,
+   "text": "Twenty-eight, weathered, with an unstrung bow across her back that is too long for her and was plainly made for someone else. She stands in the square where she can see the Hall door, and does not go in."
+  },
+  "narrator-f9fc190af6c572b0": {
+   "speaker": "narrator",
+   "scene": "intro/nix",
+   "sig": "0390a684fcfe",
+   "cost": 14,
+   "text": "Nix, Wyrm-speaker of Emberdeep."
+  },
+  "narrator-12411a590f4adfb9": {
+   "speaker": "narrator",
+   "scene": "intro/nix",
+   "sig": "fb0ff732d077",
+   "cost": 59,
+   "text": "A goblin woman sitting against the wall with her hood back and her red hands open in her lap. She has Hesk's jaw and none of his hurry."
+  },
+  "narrator-9a899250ca2646c5": {
+   "speaker": "narrator",
+   "scene": "note/tollstone",
+   "sig": "bc93b5491be8",
+   "cost": 46,
+   "text": "A standing stone at the foot of the road, cut in the square letters of Orlenne and half buried in drift:"
+  },
+  "orlenne-ea774a971dfc997": {
+   "speaker": "orlenne",
+   "scene": "note/tollstone",
+   "sig": "03d47debdd28",
+   "cost": 51,
+   "text": "HERE THE COMPACT ENDS. BEYOND THIS STONE NO FIRE IS OWED AND NONE IS KEPT. WHAT SLEEPS ABOVE SLEEPS OF ITS OWN WILL."
+  },
+  "narrator-2ff7c171fcf2c867": {
+   "speaker": "narrator",
+   "scene": "note/tollstone",
+   "sig": "7f5f06274fcb",
+   "cost": 68,
+   "text": "Under it, scratched much later with a knife: She sang for three hundred years and they all heard her. Now she has stopped. Ask yourself what they do next."
+  },
+  "narrator-c18667e7e19bee44": {
+   "speaker": "narrator",
+   "scene": "note/threewinds",
+   "sig": "1784b883ed11",
+   "cost": 48,
+   "text": "Somebody lost in the maze kept a tally on the wall, and under the tally wrote the only thing they had learned:"
+  },
+  "narrator-d53f53c6d7af5d07": {
+   "speaker": "narrator",
+   "scene": "note/threewinds",
+   "sig": "f6b58efaca25",
+   "cost": 92,
+   "text": "The hollow below has three horns. She was hatched in a north wind, she hunts on a west wind, and the east wind is the one that brings her home. Sound them as her life goes and she has nothing left to tell you."
+  },
+  "narrator-16a8dfe8a57454ac": {
+   "speaker": "narrator",
+   "scene": "note/litany",
+   "sig": "12f6bef47eeb",
+   "cost": 43,
+   "text": "Painted on the wall in green that has not faded, the words the scaled people say over the garden:"
+  },
+  "narrator-37d6733cf868a205": {
+   "speaker": "narrator",
+   "scene": "note/litany",
+   "sig": "0ffcde10b29a",
+   "cost": 55,
+   "text": "SEED BEFORE ROOT. ROOT BEFORE LEAF. LEAF BEFORE FRUIT. HE WHO IS THE GARDEN BREATHES WHAT WE BURN, AND IS THE GENTLER FOR IT."
+  },
+  "narrator-367d4e7753ed39e2": {
+   "speaker": "narrator",
+   "scene": "note/litany",
+   "sig": "0bef5b0856d8",
+   "cost": 22,
+   "text": "Below, a row of handprints, small ones among them."
+  },
+  "narrator-f479dea913e122a3": {
+   "speaker": "narrator",
+   "scene": "note/cairnspine",
+   "sig": "f89ca89926fa",
+   "cost": 29,
+   "text": "A cairn of flat stones, and under the top stone a page in oilcloth:"
+  },
+  "narrator-4950c48e050d3139": {
+   "speaker": "narrator",
+   "scene": "note/cairnspine",
+   "sig": "82dba0968dfb",
+   "cost": 86,
+   "text": "We came up to see whether the old one was truly dead. She is. She does not know it. When we hurt her she called, and what answered were the ones we had already buried on the way up. Bring priests."
+  },
+  "narrator-a12fc14a562c4f75": {
+   "speaker": "narrator",
+   "scene": "note/broodhall",
+   "sig": "9a809a28fa83",
+   "cost": 59,
+   "text": "Four names are cut over the door, in a script made for claws and not for chisels. Somebody has chalked the common tongue beside each:"
+  },
+  "narrator-2c33345d9fe2da54": {
+   "speaker": "narrator",
+   "scene": "note/broodhall",
+   "sig": "2b967442abfd",
+   "cost": 63,
+   "text": "CINDREL, WHO IS WARM. HOARFEL, WHO IS PATIENT. VENNATH, WHO IS HUNGRY. ORROWYN, WHO REMEMBERS THEIR SISTER UNDER THE MOUNTAIN, AND WHO TOOK HER."
+  },
+  "narrator-cd829da5a7ba89b4": {
+   "speaker": "narrator",
+   "scene": "note/openlink",
+   "sig": "edc8c115defd",
+   "cost": 65,
+   "text": "One link of a chain as long as a man, lying on the floor of the cave with its ends a hand apart. It was forged, and carried up here, and never shut."
+  },
+  "orlenne-8dfdae54d91fb1c9": {
+   "speaker": "orlenne",
+   "scene": "note/openlink",
+   "sig": "0be0d978469b",
+   "cost": 21,
+   "text": "Cast into it: FOR THE ELDER, WHEN SHE CONSENTS."
+  },
+  "narrator-1868975460bd09e4": {
+   "speaker": "narrator",
+   "scene": "note/openlink",
+   "sig": "90ba6a9e5cb5",
+   "cost": 5,
+   "text": "She did not."
   }
  }
 }
