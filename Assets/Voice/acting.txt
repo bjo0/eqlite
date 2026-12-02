@@ -220,3 +220,60 @@
 [slow, quiet, listening] From deeper in comes a sound you take at first for frogs. It rises... holds... and falls, and you realise it is keeping time with the water against the stone.
 [very low, slow] The water is gone from these halls, but the walls remember it to shoulder height.
 [hushed, slow, with pity] Nothing here breathes. Something here is waiting, with the terrible patience of a man who has told himself that the next footstep will be family.
+[plain, reading what is in front of him] Cut deep, in a square old hand:
+[quiet, noticing] The stone has been dug around on three sides. Whoever was digging stopped when they found how far down it goes.
+[low, respectful] Three names, cut with a sword point:
+[slow, each name given its due] Bran Alder. ... Wenna Alder. ... Osric the Tall.
+[quieter, gently] And underneath, smaller, in a different hand, cut with something much less suited to the work:
+[dry, faintly amused] Orc letters burned into the post, with a trade-tongue gloss scratched beside them by some bored prisoner:
+[flat, a little distaste] Daubed on the wall in something brown:
+[flat] The same hand, the same brown:
+[curious, quiet] Scratched on slate, in small neat goblin script with a trade-tongue line beneath:
+[quiet] Worn letters, recut many times, most recently by a hand with three fingers:
+[hushed] Bronze, green with three centuries of damp:
+[quiet, measuring it by eye] Below it, three worn places in the floor run the length of the hall, a long stride apart from pillar to pillar.
+[hushed, careful] Vellum, sealed in wax and none the worse for the water:
+[low, with pity] Scratched into the altar top with a signet, the letters growing worse as they go:
+[quiet, wary] Goblin script in soot, with a careful trade-tongue copy beneath, as if for pupils:
+[low, awed at the size of it] A slab of slate taller than a man, cut with tally marks in rows beyond counting. Across the top, in letters a hand high:
+[softer] And at the bottom, small, where the tally stops:
+[quiet] Cast into the bronze of the doorframe:
+[quiet, looking through the door] Three bells hang in the chamber beyond. Each has a device on it: a sheaf, a coin, a crown.
+
+## edda
+[barely above a whisper, twenty years old and still raw] I ran. ... They held. ... I led it to them. [pause] E.
+
+## orlenne
+[grave, formal, a proclamation read slowly] Here ends the Grant of Orlenne. ... Stone marked. Tithe weighed. Fire kept.
+[solemn, liturgical, unhurried] Begin as the sea begins: ... by leaving.
+[solemn, liturgical] Flood never follows ebb without the stillness between. The low water waits. ... Then, and only then, the sea gives back what it took.
+[solemn, liturgical, a warning in it] There are two stillnesses, and they are not the same. End full and unmoving. ... What is held down stays down.
+[formal, a court usher announcing] Petitioners approach the Regent as the tide approaches the shore: all together, or not at all.
+[grave, a treaty read aloud] Between the House of Marrane and the Wyrm beneath the Mountain, these five, in this order, each resting on the one before:
+[measured, each clause set down like a stone] First, the stone is marked, that the grant be known. Second, the tithe is weighed, that the grant be paid for. Third, the fire is kept, and the smiths of the mountain shall have the keeping. Fourth, the chain is drawn, and the Wyrm sleeps within it. Fifth, the bell may be rung, by which either party calls the debt.
+[grave, final] This to hold for as long as a Marrane reigns in Orlenne.
+[grave, formal, a clause of law] The bell may be rung. Let the debtor ring what was paid, in the order it was paid, and not linger between, ... for the Wyrm is not patient.
+
+## orc
+[gruff, guttural, a drill sergeant's sing-song, mocking] Shield first, the Taskmaster says. Then spear. Then run until you drop, and the horn says you may stop. [low, with relish] Get it wrong and the horn says something else.
+
+## krag
+[deep growl, boasting, savouring each victory] First I broke the wolves of the slope, and they run with me now. Then the bear-clan bent the knee, ... and I took their hill.
+[deep growl, boasting, then a cold threat] Before the last, I burned the fields, and the sheaf is mine. Last of all the tower fell. [menacing, slow] Hang my banners in that order ... or hang beside them.
+
+## skrit
+[thin, dry, precise, a clerk counting] For stones lifted, nine. For stones delivered whole, seven. Paid in steel, weighed and found true. [sly, pleased with himself] The old bargain is a wall. Take out the first course and the rest will follow. [crisp] By the King's hand, Skrit.
+
+## goblin
+[nasal, sing-song, a teacher drilling pupils] The Old Bargain was made forwards, one thing upon another. We sing it backwards, last thing first, that it may be unmade. Touch the idols as you sing. [hushed, uneasy] The King is listening. ... The Sleeper is listening harder.
+
+## regent
+[proud, clipped, a ruler justifying himself] I have no heir. When I die the Compact dies and it wakes. So I will not die. The physicians say it can be done and the priests say it must not, ... and I have listened to the physicians.
+[brittle, still haughty] I did not ask the court. A Regent does not reign over an empty hall. They will forgive me. [slower, hollow] They will have a very long time to forgive me.
+[defiant, thin] The priests are opening the sluices. Good. Let them. Water cannot unseat me.
+[weary, the pride wearing through] I paid in grain. Then I paid in gold. Now I pay in my own name, ... and it is still not the end of the paying.
+[broken, pleading, almost a whisper] Would someone come. ... Would someone of my blood come and tell me it was enough.
+
+## brann
+[very deep, slow, a rule cut in stone] Never the first fire. It takes its light from the others. Stoke one and its neighbour turns. ... Learn which.
+[very deep, exhausted, quiet] No relief has come. I do not sleep, ... because it does not. [pause] Brann.

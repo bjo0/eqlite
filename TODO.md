@@ -8,14 +8,14 @@ takes the next number (40) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21
+**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21, 39
 
 **Content**
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
 
 **Voice and speech**
-- 39. Read aloud the notes you find (the Pay Chest and the like), in the voice of whoever wrote them
+- 39. Notes read aloud in the writer's voice: built, but the 41 lines are not recorded yet (up to 5,352 credits)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -41,6 +41,8 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   first guesses. The monk's (The Slow Wardens) is the only one checked as intended.
 - **Resists by element (7).** Does fire gear from Emberdeep make the wyrm's breath bearable
   without making it trivial? Is the wyrm too hard now that it turns aside half of all fire?
+- **Notes read aloud (39).** Once recorded: is each writer's voice right (the orcs, the goblins,
+  the Regent, Brann, the court of Orlenne)? Is hearing a long note such as the Compact welcome?
 - **Graphics (21).** Everything that moves, which a screenshot cannot show: the bolts by kind of
   spell (fire, frost, poison, a spell on the mind, a hold), the fog easing back as you walk, the
   firelight on a lit brazier. And by eye: the doubled sprites, and the new frames on the panels.
@@ -68,22 +70,6 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
-
-## Voice and speech
-
-### 39. Read found notes aloud, in the writer's voice
-
-When using an object puts up text to read (opening the Pay Chest in the Warlord's Hall, a slate, an
-inscription), the game should read it aloud as it does dialogue and field-book notes.
-
-The voice is the writer's, not necessarily the quest-giver's. For each note, work out who is
-supposed to have written it and use that voice: an orc scribe's ledger in an orc voice, a letter
-from the quest-giver's lost companion in the companion's voice, and so on. Writers who are not yet
-characters with a voice (the orc scribe, say) will need one chosen. Notes that belong to no quest
-still get read; pick the voice that fits whoever would have written them.
-
-Recording costs ElevenLabs credits: list the notes, their writers and the estimate, and ask before
-spending.
 
 ---
 
@@ -288,6 +274,25 @@ Done: the tracker was never redrawn during a fight. It now follows the fight, an
 of a step that has something to do in the zone, so "Report to Edda Rourke" is there to see.
 
 ## Voice and speech
+
+### 39. Read found notes aloud, in the writer's voice
+
+When using an object puts up text to read (the Pay Chest in the Warlord's Hall, a slate, an
+inscription), the game reads it aloud. The voice is the writer's, not necessarily the quest-giver's.
+
+Done: every note is read as it opens, paragraph by paragraph, and stops when put away; "Hear it
+again" on the note, which also works from the journal. Each paragraph names its reader (`by:` on
+`Note` in `StoryContent.swift`): the narrator for what the thing looks like, the writer for the
+words. The writers: Edda for her own line on the cairn; `orlenne`, the old court's voice, for its
+stones, plaques, liturgy, the Compact and the Fifth Clause; `krag` for his boasts; `orc` for the
+Taskmaster's drill; `skrit`, the goblin king, for the pay-chit; `goblin`, a wyrm-speaker, for the
+sooted wall; `regent` for the confession; `brann` for the shift-slate. Their voices are cast in
+`Assets/Voice/cast.json` and every line has a direction in `acting.txt`.
+`scripts/voices.py plan --only notes` lists what is left to record.
+
+Not done: **the recordings.** 41 lines, at most 5,352 credits (the last batch cost under half its
+estimate). Until they are made the notes open silently, as before. The voices for the seven new
+writers were picked from their descriptions and have not been heard.
 
 ### 38. A spoken note cut off by the next one
 

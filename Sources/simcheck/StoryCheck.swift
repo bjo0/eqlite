@@ -16,6 +16,9 @@ func storyCheck(_ args: [String], party: [Character]) {
         for h in Story.hints {
             out += "\(Story.lineID(h.who, h.text))\t\(h.who)\thint/\(h.place)/\(h.id)\t\(clean(h.text))\n"; n += 1
         }
+        for nt in Story.notes { for l in Story.lines(nt) {
+            out += "\(l.id)\t\(l.speaker)\tnote/\(nt.id)\t\(clean(l.text))\n"; n += 1
+        } }
         try? out.write(toFile: args[3], atomically: true, encoding: .utf8)
         print("wrote \(n) lines to \(args[3])")
         return

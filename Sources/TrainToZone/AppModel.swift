@@ -71,7 +71,14 @@ final class AppModel: ObservableObject {
     }
     /// The last field-book note read aloud.
     var hintSpoken: String?
-    @Published var note: Note?
+    /// Something being read. It is read aloud as it opens, each paragraph in its writer's voice, and
+    /// putting it away stops the reading.
+    @Published var note: Note? {
+        didSet {
+            if let n = note { ticker = nil; Voice.shared.speak(Story.lines(n).map { $0.id }) }
+            else if oldValue != nil { Voice.shared.stop() }
+        }
+    }
     @Published var journal = false
     /// The field-book note the player has dismissed, so it does not come back.
     @Published var hintClosed: String?

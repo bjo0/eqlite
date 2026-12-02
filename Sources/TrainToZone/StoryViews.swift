@@ -159,7 +159,13 @@ struct NoteView: View {
             Text(note.title).font(.title3).bold()
             ScrollView { Text(note.text).font(.system(size: 15, design: .serif)).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading) }
             Text("Kept in the journal.").font(.caption).foregroundColor(.secondary)
-            Button("Close") { model.note = nil }.keyboardShortcut(.cancelAction)
+            HStack {
+                Button("Close") { model.note = nil }.keyboardShortcut(.cancelAction)
+                let ids = Story.lines(note).map { $0.id }
+                if !model.muted && ids.contains(where: { Voice.shared.has($0) }) {
+                    Button { Voice.shared.speak(ids) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }
+                }
+            }
         }
     }
 }

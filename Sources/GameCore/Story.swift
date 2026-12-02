@@ -90,7 +90,14 @@ public struct QuestItem {
 }
 
 /// Something written down that the guild has read: the clues to puzzles are in these.
-public struct Note { public let id: String, title: String, text: String }
+public struct Note {
+    public let id: String, title: String, text: String
+    /// Who is heard reading each paragraph (they are parted by a blank line): the narrator for what
+    /// the thing looks like, and whoever wrote the words for the words themselves.
+    public let by: [String]
+    public init(id: String, title: String, text: String, by: [String] = []) { self.id = id; self.title = title; self.text = text; self.by = by }
+    public var paragraphs: [String] { text.components(separatedBy: "\n\n") }
+}
 
 /// Everything the guild has done in the story. Saved with the game.
 public struct QuestLog: Codable {
@@ -335,17 +342,27 @@ public enum Story {
         if !log.notes.contains(id) { log.notes.append(id) }
     }
 
+    /// A thing to read, as lines to be read aloud: one a paragraph, each in its writer's voice.
+    public static func lines(_ n: Note) -> [Spoken] {
+        n.paragraphs.enumerated().map { i, p in
+            let who = i < n.by.count ? n.by[i] : "narrator"
+            return Spoken(id: lineID(who, p), speaker: who, name: "", text: p)
+        }
+    }
+
     /// Every spoken line in the game: the script to hand to a voice actor or a speech model.
     public static func script() -> [Spoken] {
         var seen = Set<String>(), out: [Spoken] = []
         for p in people { for t in p.topics { for l in lines(p.id, t) where seen.insert(l.id).inserted { out.append(l) } } }
         for h in hints { out.append(Spoken(id: lineID(h.who, h.text), speaker: h.who, name: npc[h.who]?.name ?? "", text: h.text)) }
+        for n in notes { out += lines(n) }
         return out
     }
 
     /// Finds content that points at something that is not there. Empty when all is well.
     public static func problems() -> [String] {
         var bad: [String] = []
+        for n in notes where n.by.count != n.paragraphs.count { bad.append("note \(n.id): \(n.paragraphs.count) paragraphs, \(n.by.count) voices") }
         let mobs = Set(World.zones.flatMap { $0.scenarios.flatMap { $0.templates.keys } })
         var worldFlags = Set<String>(), propTalk = Set<String>()
         for z in World.zones { for s in z.scenarios {

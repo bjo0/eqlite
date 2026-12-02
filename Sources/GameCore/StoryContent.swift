@@ -112,22 +112,43 @@ extension Story {
 
     // MARK: Things to read
 
+    // `by` names who reads each paragraph aloud: the narrator for what the thing looks like, the
+    // writer for the words. The writers who are nobody you can talk to: `orlenne` is the old
+    // court's own voice (its stones, plaques, liturgy and the Compact), `krag` the warlord, `orc`
+    // his taskmaster, `skrit` the goblin king, `goblin` a wyrm-speaker teaching pupils, `regent`
+    // the Drowned Regent, `brann` the forgemaster. Their voices are cast in Assets/Voice/cast.json.
+
     public static let notes: [Note] = [
-        Note(id: "marker", title: "A Boundary Stone", text: "Cut deep, in a square old hand:\n\nHERE ENDS THE GRANT OF ORLENNE.\nSTONE MARKED. TITHE WEIGHED. FIRE KEPT.\n\nThe stone has been dug around on three sides. Whoever was digging stopped when they found how far down it goes."),
-        Note(id: "cairn", title: "The Cairn on Trainer's Hill", text: "Three names, cut with a sword point:\n\nBRAN ALDER\nWENNA ALDER\nOSRIC THE TALL\n\nAnd underneath, smaller, in a different hand, cut with something much less suited to the work:\n\nI ran. They held. I led it to them. — E."),
-        Note(id: "drill", title: "The Drill Post", text: "Orc letters burned into the post, with a trade-tongue gloss scratched beside them by some bored prisoner:\n\n\"SHIELD first, the Taskmaster says. Then SPEAR. Then run until you drop, and the HORN says you may stop. Get it wrong and the horn says something else.\""),
-        Note(id: "boast1", title: "Krag's Boast, First Half", text: "Daubed on the wall in something brown:\n\nFIRST I BROKE THE WOLVES OF THE SLOPE, AND THEY RUN WITH ME NOW.\nTHEN THE BEAR-CLAN BENT THE KNEE, AND I TOOK THEIR HILL."),
-        Note(id: "boast2", title: "Krag's Boast, Second Half", text: "The same hand, the same brown:\n\nBEFORE THE LAST, I BURNED THE FIELDS, AND THE SHEAF IS MINE.\nLAST OF ALL THE TOWER FELL. HANG MY BANNERS IN THAT ORDER OR HANG BESIDE THEM."),
-        Note(id: "paychit", title: "A Pay-Chit", text: "Scratched on slate, in small neat goblin script with a trade-tongue line beneath:\n\n\"For stones lifted, nine. For stones delivered whole, seven. Paid in steel, weighed and found true. The old bargain is a wall. Take out the first course and the rest will follow. — by the King's hand, Skrit.\""),
-        Note(id: "ebb", title: "The Office of Ebb", text: "Worn letters, recut many times, most recently by a hand with three fingers:\n\nBEGIN AS THE SEA BEGINS: BY LEAVING."),
-        Note(id: "flood", title: "The Office of Flood", text: "FLOOD NEVER FOLLOWS EBB WITHOUT THE STILLNESS BETWEEN.\nTHE LOW WATER WAITS. THEN, AND ONLY THEN, THE SEA GIVES BACK WHAT IT TOOK."),
-        Note(id: "slack", title: "The Office of Slack", text: "THERE ARE TWO STILLNESSES AND THEY ARE NOT THE SAME.\nEND FULL AND UNMOVING. WHAT IS HELD DOWN STAYS DOWN."),
-        Note(id: "petition", title: "The Usher's Plaque", text: "Bronze, green with three centuries of damp:\n\nPETITIONERS APPROACH THE REGENT AS THE TIDE APPROACHES THE SHORE:\nALL TOGETHER, OR NOT AT ALL.\n\nBelow it, three worn places in the floor run the length of the hall, a long stride apart from pillar to pillar."),
-        Note(id: "compact", title: "The Ember Compact, a Leaf", text: "Vellum, sealed in wax and none the worse for the water:\n\nBetween the House of Marrane and the Wyrm beneath the Mountain, these five, in this order, each resting on the one before:\n\nFirst, the STONE is marked, that the grant be known.\nSecond, the TITHE is weighed, that the grant be paid for.\nThird, the FIRE is kept, and the smiths of the mountain shall have the keeping.\nFourth, the CHAIN is drawn, and the Wyrm sleeps within it.\nFifth, the BELL may be rung, by which either party calls the debt.\n\nThis to hold for as long as a Marrane reigns in Orlenne."),
-        Note(id: "confession", title: "What the Regent Left", text: "Scratched into the altar top with a signet, the letters growing worse as they go:\n\nI have no heir. When I die the Compact dies and it wakes. So I will not die. The physicians say it can be done and the priests say it must not, and I have listened to the physicians.\n\nI did not ask the court. A Regent does not reign over an empty hall. They will forgive me. They will have a very long time to forgive me.\n\nThe priests are opening the sluices. Good. Let them. Water cannot unseat me.\n\nI paid in grain. Then I paid in gold. Now I pay in my own name, and it is still not the end of the paying.\n\nWould someone come. Would someone of my blood come and tell me it was enough."),
-        Note(id: "backwards", title: "The Wyrm-Speakers' Wall", text: "Goblin script in soot, with a careful trade-tongue copy beneath, as if for pupils:\n\n\"The Old Bargain was made forwards, one thing upon another. We sing it BACKWARDS, last thing first, that it may be unmade. Touch the idols as you sing. The King is listening. The Sleeper is listening harder.\""),
-        Note(id: "slate", title: "The Forgemaster's Shift-Slate", text: "A slab of slate taller than a man, cut with tally marks in rows beyond counting. Across the top, in letters a hand high:\n\nNEVER THE FIRST FIRE. IT TAKES ITS LIGHT FROM THE OTHERS.\nSTOKE ONE AND ITS NEIGHBOUR TURNS. LEARN WHICH.\n\nAnd at the bottom, small, where the tally stops:\n\nNo relief has come. I do not sleep, because it does not. — Brann"),
-        Note(id: "clause", title: "The Fifth Clause", text: "Cast into the bronze of the doorframe:\n\nTHE BELL MAY BE RUNG. LET THE DEBTOR RING WHAT WAS PAID, IN THE ORDER IT WAS PAID, AND NOT LINGER BETWEEN, FOR THE WYRM IS NOT PATIENT.\n\nThree bells hang in the chamber beyond. Each has a device on it: a sheaf, a coin, a crown."),
+        Note(id: "marker", title: "A Boundary Stone", text: "Cut deep, in a square old hand:\n\nHERE ENDS THE GRANT OF ORLENNE.\nSTONE MARKED. TITHE WEIGHED. FIRE KEPT.\n\nThe stone has been dug around on three sides. Whoever was digging stopped when they found how far down it goes.",
+             by: ["narrator", "orlenne", "narrator"]),
+        Note(id: "cairn", title: "The Cairn on Trainer's Hill", text: "Three names, cut with a sword point:\n\nBRAN ALDER\nWENNA ALDER\nOSRIC THE TALL\n\nAnd underneath, smaller, in a different hand, cut with something much less suited to the work:\n\nI ran. They held. I led it to them. — E.",
+             by: ["narrator", "narrator", "narrator", "edda"]),
+        Note(id: "drill", title: "The Drill Post", text: "Orc letters burned into the post, with a trade-tongue gloss scratched beside them by some bored prisoner:\n\n\"SHIELD first, the Taskmaster says. Then SPEAR. Then run until you drop, and the HORN says you may stop. Get it wrong and the horn says something else.\"",
+             by: ["narrator", "orc"]),
+        Note(id: "boast1", title: "Krag's Boast, First Half", text: "Daubed on the wall in something brown:\n\nFIRST I BROKE THE WOLVES OF THE SLOPE, AND THEY RUN WITH ME NOW.\nTHEN THE BEAR-CLAN BENT THE KNEE, AND I TOOK THEIR HILL.",
+             by: ["narrator", "krag"]),
+        Note(id: "boast2", title: "Krag's Boast, Second Half", text: "The same hand, the same brown:\n\nBEFORE THE LAST, I BURNED THE FIELDS, AND THE SHEAF IS MINE.\nLAST OF ALL THE TOWER FELL. HANG MY BANNERS IN THAT ORDER OR HANG BESIDE THEM.",
+             by: ["narrator", "krag"]),
+        Note(id: "paychit", title: "A Pay-Chit", text: "Scratched on slate, in small neat goblin script with a trade-tongue line beneath:\n\n\"For stones lifted, nine. For stones delivered whole, seven. Paid in steel, weighed and found true. The old bargain is a wall. Take out the first course and the rest will follow. — by the King's hand, Skrit.\"",
+             by: ["narrator", "skrit"]),
+        Note(id: "ebb", title: "The Office of Ebb", text: "Worn letters, recut many times, most recently by a hand with three fingers:\n\nBEGIN AS THE SEA BEGINS: BY LEAVING.",
+             by: ["narrator", "orlenne"]),
+        Note(id: "flood", title: "The Office of Flood", text: "FLOOD NEVER FOLLOWS EBB WITHOUT THE STILLNESS BETWEEN.\nTHE LOW WATER WAITS. THEN, AND ONLY THEN, THE SEA GIVES BACK WHAT IT TOOK.",
+             by: ["orlenne"]),
+        Note(id: "slack", title: "The Office of Slack", text: "THERE ARE TWO STILLNESSES AND THEY ARE NOT THE SAME.\nEND FULL AND UNMOVING. WHAT IS HELD DOWN STAYS DOWN.",
+             by: ["orlenne"]),
+        Note(id: "petition", title: "The Usher's Plaque", text: "Bronze, green with three centuries of damp:\n\nPETITIONERS APPROACH THE REGENT AS THE TIDE APPROACHES THE SHORE:\nALL TOGETHER, OR NOT AT ALL.\n\nBelow it, three worn places in the floor run the length of the hall, a long stride apart from pillar to pillar.",
+             by: ["narrator", "orlenne", "narrator"]),
+        Note(id: "compact", title: "The Ember Compact, a Leaf", text: "Vellum, sealed in wax and none the worse for the water:\n\nBetween the House of Marrane and the Wyrm beneath the Mountain, these five, in this order, each resting on the one before:\n\nFirst, the STONE is marked, that the grant be known.\nSecond, the TITHE is weighed, that the grant be paid for.\nThird, the FIRE is kept, and the smiths of the mountain shall have the keeping.\nFourth, the CHAIN is drawn, and the Wyrm sleeps within it.\nFifth, the BELL may be rung, by which either party calls the debt.\n\nThis to hold for as long as a Marrane reigns in Orlenne.",
+             by: ["narrator", "orlenne", "orlenne", "orlenne"]),
+        Note(id: "confession", title: "What the Regent Left", text: "Scratched into the altar top with a signet, the letters growing worse as they go:\n\nI have no heir. When I die the Compact dies and it wakes. So I will not die. The physicians say it can be done and the priests say it must not, and I have listened to the physicians.\n\nI did not ask the court. A Regent does not reign over an empty hall. They will forgive me. They will have a very long time to forgive me.\n\nThe priests are opening the sluices. Good. Let them. Water cannot unseat me.\n\nI paid in grain. Then I paid in gold. Now I pay in my own name, and it is still not the end of the paying.\n\nWould someone come. Would someone of my blood come and tell me it was enough.",
+             by: ["narrator", "regent", "regent", "regent", "regent", "regent"]),
+        Note(id: "backwards", title: "The Wyrm-Speakers' Wall", text: "Goblin script in soot, with a careful trade-tongue copy beneath, as if for pupils:\n\n\"The Old Bargain was made forwards, one thing upon another. We sing it BACKWARDS, last thing first, that it may be unmade. Touch the idols as you sing. The King is listening. The Sleeper is listening harder.\"",
+             by: ["narrator", "goblin"]),
+        Note(id: "slate", title: "The Forgemaster's Shift-Slate", text: "A slab of slate taller than a man, cut with tally marks in rows beyond counting. Across the top, in letters a hand high:\n\nNEVER THE FIRST FIRE. IT TAKES ITS LIGHT FROM THE OTHERS.\nSTOKE ONE AND ITS NEIGHBOUR TURNS. LEARN WHICH.\n\nAnd at the bottom, small, where the tally stops:\n\nNo relief has come. I do not sleep, because it does not. — Brann",
+             by: ["narrator", "brann", "narrator", "brann"]),
+        Note(id: "clause", title: "The Fifth Clause", text: "Cast into the bronze of the doorframe:\n\nTHE BELL MAY BE RUNG. LET THE DEBTOR RING WHAT WAS PAID, IN THE ORDER IT WAS PAID, AND NOT LINGER BETWEEN, FOR THE WYRM IS NOT PATIENT.\n\nThree bells hang in the chamber beyond. Each has a device on it: a sheaf, a coin, a crown.",
+             by: ["narrator", "orlenne", "narrator"]),
     ]
 
     // MARK: People
