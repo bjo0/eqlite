@@ -370,3 +370,29 @@ public enum Abilities {
         return l
     }
 }
+
+/// What a spell looks like in flight: its element if it has one, otherwise what it does.
+public enum Hue { case fire, cold, magic, poison, disease, mind, bind, harm, mend, aid }
+
+extension Ability {
+    public var hue: Hue {
+        if target.hostile {
+            switch element {
+            case .fire?: return .fire
+            case .cold?: return .cold
+            case .poison?: return .poison
+            case .disease?: return .disease
+            case .magic?, nil: break
+            }
+            let kinds = statusKinds
+            if kinds.contains(where: { [.mez, .charm, .stun, .fear, .lull].contains($0) }) { return .mind }
+            if effects.contains(where: { if case .charm = $0 { return true } else { return false } }) { return .mind }
+            if kinds.contains(.root) || kinds.contains(.snare) { return .bind }
+            return element == .magic ? .magic : .harm
+        }
+        let heals = effects.contains { e in
+            switch e { case .heal, .healPct, .rez: return true; default: return false }
+        }
+        return heals ? .mend : .aid
+    }
+}

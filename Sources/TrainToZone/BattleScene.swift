@@ -142,10 +142,15 @@ final class BattleScene: SKScene {
     let rangeLabel = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
     var announcedEnd = false
     let fog = SKSpriteNode()
+    var fogNow: [Float] = []
+    var fogMoving = false
+    var allLit = false
     var propNodes: [String: SKNode] = [:]
     let vignette = SKSpriteNode()
     /// Where the last blow at each actor came from, so the slash can be drawn across the right side.
     var struckFrom: [ActorID: CGPoint] = [:]
+    /// The kind of the last spell thrown at each actor, so the numbers and the ripple match the bolt.
+    var spellOn: [ActorID: Hue] = [:]
 
     init(model: AppModel, sim: Simulation) {
         self.model = model; self.sim = sim
@@ -204,14 +209,31 @@ final class BattleScene: SKScene {
         return tex
     }
 
-    /// One pixel per tile, stretched smooth: black where nobody has been, dimmed where nobody is looking.
-    func redrawFog() {
-        let m = sim.map
-        guard sim.lit.count == m.w * m.h else { return }
-        var px = [UInt8](repeating: 0, count: m.w * m.h * 4)
-        for i in 0..<(m.w * m.h) {
-            px[i * 4 + 3] = sim.lit[i] ? 0 : sim.explored[i] ? 150 : 255
+    /// One pixel per tile, stretched smooth: black where nobody has been, dimmed where nobody is
+    /// looking. The darkness is blurred across its neighbours so sight ends in a soft edge, and it
+    /// eases toward what is true now, so ground comes out of the dark instead of snapping on.
+    func redrawFog(_ dt: Double) {
+        let m = sim.map, n = m.w * m.h
+        guard sim.lit.count == n else { return }
+        let first = fogNow.count != n
+        if first { fogNow = [Float](repeating: 255, count: n) }
+        let k = Float(first ? 1 : min(1, dt * 6))
+        var moving = false
+        for i in 0..<n {
+            let want: Float = sim.lit[i] ? 0 : sim.explored[i] ? 150 : 255
+            let d = want - fogNow[i]
+            if abs(d) < 2 { fogNow[i] = want } else { fogNow[i] += d * k; moving = true }
         }
+        fogMoving = moving
+        var px = [UInt8](repeating: 0, count: n * 4)
+        for y in 0..<m.h { for x in 0..<m.w {
+            var sum: Float = 0
+            for (dx, dy, w) in BattleScene.fogKernel {
+                let xx = min(m.w - 1, max(0, x + dx)), yy = min(m.h - 1, max(0, y + dy))
+                sum += fogNow[yy * m.w + xx] * w
+            }
+            px[(y * m.w + x) * 4 + 3] = UInt8(max(0, min(255, sum / 16)))
+        } }
         let img: CGImage? = px.withUnsafeMutableBytes { buf in
             CGContext(data: buf.baseAddress, width: m.w, height: m.h, bitsPerComponent: 8, bytesPerRow: m.w * 4,
                       space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)?.makeImage()
@@ -220,6 +242,40 @@ final class BattleScene: SKScene {
         let tex = SKTexture(cgImage: cg)
         tex.filteringMode = .linear
         fog.texture = tex
+    }
+    static let fogKernel: [(Int, Int, Float)] = [(0, 0, 4), (1, 0, 2), (-1, 0, 2), (0, 1, 2), (0, -1, 2), (1, 1, 1), (-1, 1, 1), (1, -1, 1), (-1, -1, 1)]
+
+    /// A soft round pool of light, bright in the middle: laid over the ground near anything burning.
+    static let lightTexture: SKTexture = {
+        let n = 64
+        var px = [UInt8](repeating: 0, count: n * n * 4)
+        for y in 0..<n { for x in 0..<n {
+            let dx = (Double(x) + 0.5) / Double(n) * 2 - 1, dy = (Double(y) + 0.5) / Double(n) * 2 - 1
+            let t = max(0, 1 - sqrt(dx * dx + dy * dy))
+            let v = UInt8(t * t * 255)
+            let i = (y * n + x) * 4
+            px[i] = v; px[i + 1] = v; px[i + 2] = v; px[i + 3] = v
+        } }
+        let img = px.withUnsafeMutableBytes { buf in
+            CGContext(data: buf.baseAddress, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!.makeImage()!
+        }
+        let tex = SKTexture(cgImage: img)
+        tex.filteringMode = .linear
+        return tex
+    }()
+
+    /// Firelight: a warm pool that never holds still. Each one flickers to its own time.
+    func firelight(radius: CGFloat, color: NSColor, strength: CGFloat) -> SKSpriteNode {
+        let l = SKSpriteNode(texture: BattleScene.lightTexture)
+        l.size = CGSize(width: radius * 2, height: radius * 2)
+        l.color = color; l.colorBlendFactor = 1; l.blendMode = .add; l.alpha = strength
+        l.run(.repeatForever(.sequence([.run { [weak l] in
+            guard let l = l else { return }
+            let to = strength * CGFloat.random(in: 0.72...1.08)
+            l.run(.group([.fadeAlpha(to: to, duration: 0.09), .scale(to: CGFloat.random(in: 0.94...1.05), duration: 0.09)]))
+        }, .wait(forDuration: 0.11, withRange: 0.08)])))
+        return l
     }
 
     // MARK: Frame
@@ -260,7 +316,7 @@ final class BattleScene: SKScene {
         fog.isHidden = !Simulation.fogOfWar
         if vignette.size != size { vignette.size = size }
         syncProps()
-        if Simulation.fogOfWar, sim.updateSight() || fog.texture == nil { redrawFog() }
+        if Simulation.fogOfWar, sim.updateSight() || fog.texture == nil || fogMoving { redrawFog(dt) }
         var seen = Set<ActorID>()
         for a in sim.actors {
             seen.insert(a.id)
@@ -415,14 +471,14 @@ final class BattleScene: SKScene {
         case .number(let id, let amt, let kind):
             guard let n = nodes[id], let a = sim.actor(id) else { return }
             let friendly = a.baseTeam == .party
-            let color: NSColor = friendly ? .red : (kind == .spell ? .yellow : kind == .dot ? .orange : .white)
+            let color: NSColor = friendly ? .red : (kind == .spell ? BattleScene.look(spellOn[id] ?? .harm).pale : kind == .dot ? .orange : .white)
             float("\(Int(amt))", at: n.position, color: color, size: amt > 100 ? 15 : 12)
             switch kind {
             case .melee:
                 slash(at: n.position, from: struckFrom[id] ?? CGPoint(x: n.position.x - 10, y: n.position.y + 6))
                 burst(at: n.position, color: friendly ? nsColor(0xFF5040) : nsColor(0xFFE9A0), count: amt > 100 ? 7 : 4, reach: 14, size: 2.5, life: 0.22)
             case .spell:
-                ripple(at: n.position, color: nsColor(0xFFD84A), radius: 15)
+                ripple(at: n.position, color: BattleScene.look(spellOn[id] ?? .harm).main, radius: 15)
             case .dot: break
             }
             if kind != .dot {
@@ -474,10 +530,10 @@ final class BattleScene: SKScene {
             let out = SKAction.moveBy(x: dx / d * reach, y: dy / d * reach, duration: 0.05), back = SKAction.moveBy(x: -dx / d * reach, y: -dy / d * reach, duration: 0.12)
             out.timingMode = .easeOut; back.timingMode = .easeIn
             if na.body.action(forKey: "lunge") == nil { na.body.run(.sequence([out, back]), withKey: "lunge") }
-        case .beam(let a, let b, let hostile):
+        case .beam(let a, let b, let hue):
             guard let na = nodes[a], let nb = nodes[b] else { return }
-            bolt(from: CGPoint(x: na.position.x, y: na.position.y + 6), to: nb.position,
-                 color: hostile ? nsColor(0xFF9A30) : nsColor(0x66FF99))
+            spellOn[b] = hue
+            bolt(from: CGPoint(x: na.position.x, y: na.position.y + 6), to: nb.position, hue: hue)
         }
     }
 
@@ -583,9 +639,11 @@ final class BattleScene: SKScene {
                 let band = SKSpriteNode(color: nsColor(0x8A8E94), size: along ? CGSize(width: size.width - 3, height: 3) : CGSize(width: 3, height: size.height - 3))
                 n.addChild(band)
             } else {
-                let glow = SKShapeNode(circleOfRadius: T * 0.6)
-                glow.fillColor = nsColor(0xFFB030, 0.22); glow.strokeColor = .clear; glow.name = "glow"; glow.zPosition = -1; glow.isHidden = true
-                glow.run(.repeatForever(.sequence([.scale(to: 1.15, duration: 0.7), .scale(to: 0.95, duration: 0.7)])))
+                // Things that burn throw firelight when set; the rest only shine a little.
+                let burns = p.kind == .brazier || p.kind == .candle
+                let glow = burns ? firelight(radius: T * (p.kind == .brazier ? 3.2 : 2.2), color: nsColor(0xFF9A3A), strength: 0.5)
+                                 : firelight(radius: T * 1.3, color: nsColor(0xFFC860), strength: 0.3)
+                glow.name = "glow"; glow.zPosition = -1; glow.isHidden = true
                 n.addChild(glow)
                 let sh = SKShapeNode(ellipseOf: CGSize(width: T * 0.75, height: T * 0.25))
                 sh.fillColor = NSColor(white: 0, alpha: 0.3); sh.strokeColor = .clear; sh.position = CGPoint(x: 0, y: -T * 0.36); sh.zPosition = -0.5
@@ -608,7 +666,7 @@ final class BattleScene: SKScene {
             guard let n = propNodes[p.id] else { continue }
             if p.kind == .door { n.isHidden = p.on; continue }
             // Things that are part of a puzzle glow while they are set; a chest or sign only dims once used.
-            let lit = p.on && ![.chest, .sign, .person, .cage].contains(p.kind)
+            let lit = (p.on || allLit) && ![.chest, .sign, .person, .cage].contains(p.kind)
             (n.childNode(withName: "art") as? SKSpriteNode)?.texture = PropArt.texture(p.kind, lit: lit)
             n.childNode(withName: "glow")?.isHidden = !lit
             n.alpha = p.on && p.kind == .chest ? 0.5 : 1
@@ -623,6 +681,7 @@ final class BattleScene: SKScene {
 
     /// Developer aid: `TrainToZone --shot <scenario id> out.png [seconds]` lets a stock party fight by
     /// itself for a while, then writes what the battle looks like to a file and exits. No window.
+    /// Add `--fog` to keep the fog of war, `--lit` to light every brazier and candle.
     static func writeShot(_ id: String, to path: String, after seconds: Double) {
         guard let s = World.scenario(id) else { print("No scenario \(id)"); return }
         let classes: [ClassKind] = s.classes.isEmpty ? [.warrior, .cleric, .wizard, .enchanter] : s.classes
@@ -630,8 +689,10 @@ final class BattleScene: SKScene {
         let model = AppModel()
         let sim = Simulation(scenario: s, party: party, seed: 7)
         Audio.shared.muted = true
-        Simulation.fogOfWar = false
+        // `--fog` leaves the dark on; `--lit` sets every object, to look at the firelight.
+        Simulation.fogOfWar = CommandLine.arguments.contains("--fog")
         let scene = BattleScene(model: model, sim: sim)
+        scene.allLit = CommandLine.arguments.contains("--lit")
         scene.size = CGSize(width: 1200, height: 800)
         let view = SKView(frame: CGRect(x: 0, y: 0, width: 1200, height: 800))
         view.presentScene(scene)

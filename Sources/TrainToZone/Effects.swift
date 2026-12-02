@@ -33,29 +33,100 @@ extension BattleScene {
         r.run(.sequence([.group([.scale(to: 1, duration: 0.25), .fadeOut(withDuration: 0.28)]), .removeFromParent()]))
     }
 
+    /// Two colours for each kind of spell, and how its trail behaves: embers rise off fire, frost
+    /// falls, poison drips, and a spell on the mind winds its way across.
+    static func look(_ h: Hue) -> (main: NSColor, pale: NSColor, drift: CGFloat, wind: CGFloat) {
+        switch h {
+        case .fire: return (nsColor(0xFF7A1E), nsColor(0xFFE27A), 14, 0)
+        case .cold: return (nsColor(0x6FC8FF), nsColor(0xE8F8FF), -10, 0)
+        case .magic: return (nsColor(0xA070FF), nsColor(0xE2D4FF), 0, 0)
+        case .poison: return (nsColor(0x58D83C), nsColor(0xC8FF8A), -16, 0)
+        case .disease: return (nsColor(0xB8A03A), nsColor(0x7A8A2E), -6, 0)
+        case .mind: return (nsColor(0xFF7AD0), nsColor(0xFFD8F2), 0, 7)
+        case .bind: return (nsColor(0x7BC65A), nsColor(0x8A6A3A), -4, 0)
+        case .harm: return (nsColor(0xFF9A30), nsColor(0xFFE0B0), 0, 0)
+        case .mend: return (nsColor(0x66FF99), nsColor(0xD8FFE0), 10, 0)
+        case .aid: return (nsColor(0xFFD86A), nsColor(0xB8ECFF), 6, 4)
+        }
+    }
+
     /// A bolt that flies from one to the other, shedding a trail, and bursts where it lands.
-    func bolt(from a: CGPoint, to b: CGPoint, color: NSColor) {
+    func bolt(from a: CGPoint, to b: CGPoint, hue: Hue) {
+        let (color, pale, drift, wind) = BattleScene.look(hue)
         let d = hypot(b.x - a.x, b.y - a.y)
         let time = Double(min(0.3, max(0.1, d / 900)))
-        let head = mote(.white, 5, at: a, z: 26)
-        let glow = SKSpriteNode(color: color, size: CGSize(width: 9, height: 9))
-        glow.alpha = 0.6; glow.zPosition = -1
+        let head = mote(.white, hue == .cold ? 4 : 5, at: a, z: 26)
+        let glow = SKSpriteNode(color: color, size: CGSize(width: 10, height: 10))
+        glow.alpha = 0.6; glow.zPosition = -1; glow.blendMode = .add
         head.addChild(glow)
         head.zRotation = .pi / 4
-        let steps = max(3, Int(d / 12))
+        let nx = d > 0 ? -(b.y - a.y) / d : 0, ny = d > 0 ? (b.x - a.x) / d : 0
+        let steps = max(3, Int(d / 10))
         for i in 1..<steps {
             let t = CGFloat(i) / CGFloat(steps)
-            let p = CGPoint(x: a.x + (b.x - a.x) * t + CGFloat.random(in: -2...2), y: a.y + (b.y - a.y) * t + CGFloat.random(in: -2...2))
+            let sway = wind * sin(t * .pi * 4)
+            let p = CGPoint(x: a.x + (b.x - a.x) * t + nx * sway + CGFloat.random(in: -2...2),
+                            y: a.y + (b.y - a.y) * t + ny * sway + CGFloat.random(in: -2...2))
             run(.sequence([.wait(forDuration: time * Double(t)), .run { [weak self] in
                 guard let self = self else { return }
-                let m = self.mote(color, 3, at: p, z: 24)
-                m.run(.sequence([.group([.fadeOut(withDuration: 0.25), .scale(to: 0.3, duration: 0.25)]), .removeFromParent()]))
+                let m = self.mote(i % 3 == 0 ? pale : color, hue == .cold ? 2.5 : 3, at: p, z: 24)
+                if hue == .cold || hue == .magic { m.zRotation = .pi / 4 }
+                let life = drift == 0 ? 0.25 : 0.45
+                m.run(.sequence([.group([.fadeOut(withDuration: life), .scale(to: 0.3, duration: life),
+                                         .moveBy(x: CGFloat.random(in: -3...3), y: drift, duration: life)]), .removeFromParent()]))
             }]))
         }
         head.run(.sequence([.move(to: b, duration: time), .run { [weak self] in
-            self?.burst(at: b, color: color, count: 7, reach: 16)
-            self?.ripple(at: b, color: color, radius: 14)
+            self?.land(at: b, hue: hue)
         }, .removeFromParent()]))
+    }
+
+    /// What a spell does where it arrives: fire flares up, frost breaks into shards, a hold closes
+    /// in a ring, and the rest burst and ripple in their own colour.
+    func land(at b: CGPoint, hue: Hue) {
+        let (color, pale, _, _) = BattleScene.look(hue)
+        switch hue {
+        case .fire:
+            burst(at: b, color: color, count: 9, reach: 18)
+            for i in 0..<5 {
+                let n = mote(i % 2 == 0 ? pale : color, 3, at: CGPoint(x: b.x + CGFloat.random(in: -8...8), y: b.y + CGFloat.random(in: -6...4)))
+                n.run(.sequence([.group([.moveBy(x: CGFloat.random(in: -4...4), y: 24, duration: 0.5), .fadeOut(withDuration: 0.5)]), .removeFromParent()]))
+            }
+        case .cold:
+            // Thin shards thrown out in a star.
+            for i in 0..<6 {
+                let ang = CGFloat(i) / 6 * 2 * .pi + 0.3
+                let n = SKSpriteNode(color: i % 2 == 0 ? pale : color, size: CGSize(width: 8, height: 2))
+                n.position = b; n.zPosition = 25; n.zRotation = ang
+                addChild(n)
+                let fly = SKAction.moveBy(x: cos(ang) * 16, y: sin(ang) * 16, duration: 0.22)
+                fly.timingMode = .easeOut
+                n.run(.sequence([fly, .fadeOut(withDuration: 0.2), .removeFromParent()]))
+            }
+            ripple(at: b, color: pale, radius: 12)
+        case .mind, .bind:
+            // A ring that closes on the one it holds, instead of opening.
+            let r = SKShapeNode(circleOfRadius: 18)
+            r.strokeColor = color; r.lineWidth = 2; r.fillColor = .clear; r.zPosition = 24; r.position = b
+            if hue == .bind { r.yScale = 0.45; r.position.y -= 8 }
+            addChild(r)
+            r.run(.sequence([.group([.scale(to: hue == .bind ? 0.5 : 0.3, duration: 0.3), .sequence([.wait(forDuration: 0.15), .fadeOut(withDuration: 0.2)])]), .removeFromParent()]))
+            burst(at: b, color: pale, count: 5, reach: 10, size: 2.5)
+        case .poison, .disease:
+            burst(at: b, color: color, count: 6, reach: 12)
+            for i in 0..<4 {
+                let n = mote(i % 2 == 0 ? pale : color, 3, at: CGPoint(x: b.x + CGFloat.random(in: -9...9), y: b.y + CGFloat.random(in: -2...8)))
+                n.run(.sequence([.wait(forDuration: Double(i) * 0.05), .group([.moveBy(x: 0, y: -18, duration: 0.45), .fadeOut(withDuration: 0.45)]), .removeFromParent()]))
+            }
+        case .mend:
+            ripple(at: b, color: color, radius: 14)
+        case .aid:
+            ripple(at: b, color: color, radius: 16)
+            burst(at: b, color: pale, count: 6, reach: 14, size: 2.5, life: 0.4)
+        case .magic, .harm:
+            burst(at: b, color: color, count: 7, reach: 16)
+            ripple(at: b, color: color, radius: 14)
+        }
     }
 
     /// An arrow or a thrown stone: a dash that crosses the gap.

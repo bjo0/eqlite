@@ -34,7 +34,7 @@ public enum FX {
     case number(ActorID, Double, DmgKind)
     case heal(ActorID, Double)
     case text(ActorID, String)
-    case beam(ActorID, ActorID, Bool)
+    case beam(ActorID, ActorID, Hue)     // caster, target, and what kind of spell it was
     case swing(ActorID, ActorID, Bool)   // attacker, target, ranged: for the front end to animate
     case sound(String)      // named cue for the front end; the core never plays audio itself
     case found(String, String)   // a quest item in hand: its name, and how it stands ("2 of 5 for …")
@@ -1116,7 +1116,7 @@ public final class Simulation {
         case .pbae: targets = actors.filter { $0.alive && hostile(a, $0) && $0.pos.dist(a.pos) <= ab.radius }
         case .targetAE: targets = actors.filter { $0.alive && hostile(a, $0) && $0.pos.dist(tgt.pos) <= ab.radius }
         }
-        if tgt !== a { fx.append(.beam(a.id, tgt.id, ab.target.hostile)) }
+        if tgt !== a { fx.append(.beam(a.id, tgt.id, ab.hue)) }
         let isLull = ab.statusKinds.contains(.lull)
         for t in targets {
             if ab.target.hostile && ab.spell && ab.id != "harmtouch" && resisted(a, t, ab) {
