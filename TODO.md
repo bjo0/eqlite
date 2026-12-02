@@ -4,13 +4,16 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (22) and goes under the category it fits.
+takes the next number (23) and goes under the category it fits.
 
 ## Open, at a glance
 
 **Content**
 - 2. Challenges: new problems for level 30 (now the level 20 ones scaled), duos at 30, a play-through
 - 20. Epic dungeon and dragon fights
+
+**Scripts and tactics**
+- 22. A mana reserve for the spells that matter
 
 **Graphics**
 - 21. A graphics upgrade
@@ -48,6 +51,15 @@ above 30 until it rises.
 Some of the great set-piece fights, in the manner of EverQuest's: the level 50 dragon fights, all
 the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
 Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
+
+## Scripts and tactics
+
+### 22. A mana reserve for the spells that matter
+
+There is no good control over how a scripted caster spends mana. An enchanter runs itself dry
+casting damage over time, when it should hold a large reserve for mesmerize; a druid does the same
+when it should keep a reserve for heals. Wanted: a way to say how much mana is kept back and for
+what, so the lesser spells stop once the reserve is reached.
 
 ## Graphics
 
