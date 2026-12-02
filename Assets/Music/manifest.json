@@ -1,0 +1,29 @@
+{
+ "spent": 10500,
+ "tracks": {
+  "tuskhold": {
+   "sig": "18909dd6ebad",
+   "seconds": 110,
+   "cost": 1540,
+   "song": "UE4vzuQ6eVTviD7jNyo5"
+  },
+  "mirefang": {
+   "sig": "b005e6787cd5",
+   "seconds": 110,
+   "cost": 1540,
+   "song": "pj9UqcdDSULbhclHdhaO"
+  },
+  "emberdeep": {
+   "sig": "8a3fcf8d444c",
+   "seconds": 110,
+   "cost": 1540,
+   "song": "WCLLotg8QqJrrQnQgv8y"
+  },
+  "theme": {
+   "sig": "dec8a066b62e",
+   "seconds": 420,
+   "cost": 5880,
+   "song": "fIuaJ38FPbaTRjbMEVpc"
+  }
+ }
+}

@@ -247,3 +247,22 @@ scripts/voices.py make --who edda --budget N      # one character
 ```
 
 The API key is read from the login keychain (service `traintozone-elevenlabs`), never from the repo.
+
+## Music
+
+Music is generated with ElevenLabs (Eleven Music, `music_v2_5`) by `scripts/music.py` and played by
+`Sources/TrainToZone/Music.swift`. A missing file is silence. M mutes it with the rest, and it drops
+in volume while a voice is speaking.
+
+- **Zones.** Tuskhold, Mirefang Ruins and Emberdeep each have a track of their own
+  (`Assets/Music/<zone id>.mp3`), played in every scenario of the zone and repeated with a fade.
+- **The theme.** `Assets/Music/theme.mp3` is one piece in six stages of 70 seconds, composed in a
+  single request so that the stages share a tune: a solo flute at dawn, then oboe and strings, horns
+  and snare, full brass, orchestra with choir, and finally everything at full power. The guild hall,
+  the town and the adventure screen play the stage for the guild's highest level: 1–9, 10–19, 20–29,
+  30–39, 40–49, 50 and up. The level cap today is 35, so the last two stages are waiting. Solo trials
+  and duos have no track of their own and play the stage for the trial's level.
+
+The descriptions each track was made from are in `scripts/music.py`. `scripts/music.py plan` shows
+what would be made and what it costs (about 14 credits a second); a track is only made again when
+its description changes. A new zone needs an entry in `ZONES` under its zone id.

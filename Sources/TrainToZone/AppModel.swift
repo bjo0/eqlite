@@ -44,7 +44,7 @@ final class AppModel: ObservableObject {
         didSet { UserDefaults.standard.set(!hints, forKey: "noHints"); Simulation.hintsOn = hints }
     }
     @Published var muted = UserDefaults.standard.bool(forKey: "muted") {
-        didSet { UserDefaults.standard.set(muted, forKey: "muted"); Audio.shared.muted = muted; Voice.shared.muted = muted }
+        didSet { UserDefaults.standard.set(muted, forKey: "muted"); Audio.shared.muted = muted; Voice.shared.muted = muted; Music.shared.muted = muted }
     }
 
     var sim: Simulation?
@@ -70,6 +70,8 @@ final class AppModel: ObservableObject {
         // No save: the roster starts empty and the player builds their own first adventurer.
         selected = save.roster.first?.id
         Voice.shared.muted = muted
+        Music.shared.muted = muted
+        tune()
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] e in
             guard let self = self, self.screen == .battle, self.summary == nil else { return e }
             if e.type == .keyUp {
@@ -124,6 +126,7 @@ final class AppModel: ObservableObject {
         Simulation.fogOfWar = fog
         Simulation.hintsOn = hints
         screen = .battle
+        tune()
         talk = nil; note = nil; journal = false
         say("scene", s.id)      // what the place is like, the first time you walk in
     }
@@ -166,6 +169,18 @@ final class AppModel: ObservableObject {
     func leaveBattle() {
         sim = nil; scene = nil; summary = nil; talk = nil; note = nil; journal = false
         screen = .guild
+        tune()
+    }
+
+    /// The music for where we are: a zone's own track inside it, and otherwise the theme at the
+    /// stage the guild has earned (a trial plays the stage for its own level).
+    func tune() {
+        if let s = sim?.scenario {
+            if let z = World.zones.first(where: { $0.scenarios.contains { $0.id == s.id } }), Music.shared.has(z.id) { Music.shared.zone(z.id) }
+            else { Music.shared.theme(level: s.levels.lowerBound) }
+        } else {
+            Music.shared.theme(level: save.roster.map { $0.level }.max() ?? 1)
+        }
     }
 
     // MARK: Input

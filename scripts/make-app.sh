@@ -12,6 +12,11 @@ if ls Assets/Voice/*.mp3 >/dev/null 2>&1; then
     mkdir -p "$APP/Contents/Resources/Voice"
     cp Assets/Voice/*.mp3 "$APP/Contents/Resources/Voice/"
 fi
+# Music, if any has been made (scripts/music.py).
+if ls Assets/Music/*.mp3 >/dev/null 2>&1; then
+    mkdir -p "$APP/Contents/Resources/Music"
+    cp Assets/Music/*.mp3 "$APP/Contents/Resources/Music/"
+fi
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

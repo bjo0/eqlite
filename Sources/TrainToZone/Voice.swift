@@ -35,14 +35,16 @@ final class Voice: NSObject, AVAudioPlayerDelegate {
         queue = []
         player?.stop()
         player = nil
+        Music.shared.duck(false)
     }
 
     private func next() {
-        guard !queue.isEmpty else { player = nil; return }
+        guard !queue.isEmpty else { player = nil; Music.shared.duck(false); return }
         let u = queue.removeFirst()
         guard let p = try? AVAudioPlayer(contentsOf: u) else { next(); return }
         p.delegate = self
         player = p
+        Music.shared.duck(true)
         p.play()
     }
 
