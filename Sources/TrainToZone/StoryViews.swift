@@ -334,7 +334,18 @@ struct TownView: View {
                         .cornerRadius(5).contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
-                Text("! has work for the guild.  ? is waiting to hear how it went. More people come to Fordwatch as the guild makes its name.").font(.caption2).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                // The key to the marks beside the names, as the marks themselves with a word each.
+                HStack(spacing: 10) {
+                    HStack(spacing: 3) { Text("!").font(.callout).bold().foregroundColor(.yellow); Text("work") }
+                    HStack(spacing: 3) { Text("?").font(.callout).bold().foregroundColor(.yellow); Text("report") }
+                    HStack(spacing: 3) {
+                        Text("NEW").font(.system(size: 9, weight: .bold)).foregroundColor(.black)
+                            .padding(.horizontal, 4).padding(.vertical, 1).background(Capsule().fill(Color.green))
+                        Text("not yet met")
+                    }
+                }
+                .font(.caption2).foregroundColor(.secondary).padding(.top, 2)
+                .help("! has work for the guild. ? is waiting to hear how it went. NEW has not been spoken to yet. More people come to Fordwatch as the guild makes its name.")
                 Spacer()
                 Button { model.talk = nil; model.screen = .guild } label: { Label("Guild Hall", systemImage: "chevron.left") }.buttonStyle(MajorButton())
             }
