@@ -248,6 +248,7 @@ struct AdventureView: View {
                         .frame(width: 62, alignment: .trailing) }
                         }
                     }
+                    if let w = keepUpWarning { Text(w).font(.caption).foregroundColor(.orange).fixedSize(horizontal: false, vertical: true) }
                     if !isTrial { Text("Helpers come along outside the group, for power-leveling. Experience for each kill goes to whoever did most of the direct damage: your group, or a helper. Thorns count for nobody. So helpers should buff and heal (thorns, regeneration, run speed) and let the group land the blows: one hit from the recruit is enough.")
                         .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
                 }
@@ -288,6 +289,19 @@ struct AdventureView: View {
             if let s = dest { scenarioID = s }
             party = Array(order.prefix(cap))
         }
+    }
+
+    /// Who in the chosen group is too far below it to gain experience, and where they would do better.
+    var keepUpWarning: String? {
+        let chosen = party.compactMap { id in model.save.roster.first { $0.id == id } }
+        let need = Simulation.keepUpLevel(chosen.map { $0.level })
+        let low = chosen.filter { $0.level < need && $0.level < Character.levelCap }
+        guard !isTrial, !low.isEmpty else { return nil }
+        let names = low.map { "\($0.name) (\($0.level))" }.joined(separator: ", ")
+        let lowest = low.map { $0.level }.min() ?? 1
+        let place = World.zones.flatMap { $0.scenarios }.last { $0.levels.lowerBound <= lowest }
+        let go = place.map { $0.id == scenario.id ? "" : " \($0.name) (\($0.levels.lowerBound)–\($0.levels.upperBound)) is nearer their size." } ?? ""
+        return "\(names) will gain no experience in this group: it takes level \(need) to keep up (half the group's middle level plus \(Simulation.keepUpAdd)).\(go) Or make the higher ones helpers, and they will."
     }
 
     var capLine: String {

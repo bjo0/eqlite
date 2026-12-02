@@ -26,11 +26,21 @@ func makeParty(level: Int, size: Int) -> [Character] {
     var rng = RNG(seed: 99)
     // --party WAR,CLR,DRU: the classes to take, by short name, in place of the stock six.
     var picks = Array((six + more).prefix(size))
+    // A level of their own with WAR:12; without one, the level the scenario asks for.
+    var own: [Int?] = picks.map { _ in nil }
     if let i = args.firstIndex(of: "--party"), i + 1 < args.count {
-        picks = args[i + 1].split(separator: ",").compactMap { k in ClassKind.allCases.first { $0.info.short.lowercased() == k.lowercased() } }
-            .map { c in (c.info.name, Race.allCases.first { $0.info.classes.contains(c) } ?? .human, c) }
+        var asked: [(ClassKind, Int?)] = []
+        for word in args[i + 1].split(separator: ",") {
+            let k = word.split(separator: ":").map(String.init)
+            guard let c = ClassKind.allCases.first(where: { $0.info.short.lowercased() == k[0].lowercased() }) else { continue }
+            asked.append((c, k.count > 1 ? Int(k[1]) : nil))
+        }
+        picks = asked.map { c, _ in (c.info.name, Race.allCases.first { $0.info.classes.contains(c) } ?? .human, c) }
+        own = asked.map { $0.1 }
     }
-    return picks.map { n, r, c in
+    return picks.enumerated().map { i, p in
+        let (n, r, c) = p
+        let level = own[i] ?? level
         var ch = Character(name: n, race: r, cls: c, level: level)
         ch.outfit(level: level, rng: &rng)
         ch.autoSpend()
@@ -80,6 +90,7 @@ func run(_ s: Scenario) {
     let out = sim.outcome.map { "\($0)" } ?? "timeout"
     let lv = sim.characters.map { "\($0.character!.cls.info.short)\($0.level)\($0.alive ? "" : "†")" }.joined(separator: " ")
     print(String(format: "%-8@ L%-2d x\(party.count) %-8@ %5.1f min  kills %3d  deaths %2d  loot %2d  [%@]", s.id, lvl, out, sim.time / 60, sim.kills, sim.deaths, sim.loot.count, lv))
+    if !sim.leftBehind.isEmpty { print("         too far below the group for experience: " + sim.leftBehind.sorted().compactMap { sim.actor($0)?.name }.joined(separator: ", ")) }
     if sim.hops > 0 { print("         caster steps out of reach \(sim.hops), into an idle monster's notice range \(sim.hopsIntoAdds)") }
     if args.contains("-h") {
         print(String(format: "      healing %.0f landed of %.0f cast (%.0f%% wasted)", sim.healLanded, sim.healTried, 100 * (1 - sim.healLanded / max(1, sim.healTried))))

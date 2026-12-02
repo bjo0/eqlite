@@ -16,9 +16,6 @@ takes the next number (38) and goes under the category it fits.
 **Classes**
 - 37. Investigate fixing feign death so it splits a camp by distance
 
-**Experience**
-- 35. The "French dating rule" for experience in a group
-
 **Graphics**
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
 
@@ -74,16 +71,6 @@ aggro began to decay, the ones further away ran out first and walked back to whe
 leaving the nearest: that is what let a monk split monsters. Look at how our feign death decides who
 forgets and when, compare it with that, and say what to change.
 
-## Experience
-
-### 35. The "French dating rule" for experience in a group
-
-Whether you gain experience in a group should depend on how your level compares with the group's:
-something like the group's median level having to be within "half plus seven" of yours, the exact
-rule to be settled. When someone is missing out on experience because of it, say so with a tutorial
-at that moment, and point them toward a lower-level zone, and toward bringing the higher character
-along as a helper if they want its company.
-
 ## Graphics
 
 ### 21. A graphics upgrade
@@ -106,6 +93,18 @@ kind of spell, which needs the core to say what was cast.
 ---
 
 # Done
+
+## Experience
+
+### 35. The "French dating rule" for experience in a group
+
+Whether you gain experience in a group depends on how your level compares with the group's.
+
+Done: "half plus five". You need half the group's median level plus 5 (never more than 3 under the
+median) to learn from its kills; see "Keeping up" in docs/formulas-and-status.md. The log says so
+the first time it happens to someone, Edda has a field-book note for it (`leftbehind`, not yet
+recorded in her voice), and the adventure screen warns before you enter, names a lower place, and
+suggests bringing the higher characters as helpers. Seven proved too tight for a level cap of 35.
 
 ## Classes
 

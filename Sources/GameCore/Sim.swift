@@ -257,6 +257,8 @@ public final class Simulation {
     public var outcome: Outcome?
     public var kills = 0
     public var deaths = 0
+    /// Group members who have been told they are too far below the group to gain experience.
+    public var leftBehind: Set<Int> = []
 
     public var mode: GroupMode = .follow
     public var camp: Vec2
@@ -860,8 +862,18 @@ public final class Simulation {
         // Each member's share shrinks with the square root of group size, not linearly.
         let pool = 15 * Double(t.level * t.level) * t.xp / n.squareRoot()
         var gains: [String] = []
+        let need = living.count > 1 ? Simulation.keepUpLevel(living.map { $0.level }) : 0
         for a in living {
             guard var c = a.character else { continue }
+            // Half plus five: too far under the middle of the group, and the lesson goes over your head.
+            if a.level < need && c.level < Character.levelCap {
+                if !leftBehind.contains(a.id) {
+                    leftBehind.insert(a.id)
+                    say("\(c.name) is too far below the rest of the group to learn from its kills: level \(need) would keep up. A gentler place, or the others along as helpers outside the group, would teach more.")
+                }
+                fx.append(.text(a.id, "no xp"))
+                continue
+            }
             // Within the group, a veteran who joins in the killing makes the monster trivial for everyone.
             let gain = (pool * conMult(t.level - max(c.level, a.grouped ? m.topHitter : 0)) * c.race.info.xp).rounded()
             if gain >= 1 && c.level < Character.levelCap {
@@ -919,6 +931,15 @@ public final class Simulation {
     /// A group member more than this many levels under the group's highest is singled out. Each
     /// level beyond it multiplies their hate (to a cap), adds flat hate, and widens the range they are noticed at.
     static let runtGap = 4
+    /// The "French dating rule". A member of a group learns from its kills only at or above half
+    /// the group's median level plus `keepUpAdd`; anyone within `keepUpNear` of the median always does.
+    public static var keepUpAdd = 5, keepUpNear = 3
+    public static func keepUpLevel(_ levels: [Int]) -> Int {
+        guard levels.count > 1 else { return 0 }
+        let s = levels.sorted()
+        let median = Double(s[(s.count - 1) / 2] + s[s.count / 2]) / 2
+        return max(1, min(Int((median / 2).rounded(.up)) + keepUpAdd, Int(median) - keepUpNear))
+    }
     static let runtHateMult = 0.5
     static let runtHateCap = 6.0
     static let runtHatePerLevel = 2.0

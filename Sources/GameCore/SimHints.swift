@@ -16,6 +16,7 @@ public struct Hint: Identifiable {
         case object                // near something that can be used
         case death                 // someone in the party has died
         case group(Int)            // this many kills, out of combat, with more than one of you along
+        case leftBehind            // someone in the group got no experience for being too far below it
         case mending               // you have dealt something its whole health in damage and it is still nearly whole
     }
     public let id: String
@@ -59,6 +60,8 @@ extension Story {
              "If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down."),
         Hint("death", "edda", "", .death,
              "So that's dying. It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. But it costs. Past your fifth level every death takes back a little of what you've learned. And if all of you fall, whatever you were carrying stays where you dropped it."),
+        Hint("leftbehind", "edda", "", .leftBehind,
+             "One of you learned nothing from that, and won't from the next. They're too far under the rest: the others do the work and the lesson goes clean over their head. Half the group's level and five more is the least that keeps up. Take them somewhere gentler with company their own size. Or bring the strong ones as helpers, outside the group, and let the green one land the blows."),
         // Leading more than one: the controls that are easy to miss.
         Hint("drive", "edda", "", .group(1),
              "There's more than one of you now, and you can only be one at a time. Click a face at the top left and you are that one; the rest get on with what they know. R lets go of everyone, and then they all do."),
@@ -133,6 +136,7 @@ extension Simulation {
             case .kills(let n): now = kills >= n && !partyInCombat
             case .death: now = deaths > 0
             case .group(let n): now = kills >= n && !partyInCombat && characters.count > 1
+            case .leftBehind: now = !leftBehind.isEmpty && !partyInCombat
             case .mending: now = engaged.contains { ($0.tmpl?.mend ?? 0) > 0 && $0.hurt >= $0.maxHP && $0.hpPct > 60 }
             case .object: now = props.contains { p in p.kind != .door && characters.contains { $0.alive && $0.pos.dist(p.pos) < 7 && map.sees($0.pos, p.pos) } }
             }
