@@ -70,7 +70,7 @@ struct HUD: View {
         ("T / F8", "target nearest monster"),
         ("Y / Tab", "cycle through nearby monsters"),
         ("U", "cycle through friends (for heals and buffs)"),
-        ("Buffs", "the \"Buffs & spells\" button at the end of the bar: cast one, or have it kept up"),
+        ("Spells", "the yellow \"Spells\" button left of the numbered bar: every spell and buff, to cast or have kept up"),
         ("E", "use the nearest lever, chest, inscription or person (or click it)"),
         ("J", "journal: quests, and everything you have read"),
         ("Click", "target a monster, or drive a party member"),
@@ -339,6 +339,7 @@ struct HUD: View {
                 }
                 .buttonStyle(.plain)
                 .help("Auto-attack your target, closing to melee range. It only turns on when you press it.")
+                spellMenu(a)
                 ForEach(Array(a.bar.prefix(10).enumerated()), id: \.offset) { i, id in
                     if let ab = Abilities.all[id] {
                         let cd = sim.cooldownLeft(a, ab)
@@ -398,7 +399,6 @@ struct HUD: View {
                         }
                     }
                 }
-                spellMenu(a)
             } else {
                 Text(sim.controlled == nil ? "Everyone is following their script. Click a party member to take over." : "Dead. Click another party member.")
                     .font(.caption).padding(8).background(Color.black.opacity(0.65)).cornerRadius(6)
@@ -414,7 +414,10 @@ struct HUD: View {
     }
 
     @ViewBuilder func spellMenu(_ a: Actor) -> some View {
-        let ids = a.menu + a.bar.dropFirst(10)
+        // Always there, even with nothing off the bar: then it lists what is on the bar, so every
+        // spell and its buff options can be found in one place.
+        let off = a.menu + a.bar.dropFirst(10)
+        let ids = off + a.bar.prefix(10)
         if !ids.isEmpty {
             Menu {
                 ForEach(ids, id: \.self) { id in
@@ -462,18 +465,18 @@ struct HUD: View {
                 }
             } label: {
                 VStack(spacing: 1) {
-                    Text("▾").font(.system(size: 9)).foregroundColor(.secondary)
-                    Text(ids.contains { Abilities.all[$0]?.isBuff ?? false } ? "Buffs & spells" : "More spells").font(.system(size: 10, weight: .semibold))
-                    Text("\(ids.count)").font(.system(size: 9)).foregroundColor(.blue)
+                    Text("Spells ▾").font(.system(size: 11, weight: .bold)).foregroundColor(.yellow)
+                    Text("and buffs").font(.system(size: 9)).foregroundColor(.secondary)
+                    Text(off.isEmpty ? "all on the bar" : "\(off.count) not on the bar").font(.system(size: 9)).foregroundColor(.blue)
                 }
                 .frame(width: 92, height: 52)
                 .background(Color.black.opacity(0.7))
-                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.white.opacity(0.5)))
+                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.yellow.opacity(0.8)))
                 .cornerRadius(5)
                 .contentShape(Rectangle())
             }
             .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
-            .help("Buffs and everything else that is not on the numbered bar. Pick one to cast it, or have it kept up. Right-click a bar button to move it here.")
+            .help("Every spell and buff this character has, those not on the numbered bar first. Pick one to cast it, or have it kept up. Right-click a bar button to move it off the bar.")
         }
     }
 

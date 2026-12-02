@@ -14,6 +14,7 @@ public struct Hint: Identifiable {
         case crowd(Int)            // this many monsters on the party at once
         case kills(Int)
         case object                // near something that can be used
+        case death                 // someone in the party has died
     }
     public let id: String
     public let who: String         // npc id of the writer
@@ -52,6 +53,8 @@ extension Story {
              "Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press H to camp there, and bring them to you one room at a time. Never fight in a doorway you haven't cleared both sides of."),
         Hint("object", "maren", "", .object,
              "If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down."),
+        Hint("death", "edda", "", .death,
+             "So that's dying. It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. But it costs. Past your fifth level every death takes back a little of what you've learned. And if all of you fall, whatever you were carrying stays where you dropped it."),
         // Orlenne: the ferryman who has carried the bodies, and the priest whose order drowned it.
         Hint("three", "pell", "mire1", .enter, 
              "They come in threes down here, with a mystic in every three. More than one shield can hold. I've carried back plenty who thought otherwise. Whoever among you can still a mind, that's who decides how this goes."),
@@ -95,6 +98,7 @@ extension Simulation {
             case .fleeing: now = engaged.contains { $0.ai == .fleeing }
             case .crowd(let n): now = engaged.count >= n
             case .kills(let n): now = kills >= n && !partyInCombat
+            case .death: now = deaths > 0
             case .object: now = props.contains { p in p.kind != .door && characters.contains { $0.alive && $0.pos.dist(p.pos) < 7 && map.sees($0.pos, p.pos) } }
             }
             guard now else { continue }

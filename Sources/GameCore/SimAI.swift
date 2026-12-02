@@ -414,7 +414,8 @@ extension Simulation {
     func runAutos(_ a: Actor, enemy: Actor?, mayMove: Bool) -> Bool {
         guard let autos = a.character?.autoUse else { return false }
         for id in autos {
-            guard let ab = Abilities.all[id], a.abilities.contains(id), ready(a, ab), let t = autoTarget(a, ab, enemy: enemy) else { continue }
+            guard let ab = Abilities.all[id], a.abilities.contains(id), ready(a, ab), let t = autoTarget(a, ab, enemy: enemy),
+                  !wouldWake(a, ab, t) else { continue }
             switch tryCast(a, ab, t) {
             case .ok: return true
             case .outOfRange where mayMove: a.moveGoal = .actor(t.id, max(1.2, ab.range - 1.5)); return true
@@ -512,6 +513,21 @@ extension Simulation {
         let t = assist
         if a.stance == .melee, tactics(a) == .full, let t = t {
             a.target = t.id; a.autoAttack = true
+            if t.has(.mez) {
+                // Only mesmerized monsters are left, and this is the next to die. Everyone walks up
+                // to it, but one member wakes it: the warrior, with a taunt first so that it turns
+                // on the warrior and nobody else.
+                a.autoAttack = false
+                a.moveGoal = .actor(t.id, meleeRange(a, t) - 0.3)
+                guard mayWake(a, t) else { return }
+                if let taunt = Abilities.all["taunt"], a.abilities.contains("taunt"), scriptMay(a, taunt), cooldownLeft(a, taunt) <= 0 {
+                    switch tryCast(a, taunt, t) {
+                    case .ok, .notReady: break
+                    default: a.autoAttack = a.pos.dist(t.pos) <= meleeRange(a, t)   // cannot taunt from here: just hit it
+                    }
+                } else { a.autoAttack = true }
+                return
+            }
             // Standing in reach of a parked monster wastes the root: it hits whoever is nearest. Whoever
             // the kill target is on walks out of its reach and the fight follows; the rest follow the fight.
             if !t.has(.root), t.target == a.id, time >= a.hopUntil, let parked = parkedInReach(a), let p = hopSpot(a, from: parked, step: 3.5) {
@@ -556,6 +572,8 @@ extension Simulation {
         guard let ab = Abilities.all[r.action], a.abilities.contains(ab.id), scriptMay(a, ab), ready(a, ab) else { return false }
         // A puller flopping right on top of the camp gains nothing: get some distance first.
         guard let tgt = ruleTarget(a, r, ab) else { return false }
+        // Nothing that would hurt a mesmerized monster, an area spell that reaches one included.
+        if wouldWake(a, ab, tgt) { return false }
         // Save the backstab for when it will count: defaultBehavior is walking us round to the monster's back.
         if ab.isBackstab && !canBackstab(a, tgt) { return false }
         // Saving mana: heals, crowd control and debuffs still go out, plain damage waits.
@@ -697,6 +715,48 @@ extension Simulation {
             guard case .status(let k, _, let m, let pl) = fx else { return true }
             return t.effects.contains { $0.kind == k && $0.until - time > minLeft && Abilities.all[$0.ability]?.stack == g && $0.mag >= m + pl * L }
         }
+    }
+
+    // MARK: Leaving the mesmerized alone
+
+    /// Does this ability hurt what it lands on? Any damage at all wakes a mesmerized monster.
+    func damaging(_ ab: Ability) -> Bool {
+        ab.effects.contains {
+            switch $0 {
+            case .dmg, .dmgVs, .shot, .weapon, .lifetap: return true
+            case .status(let k, _, _, _): return k == .dot
+            default: return false
+            }
+        }
+    }
+
+    /// The member who wakes a mesmerized monster when its turn comes: a scripted warrior, if the
+    /// party has one on its feet. nil means there is none, and anyone may.
+    func waker() -> Actor? {
+        characters.first { $0.alive && $0.id != controlled && $0.character?.cls == .warrior && $0.stance == .melee
+            && tactics($0) == .full && !incapacitated($0) && !$0.has(.fear) && !$0.feigned }
+    }
+
+    /// May this character, acting by itself, damage this mesmerized monster? Only the monster the
+    /// party has turned to kill, and then only the waker.
+    func mayWake(_ a: Actor, _ m: Actor) -> Bool {
+        guard m === assist else { return false }
+        guard let w = waker() else { return true }
+        return w === a
+    }
+
+    /// Would this ability, used on this target, damage a mesmerized monster that is not this
+    /// character's to wake? Counts everything an area spell would reach.
+    func wouldWake(_ a: Actor, _ line: Ability, _ tgt: Actor) -> Bool {
+        let ab = spell(a, line)
+        guard ab.target.hostile, damaging(ab) else { return false }
+        let hit: [Actor]
+        switch ab.target {
+        case .pbae: hit = actors.filter { $0.pos.dist(a.pos) <= ab.radius }
+        case .targetAE: hit = actors.filter { $0.pos.dist(tgt.pos) <= ab.radius }
+        default: hit = [tgt]
+        }
+        return hit.contains { $0.alive && $0.has(.mez) && hostile(a, $0) && !mayWake(a, $0) }
     }
 
     /// Engaged monsters that are neither the kill target nor already under control.

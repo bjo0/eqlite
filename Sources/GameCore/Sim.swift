@@ -541,6 +541,8 @@ public final class Simulation {
               let t = actor(a.target), t.alive, hostile(a, t) else { return }
         // Pets and charmed monsters never wake a mesmerized monster, even mid-fight.
         if t.has(.mez) && (a.owner != nil || a.charmedBy != nil) { return }
+        // Nor does a member acting by itself, unless it is the one whose job it is (see mayWake).
+        if t.has(.mez) && a.isCharacter && a.id != controlled && !mayWake(a, t) { return }
         guard a.pos.dist(t.pos) <= meleeRange(a, t), time >= a.swingAt else { return }
         a.swingAt = time + a.wdelay / (1 + a.mag(.haste)) * (1 + a.mag(.slow))
         a.sitting = false
@@ -724,7 +726,18 @@ public final class Simulation {
         }
         for p in actors where p.alive && p.owner == t.id { kill(p, by: nil) }
         for c in actors where c.alive && c.charmedBy == t.id { breakCharm(c) }
-        if t.isCharacter { deaths += 1 }
+        if t.isCharacter {
+            deaths += 1
+            // Dying takes back a little of what was learned, once past the first few levels. It
+            // never takes a level: the loss stops at the start of the one you are in.
+            if var c = t.character, c.level > Simulation.deathFreeLevel {
+                let loss = min(c.xp, (c.xpToNext * Simulation.deathCost).rounded())
+                if loss >= 1 {
+                    c.xp -= loss; t.character = c
+                    say("\(c.name) loses \(Int(loss)) experience.")
+                }
+            }
+        }
         guard t.baseTeam == .enemy else { return }
         if t.spawn >= 0, let r = spawns[t.spawn].point.respawn { spawns[t.spawn].respawnAt = time + r }
         if wasEnemy { reward(t) }
@@ -788,6 +801,9 @@ public final class Simulation {
             loot.append(it); say("Loot: \(it.name)"); fx.append(.sound("loot"))
         }
     }
+
+    /// What a death costs: this share of the current level's experience, above this level.
+    public static var deathCost = 0.05, deathFreeLevel = 5
 
     var objectiveDead = false
     var objectiveCalled = false
@@ -925,7 +941,7 @@ public final class Simulation {
                   !(a.id != controlled && ab.statusKinds.contains(.mez) && t === assist) else { a.melody.remove(at: i); continue }
             // A song still running is not sung over: its turn comes round again when it is about to lapse.
             let running = ab.target.hostile ? debuffHolding(a, t, ab) : (!ab.statusKinds.isEmpty && hasEffect(a, ab, minLeft: renewAt(a, ab)))
-            if !running && tryCast(a, ab, t) == .ok { return }
+            if !running && !wouldWake(a, ab, t) && tryCast(a, ab, t) == .ok { return }
             a.melodyAt = i + 1
         }
     }

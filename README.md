@@ -78,4 +78,4 @@ swift run -c release simcheck all
 
 `TrainToZone --sheet out.png` writes every sprite to one image.
 `simcheck <scenario> <level> <seed> <minutes> -v` prints the combat log; `-d` traces the party.
-`simcheck queue`, `range`, `macro`, `buffs`, `pl`, `spells`, `ladder druid`, `heal`, `healroles`, `rogue`, `tactics`, `petmez`, `petattack`, `tap` and others are focused checks; see the bottom of `Sources/simcheck/main.swift`.
+`simcheck queue`, `range`, `macro`, `buffs`, `pl`, `spells`, `ladder druid`, `heal`, `healroles`, `rogue`, `tactics`, `petmez`, `petattack`, `mezwake`, `tap` and others are focused checks; see the bottom of `Sources/simcheck/main.swift`.

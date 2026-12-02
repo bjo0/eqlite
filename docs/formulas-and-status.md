@@ -161,8 +161,10 @@ The harness sets test parties to 85% of cap.
   four levels of the item (`Item.requiredLevel`). Gear already equipped is never taken off.
 - Item stats: weapon damage (3 + 0.55 × L) × kind multiplier; armor AC (1.5 + 0.45 × L) × material
   (cloth 0.4, leather 0.65, chain 0.85, plate 1.0) × slot (chest 1.5, legs 1.2).
-- Wipe: every character loses 10% of a level's experience and the run's loot is lost. Leaving
-  alive keeps both.
+- Death: above level 5, each death costs 5% of the experience the character's current level
+  takes (`Simulation.deathCost`, `deathFreeLevel`). The loss stops at the start of the level, so a
+  death never costs a level. The first death in a guild brings up a field-book note from Edda.
+- Wipe: the run's loot is lost. There is no further experience loss beyond each member's death.
 
 ## Group size
 

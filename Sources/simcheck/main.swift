@@ -1385,3 +1385,44 @@ if which == "petattack" {
     } }
     exit(0)
 }
+
+// simcheck mezwake: with only a mesmerized monster left, scripted members leave it alone until the
+// warrior has taunted it. Also: a death above level 5 costs experience.
+if which == "mezwake" {
+    var good = 0, tried = 0
+    for sd in 1...10 {
+        var rng = RNG(seed: 5)
+        var party: [Character] = []
+        for (n, c) in [("Ench", ClassKind.enchanter), ("War", .warrior), ("Rog", .rogue), ("Mnk", .monk)] {
+            var ch = Character(name: n, race: .human, cls: c, level: 12)
+            ch.outfit(level: 12, rng: &rng); ch.autoSpend(); ch.ensureSkills(); party.append(ch)
+        }
+        let sim = Simulation(scenario: World.duel(level: 12, hp: 6), party: party, seed: UInt64(sd))
+        let me = sim.characters[0], war = sim.characters[1]
+        sim.enqueue(.control(me.id))
+        let mob = sim.actors.first { $0.alive && $0.baseTeam == .enemy }!
+        sim.enqueue(.cast(me.id, "mez", mob.id))
+        var landed = false
+        for _ in 0..<300 where !landed { sim.step(0.1); landed = mob.has(.mez) }
+        guard landed else { continue }
+        tried += 1
+        let hp = mob.hp
+        // The taunt has to go out while the monster is still mesmerized: nobody hits it before then.
+        var taunted = false
+        for _ in 0..<300 where mob.has(.mez) {
+            sim.step(0.1)
+            if mob.has(.mez) && sim.cooldownLeft(war, Abilities.all["taunt"]!) > 0 { taunted = true }
+        }
+        if !mob.has(.mez) && taunted && mob.hp < hp { good += 1 }
+    }
+    print("mezwake: the monster stayed mesmerized until the warrior had taunted it, then was woken, in \(good) of \(tried) tries")
+    var c = Character(name: "Solo", race: .human, cls: .wizard, level: 8)
+    c.xp = (c.xpToNext * 0.5).rounded()
+    let before = c.xp
+    let sim = Simulation(scenario: World.duel(level: 30), party: [c], seed: 1)
+    let a = sim.characters[0], mob = sim.actors.first { $0.alive && $0.baseTeam == .enemy }!
+    sim.enqueue(.control(a.id)); sim.enqueue(.attack(a.id, mob.id))
+    for _ in 0..<1200 where a.alive { sim.step(0.1) }
+    print("death: level 8 died=\(!a.alive), experience \(Int(before)) -> \(Int(a.character?.xp ?? -1)) (5% of \(Int(c.xpToNext)) is \(Int((c.xpToNext * 0.05).rounded())))")
+    exit(0)
+}

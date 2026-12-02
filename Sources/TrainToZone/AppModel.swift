@@ -131,14 +131,13 @@ final class AppModel: ObservableObject {
         say("scene", s.id)      // what the place is like, the first time you walk in
     }
 
-    /// Ends the run. Experience is always kept; loot is only kept if you walk out alive.
+    /// Ends the run. Experience is kept, less what each death cost on the spot; loot is only kept if you walk out alive.
     func finishBattle() {
         guard let sim = sim else { return }
         let won = sim.outcome == .victory
         let wiped = sim.outcome == .defeat
         var levels: [String] = []
-        for var c in sim.resultCharacters() {
-            if wiped { c.xp = max(0, c.xp - c.xpToNext * 0.1) }
+        for c in sim.resultCharacters() {
             if let i = index(of: c.id) {
                 let old = before[c.id] ?? c.level
                 if c.level > old { levels.append("\(c.name) reached level \(c.level)") }
