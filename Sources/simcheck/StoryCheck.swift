@@ -16,7 +16,7 @@ func storyCheck(_ args: [String], party: [Character]) {
         for h in Story.hints {
             out += "\(Story.lineID(h.who, h.text))\t\(h.who)\thint/\(h.place)/\(h.id)\t\(clean(h.text))\n"; n += 1
         }
-        for nt in Story.notes { for l in Story.lines(nt) {
+        for nt in Story.notes + Story.chapters.map({ $0.note }) { for l in Story.lines(nt) {
             out += "\(l.id)\t\(l.speaker)\tnote/\(nt.id)\t\(clean(l.text))\n"; n += 1
         } }
         try? out.write(toFile: args[3], atomically: true, encoding: .utf8)
@@ -83,6 +83,7 @@ func storyCheck(_ args: [String], party: [Character]) {
                 case .collect(let it): log.items[it] = g.count
                 case .flag(let f):
                     if f.hasPrefix("met.") { converse(String(f.dropFirst(4))) { log.has(f) } } else { log.set(f) }
+                    if f == "debt.settled" { log.set("end.returned") }      // this run gives the First Fire back; the other endings are played below
                 case .talk: break
                 }
             }
@@ -90,6 +91,34 @@ func storyCheck(_ args: [String], party: [Character]) {
             Story.settle(&log)
         }
         if !log.done.contains(q.id) { failures.append("\(q.id): stuck at step \(log.stage[q.id] ?? -1)") }
+    }
+    // The other three endings: the wyrm dead, and each of the three who want the First Fire can be told yes.
+    for (who, flag) in [("tam", "end.kept"), ("hesk", "end.given"), ("edda", "end.cold")] {
+        let kept = log
+        log = QuestLog(); log.done = kept.done.filter { $0 != "firstfire" }; log.stage["firstfire"] = 2; log.set("slain.vaskyr"); log.set("debt.settled")
+        converse("maren") { false }
+        converse(who) { log.done.contains("firstfire") }
+        if !log.done.contains("firstfire") || !log.has(flag) { failures.append("firstfire: \(who) cannot be told yes") }
+        for p in Story.people where p.inTown != nil { converse(p.id) { false } }      // everyone's last word can be said
+        log = kept
+    }
+    for c in Story.chapters where !Story.test(c.when, log, level: 35) && !c.note.id.hasPrefix("ch.kept") && !c.note.id.hasPrefix("ch.given") && !c.note.id.hasPrefix("ch.cold") {
+        failures.append("chapter \(c.note.id): never opened")
+    }
+    // Giving the First Fire back: it can be lifted from the forge, and laying it on the chain ends the Roost without a fight.
+    if let forge = World.scenario("ember2"), let roost = World.scenario("ember3") {
+        var q = QuestLog(); q.stage["firstfire"] = 1; q.stage["lastclause"] = 1
+        let a = Simulation(scenario: forge, party: party, seed: 1, quests: q)
+        a.use("ember2.cradle", by: a.characters[0])
+        if (a.quests.items["firstfire"] ?? 0) != 1 { failures.append("ember2.cradle: the First Fire cannot be lifted") }
+        let b = Simulation(scenario: roost, party: party, seed: 1, quests: a.quests)
+        b.use("ember3.chain", by: b.characters[0])
+        for _ in 0..<30 where b.outcome == nil { b.step(0.1) }
+        var won = false
+        if case .victory? = b.outcome { won = true }
+        if !won || !b.quests.has("end.returned") || b.actors.contains(where: { $0.tmpl?.key == "vaskyr" }) { failures.append("ember3.chain: giving it back does not end the Roost") }
+        if b.quests.stage["lastclause"] != nil || b.quests.stage["firstfire"] != 2 { failures.append("ember3.chain: the quests did not follow") }
+        print("the First Fire lifted and given back: Roost \(won ? "ended without a fight" : "NOT ended")")
     }
     // In a live zone: a character sent to read a stone walks there and reads it, and a hunting party's kills are counted.
     if let s = World.scenario("tusk1") {

@@ -16,6 +16,7 @@ public enum Act {
     case say(String)
     case weaken(String, Double)          // a monster kind loses this fraction of its health
     case strip(String, String)           // a monster kind loses an ability
+    case depart(String)                  // a monster kind leaves, unharmed; if it was the objective, the zone is over
 }
 
 public struct Prop {
@@ -242,6 +243,12 @@ extension Simulation {
                 }
             case .strip(let key, let ab):
                 for m in actors where m.tmpl?.key == key { m.abilities.removeAll { $0 == ab } }
+            case .depart(let key):
+                let gone = Set(actors.filter { $0.tmpl?.key == key }.map { $0.id })
+                guard !gone.isEmpty else { continue }
+                for a in actors { a.hate = a.hate.filter { !gone.contains($0.key) } }
+                remove(gone)
+                if key == scenario.objective { objectiveGone = true }
             }
         }
     }

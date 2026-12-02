@@ -189,6 +189,11 @@ public enum Story {
     public static func settle(_ log: inout QuestLog) -> [String] {
         var news: [String] = []
         var moved = true
+        // A quest that what the guild did has made impossible is closed without its reward.
+        for (flag, q) in voids where log.has(flag) && log.stage[q] != nil {
+            log.stage[q] = nil
+            if !log.done.contains(q) { log.done.append(q) }
+        }
         while moved {
             moved = false
             for q in quests {
@@ -223,6 +228,7 @@ public enum Story {
 
     public static func killed(_ key: String, in scenario: String, _ log: inout QuestLog, rng: inout RNG, found: inout [Found]) -> [String] {
         var news: [String] = []
+        for f in killFlags[key] ?? [] { log.set(f) }
         for c in current(log) {
             if let where_ = c.goal.scenario, where_ != scenario { continue }
             switch c.goal.kind {
@@ -356,20 +362,24 @@ public enum Story {
         for p in people { for t in p.topics { for l in lines(p.id, t) where seen.insert(l.id).inserted { out.append(l) } } }
         for h in hints { out.append(Spoken(id: lineID(h.who, h.text), speaker: h.who, name: npc[h.who]?.name ?? "", text: h.text)) }
         for n in notes { out += lines(n) }
+        for c in chapters { out += lines(c.note) }
         return out
     }
 
     /// Finds content that points at something that is not there. Empty when all is well.
     public static func problems() -> [String] {
         var bad: [String] = []
-        for n in notes where n.by.count != n.paragraphs.count { bad.append("note \(n.id): \(n.paragraphs.count) paragraphs, \(n.by.count) voices") }
+        for n in notes + chapters.map({ $0.note }) where n.by.count != n.paragraphs.count { bad.append("note \(n.id): \(n.paragraphs.count) paragraphs, \(n.by.count) voices") }
+        for n in notes + chapters.map({ $0.note }) { for who in n.by where who != "narrator" && npc[who] == nil && !writers.contains(who) { bad.append("note \(n.id): unknown writer \(who)") } }
+        for (_, q) in voids where quest[q] == nil { bad.append("void: no quest \(q)") }
         let mobs = Set(World.zones.flatMap { $0.scenarios.flatMap { $0.templates.keys } })
-        var worldFlags = Set<String>(), propTalk = Set<String>()
+        var worldFlags = Set(killFlags.values.flatMap { $0 }), propTalk = Set<String>()
         for z in World.zones { for s in z.scenarios {
             let l = s.build()
             for p in l.props {
                 worldFlags.insert("used." + p.id)
                 if let n = p.note, note[n] == nil { bad.append("\(p.id): no note \(n)") }
+                for a in p.acts { if case .flag(let f) = a { worldFlags.insert(f) } }
                 if let t = p.talk { propTalk.insert(t); if npc[t] == nil { bad.append("\(p.id): nobody called \(t)") } }
                 for a in p.acts { if case .item(let i) = a, item[i] == nil { bad.append("\(p.id): no quest item \(i)") }
                                   if case .loot(let i) = a, Loot.items[i] == nil { bad.append("\(p.id): no loot \(i)") }
@@ -378,6 +388,7 @@ public enum Story {
             for z in l.puzzles {
                 worldFlags.insert("solved." + z.id)
                 for id in z.props where !l.props.contains(where: { $0.id == id }) { bad.append("\(z.id): no object \(id)") }
+                for a in z.solve + z.fail { if case .flag(let f) = a { worldFlags.insert(f) } }
                 for a in z.solve + z.fail { if case .open(let d) = a, !l.props.contains(where: { $0.id == d }) { bad.append("\(z.id): no door \(d)") }
                                             if case .loot(let i) = a, Loot.items[i] == nil { bad.append("\(z.id): no loot \(i)") }
                                             if case .item(let i) = a, item[i] == nil { bad.append("\(z.id): no quest item \(i)") }

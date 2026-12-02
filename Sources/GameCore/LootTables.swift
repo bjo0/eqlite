@@ -279,6 +279,12 @@ public enum Loot {
         I("q.chainlink", "Wyrmchain Link", "quest", .neck, ac: 8, hp: 40, [.str: 4, .sta: 6], rare: true),
         I("q.bell", "Clapper of the Tithe Bell", "quest", .weapon, hp: 30, [.str: 6, .sta: 6], w: (.blunt, 12, 30), rare: true),
         I("q.mantle", "Marrane Mantle", "quest", .shoulders, ac: 9, hp: 35, mana: 35, rare: true),
+        I("q.wardcloak", "Woodward's Green Cloak", "quest", .back, ac: 6, hp: 20, [.agi: 4, .dex: 3]),
+        I("q.lamppin", "Guildmistress's Lamp Pin", "quest", .neck, hp: 25, [.sta: 4, .cha: 3]),
+        I("q.scale", "Vaskyr's Shed Scale", "quest", .offhand, ac: 14, hp: 60, [.sta: 8], rare: true),
+        I("q.factorchain", "First Factor's Chain", "quest", .neck, ac: 6, hp: 50, mana: 50, [.cha: 8], rare: true),
+        I("q.hitch", "The Left-Hand Hitch", "quest", .ear, hp: 40, mana: 60, [.int: 6, .wis: 6], rare: true),
+        I("q.lamp", "The Lamp over the Door", "quest", .offhand, hp: 50, mana: 50, [.wis: 5, .int: 5, .sta: 5], rare: true),
     ]
 
     private static func R(_ chance: Double, _ picks: [(String, Double)], count: Int = 1) -> LootRoll { LootRoll(chance: chance, picks: picks, count: count) }

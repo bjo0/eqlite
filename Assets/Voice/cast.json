@@ -18,6 +18,9 @@
     "skrit":    {"voice": "cjVigY5qzO86Huf0OWal", "name": "Eric",    "stability": 0.5,  "similarity": 0.8, "style": 0.25, "speed": 1.0},
     "goblin":   {"voice": "IKne3meq5aSn9XLyUdCD", "name": "Charlie", "stability": 0.5,  "similarity": 0.8, "style": 0.25, "speed": 0.95},
     "regent":   {"voice": "CwhRBWXzGAHq8TQ4Fs17", "name": "Roger",   "stability": 0.35, "similarity": 0.8, "style": 0.35, "speed": 0.88},
-    "brann":    {"voice": "pNInz6obpgDQGcFmaJgB", "name": "Adam",    "stability": 0.6,  "similarity": 0.8, "style": 0.2,  "speed": 0.85}
+    "brann":    {"voice": "pNInz6obpgDQGcFmaJgB", "name": "Adam",    "stability": 0.6,  "similarity": 0.8, "style": 0.2,  "speed": 0.85},
+    "sela":     {"voice": "EXAVITQu4vr4xnSDxMaL", "name": "Sarah",   "stability": 0.6,  "similarity": 0.8, "style": 0.15, "speed": 0.95},
+    "nix":      {"voice": "XB0fDUnXU5powFXDhCwa", "name": "Charlotte", "stability": 0.65, "similarity": 0.8, "style": 0.15, "speed": 0.9},
+    "ysolde":   {"voice": "XrExE9yKIg1WufnPIiq1", "name": "Matilda", "stability": 0.5,  "similarity": 0.8, "style": 0.3,  "speed": 0.95}
   }
 }

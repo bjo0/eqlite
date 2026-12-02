@@ -57,6 +57,102 @@ Orlenne. Killing him is a mercy and it ends the Compact. Maren knew the clause a
 guild relights the forge to weaken the wyrm, rings the tithe bells to call the debt (which strips
 the wyrm's terror), and kills it with a raid.
 
+## The weave (to-do 41): one story, and what it is really about
+
+Everything above is true as far as it goes. It is the story the town believes. Laid over it, in
+`Sources/GameCore/StoryWeave.swift`, is the story underneath. The old lines were left untouched (so
+their recordings still match) and now mean something else.
+
+**The secret.** The fire the Compact kept was never a fire. The first Marrane took the wyrm's egg
+from under her while she slept, set it in the first crucible of the giants' forge, in coals just
+warm enough that it would never hatch and never die, and woke her to a bargain: lie in the chain,
+and it will be kept warm. The tithe was conscience money. The boundary stones were set to keep the
+*city* out. What the goblins hear through the rock is not a song; it is a mother saying *I am
+here* to a child she can hear and cannot reach.
+
+Lines written before this that now carry it: the slate's "NEVER THE FIRST FIRE. IT TAKES ITS LIGHT
+FROM THE OTHERS"; Brann's "I do not sleep, because it does not"; the Regent's "it is still not the
+end of the paying"; the seal with "the river on top"; Hesk's sister looking at him "so kindly";
+Tam's "River froze" and "The orcs had silver. I don't know where from"; Pell's "I carried some of
+those priests upriver" and "Three hundred years I'd have said that river had no moods"; Edda's hand
+on the ledger "like a woman holding a door shut".
+
+**The rule of the plot: every debt the guild settles is called somewhere else.**
+
+| The guild does this | and so |
+|---|---|
+| Kills Krag | His wolves, and the dog that leads them, go up into the Antler Wood |
+| (The orcs lift the stones) | The Slag Quarry, where they were cut, gets up and walks |
+| Kills the Froglord on the way to the seal | Oolu is short of voices to hold the water down, and must become what he refused to be |
+| Kills the Regent | His court's likenesses walk in the Mirror Halls, and the wyrm wakes |
+| Relights the forge | The river rises at Fordwatch, and the egg quickens |
+
+So the three places of the Sundered Reach are no longer off the story's road: each is a bill.
+
+**The threads, and where they cross.**
+
+- **The lamp silver** (Edda, Sela Alder, Tam, Krag). For twenty winters Edda paid the orcs forty
+  silver to stay on their hill, out of the dead-share the Hall owed the kin of its dead, including
+  the orphan of the Alders on the cairn. It worked until the goblins paid steel. The orcs' silver
+  that bought Tam's grain in the bad winter was the Hall's own. Fordwatch's small bargain is
+  Orlenne's large one in miniature: pay a thing on a hill to keep quiet. The guild reads Krag's
+  reckoning and chooses who hears first: Sela, who was owed, or Edda, who asks to tell it herself.
+- **The dog** (Sela, Krag's boast about the wolves, the burned folds on the Lower Slope). Old
+  Greymane is a fold guardian dog taken as a pup, collared, and talked at every day of his life
+  until the sounds had edges. He taught the wolves. They lift latches, spring snares and hunt in
+  file; the farmers see only uncanny wolves. They are eating the wood bare, and by midwinter the
+  thirty-one are nine: the ones clever enough to go hungry and wait, whose pups watch your mouth.
+  One chapter of the account is told from the dog's side. (From Barry's guardian-dog idea.)
+- **The voices** (Ilse, Oolu, Pell). The guild's road through the Drowned Court cost the frogfolk
+  fourteen singers. Oolu asks for Ilse's voice: "It is not worship. It is work." The frogs kept the
+  verse of doubt that her order cut, and sing it loudest.
+- **Hers** (Hesk, Jory's sledges, Maren). The stones were hauled home whole and stacked "facing as
+  they faced", by someone who writes "she". The first stone ever cut says more than its children.
+  Maren calls it a mason's error, formally, which is how she lies.
+- **The ferryman** (Pell, the court roll, Ysolde). Whoever has the pole is Pell and gets what the
+  last one knew. The Pell of the closing carried a woman upriver who looked for her face in the
+  water and did not find it.
+- **The Queen's glass** (Maren, the physicians, the Mirror Halls). The Regent's consort Ysolde saw
+  the egg, begged him to give it back, and was refused: the forge would go cold and the river with
+  it. She was carrying his son and did not tell him, because an heir would have let him die and
+  hand the bargain on ("I will not bear a jailer"). She told the tide-priests instead. Maren is
+  not a cousin's descendant; she is what Ysolde kept from him.
+- **The hand** (Nix, Hesk, every trade-tongue gloss in the game). The orders in Rukk's strongbox,
+  the chit in the pay chest and the wall above the idols were written in trade-tongue by one
+  person so that the Lamplighters could not fail to follow: Hesk's sister, who was never lost. She
+  used the guild to break the bargain, says so, and then asks without tricks for one thing more.
+  She can be seen, silent, at the door of the Roost long before she will speak.
+
+**What Barry's squad idea gave it.** The Lamplighters are the outsiders with outsized power. Each
+rescue buys them standing, and the town drifts toward asking the Hall before it sneezes; Tam's
+offer at the end is the warlord's temptation in a kind man's mouth. Their power runs out (mana,
+steel, the town's patience) and the old skills they walked past turn out better than they
+assumed: Sela's clay-pit venison against their burnt stag, the frogs' offices, Pell's sledge and
+Tam's clamped turnips once the river freezes, the goblins' bellows and charcoal. And there is no
+single decisive battle that makes it right.
+
+**The end: four ways, none clean.** Two women who have both lied to the guild are each certain.
+
+| | How | What it costs | Who wanted it |
+|---|---|---|---|
+| **Paid** | Lift the First Fire from the forge, lay it on the slack chain in the Roost, ring nothing. No dragon fight. | She leaves and takes her fire: the forge goes cold and the river freezes. But the drowned court rests and the singers wake. | Nix |
+| **Kept** | Ring the bells, kill her, keep the forge lit | Fordwatch grows rich and the Hall becomes its garrison: Orlenne again, with the Lamplighters as its Marranes. The dead stay restless; one day it hatches. | Tam |
+| **Given** | Kill her, give the egg to Nix's people | A dragon raised on the truth by those who heard its mother. Nobody knows what that makes. Maren goes under the mountain to answer for her name. | Hesk |
+| **Cold** | Kill her, rake out the coals | No bargain left anywhere, in Edda's name alone. Mother and child both dead; the singers hollow; the dead unpayable for ever. | Edda |
+
+Maren, who chose last time, will not choose. Everyone in town has a last word for each ending.
+
+**The account.** As the story passes each turn, a chapter of prose is added to the journal under
+"The account" and offered once on the next visit to town: thirteen chapters with four different
+last ones. It calls Maren "the archivist" throughout; its final paragraph, in her own voice, says
+"I mean me."
+
+**New people.** Sela Alder (woodward; arrives once Krag is dead, will not enter the Hall), Nix
+(met at the door of the Roost), and three who are only read: Ysolde, the physicians, Krag's
+reckoning. New quests: What Krag Broke (10), The Lamp Silver (10), Fewer Voices (13), Where the
+Sledges Went (17), The Queen's Glass (25), What Was Kept (28). The Last Clause now waits on The
+Queen's Glass, so nobody is sent to kill the wyrm without knowing what she is.
+
 ## People
 
 Each has something they want, something they are ashamed of, and a way of talking that hides the

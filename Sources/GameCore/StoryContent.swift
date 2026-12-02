@@ -14,7 +14,7 @@ private let yes = "We'll take it."
 extension Story {
     // MARK: Quests
 
-    public static let quests: [Quest] = [
+    static let coreQuests: [Quest] = [
         Q("first_pull", "One at a Time", "edda", 1, xp: 0.6, items: ["q.buckler"], [
             S("Edda Rourke wants proof I can bring orcs to me singly before she puts the guild's name to anything I do.",
               [O("Orc Pawns slain on the Lower Slope", .kill(["pawn"]), 5, in: "tusk1"), O("Report to Edda Rourke", .talk("edda"))]),
@@ -94,7 +94,7 @@ extension Story {
         ], closing: "Three hundred years of bargain, and it ended as debts do: someone paid. Maren has put her own name on the archive door."),
     ]
 
-    public static let questItems: [QuestItem] = [
+    static let coreItems: [QuestItem] = [
         QuestItem(id: "boxkey", name: "an iron strongbox key", blurb: "Greasy, on a thong of wolf gut.", from: ["grunt", "pawn"], chance: 0.35),
         QuestItem(id: "orders", name: "Sealed Orders", blurb: "Bark-paper under a seal of red wax: a flame coiled in a chain.", from: [], chance: 0),
         QuestItem(id: "tally", name: "a notched tally stick", blurb: "One notch a sack. There are a great many notches.", from: ["legion", "cent"], chance: 0.45),
@@ -105,7 +105,7 @@ extension Story {
     ]
 
     /// Deeds that follow the guild into a zone: (flag, scenario, what it does on the way in).
-    static let boons: [(String, String, [Act])] = [
+    static let coreBoons: [(String, String, [Act])] = [
         ("solved.mire3.candles", "mire3", [.weaken("lord", 0.15), .say("The vigil you lit still burns. The Ghoul Lord is the weaker for being remembered.")]),
         ("solved.ember2.crucibles", "ember3", [.weaken("vaskyr", 0.10), .say("Far below, the giants' forge is drawing. Vaskyr's fire runs thinner for it.")]),
     ]
@@ -118,7 +118,7 @@ extension Story {
     // his taskmaster, `skrit` the goblin king, `goblin` a wyrm-speaker teaching pupils, `regent`
     // the Drowned Regent, `brann` the forgemaster. Their voices are cast in Assets/Voice/cast.json.
 
-    public static let notes: [Note] = [
+    static let coreNotes: [Note] = [
         Note(id: "marker", title: "A Boundary Stone", text: "Cut deep, in a square old hand:\n\nHERE ENDS THE GRANT OF ORLENNE.\nSTONE MARKED. TITHE WEIGHED. FIRE KEPT.\n\nThe stone has been dug around on three sides. Whoever was digging stopped when they found how far down it goes.",
              by: ["narrator", "orlenne", "narrator"]),
         Note(id: "cairn", title: "The Cairn on Trainer's Hill", text: "Three names, cut with a sword point:\n\nBRAN ALDER\nWENNA ALDER\nOSRIC THE TALL\n\nAnd underneath, smaller, in a different hand, cut with something much less suited to the work:\n\nI ran. They held. I led it to them. — E.",
@@ -160,11 +160,11 @@ extension Story {
     private static let m1 = Cond.all([.done("strongbox"), .fresh("vault"), .level(6)])
     private static let m2 = Cond.all([.done("vault"), .fresh("seal"), .level(11)])
     private static let m3 = Cond.all([.done("seal"), .fresh("restless"), .level(14)])
-    private static let m4 = Cond.all([.done("restless"), .done("jailer"), .fresh("lastclause"), .level(28)])
+    private static let m4 = Cond.all([.done("restless"), .done("jailer"), .done("glass"), .fresh("lastclause"), .level(28), .not(.flag("end.returned"))])
     private static let h1 = Cond.all([.fresh("singing"), .level(18)])
     private static let h2 = Cond.all([.done("singing"), .fresh("jailer"), .level(22)])
 
-    public static let people: [NPC] = [
+    static let corePeople: [NPC] = [
         NPC(id: "edda", name: "Edda Rourke", title: "Guildmistress of the Lamplighters", color: 0xD9A441, inTown: .always,
             look: "Fifty, rangy, a runner gone to sinew. She keeps the guild ledger open on the table and one hand flat on it, like a woman holding a door shut.",
             voice: "Woman, fifties. Low and dry, quick, northern-country vowels. Jokes delivered flat. When she is moved she gets quieter and more exact, never louder.",

@@ -910,6 +910,8 @@ public final class Simulation {
     public static var deathCost = 0.05, deathFreeLevel = 5
 
     var objectiveDead = false
+    /// The objective left without a fight: the zone is over all the same.
+    var objectiveGone = false
     /// The objective is dead and the party chose to stay on: the zone is won whatever happens next, short of a wipe.
     public private(set) var won = false
 
@@ -967,6 +969,12 @@ public final class Simulation {
         if actors.count != before { index = Dictionary(uniqueKeysWithValues: actors.map { ($0.id, $0) }) }
     }
 
+    /// Takes these out of the world without killing them.
+    func remove(_ gone: Set<ActorID>) {
+        actors.removeAll { gone.contains($0.id) }
+        index = Dictionary(uniqueKeysWithValues: actors.map { ($0.id, $0) })
+    }
+
     /// Killing the objective wins the zone, but only once the fight is over: whatever is still
     /// after the party has to be dealt with first, and a party that dies to it has lost.
     func checkOutcome() {
@@ -982,13 +990,13 @@ public final class Simulation {
             say("\(w.name) has fallen. The trial is lost.")
             return
         }
-        guard objectiveDead, !won else { return }
+        guard objectiveDead || objectiveGone, !won else { return }
         let fighting = actors.contains { $0.alive && isEnemyMob($0) && ($0.ai == .combat || $0.ai == .fleeing) && !$0.hate.isEmpty }
         if fighting {
-            if !objectiveCalled { objectiveCalled = true; say("\(scenario.objectiveName) is dead. Finish the fight.") }
+            if !objectiveCalled { objectiveCalled = true; say("\(scenario.objectiveName) is \(objectiveDead ? "dead" : "gone"). Finish the fight.") }
             return
         }
-        outcome = .victory; fx.append(.sound("victory")); say("Victory! \(scenario.objectiveName) is dead.")
+        outcome = .victory; fx.append(.sound("victory")); say(objectiveDead ? "Victory! \(scenario.objectiveName) is dead." : "It is over. \(scenario.objectiveName) is gone.")
         if let r = scenario.reward.flatMap({ Loot.items[$0] }) {
             let it = r.make(level: scenario.levels.lowerBound, rng: &rng)
             loot.append(it); say("Trial reward: \(it.name)")

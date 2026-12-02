@@ -8,12 +8,11 @@ takes the next number (42) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21, 39, 40
+**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21, 39, 40, 41
 
 **Content**
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
-- 41. The whole game reads like a real novel: one woven, interconnected story whose outcome is never obvious
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -46,6 +45,12 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 - **Graphics (21).** Everything that moves, which a screenshot cannot show: the bolts by kind of
   spell (fire, frost, poison, a spell on the mind, a hold), the fog easing back as you walk, the
   firelight on a lit brazier. And by eye: the doubled sprites, and the new frames on the panels.
+- **The woven story (41).** Read it as a player would. Does the secret land, and is it fair: can
+  you look back and see it was there? Is the choice at the end a real one, or is one answer
+  plainly right? Is a chapter of the account welcome on coming back to town, or in the way? Do the
+  new quests show up when they should (Sela after Krag; the letter from Pell at 26 after The
+  Queen's Glass)? Play the give-it-back ending at least once: lift the First Fire in the Giants'
+  Forge, lay it on the Slack Chain in the Roost. None of the new lines is recorded yet.
 - **Older, still unplayed:** the level 3, 10 and 20 trials and the duos (2).
 
 ---
@@ -71,25 +76,34 @@ with a crowd of the newly made, and whatever else turns up), work out which rule
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
 
-### 41. A story that reads like a real novel
-
-The full game should read like a legitimate novel: a story you are invested in for its own sake,
-woven through everything, all of it interconnected, and never too obvious about how it will come
-out.
-
-What that asks of the writing, as a starting list (Claude's reading of the wish, to be corrected):
-threads that cross between zones and people instead of one errand chain per quest-giver; things
-found early (a note, a name, a seal) that mean something else later; people who want things that
-conflict, so that helping one costs another; outcomes that turn on what the guild did, and at
-least one the player does not see coming but which was fairly set up. Start with a read of the
-whole script as it stands (dialogue, notes, field book, zone scenes) and an outline of the larger
-story, before rewriting anything. New or changed lines mean new recordings.
-
 ---
 
 # Done
 
 ## Content
+
+### 41. A story that reads like a real novel
+
+The full game should read like a legitimate novel: a story you are invested in for its own sake,
+woven through everything, interconnected, and never too obvious about how it will come out.
+
+Built as a layer over the old story (`Sources/GameCore/StoryWeave.swift`; the design is in
+docs/world.md under "The weave"). The old lines were not rewritten, so their recordings stand,
+but many now mean something else: the fire the Compact kept is the wyrm's egg. Six new quests tie
+the Sundered Reach and every townsperson into the one plot; two new people (Sela Alder, Nix);
+nine new things to read; a thirteen-chapter prose account that builds up in the journal; and four
+endings, one of which ends the Roost without a fight. Two of Barry's own story ideas are folded
+in: the guardian dog (Old Greymane and the wolves) and the squad with outsized power (the
+Lamplighters' drift toward ruling, and old skills that outlast it).
+
+New machinery: flags raised by a named kill, quests closed when made impossible, an object that
+makes a monster leave (`Act.depart`), gifts made at a set level, and chapters. `simcheck story`
+now plays all twenty quests, all four endings, and the give-it-back route in a live zone.
+
+Still out: recordings. 370 lines are unrecorded (about 60,000 characters, so roughly 60,000
+credits, three times what has been spent so far), with no acting directions written. The three
+new voices in cast.json (Sela, Nix, Ysolde) are stock voice ids from memory and have not been
+checked against the account. No new field-book notes. Only the checker has played any of it.
 
 ### 2. Solo, duo and trio challenges every ten levels (3, 10, 20 and 30 done)
 

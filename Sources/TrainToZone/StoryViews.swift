@@ -53,10 +53,24 @@ extension AppModel {
             for i in who where save.roster[i].addXP(xp) { news.append("\(save.roster[i].name) reached level \(save.roster[i].level)!") }
             for it in q.items { hand(it, level: q.level, from: q.name) }
         }
-        for id in log.owed { hand(id, level: 5, from: "") }
+        for id in log.owed { hand(id, level: Story.giftLevel[id] ?? 5, from: "") }
         log.unpaid = []; log.owed = []
         save.story = log
         return news
+    }
+
+    /// Opens a chapter of the account to be read (and heard), and remembers that it has been.
+    func open(chapter n: Note) {
+        var log = quests; log.set("read." + n.id); quests = log
+        if sim == nil { persist() }
+        note = n
+    }
+
+    /// Back in town with a chapter of the account not yet read: it is put in front of the player, once.
+    func openNewChapter() {
+        guard sim == nil, note == nil, talk == nil else { return }
+        let log = quests
+        if let c = Story.chapters.first(where: { Story.test($0.when, log, level: topLevel) && !log.has("read." + $0.note.id) }) { open(chapter: c.note) }
     }
 
     func known(_ p: Prop) -> Bool {
@@ -158,7 +172,7 @@ struct NoteView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text(note.title).font(.title3).bold()
             ScrollView { Text(note.text).font(.system(size: 15, design: .serif)).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading) }
-            Text("Kept in the journal.").font(.caption).foregroundColor(.secondary)
+            Text(note.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : "Kept in the journal.").font(.caption).foregroundColor(.secondary)
             HStack {
                 Button("Close") { model.note = nil }.keyboardShortcut(.cancelAction)
                 let ids = Story.lines(note).map { $0.id }
@@ -219,6 +233,22 @@ struct JournalView: View {
                                     } else { Text(w.name).font(.caption2).foregroundColor(.secondary) }
                                 }
                             }
+                        }
+                    }
+                }
+                let told = Story.chapters.filter { Story.test($0.when, log, level: model.topLevel) }
+                if !told.isEmpty {
+                    Panel(title: "The account") {
+                        ForEach(told, id: \.note.id) { c in
+                            Button { model.open(chapter: c.note) } label: {
+                                HStack {
+                                    Label(c.note.title, systemImage: "book").frame(maxWidth: .infinity, alignment: .leading)
+                                    if !log.has("read." + c.note.id) {
+                                        Text("NEW").font(.system(size: 9, weight: .bold)).foregroundColor(.black)
+                                            .padding(.horizontal, 4).padding(.vertical, 1).background(Capsule().fill(Color.green))
+                                    }
+                                }.contentShape(Rectangle())
+                            }.buttonStyle(.plain)
                         }
                     }
                 }
@@ -330,6 +360,7 @@ struct TownView: View {
             .padding(14).frame(width: 340).background(Color.black.opacity(0.25))
         }
         .overlay { if let n = model.note { Color.black.opacity(0.5).ignoresSafeArea(); StoryCard { NoteView(note: n) } } }
+        .onAppear { model.openNewChapter() }
     }
 }
 

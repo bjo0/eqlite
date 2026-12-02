@@ -199,6 +199,7 @@ public enum World {
             b.prop("tusk3.wolf", .banner, "Wolf Banner", 15, 15); b.prop("tusk3.tower", .banner, "Tower Banner", 20, 15)
             b.prop("tusk3.sheaf", .banner, "Sheaf Banner", 15, 20); b.prop("tusk3.bear", .banner, "Bear Banner", 20, 20)
             b.prop("tusk3.pay", .chest, "Pay Chest", 17, 29, acts: [.item("ingot"), .loot("q.kragcloak"), .note("paychit")])
+            b.prop("tusk3.reckoning", .sign, "Krag's Shield-Rack", 51, 14, note: "reckoning")
             b.puzzle("tusk3.banners", "The warlord's banners", .order, ["tusk3.wolf", "tusk3.bear", "tusk3.sheaf", "tusk3.tower"],
                      solve: [.open("tusk3.vault"), .spawn("oguard", 15, 28), .spawn("oguard", 19, 28), .say("Something heavy moves in the wall to the south.")],
                      fail: [.say("The banners snap back on their poles. Boots in the hall!"), .spawn("oleg", 22, 17)])
@@ -292,6 +293,7 @@ public enum World {
             b.room(27, 1, 7, 5); b.hall(29, 6, 29, 7)
             b.door("mire3.oratory", "The oratory door", 29, 6, 2, 2, needs: .any([.active("restless"), .done("restless")]), refusal: "The door is sealed with a river over a flame. It wants a word you do not have.")
             b.prop("mire3.confession", .sign, "The Regent's Altar", 30, 1, note: "confession")
+            b.prop("mire3.roll", .sign, "The Court Roll", 47, 5, note: "courtroll")
             for (i, x) in [28, 29, 31, 32, 30].enumerated() { b.prop("mire3.c\(i)", .candle, "Vigil Candle", x, i == 4 ? 4 : (i == 0 || i == 3 ? 3 : 2)) }
             b.puzzle("mire3.candles", "The vigil", .lights(["mire3.c0": ["mire3.c1", "mire3.c4"], "mire3.c1": ["mire3.c0", "mire3.c2"], "mire3.c2": ["mire3.c1", "mire3.c3"],
                                                               "mire3.c3": ["mire3.c2", "mire3.c4"], "mire3.c4": ["mire3.c3", "mire3.c0"]]),
@@ -340,6 +342,7 @@ public enum World {
             b.room(28, 13, 9, 6); b.hall(33, 19, 33, 21)
             b.camp(["witch", "flame"], 34, 17)
             b.prop("ember1.wall", .sign, "Sooted Wall", 28, 13, note: "backwards")
+            b.prop("ember1.board", .sign, "The King's Knot-Board", 8, 23, note: "knotboard")
             b.prop("ember1.stone", .idol, "Idol of the Stone", 29, 15); b.prop("ember1.chain", .idol, "Idol of the Chain", 31, 14); b.prop("ember1.scale", .idol, "Idol of the Scale", 33, 14)
             b.prop("ember1.bell", .idol, "Idol of the Bell", 35, 15); b.prop("ember1.flame", .idol, "Idol of the Flame", 30, 17)
             b.prop("ember1.chest", .chest, "Offering Bowl", 32, 16, needs: .flag("solved.ember1.idols"), refusal: "The bowl is hot enough to blister. The idols are still singing into it.", acts: [.loot("q.idol")])
@@ -360,6 +363,10 @@ public enum World {
             b.camp(["smelter", "giant"], 43, 9)
             b.camp(["brann", "smelter", "sprite", "sprite"], 52, 9, respawn: nil)
             b.prop("ember2.slate", .sign, "Shift-Slate", 14, 18, note: "slate")
+            b.prop("ember2.roster", .sign, "The Relief Roster", 54, 5, note: "roster")
+            b.prop("ember2.cradle", .brazier, "The First Fire", 24, 10, needs: .all([.stage("firstfire", 1), .not(.flag("slain.vaskyr"))]),
+                   refusal: "Under the grate of the first crucible something the size of a wine cask glows without burning. It ticks, like a kettle deciding. It is not yours to lift.",
+                   acts: [.item("firstfire"), .say("It comes out of the coals as if it had been waiting to be lifted. It is warm as bread and the weight of a sleeping child, and it turns, slowly, toward whoever is speaking. Behind you the other three crucibles sink to a sullen red.")])
             b.prop("ember2.k1", .brazier, "First Crucible", 23, 13); b.prop("ember2.k2", .brazier, "Second Crucible", 23, 22)
             b.prop("ember2.k3", .brazier, "Third Crucible", 30, 13); b.prop("ember2.k4", .brazier, "Fourth Crucible", 30, 22)
             b.puzzle("ember2.crucibles", "The four crucibles", .lights(["ember2.k1": ["ember2.k2", "ember2.k3"], "ember2.k2": ["ember2.k4"], "ember2.k3": ["ember2.k4"], "ember2.k4": ["ember2.k1"]]),
@@ -378,6 +385,12 @@ public enum World {
             b.camp(["wguard", "zealot", "zealot"], 40, 20)
             b.mob("vaskyr", 52, 20, respawn: nil)
             b.prop("ember3.clause", .sign, "Bronze Doorframe", 13, 20, note: "clause")
+            b.prop("ember3.nix", .person, "A Hooded Goblin", 3, 18, talk: "nix", needs: .any([.active("firstfire"), .done("firstfire")]),
+                   refusal: "A hooded goblin sits against the wall with her red hands open in her lap. She looks at each of you in turn and says nothing. It is not time.")
+            b.prop("ember3.chain", .stone, "The Slack Chain", 26, 26, needs: .has("firstfire", 1),
+                   refusal: "One link of the great chain, as long as a man, lying slack across the floor and away into the dark. There is nothing in your hands that it wants.",
+                   acts: [.flag("end.returned"), .flag("debt.settled"), .depart("vaskyr"), .loot("q.scale"),
+                          .say("You lay the First Fire on the slack chain and step back. Nothing rings. From the far dark comes a sound you have heard through rock for a long time and never this close: I am here. Then a great head, lowered with terrible care. She takes it up in her mouth as a cat takes a kitten, and it cracks, and the note it has been answering for three hundred years stops in the middle. She does not look at you. A scale the size of a shield slides from her flank as she turns, and then the Roost is only a cave with a broken chain in it.")])
             b.prop("ember3.crown", .bell, "Bell of the Crown", 15, 13); b.prop("ember3.sheaf", .bell, "Bell of the Sheaf", 26, 13); b.prop("ember3.coin", .bell, "Bell of the Coin", 20, 27)
             b.puzzle("ember3.bells", "The tithe bells", .chain(9), ["ember3.sheaf", "ember3.coin", "ember3.crown"],
                      solve: [.strip("vaskyr", "dragonfear"), .say("The third bell is answered from the dark: a sound like a name being admitted to. Vaskyr's roar will hold no terror for you now.")],
@@ -427,6 +440,7 @@ public enum World {
             b.mob("gbear", 42, 18, roam: 4, respawn: 900)
             b.camp(["lynx", "lynx", "dwolf", "dwolf"], 45, 8, respawn: 900); b.camp(["dwolf", "dwolf", "dwolf", "lynx"], 46, 27, respawn: 900)
             b.camp(["greymane", "dwolf", "dwolf", "lynx"], 52, 17, respawn: nil)
+            b.prop("reach1.blaze", .sign, "The Blazed Oak", 28, 17, note: "blaze")
             return b.finish(start: Vec2(3.5, 17.5))
         },
         Scenario(id: "reach2", name: "The Slag Quarry", blurb: "Walking stone. Weapons barely mark it and it cannot be slowed or mesmerized, but it is slow on its feet and spells bite it as deep as anything. Root it, burn it, keep moving. Kill the Quarry Heart.",
@@ -441,6 +455,7 @@ public enum World {
             b.camp(["cutter", "shard", "shard"], 36, 14, respawn: 900); b.camp(["hulk", "golem"], 41, 21, respawn: 900)
             b.mob("cutter", 36, 22, roam: 3, respawn: 900)
             b.camp(["heart", "cutter"], 54, 18, respawn: nil)
+            b.prop("reach2.yard", .sign, "The Stacked Stones", 34, 12, note: "stoneyard"); b.prop("reach2.face", .sign, "The Quarry Face", 56, 13, note: "quarryface")
             return b.finish(start: Vec2(5.5, 18.5))
         },
         Scenario(id: "reach3", name: "The Mirror Halls", blurb: "A court of living glass. Spells slide off it: no mesmerizing, no slowing, no rooting, and a fire bolt does a fifth of its work. What is left is steel, fists and someone to hold the second one. Kill the Silvered Queen.",
@@ -455,6 +470,7 @@ public enum World {
             b.camp(["warden", "duelist", "page"], 34, 28, respawn: 900); b.mob("duelist", 28, 20.5, roam: 2, respawn: 900)
             b.camp(["warden", "warden", "chanter"], 47, 15, respawn: 900)
             b.camp(["queen", "warden", "chanter"], 55, 19, respawn: nil)
+            b.prop("reach3.bench", .sign, "The Physicians' Bench", 30, 4, note: "bench"); b.prop("reach3.mirror", .sign, "The Queen's Glass", 56, 13, note: "queensglass")
             return b.finish(start: Vec2(5.5, 18.5))
         },
     ])
