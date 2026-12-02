@@ -17,7 +17,7 @@ takes the next number (27) and goes under the category it fits.
 - 23. More reasons to try other classes
 
 **Graphics**
-- 21. A graphics upgrade
+- 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
 
 **Interface**
 - 24. The party-size line on the guild screen should be glanceable
@@ -75,23 +75,19 @@ places, monsters or rewards that favour a different make-up. To be scoped.
 ### 21. A graphics upgrade
 
 Better-looking sprites, ground, effects and interface. Still top-down, still drawn in code with no
-image files. Done in slices, biggest change to the screen first, one commit each, so the work can
-stop after any of them and leave the game whole:
+image files.
 
-1. **Ground and walls** (`Terrain.swift`). Ground by kind, read from the scenario's floor colour:
-   grass, marsh, flagstones, cave floor, ember rock. Walls with a top and a lit front face, shadow
-   on the floor beneath them, forest edges as canopy, trees and boulders that overlap their tile.
-   `TrainToZone --map <scenario> out.png` writes a zone's ground to a file for checking.
-2. **Sprites.** Shading and a tinted outline worked out from the existing grids, a two-frame walk
-   while moving, a lunge on a swing, a fall and fade on death.
-3. **Effects.** A bolt that travels with a trail in place of the line, sparks on a hit, motes on a
-   heal, outlined numbers that pop, a visible mark for mesmerize, root and stun.
-4. **Objects.** Pixel art for levers, chests, braziers and the rest in place of a glyph in a circle.
-5. **In-world interface.** Framed health and cast bars, selection as a ring on the ground.
-6. **Light.** A vignette, a softer edge to the fog, flicker near braziers.
+Done: ground and walls by kind (`Terrain.swift`); shaded sprites with a walk, a lunge and a fall;
+bolts, slashes, sparks, heal motes, outlined numbers and marks for held monsters (`Effects.swift`);
+pixel-art objects (`PropArt.swift`); framed health bars, a selection ring on the ground and a
+vignette. To look at any of it without playing: `TrainToZone --map <scenario> out.png` for the
+ground, `--sheet out.png` for every sprite and object, `--shot <scenario> out.png [seconds]` for a
+battle in progress.
 
-Not in this pass: redrawing the sprite grids at a higher resolution, and restyling the panels
-(party frames, ability bar, guild screens).
+Left: a play-through to judge the effects in motion (the screenshot shows them frozen); redrawing
+the sprite grids at a higher resolution; a softer edge to the fog and flicker of light near
+braziers; restyling the panels (party frames, ability bar, guild screens); bolts coloured by the
+kind of spell, which needs the core to say what was cast.
 
 ## Interface
 

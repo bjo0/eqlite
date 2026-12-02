@@ -32,11 +32,12 @@ final class ActorNode: SKNode {
     let label = SKLabelNode(fontNamed: "Menlo-Bold")
     let nameLabel = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
     let status = SKLabelNode(fontNamed: "Menlo-Bold")
-    let hpBack = SKSpriteNode(color: NSColor(white: 0, alpha: 0.7), size: CGSize(width: 30, height: 4))
+    let hpBack = SKSpriteNode(color: NSColor(white: 0, alpha: 0.85), size: CGSize(width: 32, height: 6))
     let hpBar = SKSpriteNode(color: .green, size: CGSize(width: 30, height: 4))
     let castBack = SKSpriteNode(color: NSColor(white: 0, alpha: 0.8), size: CGSize(width: 40, height: 7))
     let castBar = SKSpriteNode(color: NSColor(red: 0.35, green: 0.85, blue: 1, alpha: 1), size: CGSize(width: 38, height: 5))
-    let ring = SKShapeNode(circleOfRadius: 16)
+    /// Selection: a ring on the ground round the feet, so it does not cross the sprite.
+    let ring = SKShapeNode()
     /// The consider colour of a monster, as a small disc under its feet.
     let con = SKShapeNode()
     /// Small arrowhead on the side a monster is looking, so you can tell where "behind" is.
@@ -82,8 +83,11 @@ final class ActorNode: SKNode {
         mark.position = CGPoint(x: 0, y: r * 0.1); mark.zPosition = 2
         addChild(mark)
 
-        ring.strokeColor = .white; ring.lineWidth = 2; ring.fillColor = .clear; ring.isHidden = true
-        ring.setScale(max(1, r * 1.35 / 16))
+        ring.path = CGPath(ellipseIn: CGRect(x: -r * 1.5, y: -r * 0.62, width: r * 3, height: r * 1.24), transform: nil)
+        ring.position = CGPoint(x: 0, y: -r * 1.1)
+        ring.strokeColor = .white; ring.lineWidth = 2; ring.glowWidth = 1; ring.fillColor = NSColor(white: 1, alpha: 0.08); ring.isHidden = true
+        ring.zPosition = -1.2
+        ring.run(.repeatForever(.sequence([.fadeAlpha(to: 0.55, duration: 0.6), .fadeAlpha(to: 1, duration: 0.6)])))
         addChild(ring)
         let tri = CGMutablePath()
         tri.move(to: CGPoint(x: 5, y: 0)); tri.addLine(to: CGPoint(x: -3, y: 4)); tri.addLine(to: CGPoint(x: -3, y: -4)); tri.closeSubpath()
@@ -111,7 +115,11 @@ final class ActorNode: SKNode {
 
         for b in [hpBack, hpBar, castBack, castBar] { b.anchorPoint = CGPoint(x: 0, y: 0.5); addChild(b) }
         // Health sits clear above the head; the cast bar sits below the feet, well away from it.
-        hpBack.position = CGPoint(x: -15, y: r * 1.95 + 5); hpBar.position = hpBack.position
+        hpBack.position = CGPoint(x: -16, y: r * 1.95 + 5); hpBar.position = CGPoint(x: -15, y: r * 1.95 + 5)
+        // A line of light along the top of the bar gives it a rounded look at no cost.
+        let shine = SKSpriteNode(color: NSColor(white: 1, alpha: 0.28), size: CGSize(width: 30, height: 1))
+        shine.anchorPoint = CGPoint(x: 0, y: 0.5); shine.position = CGPoint(x: 0, y: 1.5); shine.zPosition = 1
+        hpBar.addChild(shine)
         castBack.position = CGPoint(x: -20, y: -r * 1.45 - 9); castBar.position = CGPoint(x: -19, y: -r * 1.45 - 9)
         castBar.isHidden = true; castBack.isHidden = true
         zPosition = 10
@@ -135,6 +143,7 @@ final class BattleScene: SKScene {
     var announcedEnd = false
     let fog = SKSpriteNode()
     var propNodes: [String: SKNode] = [:]
+    let vignette = SKSpriteNode()
     /// Where the last blow at each actor came from, so the slash can be drawn across the right side.
     var struckFrom: [ActorID: CGPoint] = [:]
 
@@ -172,6 +181,27 @@ final class BattleScene: SKScene {
         cam.position = pt(sim.start)
         cam.setScale(0.9)
         addChild(cam)
+        vignette.texture = BattleScene.vignetteTexture()
+        vignette.zPosition = 60
+        cam.addChild(vignette)
+    }
+
+    /// Clear in the middle, darkening to the corners: draws the eye to the party and frames the zone.
+    static func vignetteTexture() -> SKTexture {
+        let n = 64
+        var px = [UInt8](repeating: 0, count: n * n * 4)
+        for y in 0..<n { for x in 0..<n {
+            let dx = (Double(x) + 0.5) / Double(n) * 2 - 1, dy = (Double(y) + 0.5) / Double(n) * 2 - 1
+            let t = max(0, min(1, (sqrt(dx * dx + dy * dy) - 0.62) / 0.8))
+            px[(y * n + x) * 4 + 3] = UInt8(t * t * 150)
+        } }
+        let img = px.withUnsafeMutableBytes { buf in
+            CGContext(data: buf.baseAddress, width: n, height: n, bitsPerComponent: 8, bytesPerRow: n * 4,
+                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!.makeImage()!
+        }
+        let tex = SKTexture(cgImage: img)
+        tex.filteringMode = .linear
+        return tex
     }
 
     /// One pixel per tile, stretched smooth: black where nobody has been, dimmed where nobody is looking.
@@ -223,6 +253,7 @@ final class BattleScene: SKScene {
     func sync(_ dt: Double) {
         let ctrl = sim.actor(sim.controlled)
         fog.isHidden = !Simulation.fogOfWar
+        if vignette.size != size { vignette.size = size }
         syncProps()
         if Simulation.fogOfWar, sim.updateSight() || fog.texture == nil { redrawFog() }
         var seen = Set<ActorID>()
@@ -575,6 +606,31 @@ final class BattleScene: SKScene {
         let v = vec(p)
         return sim.props.filter { !($0.kind == .door && $0.on) && $0.pos.dist(v) <= ($0.kind == .door ? 1.3 : 0.65) && model.known($0) }
             .min { $0.pos.dist(v) < $1.pos.dist(v) }
+    }
+
+    /// Developer aid: `TrainToZone --shot <scenario id> out.png [seconds]` lets a stock party fight by
+    /// itself for a while, then writes what the battle looks like to a file and exits. No window.
+    static func writeShot(_ id: String, to path: String, after seconds: Double) {
+        guard let s = World.scenario(id) else { print("No scenario \(id)"); return }
+        let classes: [ClassKind] = s.classes.isEmpty ? [.warrior, .cleric, .wizard, .enchanter] : s.classes
+        let party = classes.map { Character(name: $0.info.name, race: .human, cls: $0, level: s.levels.lowerBound + 1) }
+        let model = AppModel()
+        let sim = Simulation(scenario: s, party: party, seed: 7)
+        Audio.shared.muted = true
+        Simulation.fogOfWar = false
+        let scene = BattleScene(model: model, sim: sim)
+        scene.size = CGSize(width: 1200, height: 800)
+        let view = SKView(frame: CGRect(x: 0, y: 0, width: 1200, height: 800))
+        view.presentScene(scene)
+        // The warrior goes for the nearest monster so there is a fight to look at.
+        scene.update(0.9)
+        if let w = sim.characters.first, let m = sim.actors.filter({ sim.isEnemyMob($0) }).min(by: { $0.pos.dist(w.pos) < $1.pos.dist(w.pos) }) {
+            sim.enqueue(.control(w.id)); sim.enqueue(.attack(w.id, m.id))
+        }
+        var t = 1.0
+        while t < 1 + seconds { scene.update(t); t += 0.1 }
+        guard let cg = view.texture(from: scene)?.cgImage() else { print("Could not render"); return }
+        try? NSBitmapImageRep(cgImage: cg).representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
     }
 
     func scroll(_ e: NSEvent) {
