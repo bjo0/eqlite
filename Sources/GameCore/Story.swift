@@ -314,6 +314,14 @@ public enum Story {
         }
     }
 
+    /// The narrator's introduction of someone the guild has not spoken to before: who they are, then
+    /// what there is to see of them. Said once, ahead of their first words.
+    public static func introduction(_ who: String) -> [Spoken] {
+        guard let n = npc[who], !n.name.isEmpty else { return [] }
+        return ["\(n.name), \(n.title).", n.look].filter { !$0.isEmpty }
+            .map { Spoken(id: lineID("narrator", $0), speaker: "narrator", name: "", text: $0) }
+    }
+
     /// FNV-1a over speaker and words: the recording for a line stays matched to it until the line is rewritten.
     public static func lineID(_ speaker: String, _ text: String) -> String {
         var h: UInt64 = 0xcbf29ce484222325

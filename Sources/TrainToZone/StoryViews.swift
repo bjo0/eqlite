@@ -21,13 +21,20 @@ extension AppModel {
         var log = quests
         guard let t = Story.reply(who, key, log, level: topLevel) else { return }
         var news = Story.perform(t.deeds, &log)
+        // The first words with someone: the narrator says who they are and what they look like.
+        // Anyone already met in town by an older save is taken as introduced.
+        var intro: [Spoken] = []
+        if key == "hail", !log.has("intro." + who) {
+            if !log.has("met." + who) || Story.npc[who]?.inTown == nil { intro = Story.introduction(who) }
+            log.set("intro." + who)
+        }
         if Story.npc[who]?.inTown != nil { log.set("met." + who) }      // no longer a new face in town
         quests = log
         if let s = sim { for n in news { s.log.append(n) } } else { news += payRewards(); persist() }
         var options = (talk?.npc == who ? talk?.options ?? [] : []).filter { $0 != key }
         for k in Story.keywords(in: t.say) where !options.contains(k) && k != key { options.append(k) }
         talk = Conversation(npc: who, said: key == "hail" || who == "scene" ? nil : (t.ask ?? "What about \(key)?"),
-                            lines: Story.lines(who, t), options: options.filter { Story.reply(who, $0, log, level: topLevel) != nil }, news: news)
+                            lines: intro + Story.lines(who, t), options: options.filter { Story.reply(who, $0, log, level: topLevel) != nil }, news: news)
     }
 
     /// Hands over what finished quests earned: experience to the group that last went out, equipment to the stash.
@@ -353,7 +360,10 @@ struct TownView: View {
 
             VStack(alignment: .leading, spacing: 12) {
                 if let t = model.talk, let n = Story.npc[t.npc] {
-                    Text(n.look).font(.callout).italic().foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                    // On a first meeting the narrator's introduction already carries the description.
+                    if !t.lines.contains(where: { $0.speaker == "narrator" && $0.text == n.look }) {
+                        Text(n.look).font(.callout).italic().foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                    }
                     DialogueView(talk: t, farewell: "Take your leave")
                 } else {
                     Spacer()

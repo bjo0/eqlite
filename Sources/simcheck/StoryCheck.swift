@@ -13,6 +13,9 @@ func storyCheck(_ args: [String], party: [Character]) {
         for p in Story.people { for (ti, t) in p.topics.enumerated() { for l in Story.lines(p.id, t) where seen.insert(l.id).inserted {
             out += "\(l.id)\t\(l.speaker)\t\(p.id)/\(t.key)/\(ti)\t\(clean(l.text))\n"; n += 1
         } } }
+        for p in Story.people { for l in Story.introduction(p.id) where seen.insert(l.id).inserted {
+            out += "\(l.id)\t\(l.speaker)\tintro/\(p.id)\t\(clean(l.text))\n"; n += 1
+        } }
         for h in Story.hints {
             out += "\(Story.lineID(h.who, h.text))\t\(h.who)\thint/\(h.place)/\(h.id)\t\(clean(h.text))\n"; n += 1
         }

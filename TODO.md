@@ -8,13 +8,10 @@ takes the next number (46) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Content**
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
-
-**Voice and speech**
-- 44. The narrator introduces a person the first time you talk to them
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -27,6 +24,11 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Introductions (44).** Start a new save and hail Edda, then someone out in a zone (Jory on
+  Trainer's Hill). Does "Name, title." and the description before their first words read well, and
+  only the once? It is silent until the 20 lines are recorded.
+- **The Fordwatch key (45).** Is "! work  ? report  NEW not yet met" under the town list clear at
+  a glance, and does it fit the column?
 - **Past the Roost (20).** The level cap is 50 and there are three new places: Rimefall,
   Sallowmere and the Wyrmspine. Nothing in them has been played by hand. Do the new spells from
   36 to 50 arrive at a good pace? Are the three dungeons fair for six? For each of the six raids:
@@ -85,13 +87,6 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
-
-## Voice and speech
-
-### 44. The narrator introduces a new person
-
-When you enter a conversation with someone for the first time, the default narrator should
-introduce them: read who they are, read their description, and so on, before they speak.
 
 ---
 
@@ -408,6 +403,13 @@ Done: the tracker was never redrawn during a fight. It now follows the fight, an
 of a step that has something to do in the zone, so "Report to Edda Rourke" is there to see.
 
 ## Voice and speech
+
+### 44. The narrator introduces a new person
+
+When you enter a conversation with someone for the first time, the default narrator should
+introduce them: read who they are, read their description, and so on, before they speak.
+
+Done: the first time the guild hails someone, in town or out in a zone, two narrator lines come before their own: "Name, title." and their description (`Story.introduction`, used by `say` in `StoryViews.swift`). It happens once per person per save (`intro.<id>` in the quest log); people already met in town by an older save are taken as introduced. In town the description that sits above the conversation is left off for that first meeting, since the narrator's line carries it. `simcheck story export` lists the 20 lines as `intro/<id>` so `scripts/voices.py` can record them. Not done: the 20 lines have no recordings yet, so the introduction is shown but silent; nothing was looked at in the app.
 
 ### 39. Read found notes aloud, in the writer's voice
 
