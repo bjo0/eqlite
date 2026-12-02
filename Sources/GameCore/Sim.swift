@@ -97,6 +97,7 @@ public final class Actor {
     public var maxHP = 10.0, hp = 10.0, maxMana = 0.0, mana = 0.0
     public var ac = 0.0, wdmg = 1.0, wdelay = 2.0, speed = 4.0, radius = 0.36
     public var rdmg = 0.0, rdelay = 0.0     // the bow or thrown weapon in the ranged slot, if any
+    public var ammo = 0                     // shots left for it on this outing
     public var proc: Ability?
     public var castHaste = 0.0, buffHaste = 0.0, buffExtend = 0.0   // worn spellcasting bonuses
     public var dex = 75.0, agi = 75.0, meleeFactor = 0.0, dbl = 0.0, hateMult = 1.0
@@ -200,6 +201,7 @@ public final class Actor {
         color = i.color
         abilities = c.loadout + c.itemAbilities
         rdmg = c[.ranged]?.dmg ?? 0; rdelay = c[.ranged]?.delay ?? 0
+        ammo = rdmg > 0 ? Simulation.quiver : 0
         proc = c.proc
         (castHaste, buffHaste, buffExtend) = c.focus
         rules = c.rules
@@ -388,8 +390,12 @@ public final class Simulation {
         return sp.isLongBuff && !sp.target.hostile ? 10 : sp.cast + 0.5
     }
 
+    /// Arrows or stones carried into a zone. They are not picked up again, and the quiver is
+    /// filled in town, so a long outing can outlast it.
+    public static let quiver = 60
+
     public func ready(_ a: Actor, _ ab: Ability) -> Bool {
-        cooldownLeft(a, ab) <= 0 && a.mana >= cost(a, ab) && time >= a.gcdAt
+        cooldownLeft(a, ab) <= 0 && a.mana >= cost(a, ab) && time >= a.gcdAt && !(ab.id == "shoot" && a.ammo <= 0)
     }
 
     func moveSpeed(_ a: Actor) -> Double {
@@ -1049,7 +1055,11 @@ public final class Simulation {
             // A bow needs room: no shooting something that is already in your face.
             let close = a.pos.dist(t.pos) <= meleeRange(a, t) + 1
             if a.rdmg > 0 && close && ab.id == "shoot" { fx.append(.text(a.id, "too close")); return }
-            if a.rdmg > 0 && !close { swing(a, t, mult: m * knack, canRiposte: false, ranged: true) } else { swing(a, t, mult: m * knack) }
+            if a.rdmg > 0 && !close && a.ammo > 0 {
+                a.ammo -= 1
+                if a.ammo == 0 { fx.append(.text(a.id, "out of arrows")) }
+                swing(a, t, mult: m * knack, canRiposte: false, ranged: true)
+            } else { swing(a, t, mult: m * knack) }
         case .weapon(let m, let backstab):
             // A backstab needs a piercing weapon and the monster's back. Without them it is an ordinary swing.
             var ok = true

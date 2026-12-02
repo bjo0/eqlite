@@ -1329,6 +1329,13 @@ if which == "gear", let s = World.scenario("ember1") {
         sim.enqueue(.cast(me.id, "shoot", m.id))
         for _ in 0..<12 { sim.step(0.1) }
         print(String(format: "gear: shot from %.0f away did %.0f, ready again in %.1fs; from melee range did %.0f", d0, far, cd, (500000 - m.hp) - before))
+        // The quiver: one arrow went; with the last one gone, Shoot is no longer ready.
+        let left = me.ammo
+        m.pos = me.pos + Vec2(9, 0); me.ammo = 1; me.cooldowns["shoot"] = 0
+        sim.enqueue(.cast(me.id, "shoot", m.id))
+        for _ in 0..<12 { sim.step(0.1) }
+        me.cooldowns["shoot"] = 0
+        print("gear: quiver \(Simulation.quiver), \(left) left after one shot; after the last arrow \(me.ammo) left and Shoot is \(sim.ready(me, Abilities.all["shoot"]!) ? "STILL READY" : "not ready")")
     }
     // Click effect and focus.
     var t = Character(name: "K", race: .human, cls: .warrior, level: 34)

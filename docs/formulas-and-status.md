@@ -164,8 +164,10 @@ are never penalised, so power-levelling a low group with a high helper works as 
   - Ranged slot: bows and thrown weapons. Wearing one grants Shoot (range 13, half-second draw,
     ready again after the weapon's delay, dexterity in place of strength), which does nothing
     within a step of melee range. A ranger's Aimed Shot uses the bow from range and the melee
-    weapon up close. Ammunition is not modelled, so the source's Throwing Boulder is a permanent
-    item. Bow damage is converted like melee: against the source's Short Bow (6/40).
+    weapon up close. Ammunition: each shot from range uses one of the 60 arrows or stones
+    carried into a zone (`Simulation.quiver`); they are not recovered, and the quiver is full
+    again on the next visit. With none left Shoot cannot be used and Aimed Shot is a melee swing.
+    The bar shows the count. The source's Throwing Boulder is a permanent item that uses them too. Bow damage is converted like melee: against the source's Short Bow (6/40).
     Three drop: a longbow in Tuskhold, a bone fork in Mirefang, the boulder from forge giants.
   - Drop chances are the source's where it gives them (table chance times the item's share),
     otherwise common about 75% and rare about 25% of the table.

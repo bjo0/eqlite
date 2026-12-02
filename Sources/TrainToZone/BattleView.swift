@@ -374,7 +374,8 @@ struct HUD: View {
                         let cd = sim.cooldownLeft(a, ab)
                         let cost = sim.cost(a, ab)
                         let far = tooFar(a, ab)
-                        let ok = cd <= 0 && a.mana >= cost && (sim.isSong(a, ab) || (sim.recovery(a) == nil && a.cast == nil))
+                        let shots = id == "shoot" || (id == "aimedshot" && a.rdmg > 0) ? a.ammo : nil
+                        let ok = cd <= 0 && a.mana >= cost && !(id == "shoot" && a.ammo <= 0) && (sim.isSong(a, ab) || (sim.recovery(a) == nil && a.cast == nil))
                         let pending = model.armed == id || a.queued?.ability == id
                         let auto = a.character?.autoUse?.contains(id) ?? false
                         let off = a.character?.scriptOff?.contains(id) ?? false
@@ -391,8 +392,8 @@ struct HUD: View {
                                     }
                                 }
                                 Text(ab.name).font(.system(size: 10, weight: .semibold)).multilineTextAlignment(.center).lineLimit(2)
-                                Text(model.armed == id ? "click target" : a.queued?.ability == id ? "moving…" : cd > 0 ? "\(Int(cd.rounded(.up)))s" : far ? "will run in" : cost > 0 ? "\(Int(cost))" : " ")
-                                    .font(.system(size: 9)).foregroundColor(pending ? .green : cd > 0 ? .orange : far ? .yellow : .blue)
+                                Text(model.armed == id ? "click target" : a.queued?.ability == id ? "moving…" : cd > 0 ? "\(Int(cd.rounded(.up)))s" : far ? "will run in" : shots.map { $0 > 0 ? "\($0) left" : "none left" } ?? (cost > 0 ? "\(Int(cost))" : " "))
+                                    .font(.system(size: 9)).foregroundColor(pending ? .green : cd > 0 ? .orange : far ? .yellow : shots == 0 ? .red : .blue)
                             }
                             .frame(width: 74, height: 52)
                             .background(Color.black.opacity(0.7))

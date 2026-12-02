@@ -19,7 +19,7 @@ takes the next number (23) and goes under the category it fits.
 - 21. A graphics upgrade
 
 **Leftovers from finished items** (pick up only if wanted)
-- 7. Loot: resists by element, ammunition
+- 7. Loot: resists by element
 
 ---
 
@@ -143,8 +143,10 @@ Since added: scripted characters use what their gear gives them without a rule (
 protective click effect is kept up, and a melee character shoots the party's target while it is
 still more than a few steps out of reach.
 
+Ammunition is in as well: 60 arrows or stones a visit, used up by each shot from range.
+
 Still out: resists by element (spells have no element, and neither monsters nor items carry resist
-numbers, so it is a system of its own) and ammunition (bows never run out).
+numbers, so it is a system of its own).
 
 ### 8. Discard trash gear in bulk
 
