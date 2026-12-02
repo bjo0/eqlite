@@ -62,7 +62,10 @@ public struct Item: Codable, Identifiable, Equatable {
 
     public func canEquip(_ c: Character) -> Bool { usable(by: c.cls) && c.level >= requiredLevel }
 
-    public var summary: String {
+    public var summary: String { properties.joined(separator: ", ") }
+
+    /// What the item does, one property to an entry.
+    public var properties: [String] {
         var p: [String] = []
         if dmg > 0 { p.append("\(Int(dmg)) dmg / \(String(format: "%.1f", delay))s") }
         if ac > 0 { p.append("AC \(Int(ac))") }
@@ -76,7 +79,7 @@ public struct Item: Codable, Identifiable, Equatable {
         if let a = armor, slot != .offhand { p.append(a.label) }
         if let only = classes { p.append(only.map { $0.info.short }.joined(separator: " ")) }
         if requiredLevel > 1 { p.append("requires level \(requiredLevel)") }
-        return p.joined(separator: ", ")
+        return p
     }
 
     /// Rough desirability of this item for a class, used by "equip best".

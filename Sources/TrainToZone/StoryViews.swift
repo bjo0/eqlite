@@ -35,11 +35,12 @@ extension AppModel {
         guard var log = save.story, !(log.unpaid.isEmpty && log.owed.isEmpty) else { return [] }
         var news: [String] = []
         var rng = RNG(seed: UInt64(Date().timeIntervalSince1970))
-        func hand(_ id: String, level: Int) {
+        func hand(_ id: String, level: Int, from: String) {
             guard let l = Loot.items[id] else { return }
             let it = l.make(level: level, rng: &rng)
             save.stash.append(it)
             news.append("Reward: \(it.name), sent to the stash.")
+            announce(Found(title: it.name, detail: from, kind: .reward, item: it))
         }
         for id in log.unpaid {
             guard let q = Story.quest[id] else { continue }
@@ -49,9 +50,9 @@ extension AppModel {
             let xp = (q.xp * 15 * L * L * Character.killsPerLevel(q.level)).rounded()
             news.append("\(q.name): \(Int(xp)) experience for \(who.map { save.roster[$0].name }.joined(separator: ", ")).")
             for i in who where save.roster[i].addXP(xp) { news.append("\(save.roster[i].name) reached level \(save.roster[i].level)!") }
-            for it in q.items { hand(it, level: q.level) }
+            for it in q.items { hand(it, level: q.level, from: q.name) }
         }
-        for id in log.owed { hand(id, level: 5) }
+        for id in log.owed { hand(id, level: 5, from: "") }
         log.unpaid = []; log.owed = []
         save.story = log
         return news

@@ -35,7 +35,7 @@ final class AppModel: ObservableObject {
 
     func announce(_ f: Found) {
         found.append(f)
-        guard f.kind == .questItem else { return }
+        guard f.kind == .questItem else { Audio.shared.play("ding"); return }
         let id = f.id
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.found.removeAll { $0.id == id } }
     }

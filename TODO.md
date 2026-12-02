@@ -23,7 +23,6 @@ takes the next number (35) and goes under the category it fits.
 
 **Interface**
 - 29. Resize panes, and move the others
-- 31. A quest reward item should be called out, with what it does
 
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element
@@ -109,12 +108,6 @@ equipment, quest rewards.
 
 Only the control pane can be moved, and no pane can be resized. Let every pane in the battle
 view be moved and resized, and remember where each was left.
-
-### 31. A quest reward item should be called out, with what it does
-
-When a quest pays out an item, make a moment of it: show the item plainly as the reward, with
-its properties laid out (slot, stats, who can use it), so you know what you were given and
-whether it is worth wearing. Not the same as 30, which is about picking up what a quest asks for.
 
 ---
 
@@ -350,3 +343,11 @@ When something a quest asks for comes into your hands, it is easy to miss. Make 
 from ordinary loot: its own message, sound or mark on the screen, and how many are still needed.
 
 Done: a quest item coming into your hands now has its own chime, gold sparks and its name over whoever you are driving, a gold-edged banner at the top of the screen saying how many you have and how many are still to go (it leaves after five seconds or at a click), and a gold line in the log. The core reports it as its own event (`FX.found`). Not yet seen in the running game.
+
+### 31. A quest reward item should be called out, with what it does
+
+When a quest pays out an item, make a moment of it: show the item plainly as the reward, with
+its properties laid out (slot, stats, who can use it), so you know what you were given and
+whether it is worth wearing. Not the same as 30, which is about picking up what a quest asks for.
+
+Done: an item paid out by a quest (or handed over in talk) now stops the screen with a card: the quest, the item in its rarity colour, its slot and level, each property on its own line, the level it needs, which classes can use it, and for everyone in the guild who can, whether it betters what they wear (`RewardCard` in `ItemViews.swift`). Not yet seen in the running game.
