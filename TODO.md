@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (28) and goes under the category it fits.
+takes the next number (30) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -23,6 +23,8 @@ takes the next number (28) and goes under the category it fits.
 - 24. The party-size line on the guild screen should be glanceable
 - 25. The Fordwatch button should show when there is business there
 - 27. Beating a zone's boss should offer the way out, not force it
+- 28. The control pane does not stay where it is put
+- 29. Resize panes, and move the others
 
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element
@@ -109,6 +111,17 @@ hand in.
 When the boss of a zone is dead and the fight is over, the game decides you are done and takes
 you out. It should leave you in the zone. Either highlight the leave-zone button, or put leaving
 on the summary that pops up when combat finishes, as one choice beside staying.
+
+### 28. The control pane does not stay where it is put
+
+Moved to the bottom left, just above the "quests here" pane, the control pane does not stay
+there: it never seems to keep the place it was anchored to. Find out when it loses the place
+(a new battle, a relaunch, a window resize) and make it keep it.
+
+### 29. Resize panes, and move the others
+
+Only the control pane can be moved, and no pane can be resized. Let every pane in the battle
+view be moved and resized, and remember where each was left.
 
 ---
 
