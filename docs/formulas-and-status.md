@@ -687,6 +687,15 @@ sheet, equipping from the stash, the end-of-run summary, and save/load round tri
     is deterministic from seed + command stream, with hate-list ties broken by id, which is the
     property lockstep needs.
 
+## Gear used by scripts
+
+A scripted character uses what their gear gives them when none of their rules mentions it
+(`runGear` in SimAI.swift, after the rules, not under "only what I set"): a click effect on
+themselves is cast when it is ready and not already on them; a harmful one goes on the party's
+target; and a melee character with something in the ranged slot shoots the party's target while it
+is more than 3 beyond melee reach. "Never cast by itself" applies to these as to any ability.
+Not covered by a scripted check: the test parties carry no bows or click items.
+
 ## Rogues
 
 Rules follow classic EverQuest as the emulator projects (EQMacEmu/TAKP and EQEmu) implement it;
