@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (27) and goes under the category it fits.
+takes the next number (28) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -22,6 +22,7 @@ takes the next number (27) and goes under the category it fits.
 **Interface**
 - 24. The party-size line on the guild screen should be glanceable
 - 25. The Fordwatch button should show when there is business there
+- 27. Beating a zone's boss should offer the way out, not force it
 
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element
@@ -102,6 +103,12 @@ and the level at which it next grows.
 The Fordwatch button on the guild screen looks the same whether or not anyone in town has
 something for you. Mark it (a badge or a dot) when there is: someone with new work, or a task to
 hand in.
+
+### 27. Beating a zone's boss should offer the way out, not force it
+
+When the boss of a zone is dead and the fight is over, the game decides you are done and takes
+you out. It should leave you in the zone. Either highlight the leave-zone button, or put leaving
+on the summary that pops up when combat finishes, as one choice beside staying.
 
 ---
 
