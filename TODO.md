@@ -17,9 +17,6 @@ takes the next number (39) and goes under the category it fits.
 **Bugs**
 - 38. A spoken line starts and stops twice at the entrance to the Warlord's Hall
 
-**Graphics**
-- 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
-
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
 
@@ -44,7 +41,9 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   first guesses. The monk's (The Slow Wardens) is the only one checked as intended.
 - **Resists by element (7).** Does fire gear from Emberdeep make the wyrm's breath bearable
   without making it trivial? Is the wyrm too hard now that it turns aside half of all fire?
-- **Graphics (21).** The effects in motion, which a screenshot cannot show.
+- **Graphics (21).** Everything that moves, which a screenshot cannot show: the bolts by kind of
+  spell (fire, frost, poison, a spell on the mind, a hold), the fog easing back as you walk, the
+  firelight on a lit brazier. And by eye: the doubled sprites, and the new frames on the panels.
 - **Older, still unplayed:** the level 3, 10 and 20 trials and the duos (2).
 
 ---
@@ -82,25 +81,6 @@ Not yet looked into beyond a first read. The line is almost certainly Maren Quil
 (`When.object` in `SimHints.swift`). Leads: `Voice.speak` stops whatever is being said
 before it starts, so anything that calls it twice in a row cuts the first line off; and
 `BattleScene.update` speaks a field-book note whenever `sim.hint` differs from the last one spoken.
-
-## Graphics
-
-### 21. A graphics upgrade
-
-Better-looking sprites, ground, effects and interface. Still top-down, still drawn in code with no
-image files.
-
-Done: ground and walls by kind (`Terrain.swift`); shaded sprites with a walk, a lunge and a fall;
-bolts, slashes, sparks, heal motes, outlined numbers and marks for held monsters (`Effects.swift`);
-pixel-art objects (`PropArt.swift`); framed health bars, a selection ring on the ground and a
-vignette. To look at any of it without playing: `TrainToZone --map <scenario> out.png` for the
-ground, `--sheet out.png` for every sprite and object, `--shot <scenario> out.png [seconds]` for a
-battle in progress.
-
-Left: a play-through to judge the effects in motion (the screenshot shows them frozen); redrawing
-the sprite grids at a higher resolution; a softer edge to the fog and flicker of light near
-braziers; restyling the panels (party frames, ability bar, guild screens); bolts coloured by the
-kind of spell, which needs the core to say what was cast.
 
 ---
 
@@ -442,6 +422,32 @@ reaches them, so the town fills up as you go and each arrival is noticed.
 Done: my reading of a note that was cut short, so say if you meant otherwise. Only Edda is there at the start. Tam comes at level 3, Pell at 4, Maren at 5 (or once the strongbox is done), Sister Ilse at 7, Hesk at 16 as before: each a little before or as their first work opens. Nobody leaves: anyone you have met, whose work you have taken, or whom a quest sends you to is always there. A new face carries a green NEW tag in town until spoken to, and puts a green + on the Fordwatch button. In a game already under way everyone not yet spoken to since this change shows as new once.
 
 ## Graphics
+
+### 21. A graphics upgrade
+
+Better-looking sprites, ground, effects and interface. Still top-down, still drawn in code with no
+image files.
+
+Done, first pass: ground and walls by kind (`Terrain.swift`); shaded sprites with a walk, a lunge
+and a fall; slashes, sparks, heal motes, outlined numbers and marks for held monsters
+(`Effects.swift`); pixel-art objects (`PropArt.swift`); framed health bars, a selection ring on the
+ground and a vignette.
+
+Done, second pass: bolts coloured and shaped by the kind of spell (the core now says what was cast:
+`Hue` in `Abilities.swift`), with the numbers and the ripple on the target to match; a fog of war
+whose edge is blurred and which eases in and out instead of snapping; flickering firelight round a
+lit brazier or candle; every sprite, object and item icon at twice the resolution, with rounded
+edges and two steps of shading (`Sprites.smooth`: the 16 by 16 grids are doubled by rule, not
+redrawn by hand); one frame for the battle panels and menus (`Plaque` in `App.swift`) and bars lit
+from above.
+
+To look at any of it without playing: `TrainToZone --map <scenario> out.png` for the ground,
+`--sheet out.png` for every sprite and object, `--shot <scenario> out.png [seconds] [--fog] [--lit]`
+for a battle in progress, `--hud <scenario> out.png` for the panels.
+
+Not done: the guild, town and journal screens still wear their old plain backgrounds; the sprites
+were not redrawn by hand, so they have more smoothness but no more detail than before. Waiting on a
+play-test for everything that moves.
 
 ### 32. Icons for items
 

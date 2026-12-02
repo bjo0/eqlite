@@ -508,8 +508,29 @@ enum Sprites {
         return t
     }
 
-    static func image(_ g: Grid, color: UInt32, skin: UInt32) -> CGImage {
-        let n = size + 2      // one pixel of margin for the outline
+    /// Doubles a grid, rounding its stair-steps as it goes: where two neighbours of a pixel agree
+    /// across a corner, that corner of the pixel takes their colour (the Scale2x rule). A 16 by 16
+    /// drawing comes out 32 by 32 with slanted edges and curves it did not have, and nothing needs redrawing.
+    static func smooth(_ g: Grid) -> Grid {
+        let h = g.count, w = g.first?.count ?? 0
+        func at(_ x: Int, _ y: Int) -> Swift.Character { x >= 0 && y >= 0 && x < w && y < h ? g[y][x] : "." }
+        var out = Grid(repeating: [Swift.Character](repeating: ".", count: w * 2), count: h * 2)
+        for y in 0..<h { for x in 0..<w {
+            let p = g[y][x], a = at(x, y - 1), b = at(x + 1, y), c = at(x - 1, y), d = at(x, y + 1)
+            // Eyes and other single dark pixels stay square: rounding them away loses the face.
+            let keep = p == "k" || p == "w"
+            out[y * 2][x * 2] = !keep && c == a && c != d && a != b ? a : p
+            out[y * 2][x * 2 + 1] = !keep && a == b && a != c && b != d ? b : p
+            out[y * 2 + 1][x * 2] = !keep && d == c && d != b && c != a ? c : p
+            out[y * 2 + 1][x * 2 + 1] = !keep && b == d && b != a && d != c ? d : p
+        } }
+        return out
+    }
+
+    static func image(_ small: Grid, color: UInt32, skin: UInt32) -> CGImage {
+        let g = smooth(small)
+        let side = g.count, m = 2      // two pixels of margin for the outline
+        let n = side + m * 2
         let base = nsColor(color)
         func shade(_ f: CGFloat) -> NSColor {
             f < 1 ? NSColor(srgbRed: base.redComponent * f, green: base.greenComponent * f, blue: base.blueComponent * f, alpha: 1)
@@ -521,25 +542,36 @@ enum Sprites {
             "t": nsColor(0xC89858), "y": nsColor(0xFFD84A), "g": nsColor(0x4FA040),
         ]
         var pad = [[Swift.Character]](repeating: [Swift.Character](repeating: ".", count: n), count: n)
-        for y in 0..<size { for x in 0..<size { pad[y + 1][x + 1] = g[y][x] } }
+        for y in 0..<side { for x in 0..<side { pad[y + m][x + m] = g[y][x] } }
         let ctx = CGContext(data: nil, width: n, height: n, bitsPerComponent: 8, bytesPerRow: 0,
                             space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         func filled(_ x: Int, _ y: Int) -> Bool { x >= 0 && y >= 0 && x < n && y < n && pad[y][x] != "." }
         // The outline takes the sprite's own colour, darkened, so it sits in the scene instead of on it.
         let outline = NSColor(srgbRed: base.redComponent * 0.18, green: base.greenComponent * 0.18, blue: base.blueComponent * 0.18, alpha: 0.95).cgColor
+        let soft = NSColor(srgbRed: base.redComponent * 0.18, green: base.greenComponent * 0.18, blue: base.blueComponent * 0.18, alpha: 0.45).cgColor
         for y in 0..<n {
             for x in 0..<n {
                 let rect = CGRect(x: x, y: n - 1 - y, width: 1, height: 1)
                 let ch = pad[y][x]
                 if var col = palette[ch] {
-                    // Light falls from the upper left: edges facing it are lifted, edges facing away sink.
+                    // Light falls from the upper left: edges facing it are lifted, edges facing away
+                    // sink, and the second pixel in from either edge is turned half as far, which
+                    // rounds the form. Lower down everything is a little darker.
                     if ch != "k" && ch != "w" && ch != "e" {
-                        if !filled(x, y - 1) || !filled(x - 1, y) { col = col.blended(withFraction: 0.2, of: .white) ?? col }
-                        else if !filled(x, y + 1) || !filled(x + 1, y) { col = col.blended(withFraction: 0.28, of: .black) ?? col }
+                        if !filled(x, y - 1) || !filled(x - 1, y) { col = col.blended(withFraction: 0.26, of: .white) ?? col }
+                        else if !filled(x, y + 1) || !filled(x + 1, y) { col = col.blended(withFraction: 0.32, of: .black) ?? col }
+                        else if !filled(x, y - 2) || !filled(x - 2, y) { col = col.blended(withFraction: 0.11, of: .white) ?? col }
+                        else if !filled(x, y + 2) || !filled(x + 2, y) { col = col.blended(withFraction: 0.15, of: .black) ?? col }
+                        let low = CGFloat(y - m) / CGFloat(side)
+                        col = col.blended(withFraction: max(0, low - 0.35) * 0.22, of: .black) ?? col
                     }
                     ctx.setFillColor(col.cgColor); ctx.fill(rect)
                 } else if filled(x, y + 1) || filled(x, y - 1) || filled(x + 1, y) || filled(x - 1, y) {
                     ctx.setFillColor(outline); ctx.fill(rect)
+                } else if filled(x + 1, y + 1) || filled(x - 1, y - 1) || filled(x + 1, y - 1) || filled(x - 1, y + 1)
+                            || filled(x, y + 2) || filled(x, y - 2) || filled(x + 2, y) || filled(x - 2, y) {
+                    // A fainter second ring softens the outline's own stair-steps.
+                    ctx.setFillColor(soft); ctx.fill(rect)
                 }
             }
         }
