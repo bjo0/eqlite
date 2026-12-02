@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (23) and goes under the category it fits.
+takes the next number (26) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -12,8 +12,15 @@ takes the next number (23) and goes under the category it fits.
 - 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
 
+**Classes**
+- 23. More reasons to try other classes
+
 **Graphics**
 - 21. A graphics upgrade
+
+**Interface**
+- 24. The party-size line on the guild screen should be glanceable
+- 25. The Fordwatch button should show when there is business there
 
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element
@@ -46,11 +53,50 @@ Some of the great set-piece fights, in the manner of EverQuest's: the level 50 d
 the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
 Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
 
+## Classes
+
+### 23. More reasons to try other classes
+
+As it stands the best group is always the same one: cleric, warrior, shaman, enchanter, bard and
+one damage dealer, so there is no reason to play the rest. Invent reasons to bring the others:
+places, monsters or rewards that favour a different make-up. To be scoped.
+
 ## Graphics
 
 ### 21. A graphics upgrade
 
-Better-looking sprites, ground, effects and interface. To be scoped: what to upgrade first and how.
+Better-looking sprites, ground, effects and interface. Still top-down, still drawn in code with no
+image files. Done in slices, biggest change to the screen first, one commit each, so the work can
+stop after any of them and leave the game whole:
+
+1. **Ground and walls** (`Terrain.swift`). Ground by kind, read from the scenario's floor colour:
+   grass, marsh, flagstones, cave floor, ember rock. Walls with a top and a lit front face, shadow
+   on the floor beneath them, forest edges as canopy, trees and boulders that overlap their tile.
+   `TrainToZone --map <scenario> out.png` writes a zone's ground to a file for checking.
+2. **Sprites.** Shading and a tinted outline worked out from the existing grids, a two-frame walk
+   while moving, a lunge on a swing, a fall and fade on death.
+3. **Effects.** A bolt that travels with a trail in place of the line, sparks on a hit, motes on a
+   heal, outlined numbers that pop, a visible mark for mesmerize, root and stun.
+4. **Objects.** Pixel art for levers, chests, braziers and the rest in place of a glyph in a circle.
+5. **In-world interface.** Framed health and cast bars, selection as a ring on the ground.
+6. **Light.** A vignette, a softer edge to the fog, flicker near braziers.
+
+Not in this pass: redrawing the sprite grids at a higher resolution, and restyling the panels
+(party frames, ability bar, guild screens).
+
+## Interface
+
+### 24. The party-size line on the guild screen should be glanceable
+
+"Highest level 1: you can adventure with one character. Group of 2 at level 3." is a sentence to
+read (`GuildView.swift`). Show the same thing so it is taken in at a glance: the group size now,
+and the level at which it next grows.
+
+### 25. The Fordwatch button should show when there is business there
+
+The Fordwatch button on the guild screen looks the same whether or not anyone in town has
+something for you. Mark it (a badge or a dot) when there is: someone with new work, or a task to
+hand in.
 
 ---
 
