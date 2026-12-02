@@ -25,6 +25,8 @@ public struct MobTemplate {
     /// The share of a spell's damage it shrugs off, by element. Below zero it is hurt more. A
     /// status spell of that element is also resisted more (or less) often: see `Simulation.resisted`.
     public var resist: [Element: Double] = [:]
+    /// Others it calls to its side each time it loses another quarter of its health: which kind, and how many.
+    public var calls: (key: String, count: Int)?
 
     /// What the one looking at it should know before choosing who to bring, in plain words.
     public var traits: [String] {
@@ -32,6 +34,7 @@ public struct MobTemplate {
         if weapon < 0.75 { t.append("weapons barely mark it") }
         if magic < 0.75 { t.append("spells slide off it") }
         if mend > 0 { t.append("closes its own wounds") }
+        if calls != nil { t.append("calls others to it as it weakens") }
         let shrugs = Element.allCases.filter { (resist[$0] ?? 0) >= 0.2 }.map { $0.label }
         if !shrugs.isEmpty { t.append("shrugs off " + shrugs.joined(separator: " and ")) }
         let weak = Element.allCases.filter { (resist[$0] ?? 0) < 0 }.map { $0.label }
@@ -104,7 +107,8 @@ let bossImmune: Set<StatusKind> = [.mez, .charm, .fear, .root, .stun]
 func M(_ key: String, _ name: String, _ lv: Int, _ kind: MobKind = .humanoid, f: String, hp: Double = 1, dmg: Double = 1,
                ab: [String] = [], flees: Bool = true, immune: Set<StatusKind> = [], named: Bool = false, summons: Bool = false,
                color: UInt32, size: Double = 0.38, aggro: Double = 5.5, assist: Double = 5, speed: Double = 4.3,
-               weapon: Double = 1, magic: Double = 1, mend: Double = 0) -> MobTemplate {
+               weapon: Double = 1, magic: Double = 1, mend: Double = 0,
+               resist: [Element: Double]? = nil, calls: (String, Int)? = nil) -> MobTemplate {
     var t = MobTemplate(key: key, name: name, level: lv, kind: kind, faction: f, hp: hp, dmg: dmg, abilities: ab,
                 flees: flees && kind != .undead, immune: immune, named: named, summons: summons, color: color,
                 size: named ? max(size, 0.48) : size, aggro: aggro, assist: assist, speed: speed, xp: named ? 4 : 1)
@@ -113,13 +117,15 @@ func M(_ key: String, _ name: String, _ lv: Int, _ kind: MobKind = .humanoid, f:
     if (kind == .giant && f == "forge") || kind == .dragon || kind == .summoned || f == "hound" { t.resist = [.fire: 0.5, .cold: -0.3] }
     else if f == "dead" { t.resist = [.cold: 0.4, .fire: -0.25] }
     else if f == "frog" { t.resist = [.poison: 0.4, .disease: 0.4] }
+    if let r = resist { t.resist = r }
+    if let c = calls { t.calls = (c.0, c.1) }
     return t
 }
 
 func table(_ t: [MobTemplate]) -> [String: MobTemplate] { Dictionary(uniqueKeysWithValues: t.map { ($0.key, $0) }) }
 
 public enum World {
-    public static let zones: [Zone] = [tuskhold, mirefang, emberdeep, reach]
+    public static let zones: [Zone] = [tuskhold, mirefang, emberdeep, reach, rimefall, sallowmere, wyrmspine]
 
     public static func scenario(_ id: String) -> Scenario? {
         for z in zones + trials { if let s = z.scenarios.first(where: { $0.id == id }) { return s } }

@@ -54,6 +54,28 @@ func makeParty(level: Int, size: Int) -> [Character] {
 
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 
+// simcheck lair [id] [level]: twelve in harness gear straight at each raid's dragon, with nothing
+// in the way. A floor on difficulty: no resist gear from the tables, nothing weakened first.
+if which == "lair" {
+    let only = args.count > 2 && Int(args[2]) == nil && !args[2].isEmpty ? args[2] : nil
+    for s in World.zones.flatMap({ $0.scenarios }) where s.maxParty > 6 && (only == nil || only == s.id) {
+        for lvl in [s.levels.upperBound, min(Character.levelCap, s.levels.upperBound + 2)] {
+            var wins = 0, left = 0.0, mins = 0.0, dead = 0
+            for sd in 1...4 {
+                let sim = Simulation(scenario: World.lair(s), party: makeParty(level: lvl, size: 12), seed: UInt64(sd))
+                let boss = sim.actors.first { $0.tmpl?.key == s.objective }!
+                sim.enqueue(.assist(boss.id))
+                var steps = 0
+                while sim.outcome == nil && steps < 18000 { sim.step(0.1); steps += 1 }
+                if boss.alive { left += boss.hp / boss.maxHP } else { wins += 1 }
+                mins += sim.time / 60; dead += sim.deaths
+            }
+            print(String(format: "lair: %-8@ L%d  won %d of 4, %.1f min, %.1f deaths a try, dragon left with %.0f%% when lost", s.id, lvl, wins, mins / 4, Double(dead) / 4, wins == 4 ? 0 : 100 * left / Double(4 - wins)))
+        }
+    }
+    exit(0)
+}
+
 func run(_ s: Scenario) {
     let lvl = levelArg ?? (s.levels.lowerBound + s.levels.upperBound + 1) / 2
     var party = makeParty(level: lvl, size: sizeArg ?? GroupRules.cap(for: s, topLevel: lvl))

@@ -1099,3 +1099,19 @@ expected of a script that walks up and swings.
 **Not tested by hand.** None of the trials has been played. The ones most likely to need
 adjusting are those that depend on a trick the script cannot try: rogue (stealth past wardens ten
 levels up), bard and ranger (kiting), wizard 20 (four at once), and every charm trial.
+
+## Past the Roost (to-do 20)
+
+- The level cap is 50 (`Character.levelCap`). Experience, monster health and damage use the same
+  formulas as below 35; nothing was re-fitted for the new range.
+- Zones and their monsters, notes, gear and loot tables are in `Sources/GameCore/ZonesEpic.swift`.
+  The gear is ours: unlike the tables for the first three zones, none of it was looked up.
+- A monster template may have `calls: (key, count)`: at three quarters, a half and a quarter of
+  its health it spawns that many of that kind beside it (`Simulation.damage`).
+- New monster spells: Ice Shard, Venom Spit, Frost and Rot Breath (drakes), Rime Breath (cold,
+  slows attacks 30%), Breath of Rot (poison, lingers 18s), Grave Breath (a lifetap on everyone),
+  Storm Breath (magic), Wing Buffet (force, stuns 2.5s).
+- `simcheck lair [id]`: twelve in harness gear against each raid's dragon alone. Known gaps: the
+  ordinary `simcheck <raid>` run does not reach Ysmere or Sevrane in its time, so their guards are
+  judged only by "nobody died"; The Rot Garden and The Open Sky are lost by the stock raid on the
+  way in or at the dragon, as the Roost is at level 32.

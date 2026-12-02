@@ -189,6 +189,9 @@ public enum Abilities {
     public static let elements: [String: Element] = {
         var d: [String: Element] = [:]
         for id in ["burn", "conflag", "lavabolt", "pillar", "firearrow", "immolate", "chant", "mobnuke", "drakefire", "breath"] { d[id] = .fire }
+        for id in ["icebolt", "drakefrost", "rimebreath"] { d[id] = .cold }
+        for id in ["venomspit", "drakerot", "rotbreath"] { d[id] = .poison }
+        for id in ["gravebreath", "stormbreath"] { d[id] = .magic }
         for id in ["frost", "shock"] { d[id] = .cold }
         for id in ["poison", "venom", "swarm"] { d[id] = .poison }
         for id in ["plague", "affliction", "boil", "leech", "blight", "darksnare", "mobdot"] { d[id] = .disease }
@@ -366,6 +369,16 @@ public enum Abilities {
         A("stomp", "Ground Stomp", cast: 1.5, cd: 14, tgt: .pbae, radius: 4, [.dmg(5, 2.5), st(.stun, 1.5)], "")
         A("drakefire", "Fire Breath", cast: 2, cd: 14, tgt: .pbae, radius: 4.5, [.dmg(6, 3)], "")
         A("breath", "Molten Breath", cast: 2.5, cd: 20, tgt: .pbae, radius: 10, [.dmg(14, 7)], "")
+        // The dragons past the Wyrmspine (to-do 20). A wing buffet is plain force, like a stomp.
+        A("icebolt", "Ice Shard", cast: 2.5, cd: 9, [.dmg(6, 3.3)], "")
+        A("venomspit", "Venom Spit", cast: 2, cd: 11, [.dmg(4, 2), st(.dot, 18, 1, 0.3)], "")
+        A("drakefrost", "Frost Breath", cast: 2, cd: 14, tgt: .pbae, radius: 4.5, [.dmg(6, 3)], "")
+        A("drakerot", "Rot Breath", cast: 2, cd: 16, tgt: .pbae, radius: 4.5, [.dmg(4, 1.6), st(.dot, 12, 1, 0.25)], "")
+        A("rimebreath", "Rime Breath", cast: 2.5, cd: 20, tgt: .pbae, radius: 10, [.dmg(12, 6), st(.slow, 10, 0.3)], "")
+        A("rotbreath", "Breath of Rot", cast: 2.5, cd: 22, tgt: .pbae, radius: 10, [.dmg(8, 3.5), st(.dot, 18, 2, 0.4)], "")
+        A("gravebreath", "Grave Breath", cast: 2.5, cd: 20, tgt: .pbae, radius: 10, [.lifetap(10, 5.5)], "")
+        A("stormbreath", "Storm Breath", cast: 2.5, cd: 20, tgt: .pbae, radius: 10, [.dmg(14, 7.5)], "")
+        A("buffet", "Wing Buffet", cast: 1.5, cd: 26, tgt: .pbae, radius: 7, spell: false, [.dmg(5, 2.5), st(.stun, 2.5)], "")
         A("dragonfear", "Dragon Roar", cast: 1.5, cd: 32, tgt: .pbae, radius: 10, [st(.fear, 6)], "")
         return l
     }

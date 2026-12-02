@@ -27,7 +27,7 @@ extension Story {
     public static let questItems: [QuestItem] = coreItems + [
         QuestItem(id: "firstfire", name: "the First Fire", blurb: "The size of a wine cask and the weight of a sleeping child. Warm as bread. It turns, slowly, toward whoever is speaking.", from: [], chance: 0),
     ]
-    public static let notes: [Note] = coreNotes + weaveNotes
+    public static let notes: [Note] = coreNotes + weaveNotes + epicNotes
     static let boons: [(String, String, [Act])] = coreBoons + [
         ("end.returned", "ember3", [.depart("vaskyr"), .say("The Roost is empty. The chain lies where it fell, and the rock is already cooler underfoot.")]),
     ]

@@ -25,6 +25,9 @@ clear orcs off a hill, pulls the thread.
 | **Tuskhold** (levels 1–10) | Lower Slope, Trainer's Hill, Warlord's Hall | An orc fort built on the old boundary of Orlenne's grant. The orcs are being paid to dig up the boundary stones. |
 | **Orlenne**, now the **Mirefang Ruins** (8–19) | Upper Causeways, Drowned Court, Halls of the Restless | The drowned city. The frogfolk above were *asked* to keep the water down on the dead below. |
 | **Emberdeep** (18–35) | Cinder Tunnels, Giants' Forge, Wyrm's Roost | Goblins who hear the wyrm dreaming, giants who are its jailers, and the wyrm. |
+| **Rimefall** (35–45) | Giants' Road, Rimeglass Maze, Ysmere's Hollow | Past the toll stone where the Compact ends. Frost giants hold the road; under it lies a dragon nobody chained. |
+| **Sallowmere** (41–48) | Sunken Fane, Rot Garden | A scaled people tend the garden of the wyrm they pray to. |
+| **The Wyrmspine** (45–50) | Bone Aerie, Hall of the Brood, Open Sky | Vaskyr's kin. They heard her sing for three hundred years; now the song has stopped. Athravane is the elder the Compact meant to chain next, and could not. |
 
 ## The Ember Compact
 

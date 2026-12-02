@@ -161,6 +161,8 @@ public final class Actor {
     var path: [Vec2] = []
     var pathGoal: Vec2?
     var fled = false
+    /// How many times it has called others to it (see MobTemplate.calls).
+    var called = 0
     var feignedAt = 0.0
     /// A monster's memory of someone lying feigned: who, and when it gives up on them.
     var forgetAt: [ActorID: Double] = [:]
@@ -690,6 +692,14 @@ public final class Simulation {
         guard amt > 0 else { return 0 }
         t.hp -= amt
         t.hurt += amt
+        // Some call others to them at three quarters, a half and a quarter of their health.
+        if let c = t.tmpl?.calls, t.hp > 0, t.called < 3, t.hp < t.maxHP * (1 - 0.25 * Double(t.called + 1)) {
+            t.called += 1
+            say("\(t.name) calls, and is answered!")
+            fx.append(.text(t.id, "CALLS"))
+            let around = [Vec2(2.5, 0), Vec2(-2.5, 0), Vec2(0, 2.5), Vec2(0, -2.5), Vec2(2, 2), Vec2(-2, -2)]
+            run((0..<c.count).map { i in let p = t.pos + around[i % around.count]; return Act.spawn(c.key, p.x - 0.5, p.y - 0.5) }, at: t.pos)
+        }
         reveal(t); if kind != .dot { t.sneaking = false }
         fx.append(.number(t.id, amt, kind))
         // Being hit gets you to your feet. Lingering damage over time does not, or you could never rest it off.

@@ -211,7 +211,7 @@ public struct Character: Codable, Identifiable {
     /// anything else that must wait for it. Optional for old saves.
     public var reserveFlip: [String]?
 
-    public static let levelCap = 35
+    public static let levelCap = 50
     public static let creationPoints = 20
 
     public init(name: String, cls: ClassKind, level: Int = 1) {
@@ -239,7 +239,7 @@ public struct Character: Codable, Identifiable {
 
     public var stats: Stats { gear.values.reduce(base) { $0 + $1.stats } }
     /// Solo kills of an even-level monster needed for the next level: about 1 at level 1, 4 at 10,
-    /// 7 at 20, 13 at 35. Deliberately far gentler than the game this imitates.
+    /// 7 at 20, 13 at 35, 18 at 50. Deliberately far gentler than the game this imitates.
     public static func killsPerLevel(_ level: Int) -> Double { 0.8 + 0.35 * Double(level - 1) }
     /// One even-level solo kill is worth 15 x level squared (see Simulation.reward).
     public var xpToNext: Double { (15 * Double(level * level) * Character.killsPerLevel(level)).rounded() }

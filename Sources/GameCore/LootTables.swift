@@ -87,7 +87,7 @@ public enum Loot {
         return ClassKind.allCases.filter { names.contains($0.info.short) != neg }
     }
 
-    private static func I(_ id: String, _ name: String, _ from: String, _ slot: Slot, ac: Double = 0, hp: Double = 0, mana: Double = 0,
+    static func I(_ id: String, _ name: String, _ from: String, _ slot: Slot, ac: Double = 0, hp: Double = 0, mana: Double = 0,
                           haste: Double = 0, _ st: [Stat: Int] = [:], cls: String = "ALL", w: (WeaponKind, Double, Double)? = nil,
                           caster: Bool = false, rare: Bool = false, proc: String? = nil, at: Int = 1, click: String? = nil,
                           bow: (Double, Double)? = nil, focus: Focus? = nil) -> LootItem {
@@ -101,15 +101,15 @@ public enum Loot {
         return it
     }
 
-    public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: (list + World.trialRewards).map { ($0.id, $0) })
-    public static let byName: [String: LootItem] = Dictionary((list + World.trialRewards).map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
+    public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: (list + epicList + World.trialRewards).map { ($0.id, $0) })
+    public static let byName: [String: LootItem] = Dictionary((list + epicList + World.trialRewards).map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
 
     /// The element each table item resists: that of the first place whose monsters drop it. The
     /// hill's orcs curse and frighten (magic), the mire rots (disease), the deep burns (fire).
     /// These are ours: the source items' own resist numbers were not looked up.
     public static let dropElement: [String: Element] = {
         var d: [String: Element] = [:]
-        for (zone, el) in [("tuskhold", Element.magic), ("mirefang", .disease), ("emberdeep", .fire)] {
+        for (zone, el) in [("tuskhold", Element.magic), ("mirefang", .disease), ("emberdeep", .fire), ("rimefall", .cold), ("sallowmere", .poison), ("wyrmspine", .magic)] {
             guard let z = World.zones.first(where: { $0.id == zone }) else { continue }
             for key in Set(z.scenarios.flatMap { $0.templates.keys }).sorted() {
                 for r in tables[key] ?? [] { for (id, _) in r.picks where id != plain && d[id] == nil { d[id] = el } }
@@ -144,6 +144,10 @@ public enum Loot {
         E(pbae: "quake", "Earth Shudder", radius: 6, [.dmg(230, 0)], "230 damage to every monster near you.")                                  // Earthquake
         E("unravel", "Greater Unravelling", [.st(.vuln, 660, 0.25)], "The monster resists spells 25% less for eleven minutes.")                // Tashania
         E("scourge", "Scourge", [.dmg(58, 0), .st(.dot, 72, 16.3)], "58 damage, then 98 every six seconds for 72 seconds.")                    // Scourge
+        // The Wyrmspine's weapons (to-do 20). Ours, not the source's.
+        E("rimebite", "Rimebite", [.dmg(180, 0), .st(.slow, 30, 0.2)], "180 damage, and the monster attacks 20% slower for half a minute.")
+        E("fenvenom", "Fen Venom", [.dmg(60, 0), .st(.dot, 36, 22)], "60 damage, then 132 every six seconds for 36 seconds.")
+        E("soulfeast", "Soul Feast", [.lifetap(190, 0)], "Takes 190 health from the monster and gives it to you.")
         // Click effects.
         E("ward", "Wyrmscale Ward", cd: 600, tgt: .me, [.st(.rune, 5400, 350)], "Absorbs the next 350 damage you take. Ten minute cooldown.")  // Rune IV
         return l
@@ -287,12 +291,13 @@ public enum Loot {
         I("q.lamp", "The Lamp over the Door", "quest", .offhand, hp: 50, mana: 50, [.wis: 5, .int: 5, .sta: 5], rare: true),
     ]
 
-    private static func R(_ chance: Double, _ picks: [(String, Double)], count: Int = 1) -> LootRoll { LootRoll(chance: chance, picks: picks, count: count) }
-    private static func P(_ chance: Double) -> LootRoll { R(chance, [(plain, 1)]) }
-    private static let rs = rareSpawn
+    static func R(_ chance: Double, _ picks: [(String, Double)], count: Int = 1) -> LootRoll { LootRoll(chance: chance, picks: picks, count: count) }
+    static func P(_ chance: Double) -> LootRoll { R(chance, [(plain, 1)]) }
+    static let rs = rareSpawn
 
     /// Keyed by monster template. The comment names the source monsters.
-    public static let tables: [String: [LootRoll]] = [
+    public static let tables: [String: [LootRoll]] = baseTables.merging(epicTables) { a, _ in a }
+    static let baseTables: [String: [LootRoll]] = [
         // ---- Tuskhold. Animals carry only pelts in the source, which have no use here.
         "wolf": [], "snake": [], "gwolf": [], "bear": [],
         "pawn": [P(0.25), R(0.10, [("belt", 1)])],                                       // orc pawn

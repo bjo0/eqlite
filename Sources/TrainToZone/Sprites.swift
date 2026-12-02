@@ -381,6 +381,14 @@ enum Sprites {
         for k in ["ghoul", "lord"] { d[k] = ghoul }
         for k in ["giant", "smelter", "brann"] { d[k] = giant }
         for k in ["drake", "vaskyr"] { d[k] = dragon }
+        for k in ["thrall", "rguard", "acolyte", "bguard", "bpriest"] { d[k] = orc }
+        for k in ["swarder", "shexer", "sfang", "ushael", "tender"] { d[k] = frog }
+        for k in ["rwolf"] { d[k] = wolf }
+        for k in ["risen"] { d[k] = skeleton }
+        for k in ["bloat"] { d[k] = ghoul }
+        for k in ["fgiant", "rimecaller", "hrothmar", "icegolem", "keeper"] { d[k] = giant }
+        for k in ["rdrake", "ysmere", "mdrake", "morkaleth", "bdrake", "sevrane", "cindrel", "hoarfel", "vennath", "orrowyn", "skywarder", "wyrmling", "athravane"] { d[k] = dragon }
+        d["mammoth"] = bear; d["croc"] = beetle; d["gspider"] = beetle; d["weaver"] = beetle; d["wraith"] = shade; d["lich"] = shade
         d["bear"] = bear; d["snake"] = snake; d["beetle"] = beetle; d["crawler"] = beetle
         d["leech"] = leech; d["shade"] = shade; d["sprite"] = wisp
         return d

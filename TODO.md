@@ -4,17 +4,20 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (44) and goes under the category it fits.
+takes the next number (46) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Content**
-- 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
 
-**Saves**
+**Voice and speech**
+- 44. The narrator introduces a person the first time you talk to them
+
+**Interface**
+- 45. Make the Fordwatch legend ("! has work for the guild...") glanceable
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -27,6 +30,12 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Past the Roost (20).** The level cap is 50 and there are three new places: Rimefall,
+  Sallowmere and the Wyrmspine. Nothing in them has been played by hand. Do the new spells from
+  36 to 50 arrive at a good pace? Are the three dungeons fair for six? For each of the six raids:
+  is the dragon's one trick clear, does gear from the dungeon before it make its breath bearable,
+  and do the two puzzles (three horns, four censers) read from their clues? Athravane is meant to
+  be a coin-toss for twelve at 50 in ordinary gear: is she? The new notes have no recordings yet.
 - **Several saves (43).** Does your old guild appear as "First guild" with everything in it? Copy
   it, play the copy, and check the original is untouched. Make a new save, rename one, delete
   one (it should be in the Trash). Is opening on the Saves screen each time welcome or a nuisance?
@@ -69,12 +78,6 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 
 ## Content
 
-### 20. Epic dungeon and dragon fights
-
-Some of the great set-piece fights, in the manner of EverQuest's: the level 50 dragon fights, all
-the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
-Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
-
 ### 36. Goofy things players really did
 
 EverQuest allowed some wild things. One remembered example: a raid of level one characters on the
@@ -86,9 +89,52 @@ with a crowd of the newly made, and whatever else turns up), work out which rule
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
 
+## Voice and speech
+
+### 44. The narrator introduces a new person
+
+When you enter a conversation with someone for the first time, the default narrator should
+introduce them: read who they are, read their description, and so on, before they speak.
+
+## Interface
+
+### 45. Make the Fordwatch legend glanceable
+
+The line under the town list ("! has work for the guild. ? is waiting to hear how it went. More
+people come to Fordwatch as the guild makes its name.") is a sentence to read. Make it something
+taken in at a glance, in the manner of to-do 40.
+
 ---
 
 # Done
+
+## Content
+
+### 20. Epic dungeon and dragon fights
+
+Asked for: some of the great set-piece fights in the manner of EverQuest's (the level 50 dragons,
+the Kunark dragons, the Velious dungeons), under our own names, with the cap raised first.
+
+Built on 2 December 2026:
+
+- **Level cap 50.** The spell lists already ran to 50, so every class keeps learning.
+- **Rimefall (35-45):** The Giants' Road, The Rimeglass Maze, and the raid Ysmere's Hollow (cold
+  breath that slows; three horns to sound in the right order take her roar away).
+- **Sallowmere (41-48):** The Sunken Fane and the raid The Rot Garden (poison breath that keeps
+  working, a wing buffet that stuns; four censers weaken Morkaleth).
+- **The Wyrmspine (45-50):** three raids. The Bone Aerie (Sevrane is undead, her breath drinks the
+  raid, and she calls three risen at each quarter of her health); The Hall of the Brood (four
+  dragons in a row: fire, cold, rot, then Orrowyn); The Open Sky (Athravane, level 52, who calls
+  stormlings and whom nothing weakens).
+- 52 new pieces of gear, our own and not looked up. Each place's gear resists the breath of its
+  dragon (cold, poison, magic). Three new weapon procs.
+- New for monsters: calling others at each quarter of health; a `resist:` of their own.
+- `simcheck lair` puts twelve straight in front of each raid's dragon. In harness gear the five
+  lesser dragons fall about as Vaskyr does in the same test; Athravane is won two times in four.
+
+Not done: no quests or people for the new places (six things to read only), no recordings for
+those six notes, no trials at 40 or 50, and the dungeons' guards were not tuned beyond "six
+survive them". Kunark and Velious are each stood for by one place, not by every fight they had.
 
 ## Characters
 
