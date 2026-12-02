@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (34) and goes under the category it fits.
+takes the next number (35) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -16,6 +16,7 @@ takes the next number (34) and goes under the category it fits.
 
 **Classes**
 - 23. More reasons to try other classes
+- 34. Casters should keep their pets up unless told not to
 
 **Graphics**
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
@@ -78,6 +79,11 @@ reaches them, so the town fills up as you go and each arrival is noticed.
 As it stands the best group is always the same one: cleric, warrior, shaman, enchanter, bard and
 one damage dealer, so there is no reason to play the rest. Invent reasons to bring the others:
 places, monsters or rewards that favour a different make-up. To be scoped.
+
+### 34. Casters should keep their pets up unless told not to
+
+A caster with a pet spell should summon the pet when it has none, and again when it dies, without
+being asked. It should be possible to tell one not to.
 
 ## Graphics
 
