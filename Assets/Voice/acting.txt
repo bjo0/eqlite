@@ -277,3 +277,398 @@
 ## brann
 [very deep, slow, a rule cut in stone] Never the first fire. It takes its light from the others. Stoke one and its neighbour turns. ... Learn which.
 [very deep, exhausted, quiet] No relief has come. I do not sleep, ... because it does not. [pause] Brann.
+
+# --- To-do 41: the weave, the account, and the Act III lines that had no direction ---
+
+## narrator
+[close, quiet] Her hand is flat on the ledger before you have said a word.
+[close, quiet] She opens the ledger at the back. There is a column there in a smaller hand than the rest.
+[close, quiet] She stands. You realise you have never seen her leave the table.
+[close, quiet] The ledger is shut. Her hand is not on it.
+[close, quiet] She opens the ledger, writes, blots, and turns the book round so you can read it. One line: The First Fire. Put out by order of E. Rourke. No other name.
+[close, quiet] He has shut the stall. You have never seen it shut. There is a notched stick on the counter, cut from end to end.
+[close, quiet] He breathes out, and the laugh comes back a little late, like a man who was not sure it would.
+[close, quiet] He has a notched stick on the counter and covers it with his hand out of habit, then laughs at himself.
+[close, quiet] He has heard. All of Fordwatch has heard; it is that kind of town.
+[close, quiet] The stall is open. There is less on it.
+[close, quiet] He takes a fold of oilcloth out of his hat, and out of that a letter on bark-paper, and holds it at arm's length.
+[close, quiet] He is quiet for a while after you tell him what is scratched under the court roll.
+[close, quiet] She listens with the knotted reed in her hands, turning it.
+[close, quiet] There is a reed on the shrine step, plaited wet and dried hard, with three knots in it.
+[close, quiet] She reads the rubbing once and turns it face down.
+[close, quiet] You tell her what is cut on the glass. She writes none of it down. It is the first time you have seen her hear something without reaching for a pen.
+[close, quiet] She meets you at the archive door. Behind her every window is open, in this cold.
+[close, quiet] She has all of it laid out on the table: the bark-paper orders, the chit, your rubbings, side by side.
+[close, quiet] You tell him what the slate by the stones says. He makes you say the last line twice.
+[close, quiet] He is not mending anything. The kettle in his lap has been the same kettle for an hour.
+[close, quiet] He nods a good many times, quickly, and then turns away and is busy with the kettle.
+[close, quiet] You describe the red-ochre hand under the King's cords. He has stopped moving.
+[close, quiet] He goes through the fetishes one by one, holding each to his ear and tossing it into the brazier. The fourth he holds a long time.
+[close, quiet] He stops hammering.
+[close, quiet] He has a spear across his knees. He holds it the way you would hold someone else's child.
+[close, quiet, unhurried] The rock is warm underfoot. It should not be. This high in the tunnels it never used to be.
+[close, quiet, unhurried] And under the goblin chatter, so low you feel it in your back teeth: a single long note, like a finger on the rim of a glass the size of the mountain.
+[close, quiet, unhurried] The Roost. The chain that lay across this floor for three hundred years lies there still, in links as long as a man. It is slack.
+[close, quiet, unhurried] At the far end of the dark, something very large turns over, and is awake.
+[close, quiet, unhurried] The Antler Wood. It is very quiet, in the way of a room where people have just stopped talking about you.
+[close, quiet, unhurried] Between the trunks grey shapes keep pace with you, evenly spaced, like a line at drill. The one at the head of them is too broad in the skull for a wolf, and he is watching your mouths.
+[close, quiet, unhurried] The Slag Quarry. Orlenne was cut out of this hillside block by block, and the hillside has not forgotten the shape of anything that was taken.
+[close, quiet, unhurried] Something shifts in the spoil heaps with a sound like a millstone clearing its throat.
+[close, quiet, unhurried] The Mirror Halls. Every wall returns you a little late, as if the glass had to remember how.
+[close, quiet, unhurried] Far down the gallery a figure in court dress is making a bow to no one, over and over, and has been for some time.
+[close, quiet, unhurried] The Drowned Court. The frogfolk hold audience where the Regent did.
+[close, quiet, unhurried] They are not guarding a throne. Every spear in the hall is pointed at the stairs going down.
+[close, quiet, unhurried] The Giants' Forge. Four crucibles the size of houses, and heat coming off only some of them.
+[close, quiet, unhurried] Under the roar there is a small regular sound from somewhere near the first: like a kettle deciding.
+[close, quiet] She turns the iron collar over. The inside is worn bright.
+[close, quiet] She does not come into the Hall. She waits for you to cross the square to her.
+[close, quiet] She does not move at all. It is the stillness of someone who has spent her life not startling game.
+[close, quiet] She is standing, for once, with her face turned up toward a roof she cannot see through.
+[close, quiet] She is sitting where the letter said she would be. Her hands are open. She does not look up.
+[close, quiet] She does not get up.
+[quiet, observing, unhurried] Cut into the back of the warlord's shield-rack, where only he would stand to read it:
+[quiet, observing, unhurried] An oak three men could not ring with their arms. Blazes climb the trunk, a woodward's count of the wolves in the wood, one cut a year, in two hands: the lower ones broad and sure, the upper ones made by someone who had to reach.
+[quiet, observing, unhurried] Nine. Nine. Eight. Eleven. Nine.
+[quiet, observing, unhurried] And this year's, cut deep, with lines beneath it:
+[quiet, observing, unhurried] The grant-stones of Orlenne, forty and more, laid on timber baulks as carefully as eggs. Not one is chipped. Beside the stack is a slate in the same small neat script as the orders from Rukk's strongbox, with the same trade-tongue line beneath:
+[quiet, observing, unhurried] The ground around the stack is scored in rings, as if the quarry's own rock had got up and walked round it, again and again, without once touching it.
+[quiet, observing, unhurried] The oldest cut in the quarry, where the first block came out. One stone was squared here and never lifted: it is still part of the wall. The letters are the same square hand as every boundary stone in the valley, but there are more of them:
+[quiet, observing, unhurried] Every stone that was set on the boundary carries the first line only. Somebody decided, three hundred years ago, how much of this the valley needed to read.
+[quiet, observing, unhurried] A sheet of lead nailed beside the door, each name punched through with an awl, in the order they were called in on the last night:
+[quiet, observing, unhurried] Below the last name someone has scratched one more line, with a different tool and a great deal less skill. It says that the ferry waited until the tide turned, and that nobody else came.
+[quiet, observing, unhurried] A plank hung with knotted cords: the goblin king's own record, one cord a day. The early cords are tidy. Lately they are hardly knots at all, the same loop tied over and over, tighter each time, like a word repeated until it stops meaning anything. A trade-tongue gloss is painted under the oldest, for envoys the King no longer receives:
+[quiet, observing, unhurried] And lower down, small, in red ochre, a painted knot: a hitch, drawn the wrong way round. Under it, in a neater hand:
+[quiet, observing, unhurried] A bronze plate by the Forgemaster's anvil, ruled in columns: the watch, and who stands it. The first columns hold thirty names in rotation. Each column has fewer. The last hundred are one name.
+[quiet, observing, unhurried] A bench of black glass, and on it a book whose leaves are thin mirror. The writing is scratched into the silver from behind, so that it reads true only in reflection:
+[quiet, observing, unhurried] A tall mirror in a frame of drowned oak, the only thing in these halls that shows you as you are. Someone has written on it with a diamond, in a hand that began steady:
+[unhurried, a storyteller, close and a little rueful] Fordwatch was a toll town with nothing left to charge a toll on. The river brought it barges, and the barges brought it grain, and above it on the hill the orcs of Tuskhold did what orcs do, which for twenty winters had been remarkably little. Nobody in the town remarked on it. A quiet you have not paid for is not a thing people look at closely.
+[unhurried, a storyteller, close and a little rueful] The Lamplighters kept a hall on the square with a lamp over the door that burned at noon. The guildmistress was a woman called Edda Rourke, who had one hand on a ledger and one rule, and the rule was: one at a time. She had the newcomers prove they could count that far. They could. She wrote them into the book in pencil.
+[unhurried, a storyteller, close and a little rueful] It is as well to say at the start that they were good people, the ones she wrote down that season. It matters later. They were about to become the strongest thing in the valley, and a great many persons were going to bring them a great many reasons.
+[unhurried, a storyteller, close and a little rueful] The first odd thing was that an orc scout had begun to write things down. The second was that the writing in his strongbox was not his. It was small, patient and trained, and beneath every line of goblin script ran a line of trade-tongue, as if the writer had wanted to be quite sure of being understood by someone.
+[unhurried, a storyteller, close and a little rueful] The archivist read it in a breath. Somebody was paying orcs to lift the old boundary stones of Orlenne out of the ground, whole, and paying more for the ones that arrived unchipped. She found this funny for as long as it took her to look at the seal.
+[unhurried, a storyteller, close and a little rueful] Nobody asked, then, why a goblin would trouble to translate. It is the kind of question that only looks like a question afterwards.
+[unhurried, a storyteller, close and a little rueful] Every town has a place it does not go. In Fordwatch it was Trainer's Hill, and more exactly it was the east side of it, past the first big rock, where three names were cut in a cairn with a sword point and a fourth line was cut underneath with something less suited to the work.
+[unhurried, a storyteller, close and a little rueful] Edda Rourke had been a puller once: the one who goes up alone and comes back with a single enemy behind her. One day she came back with the hill. She ran to the only people she trusted, and they stood up.
+[unhurried, a storyteller, close and a little rueful] She gave the Lamplighters her boots when they told her the cairn still stood. She said she had nowhere left she needed to get away from. This was not true, but she did not know it yet, and neither did they. There was a column at the back of her ledger in a smaller hand.
+[unhurried, a storyteller, close and a little rueful] They killed the warlord in his own hall, and all of them walked back, and Edda Rourke closed the ledger for one evening. The town was pleased. The grain factor gave away bread. It was, by any reckoning the town knew how to make, a clean thing cleanly done.
+[unhurried, a storyteller, close and a little rueful] That night every wolf that Krag had broken to his horn came off the slope together and went north into the Antler Wood.
+[unhurried, a storyteller, close and a little rueful] This is how it went, for the Lamplighters, from then on. They would settle a thing, and it would be right to settle it, and somewhere out of sight the bill would be presented to somebody else. They were slow to see the pattern. People who are winning usually are.
+[unhurried, a storyteller, close and a little rueful] He had been born under a cart, in a fold on the lower slope, the white pup of a white mother whose whole work was to lie among sheep and be the reason nothing came. He remembered wool and the smell of milk. He remembered the night the folds burned, and a hand that lifted him by the scruff and was not unkind about it.
+[unhurried, a storyteller, close and a little rueful] After that there was the horn. There was a collar of iron, and a voice that said the same sounds every day until the sounds had edges and he could tell one from another: come, and hold, and that one. He was not a wolf, but the wolves of the slope were what there was to guard, so he guarded them. He taught them the sounds. Their pups came out of the den already listening.
+[unhurried, a storyteller, close and a little rueful] When the horn stopped he waited a night for it. Then he did what his mother's blood told him to do with a flock when the fold is gone, and led them away from the burning. He found them a wood. He kept them in file. They were so clever, by then, his grey children; they could open anything, and they were eating the wood to the bone, and he did not know how to teach them to stop. Nobody had ever said that sound to him.
+[unhurried, a storyteller, close and a little rueful] He was very old when the Lamplighters came through the trees. He knew what they were. He put himself between them and the flock, because that was the whole of his work, and he was the reason nothing came.
+[unhurried, a storyteller, close and a little rueful] Orlenne lay downstream with its roofs under green water and its causeways a hand above, and frogfolk lived in it, and Fordwatch had always assumed they had simply moved in, as damp does.
+[unhurried, a storyteller, close and a little rueful] They had been asked. At the end, when the tide-priests had drowned their own city and could not bear to stay and look at it, the last of them went to a frog and said: this must be sung every tide, for ever, or what is under the water will come up. Will you? And the frog said yes, as one might agree to mind a neighbour's fire, and her children's children were still minding it.
+[unhurried, a storyteller, close and a little rueful] The Lamplighters learned this from a mystic called Oolu, who counted voices where his lord counted spears. They carried it home to a priest who had thought she was the last of something. Then, because the road to the Regent's seal ran through the Froglord's court, they went back down and began reducing the number of voices.
+[unhurried, a storyteller, close and a little rueful] For twenty winters no orc had come below the second stone. The warlord's father had been paid forty silver at each first snow to see that none did, and the warlord after him. The silver came from the Lamplighters' strongbox. It was the dead-share: what the Hall owes the kin of every name with a line through it. Three of those names were on a cairn.
+[unhurried, a storyteller, close and a little rueful] So the farms had stood, and children had been born in them who never saw an orc, on money owed to an eight-year-old girl in the Antler Wood. And in the winter the river froze, that same silver came down the hill in an orc's fist and bought the town's grain from a factor who hated himself for selling it. It is difficult to find the villain. Several people have looked.
+[unhurried, a storyteller, close and a little rueful] The guildmistress had bought her valley a peace she could not afford with coin that was not hers, for the best reason there is, and it held until somebody offered steel. The Lamplighters might have taken more warning from this than they did. They were about to be offered a river.
+[unhurried, a storyteller, close and a little rueful] Halvard Marrane, last Regent of Orlenne, had sat on his throne in the dark for three hundred years because a contract said the wyrm would sleep for as long as a Marrane reigned, and he had no heir, and so he had declined to stop. His court sat with him. They had not been consulted.
+[unhurried, a storyteller, close and a little rueful] He had scratched a confession into his altar with his signet. It ended: would someone of my blood come and tell me it was enough. The Lamplighters read it, and lit his candles, and then they killed him, which was a mercy and had been asked for. The ground shook as he fell.
+[unhurried, a storyteller, close and a little rueful] The archivist who sent them was the someone of his blood. She had known the clause for eleven years and had filed it under figures of speech. She said so, afterwards, standing among her fallen lamps. It was the first wholly honest thing she had told them, and it was that their best day's work had just woken a dragon.
+[unhurried, a storyteller, close and a little rueful] The stones had not been broken. That was what the tinker could not get past. Forty-three boundary stones dragged a dozen leagues on sledges and laid down on timber in the quarry they were cut from, facing as they had faced, by people who were paid extra to be gentle.
+[unhurried, a storyteller, close and a little rueful] In the quarry wall was the first stone ever squared, which had never been lifted, and it carried two lines more than its children did. The city shall not pass the stones. What lies beyond is hers.
+[unhurried, a storyteller, close and a little rueful] The archivist said it was a mason's error for 'heirs'. She said there was a paper on it. She went very formal, and then she turned the rubbing face up again and looked at it for some time. An archivist can make a document mean a good many things, but she has to be alone with it afterwards.
+[unhurried, a storyteller, close and a little rueful] Under Emberdeep the goblins heard something through the rock that sounded like the best song they had ever half remembered, and were sure it was meant for them. Their king had stopped being able to tell its voice from his own. A tinker called Hesk had walked out the day his sister began to hum it in her sleep.
+[unhurried, a storyteller, close and a little rueful] Below the goblins was a forge, and at the forge was a giant called Brann who had stood one shift for three hundred years because no relief had come. Everyone had taken him for the wyrm's servant. He was its warder. The Lamplighters relit his four crucibles, and the river at Fordwatch rose a hand that week and ran warm, and a grain factor cut a notch in a stick.
+[unhurried, a storyteller, close and a little rueful] The first crucible had always been different from the others. The slate said to leave it alone. It made a small sound, like a kettle deciding. The Lamplighters noted this, as one notes the weather, and went home.
+[unhurried, a storyteller, close and a little rueful] The Regent had had a wife. She is on no roll of the court, because on the last night she was called three times and was not present, and he had her mirror carried in to stand where she should have stood.
+[unhurried, a storyteller, close and a little rueful] She had gone under the mountain and looked into the first crucible. It was not a fire. It was an egg, taken from beneath a sleeping wyrm three centuries before and kept in coals just warm enough that it would neither hatch nor die. The mother lay in the chain so that the keeping would go on. That was the whole of the Ember Compact. Everything else, the tithe and the seal and the five fine clauses, was manners.
+[unhurried, a storyteller, close and a little rueful] Ysolde Marrane was carrying the Regent's son. She did not tell him. An heir would have let him die like a man and hand the bargain on, and she would not bear a jailer; so she told the priests instead, and they drowned fifty people to stop one, and she went upriver on the ferry with no reflection in the water. Every hand in this account is dirty. Hers were at least her own.
+[unhurried, a storyteller, close and a little rueful] The orders in the strongbox, the chit in the pay chest, the instructions on the wall above the idols: one hand had written all of them, and it had written them in trade-tongue so that the Lamplighters could not fail to follow. The goblin king had not held a pen in two years. His wyrm-speaker Nix had held it for him, and she had needed someone who could walk into Orlenne.
+[unhurried, a storyteller, close and a little rueful] She was the tinker's sister. She had never been lost. She had worked out, alone among her people, what the song was: a mother saying I am here to a child she could hear and could not reach. And she had used the best-meaning people in the valley as a lever to break the bargain, and now sat with her hands open at the door of the Roost to ask them, without tricks, for one thing more.
+[unhurried, a storyteller, close and a little rueful] So the Lamplighters stood between two women who were each certain. One said: ring the bells, name the debt, collect it, and keep your valley warm. The other said: give back what was taken, and find out what she is. Both had lied to them. Both were sorry, and would do it again.
+[unhurried, a storyteller, close and a little rueful] They carried it down through the dark, warm as bread, turning toward each of them as they spoke. They rang nothing. They laid it on the slack chain and stepped back, and what came out of the dark took it up as a cat takes a kitten, and it hatched in her mouth, and three hundred years of one sentence stopped in the middle.
+[unhurried, a storyteller, close and a little rueful] She went over Fordwatch at dusk, very high. She did not look down. That was the whole of her vengeance: the valley was not worth a glance. The river began to fall the same week. There is ice at the ford now by the solstice, and the forge is cold, and the giant who kept it lay down beside the first crucible and has not been disturbed.
+[unhurried, a storyteller, close and a little rueful] Below Orlenne the dead are only dead. The frogfolk sing the turn anyway. Under the mountain the goblins woke with their own thoughts, and some were angry and some were ashamed. It is a poorer valley. Nobody in it is owed anything.
+[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and twelve of them killed her under her own mountain. It was the greatest feat of arms the valley has seen and they have never liked to hear it called that.
+[unhurried, a storyteller, close and a little rueful] The egg stayed where it was. The forge is lit and the river runs warm, and Fordwatch has more barges than it has moorings. The grain factor sends barley up to the giant. Six of the Hall stand at the forge door in shifts, which they call relief, and the town calls them the garrison, and nobody remembers quite when the Lamplighters began to be asked before anything was decided.
+[unhurried, a storyteller, close and a little rueful] They had come to help. Then they had been the only ones who could, and then the ones who had, and it is a short walk from there to the head of the table. They are good people still. The Marranes were good people for a hundred years.
+[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and twelve of them killed her under her own mountain. Then they stood in a town full of people with good reasons and gave her child to the goblins.
+[unhurried, a storyteller, close and a little rueful] Nix has it. It is being raised under the mountain by the people who heard its mother best, and it is being told all of it: who took it, who kept it, who killed her, and who was sorry. The singers have turned to it. The tinker went home for the first time in nine years and was told he had got fat.
+[unhurried, a storyteller, close and a little rueful] Nobody knows what this will come to. A dragon raised on the truth by a nation that feels its every mood through the rock is not a small thing to have made. The river still runs, a little cooler. The dead under Orlenne are not quiet, and will not be until the heir of the debt says that it is paid, and it cannot yet speak.
+[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and twelve of them killed her under her own mountain. Then Edda Rourke wrote one line in the ledger under her own name and nobody else's, and the coals were raked out of the first crucible.
+[unhurried, a storyteller, close and a little rueful] It took four days to stop ticking. The giant sat by it the whole time. Under the mountain the song ended twice, and the ones who had nothing else in their heads are fed with a spoon now by the ones who had.
+[unhurried, a storyteller, close and a little rueful] There is no bargain left in the valley. No toll goes up any hill, no fire is kept, no one will ever come out of that mountain with our name in its mouth. The river freezes. The Lamplighters light the way-lamps across the ice, which is the work they were named for. The dead under Orlenne cannot be paid, there being no one left to pay, and the frogfolk have sent for more voices.
+
+## edda
+[low, level, already braced] You've been back in Krag's hall, and Wenna's girl has stood in my square for a month not coming in. I can add. [quietly] Say what you read.
+[after a silence, flat] Yes.
+[low, exact, a thing rehearsed for twenty years] Gorth came down to the second stone the winter after the cairn. He'd lost orcs that day too. He said: forty, and we stay up. I had forty. It was Bran's and Wenna's and Osric's dead-share, sat in the strongbox waiting for me to have the face to carry it to their kin. [quieter] I never had the face. So I gave it to him instead, and nobody died that year. [very quietly] And then it was the next year.
+[steady, then failing] Twenty winters. I can show you every farm that's standing. [lower] I can't show you what I'd say to Sela Alder. I've tried it in this chair every night since she was eight.
+[level, asking and hating to ask] You were asked to tell her first. I'm asking you to let me tell her. Not to spare me. So she hears it from the one who did it. [quietly, giving them room] But it's yours to carry now, and I'll not make you.
+[brisk, to cover it] I'll go out to the wood now, before I find a reason. Here. It's the lamp, off my own collar. [dry, almost a joke] If I don't come back from the Antler Wood, somebody ought to have it who knows what it cost.
+[dry, tired, level] I've had Tam in here with his river-stick, and the tinker with his sister's letter, and Maren telling me she won't tell me anything. So I'll say mine and then it's yours.
+[low, exact, speaking from experience] I know what it is to pay a thing on a hill to keep quiet. It works. It works right up until somebody pays better. [flat] That's all a bargain like that ever is: an auction you haven't lost yet.
+[dry, quicker] Keep that fire and Fordwatch is Orlenne with better bread, and you lot are its Marranes. [sharp, then wry] Don't look at me like that. Half the town already asks the Hall before it sneezes. Give it to the goblins and it's their Orlenne. [grim, slow] Either way there's a dragon in a hundred years with our name in its mouth.
+[firm, quiet, decided] Rake the coals out. It's a hard thing and I'll put my name to it, not yours. No more lines in my book because of something somebody kept. [level] Will you let it go cold?
+[matter of fact, very quiet] That's so it's findable. When somebody comes asking who did it, and they will, in my time or after, the book says me.
+[dry, a breath of a laugh] Ice on the ford this winter, then. We'll light the way-lamps across it. First time in forty years the Hall will have done what it's called. [brisk, covering it] Take this. It hung over the door.
+[dry, soft] It went over at dusk, and I counted you all back in before I looked up. [a breath of a laugh] Old habit.
+[quietly amazed] Nobody's name got a line through it under that mountain. Not ours and not hers. I didn't know that was a thing a day could be.
+[warm, dry] It'll be a hard winter. We've had those. I had you down in pencil, you know. [very quietly] I've gone over it in ink.
+[flat, level] Tam wants six of the Hall at the forge door, in shifts, for ever. Relief for the giant. [a beat, then flat] I've said yes.
+[low, exact, uneasy] I'd like it noted that I said yes with my eyes open. I know what a toll looks like. I know what it looks like when everyone's grateful, too. [quieter] That's the part to watch.
+[dry, puzzled] The tinker's sister sent a goblin up to ask for a lamp. One of ours, for the forge door. So the little one would see a light kept, she said.
+[quietly, working it out] I gave it. I don't know what I think. [slower] I notice I gave it.
+[low, caught off guard] Wenna's girl is in the square. [very quietly] She has her mother's way of standing.
+[quick, low] Don't bring her in. She won't come, and I'd not know what to do with my face if she did.
+[flat] Nothing I've not read myself.
+[quiet, final] It's told. Whatever else, it's told.
+[dry] There's nothing burning that I know of.
+
+## tam
+[hurried, proud of it, a little out of breath] River-stick. I've cut the height of the water every week since that winter. Do you know when it rose? When you lit those crucibles for the tinker. [pressing the point] To the day. The forge is warm, the spring's warm, the Orl runs.
+[warm, urgent, the laugh gone] So the beast's dead, and there's a fire in that forge that'll keep this river open till my grandchildren are fat. And I hear there's talk of putting it out. [incredulous] Or giving it to goblins.
+[careful, very quiet, no laugh at all] I know what it is. Maren told me; she tells everyone everything now. I've four children. I watched them go thin once. [low, steady] Don't ask me to weigh an egg against that, because I already have.
+[coaxing, warm, sure of himself] You've saved this town three times that I can count. Folk would follow the Hall anywhere; they'd as soon you ran the place. [eager] Say we keep it, and Fordwatch will see you right for ever.
+[breathless with relief, laughing] Then nobody here starves. Write that in your book, whatever else goes in. I'll send barley up to the big fellow at the forge, first cart. [indignant, fond] Three hundred years without his wages! I can't abide a bad payer.
+[quieter, the laugh thinning] And it'll want watching. I know. Somebody will always have to watch it. [rallying] Well. We were a toll town; now we're a lamp town. [warm] Here. The first factor of the new grant ought to give the first gift.
+[laughing at himself] Not that sort. This one's the river. I cut the height of it every week, have done since that winter. [eager, showing them] Look: low, low, low, and then here it jumps a hand. That's the week you were under the mountain for the tinker. And the water's warmer. Ask Pell.
+[slower, puzzling it out] That winter the Orl froze. First time in three hundred years, the old folk said, and I took it for weather. [quietly] I'm starting to think somebody put a fire out.
+[stunned, careful, no laugh] It was her silver. The orcs' silver, that winter, that I took for the grain. The Hall's own, gone up the hill as toll and come down again in an orc's fist. I've turned it over all night.
+[slow, bewildered, rueful] So the town ate on the dead-share of three Lamplighters, by way of an orc and a grain factor, and there's not one of us in it who meant harm. [quietly] I've been looking for one. It'd be a comfort.
+[subdued, careful] River's falling. I've cut it on the stick.
+[rueful, warming as he goes] My grandfather sold off this stall through ice winters, before whatever she did to the spring. They ate turnip. There's a way of clamping turnip in straw that I was taught as a boy and thought was a thing you did to be told about it. Keeps till May. [a small surprised laugh] Better than the barge grain, if I'm honest, and I've decided to be.
+[quiet, honest] I'd have kept it, you know. I'd have kept the egg and slept like a child. That's why it's as well nobody asked me.
+[shouting happily over noise, laughing] Barges as far as you can see! And the giant sent the barley sacks back mended. [delighted] Mended! I think that's thanks.
+[warm, then faltering] Go and look in at the forge some time. It turned over when my youngest sang to it. [quietly, uneasy] I've told her not to.
+[flat, affronted] Goblins. With my river.
+[baffled, grudging] They sent a kettle. Mended one of mine that I never asked them to, and left it on the stall with a nail for the trouble. [helpless, almost fond] I don't know what to do with people who pay like that.
+[subdued, short] Ice at the ford by solstice, Pell says. I've bought sledges. A factor factors. [very carefully] You'll not hear me say you were wrong. You'll not hear me say much, for a while.
+[a hurried laugh] Keep what? I've kept everything I ever meant to, and one or two things I didn't.
+
+## pell
+[slow, creaky, gossiping] Came over three nights back, hooded, same as always. Paid her nail. Then she says, in better trade-tongue than mine: for the ones from the Hall, when they know what is in the first crucible. How she'd know when you knew, I didn't ask. [dry, amused] I'm done with not asking, mind. I just hadn't started yet.
+[slow, wondering] Signed with a knot. Drawn, like. A hitch, the wrong way round. [rueful] Forty years I've taken their nails. [quietly] Will you go and hear her?
+[slow, amused, kindly] Then hear all of it, and hear the archive lass too, and don't let either of them tell you it's simple. I've carried both sorts over. [dry] The ones who are sure sit in the bow.
+[slow, creaky, after a long quiet] The ferry waited till the tide turned. Aye. It did. Whoever has the pole is Pell, d'you see, and gets what the last one knew along with the leak in the bow. I'd have told you I carried those priests myself. [amused] I'd not have been lying, exactly.
+[low, slow, a thing handed down] There was a woman with them, not in blue. She kept to the stern. And the Pell that was marked a thing and handed it down, and I'll hand it to Jory if he ever leaves off wanting to be a hero: she leaned out over the water the whole way up, looking for her face in it. [hushed] And it wasn't there.
+[slow, amused] Ice by solstice. I've the pole and no water to put it in.
+[slow, pleased, surprised at himself] There was a Pell before the river ran warm. He kept a sledge. It's in the remembering: how you wax the runners, where the ice sings before it gives. I'd thought that was the useless end of what I was handed. Jory's learning it. He says it's faster. [dry] Everything's faster at sixteen.
+[quietly, wondering] And the drowned are quiet. First time. I've taken the charms off the rail. They looked like begging, and there's nobody left down there to beg.
+[slow, flat] River's high and warm, and I'm carrying folk who don't look at the water.
+[low, uneasy, gossiping about dread] The drowned haven't quieted. I've hung every charm you brought me. They know something's still owed. [dry] So do I, and I only work here.
+[slow, matter of fact] She's freezing slow, from the edges in. I've a sledge. It's in the remembering, how you wax the runners.
+[low, creaky, tender] The drowned are loud. They know there's nobody left to be paid, I think. I talk to them, same as I did the river.
+[dry] She's said her piece, and so have I.
+
+## nix
+[low, warm, unhurried, a letter read aloud] To the Lamplighters. You have my handwriting already: Rukk's orders, the chit in the pay chest, the wall above the idols. Skrit could not have written them. Skrit has not held a pen in two years. [plainly] I wrote them, in your tongue, and left them where you would look.
+[plain, level] I needed the bargain unmade and I had no one who could walk into Orlenne. You could. [quietly, without flinching] I am sorry for the use I made of you, and I would do it again. Now there is one thing left, and it cannot be done by a trick, so I am asking.
+[slow, each sentence set down] Do not ring the bells. Come to the door of the Roost. I will be the one with her hands open.
+[low, warm, quietly amazed] It hatched in her mouth. Did you see? She carried it out like a cat. I am the only one of my people who is glad today. [dry, gentle] Give them a year.
+[low, slow, hollow] It stopped. In the middle. Do you know, I had never heard the mountain quiet. [barely aloud] I thought I would like it.
+[low, level, without heat] You rang them and you collected. I asked you not to, and you had other askers. [plainly] I am not going to tell you what you are. There is still the child. [quiet, firm] Go and decide that, and decide it better.
+[low, level] The child is in the forge. It turns toward every voice, looking for the right one. Go to Fordwatch and decide.
+[low, warm, unhurried] The first crucible. Lift it out. It will let you; it has been waiting to be lifted for longer than your town has stood. Then the slack chain, in the hall of bells. [firm, quiet] And ring nothing.
+[low, gently dry] Or ask me again what she wants, or what happens after. I have time. It is the one thing down here there has always been enough of.
+[low, warm, unhurried] You came. Sit, if you like; they do not patrol this far back. I am Nix. You have met my brother, and he has told you I am lost. [gently] He is a kind man, and he was not listening.
+[low, plain, slow] It is not a song. It never was. It is what a mother says to a child she can hear and cannot reach: [very softly, almost sung] I am here, I am here, I am here. Three hundred years of it, through rock. My people hear it and think it is for them. [tender] Who would not want it to be?
+[low, level] Ask me what she wants. Ask me what happens after. I will not lie to you. [dry] I have done enough of that in writing.
+[low, plain] Her child. That is all of it. She does not want the tithe. She does not want Orlenne. I have listened for nine years and she has never once thought about your valley. [gently dry] That may comfort you or it may not.
+[low, exact, unhurried] It is in the giants' forge, in the first crucible, kept warm enough to live and never warm enough to hatch. Take it out. Carry it down to the hall of bells and lay it on the slack chain, where she can smell it.
+[low, firm] No bells. A rung bell tells her the debtor is calling, and she will answer as a creditor.
+[after a pause, plain] I do not know.
+[low, thinking aloud, honest] I think she takes it and goes. A thing that has said one sentence for three hundred years is not planning a war. But she will take her fire with her. Your river is warm because she lies under its spring. My people's forges, the giants' work, your town's ford: all of that is her, leaking. [quietly] It will be a colder valley.
+[level, plain, a terrible thing said as a courtesy] Or she burns everything between here and the sea. Your archivist will have said so. Your archivist's family built the chain, [dry] so she knows what would be fair.
+[low, slow, exact] That is the choice, honestly put. Ring, and kill a mother who was robbed, and keep warm. Or give back what was taken, and find out what she is. [quietly] I have made mine. I made it for you as well, for a long time, [soft] and I have stopped.
+[low, plain, written for a stranger] "He has it wrong, and he cannot hear me any more. If you can read this, it was written for you. [quietly] So was the rest."
+
+## ilse
+[precise, soft, a dry surprise] It is not worship, it is work. Well. I have been trying to worship for forty years and making a poor job of it. [almost amused] I have never once been bad at work.
+[slow, hushed] A verse that says: I do not know that this is heard. And they sing it loudest. [with quiet certainty] My order cut that verse. I am sure of it. [very softly] I can feel the place where it was, like a pulled tooth.
+[soft, resolved] I shall go down at the next slack. [plainly] I am afraid of the stairs, and I shall go down them. The shrine will be open. It is always open. [with quiet wonder] I find I no longer mind.
+[precise, soft, a little unsteady] Pell brought it up with the morning boat. A frog put it in his hand without a word. Three knots: I believe it is my name, or as near as their mouths come to it.
+[dry, tired, exact] The Froglord is dead. I gather the Hall saw to that. Oolu told you he counted voices and the other one counted spears. [a small pause, then pointed] Well, the spears are gone, and I do not suppose the voices were spared on the way.
+[soft, plain] I think I am being asked for. Will you go down and ask him what is wanted? [dry, rueful] I should like to know before I find I have already said yes.
+[soft] Thank you. Tell him the blue one is listening. [a breath of a laugh] Tell him she is afraid of the stairs.
+[precise, tired, turning it over] Ysolde Marrane. She is in the rolls of my order as 'the informant'. No name. I learned the closing as a thing the priests decided, in conscience, alone.
+[slow, flat with the weight of it] So it was a wife. She told us what he meant to do, and we opened the sluices on fifty people to stop one, and she went upriver in our boat.
+[dry, precise] I do not think I am entitled to an opinion of her. [a breath of a laugh] I notice I have several.
+[hushed, wondering] The court is still. I went down to the lowest stair at the turn, and there was nothing under the water but water.
+[soft, glad] Oolu sang Slack anyway, and so did I. He says a thing kept three hundred years is a habit, and a habit may be kept for gladness as well as for need. [dry, fond] We are still a quarter-tone apart.
+[tired, level] They have not quieted, below. Oolu says a debt with an heir is still a debt. [quietly] So we sing.
+[faltering, honest] I had hoped. No. I had not hoped. I had begun to think of hoping. [soft] It is further than I had got in years.
+[grave, quiet] Nothing is owed to anyone now, and so nothing can be paid, and they know it, below. Oolu has asked for more voices.
+[precise, then astonished] I have written to what is left of my order. I told them: it is not worship, it is work, and it is for ever. [a soft amazed laugh] Two have answered. Two!
+[soft] He has been asked, and so have I.
+
+## maren
+[fast, bright, brittle] What lies beyond is hers. A mason's error. The old square hand drops its strokes; you get HERS for HEIRS all the time. [quicker] There is a paper on it.
+[suddenly formal, clipped] The Marrane abstracts are unambiguous that the party of the second part is a wyrm, and a wyrm is an it.
+[slower, the brightness going] And what is kept for her shall be kept whole. [stressing FOR] Kept for her. You don't keep a thing for your prisoner. [quiet, honest] I'm going to put this in a drawer, and I'd be grateful if you would ask me about it again when I've stopped wanting it to be an error.
+[very quiet, stunned, quick] With child. A son. A cadet line, a great-aunt who married upriver: that is what the roll says. She wrote the roll, or had it written. [slow] She hid him in the margin of her own family.
+[fast, working it out, appalled] So I am not the last of his blood by some accident of cousins. I am what she kept from him. If he had known there was an heir he would have died in his bed, and the Compact would have come down to me [bitter] like a spoon.
+[one sharp unhappy laugh] And the fire is an egg. Three hundred years of tithe-rolls. I have indexed every sack. [quiet, furious with herself] I never asked what a wyrm wants with barley.
+[quick, shaky, honest] I need to think, and I am going to do it badly. Before you go, there is something else you should hear.
+[fast, self-mocking] I sent you to end him and it woke her. Then I found the fifth clause and I was so pleased with myself. Ring the bells, name the debt, kill it. A remedy. [dry, bitter] I do love a remedy.
+[urgent, exact, arguing] It still is one. Listen, because I am going to argue for it and I want you to know I've seen the other side. She has been awake in the dark for three hundred years, listening to her child not hatch. I would not come out of that kind. [pressing] Would you? [quieter] Would you wager Fordwatch on it?
+[low, steady] Ysolde wagered a city on her conscience, and the city lost. I'm her blood too, it turns out. [quietly] I should like one of us to count the living first.
+[quiet, bright with cold, wondering] It went over the town at dusk. Very high. Tam's children waved at it. I don't think it saw Fordwatch at all. [slower] I think we are, to it, the place where the bad thing happened, and it will not look down here again for a thousand years.
+[level, exact] The river's dropping. Pell says a foot by midwinter and ice by the solstice. [firm] That's the price, and it's the right size. [quietly proud] For once somebody of my name has paid a bill in the coin it was made out in.
+[slow, thinking aloud] I have Ysolde's glass and Halvard's altar side by side in the book. She was right, and she drowned a city. He was wrong, and he was trying to keep one fed. [quietly] I've stopped trying to like either of them best.
+[very quiet, the control slipping] Thank you. For giving it back. [honest] I couldn't have. [a breath of a laugh, breaking] I'd have found a clause.
+[tired, quick, flat] It's not finished. I know it isn't. The First Fire is still in the forge, and there are three people in this town who each want something different done with it, and I am not one of them. [quietly] I chose last time.
+[exact, even, setting it out] Tam wants it kept: the forge lit, the river warm, Fordwatch the new Orlenne. Hesk wants it given to his sister's people, to raise under the mountain. Edda wants the coals raked out and the whole bargain let go cold.
+[quiet, level] Hear them. Then say yes to whichever of them you mean to. I'll write down what you did.
+[dry, fond, tired] He isn't wrong about the winters. That's what is so wearing about Tam: he is never actually wrong. Keep the fire and nobody here goes hungry again.
+[slower, colder] And one day it hatches, in a forge, owing us for its mother. And long before that, the people who guard it are the people who rule here. That would be you. [quietly] Halvard wasn't wrong about the winters either.
+[quick, fair-minded] Nix would raise it on the truth. I believe that. I also believe that a goblin court which feels a dragon's every mood through the rock is not a small thing to hand a dragon to.
+[quietly] But it would have a people. That's more than we ever offered its mother.
+[level, careful] She'll say no more bargains, and rake it out. It is the only choice with no debt left in it. [quieter] It is also killing the child of the creature we killed.
+[soft] Edda can carry that. I've watched her carry worse. I don't know that you should have to.
+[fast, furious with herself] Same hand. I had them in the same box for a year. I catalogued the ink. I'm not angry that she used us. I'm angry that it worked on me. Somebody leaves a trail of documents and I follow it [disgusted, wry] like a goose.
+[slower, exact, troubled] I still say ring them. But I'll tell you what I can't get round. Either party calls the debt. I've been reading that as: we may collect. It reads just as well as: [stressing PAY] we may pay. I haven't a third reading. [quietly] Whichever you do, I'll write it down as it was.
+[fast, bright, businesslike] It isn't the wyrm, not yet. It's upriver. The Regent's physicians kept a house of mirrors above the second weir, and since the night he fell the glass in it has been walking. Pages, duellists, a queen.
+[quick, then wry] I've the bench inventory. They weren't making ornaments. They were keeping something for the court, and the court's keeper is dead, [rueful] and that's us again, isn't it. Spells slide off glass. Take steel and fists.
+[exact] There is a bench-book, and one mirror listed as 'the Consort's, not hung'. Read both. [quietly] Don't break that one. [brisk] Will you take it?
+[soft, quick] Her name was Ysolde. She's the only one of them who isn't on the court roll. [wistful] I've always rather hoped she got away.
+[quick, distracted] Nothing else. Not yet.
+[quick, dry] A kind man with a ledger of his own. Most people here have one.
+[quick, serious] The tinker? He knows more about what's under that mountain than my whole archive. He'd rather he didn't.
+[dry, quick] She keeps the Hall. She'd say the Hall keeps her.
+[fast, exact, urgent] Ring the bells before anything else: without them its roar will scatter all twelve of you. Its breath falls on everyone at once, so the healers must take turns, one great heal landing after another. And nobody stands in front of it who is not meant to.
+[quiet, exact, the brightness gone] I have written 'the archivist' throughout, as though she were someone else. [plainly] I mean me. My family built the chain and I sent these people to break it without telling them what it held. They gave it back. [a breath of a laugh, breaking] I would have found a clause.
+[level, grave] Below Orlenne the dead have not quieted, because a debt with an heir is still a debt. The first crucible ticks. I have written 'the archivist' throughout, as though she were someone else. [plainly] I mean me, and I have put this account where it will be found on the day that thing hatches, [quiet, steady] so that whatever it does to us it will at least have been told the truth.
+[quiet, exact] I have written 'the archivist' throughout, as though she were someone else. [plainly] I mean me. I am going under the mountain in the spring, to be the one of my name it can ask. [dry, steady] That seems to me the least a Marrane can do, and it is certainly the most that one has.
+[quiet, tired, exact] I have written 'the archivist' throughout, as though she were someone else. [plainly] I mean me. I did not choose, this time; I had chosen once already. I do not know if it was right. [very quietly] I know that it is finished, and that I had begun to think nothing my family started ever would be.
+
+## hesk
+[hoarse, quick, then stopping short] She will want to see that they were kept. [sharp] She. Skrit says the Sleeper. The speakers say it, or the Song. [slow, unsettled] I never in my life heard a goblin call that thing she.
+[quick, working it out] And laid as they lay, facing as they faced. That's not unmaking a wall. That's somebody moving a fence and keeping the posts in order, in case they're asked.
+[sardonic, then serious] Take your rubbing of the old face to the archive. I mend kettles. [slower] But I'll say this: whoever's hand that is, they're not mad. And I was told everyone down there with a pen had gone mad.
+[flat, slow] The singing stopped. I felt it go, like a tooth. [dry] I thought: good. Then I thought of every head under that mountain that had nothing else in it. [low, bleak] They'll be sat in the dark now with their mouths open, waiting for the next line.
+[flat and slow, ashamed] Nix sent word. She's herself. She was herself the whole time, and I stood here telling strangers she was lost. [quieter] She says the child still calls, small, like a kettle just starting, and the singers turn to it. It's the only thing they will turn to.
+[urgent, hoarse, low] Give it to her. Not to me; I mend pans. She'll raise it knowing what was done, both halves. [hard, quiet] You killed its mother. Let it not be kept by the ones who did. [almost pleading] Will you give it to Nix?
+[quick, gruff, covering it] I'll take the word down myself. First time I'll have gone home in nine years. She'll say I've got fat. I'll say she got me used. [a hoarse breath of a laugh] We'll neither of us be wrong.
+[flat and slow] This is the fetish. The one with her knot. It never hummed, did you know? I held it to my ear every night. [very quietly] It was only ever a letter saying where she was, and it took me a year to read a knot. [gruff] You have it.
+[slow, stopped in his tracks] A hitch the wrong way round. In paint. Who paints a knot? Somebody who wants it read by people who can't feel one.
+[flat and slow] It was written for you. She was always the clever one. I had it that the song took her. [barely aloud] I never once thought she might have took the song.
+[a hoarse laugh that stops] Lately I find that I hum. The Forgemaster!
+[quick, sardonic, then uneasy] We used to dare each other to creep up and hear the first crucible tick. It ticks, you know. Like a kettle that's thinking about it. I never asked what's in a fire that ticks. [dry, bleak] Nobody under that mountain asks anything. It's how you get old there.
+[quick, hoarse, pleased and hiding it] Nix came up to the market. In daylight, hood down. Bought a pan off me and told me it was badly riveted.
+[quick, sardonic] Half the mountain's woken up angry and the other half's woken up ashamed, and the King's woken up not a king. She has work. She says the forges are cold and the old ones are showing the young how to draw a bloom with bellows and charcoal, the way it was done before there was a dragon to do it for us. [dry] Slower. She says the steel's better. [fond] She would.
+[flat, bitter] They've set Lamplighters at the forge door. Your Hall, guarding the egg from my people.
+[flat and slow] Nix says the singers sit outside the wall and hum to it through the stone. [very quietly] She says it hums back.
+[hoarse, soft, wondering] She let me hold it. Weighs like a child asleep. It turned to me, and then it turned away again, [dry] which Nix says is manners.
+[quick, baffled, fond] I'm to make it a kettle. For when it's hatched. I said, what does a dragon want with a kettle, and she said, what did you? I've no answer. [gruff] I'm making the kettle.
+[flat and slow] It went quiet twice. Once for her and once for the little one.
+[flat, very slow] Nix says the singers don't speak now. They eat if you put the spoon in their hands. [cold, quiet] I'll mend your pans. Don't ask me for else.
+[quick, hoarse, then stopping] That's a left-hand hitch. Nobody ties a left-hand hitch. [flat and slow] Our mother did, and she taught the two of us, and I mend kettles.
+[flat, slow, a brittle joke] So she's a witchdoctor now. Good for her. She always did have the voice.
+[quick again, sardonic] You shut the shrine. It'll be quieter in their heads for a while, the ones who can still tell their own thoughts from its. Ask me about work. [lower] There's a bigger door than that one.
+[a bark of a laugh, sardonic] All four? Burning? Ha. Three hundred years the big fellows kept that draw going, and we little clever folk crept in and stole their coal and banked their fires and called it a blow for freedom.
+[quick, hoarse, practical] It won't hold the Sleeper now. The chain's off. But a forge that's drawing takes a tenth of its fire, maybe. [quieter] A tenth of that is a lot of people not burnt.
+[surprised, slower] Brann wrote that? 'No relief has come.' Huh. We told stories about him to frighten children. [rueful] Turns out he was the only one down there doing his job.
+[quick, hoarse, patter] Kettles, pans, hinges. And before you ask: rust. [flat, pointed] It's rust. Every goblin under the mountain's red to the wrist, it's the water.
+[sardonic, wary] I know what you are. You're the ones the Hall sends. I left Emberdeep because of the singing, and if you're going down there you'll want to hear about it, and about work.
+[low, hoarse, drawn in despite himself] There's a thing asleep under the mountain. Was asleep. It dreams, and the dreams come up through the rock like heat, and if you're a goblin and you're quiet you can hear them. [almost longing] It sounds like the best song you ever half remember.
+[dry, uneasy] King Skrit says the Sleeper loves us and we must wake it. Skrit says it in his own voice less and less. The witchdoctors don't have their own voices at all, by now.
+[flat and slow] My sister started humming it in her sleep. I asked her to come away with me. She looked at me so kindly. [very quietly] Like I was the one who was ill.
+[quick, businesslike] The witchdoctors and flamecallers knot the song into fetishes, so the ones who can't hear it yet can carry it about. Bring me four. I want to know how far gone it's got.
+[quick, sardonic] And there's a shrine in the Cinder Tunnels, five idols, where the wyrm-speakers sing the Old Bargain backwards to unmake it. Do what they do, in the order they do it, and the idols will have nothing left to say. There's writing on the wall for the slow pupils. [brisk] Will you take it?
+[quick, hoarse, explaining] The Giants' Forge. You think the giants serve the wyrm. So did I. [pointed] They're its jailers. The forge is how the chain was drawn: four crucibles pulling the fire out of it while it slept.
+[quick, a little ashamed] My people have been putting those fires out for years. Get them all burning again. They're wired queerly: stoke one and another turns. The Forgemaster keeps a slate. [firm] Read it before you touch anything. [brisk] Will you take it?
+[quick, sardonic] Here's one that isn't under the mountain. Your ferryman's boy saw my people hauling the old marker stones off on sledges. Whole. Seven extra a stone for whole.
+[quick, shrewd] Nobody pays to carry a stone carefully unless they mean to put it down carefully. I know one place that would be: the Slag Quarry, north road, where Orlenne cut them. And I hear the quarry has got up and started walking since the stones came home.
+[practical, quick] Stone doesn't mind a blade and it can't be slowed. Bring fire. Find where they stacked them, and look at the old face while you're there. [brisk] Will you take it?
+[dry] Nothing yet. Go and get harder to kill. Under that mountain it's the only skill that keeps.
+[starting, then stopping himself, flat] If one of them's tied with a left-hand hitch— no. Never mind. [gruff] Just bring them.
+[dry, low] And if Brann comes for you, he comes. He thinks you're us. [quietly] I can't say he's wrong to.
+[quick, shrewd] And if there's a slate with the stack, read me the hand. Skrit's lot write like spiders. Somebody trained wrote those orders of yours.
+[dry] Take what?
+[sardonic, gruff] Give her what? She's got everything she wants off me, which was never much.
+[quick, hoarse, practical] Long tunnels, and the beetles walk them. Before you pull anything, stand still and count to twenty and see what walks past. The pack you can see was never the problem. It's the brute who strolls in halfway through.
+[quick, hoarse, urgent] When a giant stamps, everyone near it falls over, healer included. So the healer stands well back. And slow it, if you've anyone who can: a slowed giant swings near half as often, and each swing it doesn't take is a week of your life.
+
+## oolu
+[deep, wet, slow, each sentence set down] Dry-skins. You killed Uggul. He was a fool, and my sister's son. Now the court sings me: Oolu Froglord. [heavier] I did not want a name. I have one, because of you.
+[deep, slow, counting] Forty voices held the turn. You have left me twenty-six. The water is lower each season. It holds the dead less well, and I have fewer to sing it down. Soon I must choose: guard the stairs, or sing. [dry] Uggul would be pleased. He always said it would come to spears.
+[deep, slow, plain] Ask your blue one for her voice. One who knows Slack whole, every tide. Tell her it is not worship. It is work. She may bring her doubt. [gentler] We have room.
+[deep, slow, with reverence] The first-mother's teacher doubted. It is in the song: a verse where she says, I do not know that this is heard. [firm] We sing that verse loudest.
+[deep, slow, not unkind] Your people fight well. I have seen. But you came here knowing nothing of water, and the water was the whole of it. Tell your blue one.
+[deep, slow, content] It is brought. It sings with us. It is a good low voice.
+
+## sela
+[quiet, level, looking at something in her hands] Grown into the neck. He'd had it on since he was a pup. [lower] I knew those ears. He's a fold dog, the big white sort they kept on the lower slope before Krag burned the folds. Raised among sheep to be the reason nothing comes.
+[quiet, exact, a cold anger] So an orc took a guardian and talked at him every day of his life, and he learned it, and he taught the wolves. He wasn't leading them at my wood. He was leading his flock away from a fire. [lower] I've buried him by the oak. [flat, a warning] Don't tell me that's soft.
+[quiet, guarded] My mother's cloak. Woodward's green. She wasn't wearing it on the hill, or I'd not have it. Ask me about the wolves if you want to know what's left. [level] And there's something I want, and it isn't wolves.
+[quiet, level] You've read it. I can see you have; you've the look my uncle had, coming back from the Hall.
+[flat, very still] Tell me. Or go and tell her, and I'll know that too.
+[quiet, wondering despite herself] I saw it go over. The whole wood went still, every beast in it, the way they do for a hawk. Then it was gone and they went back to eating.
+[quiet, level, grudging respect] You had it in your hands, a thing that would have made you lords of this valley, and you put it down. I've known the Hall my whole life by what it kept. [slower] I'll have to learn it again.
+[cold, level] So the Hall keeps a fire now, and a river, and a town that asks its leave. I've seen what the Hall does with a thing it's keeping for everyone's good.
+[flat, final] I'll ward my wood. You'll know where the boundary is. I've blazed it.
+[quiet, approving, sideways] You gave it to the ones who'd been listening. That's what I'd do with a pup: put it with whoever knows its voice.
+[dry, quiet] Doesn't mean it won't bite. But it'll know why.
+[quiet, slow] She put her own name to it. Edda. Alone in the book.
+[low, troubled] I've spent twenty years wanting her to own a thing out loud. [very quietly] I'd not have picked that one.
+[quiet, level, still taking it in] She read it out in the square. All of it, her own name first, forty silver, twenty times over. Then she put the pen down in front of me.
+[level, exact] I keep the dead-share now. I've not forgiven her. I've taken the book off her for that page, [cold, precise] which is a different thing, and she knows which. Ask about the wolves, if you came for the wood.
+[flat, cold] You went to her first. Flatly. [slower] She came out to the wood herself, after. Stood at the oak and said all of it, and held out a purse. Eight hundred.
+[quiet, hard] I told her to leave it on the cairn. I've not been up to see whether she did. [flat] I'm not ready to owe you thanks. Ask about the wolves, if you came for the wood.
+[quiet, a shade warmer] Lamplighter. The wood's quieter. Ask about the wolves if you want the count, or the stag, [dry] if you're hungry and can stand to be taught something.
+[level] And there's still something I want from you, if you've not forgotten.
+[quiet, level, wary] Sela Alder. I ward the Antler Wood, north of the slope. You'll be the ones who killed the warlord. [dry, cold] Everyone's very pleased. I've come about the wolves.
+[flat, getting it over with] You're wondering about the name. Yes. Them. [very quietly] I was eight. I don't go in that Hall and I don't take the Hall's work, [level] but you're not her, so I'll talk to you.
+[quiet, exact] Krag ran wolves. Broke them to the horn and fed them from his hand. The night he died every one of them came off the slope into my wood behind an old grey brute. [stressing it, low] Thirty-one in a night, and they hunt in file.
+[level, grim] They can't be put to sleep and you'll not outrun them. The farms north of the slope have lost every lamb; [pointed] the latch was lifted, not broken. They've had hunting parties out and the wolves walked round them. They leave me be, and anyone else who moves like the wood is theirs.
+[quiet, a cold edge] There's a count cut on the great oak, if you want to know what you did. Kill the grey one and the rest may remember they're wolves. [level] Will you see to it?
+[dry, flat] When you've a few more seasons on you. They'd pull you down in the first clearing, and then I'd have to cut your names on something.
+[quiet, practical] The grey one keeps to the east end, past the bears. Read the oak on your way. [lower] I want somebody else to have seen that count.
+[quiet, level, a count] Nine, this morning. There were thirty-one. I didn't kill the rest and nor did you. They ate the wood bare by midwinter, every stag, every hare, and then there was nothing, [flat] and being clever doesn't fill a belly.
+[low, uneasy] The nine that lived are the ones that worked out how to go hungry and wait. They watch my mouth when I talk. Their pups will be worse. [slower] Or better. I've stopped being sure which word I mean.
+[quiet, almost tender, quickly put away] One sits at the edge of my fire most nights, like a dog that's forgotten whose. [barely aloud] I let it.
+[dry, practical] Bring a druid or a ranger, if the Hall has one. If it hasn't, bring someone who can stand being bitten.
+[dry, quiet] It's seen to. For now. Wolves are never seen to for good.
+[dry, level, enjoying it a little] I watched your lot take a stag, first day in. One spell. Very fine. Then I watched you burn the outside and leave the inside raw and eat it anyway, [pointed] because you were too proud to ask.
+[quiet, sure, teaching] You hang it four days. You take the backstrap off whole, and you cook it in a clay pit under bracken with whatever's in the hedge, and you leave it alone. [plainly] My uncle fed six of us a winter on what your Hall would walk past.
+[level, serious] You've a great deal of power, you people, and it runs out. Mana, steel, the town's patience. [quiet, certain] What I know doesn't run out. [a shade warmer] Come by the oak and I'll show you the pit.
+[dry] Kill the grey one first. Then we'll talk about your cooking.
+[quiet, level, an old grievance] I was owed a dead-share. Every Lamplighter's kin is. It's in the articles: a third of the Hall's take for a year. My uncle went down for it twice. There was always a reason. [lower] He stopped going.
+[quiet, hard] I'd like to know the reason.
+[quiet, level] Twenty winters no orc came below the second stone. Not one raid. You'll have been told that's the Lamplighters, and their one-at-a-time.
+[low, certain] I've watched that hill my whole life. Orcs don't stay up a hill because six people are careful. Something held them, and it stopped holding the year the red-handed folk came with steel.
+[level, exact] Krag kept accounts. They all do; they cut them where they stand to arm. Read his. [quiet, firm] Then tell me before you tell her. [level] Will you read it?
+[flat] You've done it. Whatever I think of how.
+[quiet, hard] Me first. That's all I'm asking. She's had twenty years of being first to know.
+[flat] It's read.
+[very quiet, utterly still] Forty a winter. Twenty winters. And my share in it, and Osric's mother's, and every name with a line through. [slow] She bought the farms a quiet with what she owed the dead.
+[low, slow, working it out] I've been angry at her for the wrong thing. I thought she got them killed and never paid. [cold, exact] She got them killed and paid everybody but us.
+[quiet, steady] I'm going to walk into that Hall. [dry] Come back later and see whether I walked out.
+[flat] It's told. I've nothing to add to it.
+[quiet, level, a count cut in wood] Thirty-one, in one night, in file. They lift the latch on a fold with the nose. They leave a snare sprung and the bait gone. [lower, uneasy] The pups watch my mouth when I talk.
+[quiet, certain] The grey one is no wolf. Look at the ears. He is somebody's dog, and he has been listening to people his whole life.
+[flat, grim] They take a stag a day. The wood has not got a stag a day. — S. Alder
+
+## krag
+[deep growl, slow, a reckoning cut in wood] My father Gorth took the lamp woman's silver. Forty pieces at each first snow. For it no orc walked below the second stone. Twenty winters.
+[deep growl, slow, a reckoning cut in wood] I took it after him. Silver buys grain from the fat man when the river goes hard.
+[deep growl, slow, a reckoning cut in wood] Now the red hands pay steel, and steel does not ask me to stay on my hill. Lamp woman: Your door is open.
+
+## goblin
+[small, neat, careful, a clerk's voice] "Stones home: forty-three. Broken: none. A boundary lifted is not a boundary broken. Lay them as they lay, facing as they faced. She will want to see that they were kept."
+
+## orlenne
+[grave, formal, read slowly from stone] Here ends the grant of Orlenne. The city shall not pass the stones. What lies beyond is hers, and what is kept for her shall be kept whole.
+[grave, formal, read slowly from stone] Halvard Marrane, regent. His chamberlain. His chancellor. His captain of the bridge guard. Forty-one gentlemen and ladies of the hall. The physicians in attendance, seven.
+[grave, formal, read slowly from stone] Ysolde Marrane, consort: Called three times. Not present. The regent directs that her glass be brought in her place.
+[grave, formal, read slowly from stone] The regent asks that he shall not die. We answer that a man is his life and his likeness, and that we can part them. The likeness we keep here in glass, where nothing ages. The body, having no likeness to grow old in, cannot finish.
+[grave, formal, read slowly from stone] Forty-nine likenesses taken in one night, the subjects not consulted. One taken earlier, from a subject who struck the operator and left. Her likeness is complete. She will not miss it where she is going.
+[grave, formal, read slowly from stone] For whoever keeps this house after us: The likenesses are quiet while the bodies reign. We have not tried what they do otherwise.
+
+## skrit
+[thin, sing-song, not quite his own voice] "The King hears the Sleeper. The King speaks for the Sleeper. The King will wake the Sleeper, and the Sleeper will love the King."
+
+## brann
+[very deep, slow, exhausted] The tithe fed the warders. No tithe has come up since the water. We ate the hounds' share. Then we ate less.
+[very deep, slow, exhausted] The little ones bank the fires and think they are freeing something. I relight them. I am one and they are many.
+[very deep, slow, exhausted] The first fire turns when it is sung to. I do not sing. Lately I find that I hum.
+
+## ysolde
+[controlled, cold, court-bred] Halvard. You will have this brought to stand in my place, so I am writing where you must look. I have been under the mountain. I made the Forgemaster show me the fire we keep. It is in the first crucible, and it is not a fire. [the control slipping, hushed] It turned over when I spoke to it.
+[level, exact, a cold fury] We did not chain a wyrm. We took her egg while she slept on it, and set it in coals just warm enough that it would never hatch and never die, and woke her to a bargain. She lies in the chain so that we will go on keeping it warm. [flat] That is the whole of the Ember Compact. The tithe is conscience money. [bitter] She has never touched a grain of it.
+[controlled, bitter] I asked you to give it back. You said the forge would go cold, and the river with it, and that you would not be the Marrane who ended Orlenne. [contempt, quiet] So you mean to sit in that chair for ever instead, and call it duty.
+[very quiet, steady] I am with child. I have not told you, and now I shall not. Give you an heir and you will stop this, and die like a man, and the bargain will pass to my son and to his, and she will lie in that chain until the mountain wears down. [hard, final] I will not bear a jailer.
+[level, resolved, cold] I have told the tide-priests what you intend. They have the sluices. I am going upriver on the ferry with whichever of them can still look at me. [quiet, cutting] Keep my likeness. It is the only part of me that ever agreed with you.

@@ -53,7 +53,9 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   plainly right? Is a chapter of the account welcome on coming back to town, or in the way? Do the
   new quests show up when they should (Sela after Krag; the letter from Pell at 26 after The
   Queen's Glass)? Play the give-it-back ending at least once: lift the First Fire in the Giants'
-  Forge, lay it on the Slack Chain in the Roost. None of the new lines is recorded yet.
+  Forge, lay it on the Slack Chain in the Roost. Listen to the
+  new voices too: Sela, Nix and Ysolde are new to the cast, and the chapters are long reads for
+  the narrator.
 - **Older, still unplayed:** the level 3, 10 and 20 trials and the duos (2).
 
 ---
@@ -126,10 +128,12 @@ New machinery: flags raised by a named kill, quests closed when made impossible,
 makes a monster leave (`Act.depart`), gifts made at a set level, and chapters. `simcheck story`
 now plays all twenty quests, all four endings, and the give-it-back route in a live zone.
 
-Still out: recordings. 370 lines are unrecorded (about 60,000 characters, so roughly 60,000
-credits, three times what has been spent so far), with no acting directions written. The three
-new voices in cast.json (Sela, Nix, Ysolde) are stock voice ids from memory and have not been
-checked against the account. No new field-book notes. Only the checker has played any of it.
+Recorded: all 370 new lines, each with an acting direction in acting.txt, for 31,847 credits
+(608 lines and 51,455 credits in all). Nix and Ysolde were recast to voices that are on the
+account (River and Matilda); Sela is Sarah.
+
+Still out: no new field-book notes, and only the checker has played any of it. Nobody has
+listened to the new recordings yet.
 
 ### 2. Solo, duo and trio challenges every ten levels (3, 10, 20 and 30 done)
 
