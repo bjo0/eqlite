@@ -33,14 +33,24 @@ struct GuildView: View {
                         }
                     }
                 }
-                Text(groupLine).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                if !model.save.roster.isEmpty { groupSize }
                 Button { model.screen = .adventure } label: { Label("Adventure", systemImage: "map.fill") }
                     .buttonStyle(MajorButton(primary: true))
                     .keyboardShortcut(.defaultAction)
                     .disabled(model.save.roster.isEmpty)
                 Button { model.screen = .town } label: { Label("Fordwatch", systemImage: "building.2.fill") }
                     .buttonStyle(MajorButton())
-                    .help("The town: people to talk to, work for the guild, and the journal.")
+                    .overlay(alignment: .trailing) {
+                        // Someone in town has work, or is waiting to hear how it went.
+                        if let m = townMark {
+                            Text(m).font(.callout).bold().foregroundColor(.black)
+                                .frame(width: 20, height: 20).background(Circle().fill(Color.yellow))
+                                .padding(.trailing, 8).allowsHitTesting(false)
+                        }
+                    }
+                    .help(townMark == "?" ? "Someone in Fordwatch is waiting to hear how it went."
+                          : townMark == "!" ? "Someone in Fordwatch has work for the guild."
+                          : "The town: people to talk to, work for the guild, and the journal.")
                     .disabled(model.save.roster.isEmpty)
                 Button { recruiting = true } label: { Label("Recruit", systemImage: "person.badge.plus") }
                     .buttonStyle(MajorButton())
@@ -81,12 +91,27 @@ struct GuildView: View {
         }
     }
 
-    var groupLine: String {
-        guard !model.save.roster.isEmpty else { return "" }
+    /// "?" when someone is waiting for a report, "!" when someone has new work, nil when the town is quiet.
+    var townMark: String? {
+        let marks = Story.business(model.quests, level: model.topLevel).values
+        return marks.contains("?") ? "?" : marks.contains("!") ? "!" : nil
+    }
+
+    /// The group you can take out now as filled figures out of six, and the level at which it next grows.
+    var groupSize: some View {
         let top = model.topLevel
         let now = GroupRules.maxGroup(level: top)
-        let next = GroupRules.nextTier(after: top).map { " Group of \($0.size) at level \($0.level)." } ?? ""
-        return "Highest level \(top): you can adventure with \(now == 1 ? "one character" : "a group of \(now)").\(next)"
+        let next = GroupRules.nextTier(after: top)
+        return HStack(spacing: 2) {
+            ForEach(0..<6, id: \.self) { i in
+                Image(systemName: i < now ? "person.fill" : "person")
+                    .foregroundColor(i < now ? .white : i == now && next != nil ? .yellow.opacity(0.8) : .secondary.opacity(0.5))
+            }
+            Spacer()
+            if let n = next { Text("+1 at level \(n.level)").foregroundColor(.yellow.opacity(0.8)) }
+        }
+        .font(.caption)
+        .help("Your highest character is level \(top): a group of \(now)." + (next.map { " A group of \($0.size) at level \($0.level)." } ?? ""))
     }
 }
 

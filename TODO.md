@@ -22,8 +22,6 @@ takes the next number (34) and goes under the category it fits.
 - 32. Icons for items
 
 **Interface**
-- 24. The party-size line on the guild screen should be glanceable
-- 25. The Fordwatch button should show when there is business there
 - 27. Beating a zone's boss should offer the way out, not force it
 - 28. The control pane does not stay where it is put
 - 29. Resize panes, and move the others
@@ -109,18 +107,6 @@ Items are shown by name only. Give each an icon, drawn in code like the sprites 
 equipment, quest rewards.
 
 ## Interface
-
-### 24. The party-size line on the guild screen should be glanceable
-
-"Highest level 1: you can adventure with one character. Group of 2 at level 3." is a sentence to
-read (`GuildView.swift`). Show the same thing so it is taken in at a glance: the group size now,
-and the level at which it next grows.
-
-### 25. The Fordwatch button should show when there is business there
-
-The Fordwatch button on the guild screen looks the same whether or not anyone in town has
-something for you. Mark it (a badge or a dot) when there is: someone with new work, or a task to
-hand in.
 
 ### 27. Beating a zone's boss should offer the way out, not force it
 
@@ -336,3 +322,21 @@ Done: four notes from Edda that appear once there is more than one of you, after
 kills: switching who you drive (and R), the Group attacks setting with G and F, right-clicking a
 face for how much someone does unasked, and right-clicking a bar spell plus the Spells button.
 Their voice direction is in acting.txt, and all four are recorded.
+
+## Interface
+
+### 24. The party-size line on the guild screen should be glanceable
+
+"Highest level 1: you can adventure with one character. Group of 2 at level 3." is a sentence to
+read (`GuildView.swift`). Show the same thing so it is taken in at a glance: the group size now,
+and the level at which it next grows.
+
+Done: the sentence is now six figures, filled for the group you can take out now, with "+1 at level N" beside them; the full sentence is the tooltip (`groupSize` in `GuildView.swift`).
+
+### 25. The Fordwatch button should show when there is business there
+
+The Fordwatch button on the guild screen looks the same whether or not anyone in town has
+something for you. Mark it (a badge or a dot) when there is: someone with new work, or a task to
+hand in.
+
+Done: the button carries a yellow badge: "?" when someone is waiting to hear how a quest went, "!" when someone has new work, the same marks as beside the names in town (`Story.business`).

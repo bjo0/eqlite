@@ -224,6 +224,28 @@ public enum Story {
         return news + settle(&log)
     }
 
+    // MARK: Business in town
+
+    /// "?" when this person is waiting to hear how a quest went, "!" when they have work to offer, "" otherwise.
+    public static func mark(_ n: NPC, _ log: QuestLog, level: Int) -> String {
+        if current(log).contains(where: { c in if case .talk(n.id) = c.goal.kind { return test(.ready(c.quest.id), log, level: level) }; return false }) { return "?" }
+        // Someone has work when a line of theirs that starts a quest could be said right now.
+        if n.topics.contains(where: { t in t.deeds.contains { if case .start(let q) = $0 { return test(.fresh(q), log, level: level) }; return false } && test(t.when, log, level: level) }) { return "!" }
+        return ""
+    }
+
+    /// Who is in town right now.
+    public static func inTown(_ log: QuestLog, level: Int) -> [NPC] {
+        people.filter { n in n.inTown.map { test($0, log, level: level) } ?? false }
+    }
+
+    /// Everyone in town with something for the guild, and which mark they carry.
+    public static func business(_ log: QuestLog, level: Int) -> [String: String] {
+        var out: [String: String] = [:]
+        for n in inTown(log, level: level) { let m = mark(n, log, level: level); if !m.isEmpty { out[n.id] = m } }
+        return out
+    }
+
     // MARK: Talking
 
     public static func reply(_ who: String, _ key: String, _ log: QuestLog, level: Int) -> Topic? {

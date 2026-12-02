@@ -265,16 +265,10 @@ struct JournalView: View {
 struct TownView: View {
     @EnvironmentObject var model: AppModel
 
-    func mark(_ n: NPC) -> String {
-        let log = model.quests, lv = model.topLevel
-        if Story.current(log).contains(where: { c in if case .talk(n.id) = c.goal.kind { return Story.test(.ready(c.quest.id), log, level: lv) }; return false }) { return "?" }
-        // Someone has work when a line of theirs that starts a quest could be said right now.
-        if n.topics.contains(where: { t in t.deeds.contains { if case .start(let q) = $0 { return Story.test(.fresh(q), log, level: lv) }; return false } && Story.test(t.when, log, level: lv) }) { return "!" }
-        return ""
-    }
+    func mark(_ n: NPC) -> String { Story.mark(n, model.quests, level: model.topLevel) }
 
     var body: some View {
-        let here = Story.people.filter { n in n.inTown.map { Story.test($0, model.quests, level: model.topLevel) } ?? false }
+        let here = Story.inTown(model.quests, level: model.topLevel)
         HStack(alignment: .top, spacing: 0) {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Fordwatch").font(.title2).bold()
