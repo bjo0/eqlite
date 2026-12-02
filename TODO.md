@@ -13,9 +13,6 @@ takes the next number (38) and goes under the category it fits.
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
 
-**Classes**
-- 37. Investigate fixing feign death so it splits a camp by distance
-
 **Graphics**
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
 
@@ -61,16 +58,6 @@ with a crowd of the newly made, and whatever else turns up), work out which rule
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
 
-## Classes
-
-### 37. Investigate fixing feign death
-
-Feign death may not split a camp the way it did in EverQuest. A guess at how it worked there:
-aggro scaled with how close a monster was, so the nearest one held the most. When you feigned and
-aggro began to decay, the ones further away ran out first and walked back to where they came from,
-leaving the nearest: that is what let a monk split monsters. Look at how our feign death decides who
-forgets and when, compare it with that, and say what to change.
-
 ## Graphics
 
 ### 21. A graphics upgrade
@@ -93,6 +80,18 @@ kind of spell, which needs the core to say what was cast.
 ---
 
 # Done
+
+## Classes
+
+### 37. Investigate fixing feign death
+
+Found: each monster forgot on a coin flip at the moment of feigning, whatever its distance, and the
+ones that still remembered walked home anyway, so a split was luck.
+
+Done: forgetting now goes by distance. The furthest monster loses interest first and walks home,
+then the next, and the nearest stands over the body longest; stand up between two of them leaving
+and you have split the camp. See "Feign death" in docs/formulas-and-status.md. The monk trials at
+20 and 30 now kill 10 of 11 where they killed 8. Not played by hand.
 
 ## Experience
 

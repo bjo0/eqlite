@@ -162,6 +162,8 @@ public final class Actor {
     var pathGoal: Vec2?
     var fled = false
     var feignedAt = 0.0
+    /// A monster's memory of someone lying feigned: who, and when it gives up on them.
+    var forgetAt: [ActorID: Double] = [:]
     var gcdLen = 1.0
     var backOffFrom: ActorID?      // a monster just swung at this caster
     var hopUntil = 0.0
@@ -930,6 +932,9 @@ public final class Simulation {
     static let sitHateMult = 1.5
     /// A group member more than this many levels under the group's highest is singled out. Each
     /// level beyond it multiplies their hate (to a cap), adds flat hate, and widens the range they are noticed at.
+    /// Feign death: the monster furthest from the body forgets after `feignFirst` seconds, each
+    /// nearer one `feignEach` later, and the nearest of all `feignNearest` after that.
+    public static var feignFirst = 3.0, feignEach = 3.0, feignNearest = 9.0
     static let runtGap = 4
     /// The "French dating rule". A member of a group learns from its kills only at or above half
     /// the group's median level plus `keepUpAdd`; anyone within `keepUpNear` of the median always does.
@@ -1193,9 +1198,17 @@ public final class Simulation {
             a.autoAttack = false; a.target = nil; a.moveGoal = nil; a.chase = false; a.sitting = false
             if rng.chance((a.character?.cls == .monk ? 0.92 : 0.82) + skillMod(a, "feign", 0.4)) {
                 a.feigned = true; a.feignedAt = time
-                for m in actors where m.alive && isEnemyMob(m) && m.hate[a.id] != nil {
-                    let p = 0.55 - Double(m.level - a.level) * 0.04 - (m.named ? 0.2 : 0)
-                    if rng.chance(p) { m.hate[a.id] = nil }
+                // Who forgets, and when, goes by distance: the furthest loses interest first and
+                // walks home, then the next, and the nearest stands over the body longest. Getting
+                // up between two of them leaving is how a camp is split.
+                let after = actors.filter { $0.alive && isEnemyMob($0) && $0.hate[a.id] != nil }
+                    .sorted { ($0.pos.dist(a.pos), $0.id) > ($1.pos.dist(a.pos), $1.id) }
+                for (i, m) in after.enumerated() {
+                    // Something well above you, or with a name, is slower to be fooled.
+                    let stubborn = min(2, max(0.6, 1 + 0.08 * Double(m.level - a.level))) * (m.named ? 1.5 : 1)
+                    var wait = Simulation.feignFirst + Simulation.feignEach * Double(i)
+                    if i == after.count - 1 { wait += Simulation.feignNearest }
+                    m.forgetAt[a.id] = time + wait * stubborn
                 }
                 say("\(a.name) drops to the ground.")
                 fx.append(.text(a.id, "feign death"))

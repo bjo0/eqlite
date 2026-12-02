@@ -153,7 +153,7 @@ public enum ClassKind: String, CaseIterable, Codable, Identifiable {
                         ("pethaste", 18), ("word", 21), ("immolate", 25)]),
         .monk: ClassInfo(
             name: "Monk", short: "MNK",
-            blurb: "The puller. Top melee damage with bare fists, and Feign Death: drop to the floor and monsters lose interest, some sooner than others. That is how you split a camp.",
+            blurb: "The puller. Top melee damage with bare fists, and Feign Death: drop to the floor and monsters lose interest, the furthest first and the nearest last. Stand up between two of them leaving: that is how you split a camp.",
             armor: .leather, hpl: 13, mpl: 0, acl: 3.5, castStat: nil, melee: 0.5, dbl: 0.022, stance: .melee, tank: false,
             bonus: Stats([5, 5, 10, 10, 0, 0, 0]), weapons: [.fist, .blunt, .staff], shield: false, color: 0x00FF96,
             abilities: [("feign", 1), ("throw", 1), ("flyingkick", 1), ("mend", 5), ("stunfist", 10)]),

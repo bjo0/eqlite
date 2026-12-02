@@ -145,9 +145,16 @@ extension Simulation {
             // A monster in a fight notices anyone sitting nearby, whether or not they have done anything to it.
             for a in actors where a.alive && a.isCharacter && (a.sitting || outclassed(a) > 0) && m.hate[a.id] == nil && notices(m, a)
                 && a.pos.dist(m.pos) <= t.aggro && map.sees(m.pos, a.pos) { m.hate[a.id] = 1 }
+            // Someone lying feigned is remembered for a while, longest by whatever stands nearest.
+            for (id, at) in m.forgetAt {
+                guard let o = index[id], o.alive, o.feigned, m.hate[id] != nil else { m.forgetAt[id] = nil; continue }
+                if time >= at { m.forgetAt[id] = nil; m.hate[id] = nil; fx.append(.text(m.id, "loses interest")) }
+            }
             guard let tgt = topHate(m) else {
-                // Nobody left standing that it hates. Feigned players stay on the list until it gets home.
-                m.target = nil; m.autoAttack = false; m.ai = .returning; m.moveGoal = .point(m.home)
+                m.target = nil; m.autoAttack = false
+                // Nobody left standing that it hates. It waits over a body it still suspects, and goes home when it stops caring.
+                if !m.forgetAt.isEmpty { m.moveGoal = nil; m.path = []; return }
+                m.ai = .returning; m.moveGoal = .point(m.home)
                 return
             }
             m.target = tgt.id; m.autoAttack = true
@@ -279,7 +286,7 @@ extension Simulation {
         if a.feigned {
             for r in a.rules where r.action == Special.stand {
                 // Lying next to a camp that will never look away: after a while, just get up and run.
-                if (wouldReturn(a) <= r.value && safeToStand(a)) || time - a.feignedAt > 20 {
+                if (wouldReturn(a) <= r.value && safeToStand(a)) || time - a.feignedAt > 45 {
                     a.feigned = false
                     // Get some distance before flopping again, or a puller noticed on standing never leaves the spot.
                     a.pullFrom = a.pos

@@ -121,6 +121,22 @@ you are driving (the main assist when you drive nobody). The target frame says t
 The colour is information only: what makes a red monster deadly is the existing level gap in the
 hit, damage and resist formulas. Green used to be worth 3% of the experience and is now worth none.
 
+## Feign death
+
+Success is 92% for a monk and 82% for anyone else, plus skill. On a success every monster that hates
+the feigner is given a time to forget them, by distance from the body: the furthest forgets after
+3 s, each nearer one 3 s later, and the nearest of all 9 s after that (so four monsters forget at
+3, 6, 9 and 21 s). The time is multiplied by 1 + 0.08 per level the monster is above the feigner
+(between 0.6 and 2), and by 1.5 for a named one. Until its time comes a monster with nobody else to
+fight stands over the body; when it comes the monster shows "loses interest", drops the feigner
+from its list and walks home. Standing up before then brings back every monster still waiting, so
+getting up after the far ones have left and before the nearest does is the split. A scripted
+puller stands when at most the number in its rule would return and nothing that has forgotten is
+close enough to notice, or after 45 s whatever happens. Constants: `feignFirst`, `feignEach`,
+`feignNearest` in Sim.swift. Before to-do 37 each monster forgot on a coin flip (55%) at the moment
+of feigning, regardless of distance, and the rest walked home still remembering. Checked only
+through the monk trials (`simcheck trials`), which improved; there is no test of the order itself.
+
 ## Out of your depth: the low-level aggro penalty
 
 A group member more than 4 levels under the highest living member of the group is singled out.
