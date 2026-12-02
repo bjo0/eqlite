@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (35) and goes under the category it fits.
+takes the next number (36) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -14,6 +14,9 @@ takes the next number (35) and goes under the category it fits.
 
 **Classes**
 - 23. More reasons to try other classes
+
+**Experience**
+- 35. The "French dating rule" for experience in a group
 
 **Graphics**
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
@@ -56,6 +59,16 @@ Needs the level cap raised well past 35 first, and raid-sized groups (the Roost 
 As it stands the best group is always the same one: cleric, warrior, shaman, enchanter, bard and
 one damage dealer, so there is no reason to play the rest. Invent reasons to bring the others:
 places, monsters or rewards that favour a different make-up. To be scoped.
+
+## Experience
+
+### 35. The "French dating rule" for experience in a group
+
+Whether you gain experience in a group should depend on how your level compares with the group's:
+something like the group's median level having to be within "half plus seven" of yours, the exact
+rule to be settled. When someone is missing out on experience because of it, say so with a tutorial
+at that moment, and point them toward a lower-level zone, and toward bringing the higher character
+along as a helper if they want its company.
 
 ## Graphics
 
