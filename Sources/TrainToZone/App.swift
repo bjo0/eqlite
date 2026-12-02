@@ -4,6 +4,10 @@ import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ n: Notification) {
+        if let i = CommandLine.arguments.firstIndex(of: "--sheet"), i + 1 < CommandLine.arguments.count {
+            Sprites.writeSheet(to: CommandLine.arguments[i + 1])
+            exit(0)
+        }
         // Needed when launched as a bare executable (swift run) rather than from an app bundle.
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
@@ -38,6 +42,36 @@ struct RootView: View {
 }
 
 func color(_ hex: UInt32) -> Color { Color(nsColor(hex)) }
+
+/// The big buttons for the actions that move the game forward. Primary is the gold one.
+struct MajorButton: ButtonStyle {
+    var primary = false
+    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration, primary: primary) }
+
+    private struct Face: View {
+        let configuration: Configuration
+        let primary: Bool
+        @Environment(\.isEnabled) var enabled
+        var body: some View {
+            configuration.label
+                .font(.system(size: 15, weight: .bold))
+                .foregroundColor(primary ? Color(red: 0.15, green: 0.1, blue: 0) : .white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 12).padding(.horizontal, 14)
+                .background(
+                    primary
+                        ? AnyShapeStyle(LinearGradient(colors: [Color(red: 1, green: 0.84, blue: 0.35), Color(red: 0.9, green: 0.62, blue: 0.12)], startPoint: .top, endPoint: .bottom))
+                        : AnyShapeStyle(Color.white.opacity(0.12)))
+                .overlay(RoundedRectangle(cornerRadius: 9).stroke(primary ? Color(red: 1, green: 0.9, blue: 0.55) : Color.white.opacity(0.25), lineWidth: 1))
+                .cornerRadius(9)
+                .shadow(color: .black.opacity(primary ? 0.4 : 0), radius: 4, y: 2)
+                .scaleEffect(configuration.isPressed ? 0.97 : 1)
+                .brightness(configuration.isPressed ? -0.08 : 0)
+                .opacity(enabled ? 1 : 0.4)
+                .contentShape(Rectangle())
+        }
+    }
+}
 
 struct Bar: View {
     let value: Double
@@ -76,6 +110,7 @@ struct AdventureView: View {
     @EnvironmentObject var model: AppModel
     @State var scenarioID: String = World.zones[0].scenarios[0].id
     @State var party: [UUID] = []
+    @State var helpers: [UUID] = []
 
     var scenario: Scenario { World.scenario(scenarioID) ?? World.zones[0].scenarios[0] }
     var cap: Int { model.partyCap(scenario) }
@@ -114,11 +149,18 @@ struct AdventureView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Panel(title: "Party for \(scenario.name) — \(party.count)/\(cap)") {
                     Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
-                    Text("Order matters: the first tank listed leads. Click to add or remove.").font(.caption).foregroundColor(.secondary)
+                    Text(cap == 1 ? "Click a character to take them instead." : "Click to add or remove. When the party is full, clicking someone new swaps out the last one added. The first tank listed leads.").font(.caption).foregroundColor(.secondary)
                     ForEach(model.save.roster) { c in
                         let n = party.firstIndex(of: c.id)
+                        let helping = helpers.contains(c.id)
+                        HStack(spacing: 4) {
                         Button {
-                            if let i = n { party.remove(at: i) } else if party.count < cap { party.append(c.id) }
+                            helpers.removeAll { $0 == c.id }
+                            if let i = n { party.remove(at: i) } else {
+                                // Full already: the newcomer takes the last place rather than the click doing nothing.
+                                if party.count >= cap && !party.isEmpty { party.removeLast() }
+                                party.append(c.id)
+                            }
                         } label: {
                             HStack {
                                 Text(n.map { "\($0 + 1)" } ?? " ").frame(width: 18).monospacedDigit()
@@ -128,16 +170,30 @@ struct AdventureView: View {
                                 Text("\(c.level) \(c.cls.info.name)").foregroundColor(.secondary)
                             }
                             .padding(.vertical, 3).padding(.horizontal, 6)
-                            .background(n != nil ? Color.accentColor.opacity(0.25) : Color.clear)
+                            .background(n != nil ? Color.accentColor.opacity(0.25) : helping ? Color.green.opacity(0.18) : Color.clear)
                             .cornerRadius(4)
                             .contentShape(Rectangle())
                         }.buttonStyle(.plain)
+                        Button(helping ? "helper ✓" : "helper") {
+                            if helping { helpers.removeAll { $0 == c.id } } else if helpers.count < 6 {
+                                party.removeAll { $0 == c.id }
+                                helpers.append(c.id)
+                            }
+                        }
+                        .buttonStyle(.borderless).font(.caption)
+                        .foregroundColor(helping ? .green : .secondary)
+                        .frame(width: 62, alignment: .trailing)
+                        }
                     }
+                    Text("Helpers come along outside the group, for power-leveling. Experience for each kill goes to whoever did most of the direct damage: your group, or a helper. Thorns count for nobody. So helpers should buff and heal (thorns, regeneration, run speed) and let the group land the blows: one hit from the recruit is enough.")
+                        .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 HStack {
-                    Button("Back") { model.screen = .guild }
-                    Spacer()
-                    Button("Enter \(scenario.name)") { model.startBattle(scenario, party: party) }
+                    Button { model.screen = .guild } label: { Label("Guild Hall", systemImage: "chevron.left") }
+                        .buttonStyle(MajorButton())
+                        .frame(width: 130)
+                    Button { model.startBattle(scenario, party: party, helpers: helpers) } label: { Label("Enter \(scenario.name)", systemImage: "figure.walk") }
+                        .buttonStyle(MajorButton(primary: true))
                         .keyboardShortcut(.defaultAction)
                         .disabled(party.isEmpty)
                 }
@@ -146,7 +202,13 @@ struct AdventureView: View {
             .frame(width: 380)
             .padding(14)
         }
-        .onAppear { if party.isEmpty { party = Array(model.save.roster.sorted { $0.level > $1.level }.prefix(cap).map { $0.id }) } }
+        .onAppear {
+            guard party.isEmpty else { return }
+            // Start with whoever you were looking at in the guild hall, then the highest levels.
+            var order = model.save.roster.sorted { $0.level > $1.level }.map { $0.id }
+            if let sel = model.selected, let i = order.firstIndex(of: sel) { order.insert(order.remove(at: i), at: 0) }
+            party = Array(order.prefix(cap))
+        }
     }
 
     var capLine: String {

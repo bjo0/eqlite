@@ -1,7 +1,7 @@
 import Foundation
 
 public enum Slot: String, CaseIterable, Codable, Identifiable {
-    case weapon, offhand, head, chest, arms, legs, feet, neck, ring
+    case weapon, offhand, head, face, ear, neck, shoulders, back, chest, arms, wrist, hands, waist, legs, feet, ring
     public var id: String { rawValue }
     public var label: String { rawValue.capitalized }
 }
@@ -25,8 +25,16 @@ public struct Item: Codable, Identifiable, Equatable {
     public var casterOffhand = false
     public var ac = 0.0, dmg = 0.0, delay = 0.0, hp = 0.0, mana = 0.0
     public var stats = Stats()
+    /// If set, only these classes may use the item, on top of the usual armor and weapon rules.
+    public var classes: [ClassKind]?
+    /// Weapon and attack speed bonus from wearing it, as a fraction (0.21 is 21% haste).
+    public var haste: Double?
+    /// Set on items from the loot tables: the class list alone decides who may use them.
+    public var fixed: Bool?
 
     public func usable(by c: ClassKind) -> Bool {
+        if let only = classes, !only.contains(c) { return false }
+        if fixed == true { return true }
         let i = c.info
         switch slot {
         case .weapon: return weapon.map { i.weapons.contains($0) } ?? false
@@ -36,22 +44,32 @@ public struct Item: Codable, Identifiable, Equatable {
         }
     }
 
+    /// The level you must be to equip it. Low gear is free for anyone; from item level 6 up you
+    /// must be within four levels of it, so a new character cannot be dressed in end-game gear.
+    public var requiredLevel: Int { level <= 5 ? 1 : level - 4 }
+
+    public func canEquip(_ c: Character) -> Bool { usable(by: c.cls) && c.level >= requiredLevel }
+
     public var summary: String {
         var p: [String] = []
         if dmg > 0 { p.append("\(Int(dmg)) dmg / \(String(format: "%.1f", delay))s") }
         if ac > 0 { p.append("AC \(Int(ac))") }
         if hp > 0 { p.append("+\(Int(hp)) HP") }
         if mana > 0 { p.append("+\(Int(mana)) mana") }
-        for s in Stat.allCases where stats[s] != 0 { p.append("+\(stats[s]) \(s.label)") }
+        if let h = haste, h > 0 { p.append("\(Int((h * 100).rounded()))% haste") }
+        for s in Stat.allCases where stats[s] != 0 { p.append("\(stats[s] > 0 ? "+" : "")\(stats[s]) \(s.label)") }
         if let a = armor, slot != .offhand { p.append(a.label) }
+        if let only = classes { p.append(only.map { $0.info.short }.joined(separator: " ")) }
+        if requiredLevel > 1 { p.append("requires level \(requiredLevel)") }
         return p.joined(separator: ", ")
     }
 
     /// Rough desirability of this item for a class, used by "equip best".
     public func score(for c: ClassKind) -> Double {
         let i = c.info
-        var s = ac + hp / 6 + (i.mpl > 0 ? mana / 5 : 0)
-        if dmg > 0 { s += dmg / max(0.5, delay) * 12 }
+        var s = ac + hp / 6 + (i.mpl > 0 ? mana / 5 : 0) + (haste ?? 0) * (i.mpl >= 10 ? 10 : 60)
+        // A rogue without a piercing weapon cannot backstab, which is most of what a rogue does.
+        if dmg > 0 { s += dmg / max(0.5, delay) * 12 * (c == .rogue && weapon != .pierce ? 0.5 : 1) }
         for st in Stat.allCases {
             let w: Double
             if st == i.castStat { w = 1.3 }
@@ -74,10 +92,17 @@ public struct Item: Codable, Identifiable, Equatable {
         .blade: ("Longsword", 2.6, 1.0), .blunt: ("Mace", 2.8, 1.08), .pierce: ("Dagger", 2.0, 0.8),
         .great: ("Greatsword", 3.6, 1.45), .staff: ("Staff", 3.2, 1.2), .fist: ("Fighting Claws", 2.2, 0.9),
     ]
+    /// The shared sets of classes a locked item can be made for: archetypes and a few pairings.
+    static let lockGroups: [[ClassKind]] = [
+        [.warrior, .paladin, .shadowKnight], [.cleric, .druid, .shaman], [.necromancer, .wizard, .magician, .enchanter],
+        [.monk, .rogue, .ranger, .bard], [.warrior, .paladin, .shadowKnight, .ranger, .bard], [.paladin, .cleric],
+        [.shadowKnight, .necromancer], [.ranger, .druid], [.rogue, .bard],
+    ]
+
     static let suffix = ["of Might", "of the Bear", "of the Cat", "of the Hawk", "of the Owl", "of the Sage", "of Grace"]
 
     public static func make(slot: Slot, level: Int, rarity: Int, armor: ArmorType = .cloth, weapon: WeaponKind = .blade,
-                            caster: Bool = false, rng: inout RNG, owner: String? = nil) -> Item {
+                            caster: Bool = false, rng: inout RNG, owner: String? = nil, lock: [ClassKind]? = nil) -> Item {
         let L = Double(level)
         var it = Item(id: rng.next(), name: "", slot: slot, level: level, rarity: rarity)
         var base: String
@@ -108,6 +133,15 @@ public struct Item: Codable, Identifiable, Equatable {
             let idx = [Slot.head, .chest, .arms, .legs, .feet].firstIndex(of: slot) ?? 0
             base = "\(armor.label) \(armorNames[armor.rawValue][idx])"
             pool = armor == .cloth ? [.int, .wis, .cha, .sta] : armor == .plate ? [.str, .sta, .wis, .cha] : [.str, .sta, .agi, .dex, .wis]
+        }
+        if let lock = lock, !lock.isEmpty {
+            // Locked gear carries the stats its classes actually want.
+            it.classes = lock
+            let cast = Array(Set(lock.compactMap { $0.info.castStat })).sorted { $0.rawValue < $1.rawValue }
+            let allCasters = lock.allSatisfy { $0.info.mpl >= 10 }
+            let noMana = lock.allSatisfy { $0.info.mpl == 0 }
+            let mostlyCasters = lock.filter { $0.info.castStat != nil }.count * 2 > lock.count
+            pool = allCasters ? cast + [.sta] : (noMana || !mostlyCasters) ? [.str, .sta, .agi, .dex] : [.str, .sta] + cast
         }
         var name = "\(tiers[min(tiers.count - 1, level / 5)]) \(base)"
         if rarity > 0 {
@@ -142,6 +176,34 @@ public struct Item: Codable, Identifiable, Equatable {
         }
         let armor = ArmorType(rawValue: rng.int(4))!
         let weapon = rng.pick(WeaponKind.allCases)
-        return make(slot: slot, level: max(1, level), rarity: rarity, armor: armor, weapon: weapon, caster: rng.chance(0.4), rng: &rng, owner: owner)
+        let caster = rng.chance(0.4)
+        // Magic gear is usually made for somebody: named drops always, other magic items 60% of the time.
+        var lock: [ClassKind]?
+        if rarity > 0 && (owner != nil || rng.chance(0.6)) {
+            let plain = make(slot: slot, level: 1, rarity: 0, armor: armor, weapon: weapon, caster: caster, rng: &rng)
+            let able = ClassKind.allCases.filter { plain.usable(by: $0) }
+            // Mostly shared between a few classes, as in EverQuest; one time in four it is for a single class.
+            let shared = lockGroups.map { $0.filter(able.contains) }.filter { $0.count > 1 }
+            if !shared.isEmpty && rng.chance(0.75) { lock = rng.pick(shared) } else if !able.isEmpty { lock = [rng.pick(able)] }
+        }
+        return make(slot: slot, level: max(1, level), rarity: rarity, armor: armor, weapon: weapon, caster: caster, rng: &rng, owner: owner, lock: lock)
     }
+}
+
+/// Identical items gathered into one entry with a count, in the order first seen. Two items are
+/// identical when everything but their id matches.
+public func stacked(_ items: [Item]) -> [(item: Item, count: Int)] {
+    var out: [(item: Item, count: Int)] = []
+    var byName: [String: [Int]] = [:]
+    for it in items {
+        var plain = it
+        plain.id = 0
+        if let i = byName[it.name]?.first(where: { var o = out[$0].item; o.id = 0; return o == plain }) {
+            out[i].count += 1
+        } else {
+            byName[it.name, default: []].append(out.count)
+            out.append((it, 1))
+        }
+    }
+    return out
 }

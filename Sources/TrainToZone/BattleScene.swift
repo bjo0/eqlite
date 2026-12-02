@@ -34,15 +34,24 @@ final class ActorNode: SKNode {
     let status = SKLabelNode(fontNamed: "Menlo-Bold")
     let hpBack = SKSpriteNode(color: NSColor(white: 0, alpha: 0.7), size: CGSize(width: 30, height: 4))
     let hpBar = SKSpriteNode(color: .green, size: CGSize(width: 30, height: 4))
-    let castBar = SKSpriteNode(color: .cyan, size: CGSize(width: 30, height: 3))
+    let castBack = SKSpriteNode(color: NSColor(white: 0, alpha: 0.8), size: CGSize(width: 40, height: 7))
+    let castBar = SKSpriteNode(color: NSColor(red: 0.35, green: 0.85, blue: 1, alpha: 1), size: CGSize(width: 38, height: 5))
     let ring = SKShapeNode(circleOfRadius: 16)
+    /// Small arrowhead on the side a monster is looking, so you can tell where "behind" is.
+    let nose = SKShapeNode()
+    var reach: CGFloat = 16
 
     init(actor a: Actor, tile: CGFloat) {
         let r = CGFloat(a.radius) * tile
         let isMob = a.baseTeam == .enemy
         body = SKSpriteNode(texture: Sprites.texture(for: a))
-        body.size = CGSize(width: r * 2.9, height: r * 2.9)
+        body.size = CGSize(width: r * 3.3, height: r * 3.3)
+        body.position = CGPoint(x: 0, y: r * 0.25)
         super.init()
+        // A slow breathing bob, out of phase per actor, so a camp does not look like a photograph.
+        let bob = SKAction.sequence([.moveBy(x: 0, y: 1.6, duration: 0.55), .moveBy(x: 0, y: -1.6, duration: 0.55)])
+        bob.timingMode = .easeInEaseOut
+        body.run(.sequence([.wait(forDuration: Double(a.id % 7) * 0.15), .repeatForever(bob)]))
 
         let shadow = SKShapeNode(ellipseOf: CGSize(width: r * 2, height: r * 0.8))
         shadow.fillColor = NSColor(white: 0, alpha: 0.35); shadow.strokeColor = .clear
@@ -59,6 +68,12 @@ final class ActorNode: SKNode {
         ring.strokeColor = .white; ring.lineWidth = 2; ring.fillColor = .clear; ring.isHidden = true
         ring.setScale(max(1, r * 1.35 / 16))
         addChild(ring)
+        let tri = CGMutablePath()
+        tri.move(to: CGPoint(x: 5, y: 0)); tri.addLine(to: CGPoint(x: -3, y: 4)); tri.addLine(to: CGPoint(x: -3, y: -4)); tri.closeSubpath()
+        nose.path = tri; nose.strokeColor = .clear; nose.fillColor = NSColor(white: 1, alpha: 0.6); nose.zPosition = 1
+        nose.isHidden = !isMob
+        reach = r * 1.35 + 5
+        addChild(nose)
 
         // Monsters show their level at the corner; party members are identified by name and color.
         label.fontSize = 9
@@ -69,17 +84,19 @@ final class ActorNode: SKNode {
         addChild(label)
 
         nameLabel.fontSize = 9; nameLabel.fontColor = a.named ? .yellow : NSColor(white: 1, alpha: 0.85)
-        nameLabel.position = CGPoint(x: 0, y: r * 1.45 + 9)
+        nameLabel.position = CGPoint(x: 0, y: r * 1.95 + 10)
         nameLabel.text = (a.isCharacter || a.named) ? a.name : ""
         addChild(nameLabel)
 
         status.fontSize = 8; status.fontColor = .cyan
-        status.position = CGPoint(x: 0, y: -r * 1.45 - 12)
+        status.position = CGPoint(x: 0, y: -r * 1.45 - 24)
         addChild(status)
 
-        for b in [hpBack, hpBar, castBar] { b.anchorPoint = CGPoint(x: 0, y: 0.5); addChild(b) }
-        hpBack.position = CGPoint(x: -15, y: r * 1.45 + 4); hpBar.position = hpBack.position
-        castBar.position = CGPoint(x: -15, y: r * 1.45); castBar.isHidden = true
+        for b in [hpBack, hpBar, castBack, castBar] { b.anchorPoint = CGPoint(x: 0, y: 0.5); addChild(b) }
+        // Health sits clear above the head; the cast bar sits below the feet, well away from it.
+        hpBack.position = CGPoint(x: -15, y: r * 1.95 + 5); hpBar.position = hpBack.position
+        castBack.position = CGPoint(x: -20, y: -r * 1.45 - 9); castBar.position = CGPoint(x: -19, y: -r * 1.45 - 9)
+        castBar.isHidden = true; castBack.isHidden = true
         zPosition = 10
     }
     required init?(coder: NSCoder) { fatalError() }
@@ -149,7 +166,20 @@ final class BattleScene: SKScene {
                 ctx.setFillColor(c.cgColor)
                 let r = CGRect(x: x * px, y: (m.h - 1 - y) * px, width: px, height: px)
                 ctx.fill(r)
-                if !open && m.ok(x, y + 1) {
+                if lowTile {
+                    // A tree: floor underneath, trunk, round canopy with a highlight.
+                    ctx.setFillColor(floor.cgColor); ctx.fill(r)
+                    let ox = CGFloat(x * px), oy = CGFloat((m.h - 1 - y) * px)
+                    ctx.setFillColor(NSColor(white: 0, alpha: 0.25).cgColor)
+                    ctx.fillEllipse(in: CGRect(x: ox + 2, y: oy, width: 12, height: 5))
+                    ctx.setFillColor(nsColor(0x5A3D22).cgColor)
+                    ctx.fill(CGRect(x: ox + 7, y: oy + 1, width: 2, height: 6))
+                    let leaf = wall.blended(withFraction: 0.25, of: nsColor(0x3FA040)) ?? wall
+                    ctx.setFillColor(leaf.cgColor)
+                    ctx.fillEllipse(in: CGRect(x: ox + 2, y: oy + 4, width: 12, height: 11))
+                    ctx.setFillColor((leaf.blended(withFraction: 0.3, of: .white) ?? leaf).cgColor)
+                    ctx.fillEllipse(in: CGRect(x: ox + 4, y: oy + 9, width: 5, height: 4))
+                } else if !open && m.ok(x, y + 1) {
                     ctx.setFillColor(NSColor(white: 0, alpha: 0.35).cgColor)
                     ctx.fill(CGRect(x: x * px, y: (m.h - 1 - y) * px, width: px, height: 4))
                 }
@@ -203,31 +233,50 @@ final class BattleScene: SKScene {
             if abs(dx) + abs(dy) > 4 * T { n.position = target } else { n.position = CGPoint(x: n.position.x + dx * k, y: n.position.y + dy * k) }
             if !a.alive {
                 n.alpha = 0.35; n.zPosition = 5; n.body.zRotation = .pi / 2
-                n.hpBar.isHidden = true; n.hpBack.isHidden = true; n.castBar.isHidden = true; n.ring.isHidden = true
+                n.hpBar.isHidden = true; n.hpBack.isHidden = true; n.castBar.isHidden = true; n.castBack.isHidden = true; n.ring.isHidden = true; n.nose.isHidden = true
                 n.status.text = a.isCharacter ? "DEAD" : ""
                 continue
             }
-            n.alpha = a.feigned ? 0.6 : 1; n.zPosition = 10; n.body.zRotation = a.feigned ? .pi / 2 : 0
+            n.alpha = a.feigned ? 0.6 : a.hidden ? 0.4 : 1; n.zPosition = 10; n.body.zRotation = a.feigned ? .pi / 2 : 0
             n.hpBar.isHidden = false; n.hpBack.isHidden = false
             let f = CGFloat(max(0, min(1, a.hp / max(1, a.effMaxHP))))
             n.hpBar.xScale = f
             let friendly = sim.team(a) == .party
             n.hpBar.color = friendly ? (f > 0.5 ? .green : f > 0.25 ? .yellow : .red) : NSColor(red: 0.9, green: 0.2, blue: 0.2, alpha: 1)
             if let c = a.cast, c.done > c.start {
-                n.castBar.isHidden = false
+                n.castBar.isHidden = false; n.castBack.isHidden = false
+                n.castBar.color = NSColor(red: 0.35, green: 0.85, blue: 1, alpha: 1)
                 n.castBar.xScale = CGFloat(min(1, (sim.time - c.start) / (c.done - c.start)))
-            } else { n.castBar.isHidden = true }
+            } else if let rec = sim.recovery(a), a.isCharacter {
+                // Recovering after a cast: the same bar, amber, draining instead of filling.
+                n.castBar.isHidden = false; n.castBack.isHidden = false
+                n.castBar.color = NSColor(red: 1, green: 0.62, blue: 0.15, alpha: 1)
+                n.castBar.xScale = CGFloat(rec)
+            } else { n.castBar.isHidden = true; n.castBack.isHidden = true }
             var tags: [String] = []
             if a.feigned { tags.append("FEIGN") }
             if a.sitting { tags.append("SIT") }
-            n.body.yScale = a.sitting ? 0.7 : 1
+            if a.ducking { tags.append("DUCK") }
+            if a.hidden { tags.append("HIDDEN") }
+            if a.sneaking { tags.append("SNEAK") }
+            if sim.isEnemyMob(a) {
+                // Map y runs down the screen, so the arrow's y is flipped. It turns green when the
+                // character you are driving could backstab this monster from where they stand.
+                let fx = CGFloat(a.facing.x), fy = CGFloat(-a.facing.y)
+                n.nose.isHidden = false
+                n.nose.position = CGPoint(x: fx * n.reach, y: fy * n.reach)
+                n.nose.zRotation = atan2(fy, fx)
+                let stab = ctrl.map { $0.alive && $0.abilities.contains("backstab") && $0.target == a.id && sim.canBackstab($0, a) } ?? false
+                n.nose.fillColor = stab ? NSColor(red: 0.3, green: 1, blue: 0.4, alpha: 0.95) : NSColor(white: 1, alpha: 0.6)
+            } else { n.nose.isHidden = true }
+            n.body.yScale = a.sitting ? 0.7 : a.ducking ? 0.8 : 1
             for k in [StatusKind.mez, .stun, .root, .snare, .fear, .charm, .lull, .slow] where a.has(k) { tags.append(k.short) }
             if a.ai == .fleeing { tags.append("FLEE") }
             n.status.text = tags.joined(separator: " ")
             n.body.alpha = a.has(.mez) ? 0.5 : 1
             // Selection rings
             if a.id == sim.controlled { n.ring.isHidden = false; n.ring.strokeColor = .white }
-            else if a.id == ctrl?.target { n.ring.isHidden = false; n.ring.strokeColor = .red }
+            else if a.id == ctrl?.target { n.ring.isHidden = false; n.ring.strokeColor = friendly ? .green : .red }
             else if a === sim.assist { n.ring.isHidden = false; n.ring.strokeColor = .orange }
             else { n.ring.isHidden = true }
         }
@@ -260,14 +309,22 @@ final class BattleScene: SKScene {
             rangeRing.lineWidth = inRange ? 2.5 : 1.5
             rangeRing.strokeColor = col
             rangeLabel.isHidden = false
-            rangeLabel.position = CGPoint(x: n.position.x, y: n.position.y - 44)
+            rangeLabel.position = CGPoint(x: n.position.x, y: n.position.y - 62)
             rangeLabel.fontColor = col
             let pending = model.armed != nil ? "click a monster" : c.queued != nil ? "moving into range" : nil
             rangeLabel.text = pending.map { "\(ab.name): \($0)" } ?? (inRange ? "\(ab.name): in range" : hostileTarget ? "\(ab.name): \(Int((c.pos.dist(t!.pos) - ab.range).rounded(.up))) too far" : "\(ab.name) range")
         } else { rangeRing.isHidden = true; rangeLabel.isHidden = true }
 
         let focus = (ctrl ?? sim.mainAssist ?? sim.characters.first)?.pos ?? sim.start
-        let fp = pt(focus)
+        var fp = pt(focus)
+        // Near an edge, keep the view inside the zone instead of showing half a screen of nothing.
+        let mapW = CGFloat(sim.map.w) * T, mapH = CGFloat(sim.map.h) * T
+        let halfW = size.width * cam.xScale / 2, halfH = size.height * cam.yScale / 2
+        // Leave room for the party frames on the left and the ability bar along the bottom, so a
+        // character standing in the corner is not hidden underneath them.
+        let left = 200 * cam.xScale, bottom = 90 * cam.yScale
+        fp.x = mapW + left <= halfW * 2 ? (mapW - left) / 2 : min(max(fp.x, halfW - left), mapW - halfW)
+        fp.y = mapH + bottom <= halfH * 2 ? (mapH - bottom) / 2 : min(max(fp.y, halfH - bottom), mapH - halfH)
         let ck = CGFloat(min(1, dt * 4))
         cam.position = CGPoint(x: cam.position.x + (fp.x - cam.position.x) * ck, y: cam.position.y + (fp.y - cam.position.y) * ck)
     }
@@ -279,6 +336,12 @@ final class BattleScene: SKScene {
             let friendly = a.baseTeam == .party
             let color: NSColor = friendly ? .red : (kind == .spell ? .yellow : kind == .dot ? .orange : .white)
             float("\(Int(amt))", at: n.position, color: color, size: amt > 100 ? 15 : 12)
+            if kind != .dot {
+                // Flash and recoil on a hit.
+                n.body.run(.sequence([.colorize(with: friendly ? .red : .white, colorBlendFactor: 0.75, duration: 0.03),
+                                      .colorize(withColorBlendFactor: 0, duration: 0.18)]), withKey: "flash")
+                n.run(.sequence([.scale(to: 1.12, duration: 0.04), .scale(to: 1, duration: 0.1)]), withKey: "recoil")
+            }
             switch kind {
             case .melee: Audio.shared.play(friendly ? "hurt" : "hit")
             case .spell: Audio.shared.play("zap")
@@ -290,7 +353,8 @@ final class BattleScene: SKScene {
             Audio.shared.play("heal", gap: 0.15)
         case .text(let id, let s):
             guard let n = nodes[id] else { return }
-            float(s, at: n.position, color: .cyan, size: 9)
+            let isXP = s.hasSuffix(" xp")
+            float(s, at: CGPoint(x: n.position.x, y: n.position.y + (isXP ? 16 : 0)), color: isXP ? NSColor(red: 0.8, green: 0.55, blue: 1, alpha: 1) : .cyan, size: isXP ? 11 : 9)
             switch s {
             case "miss": Audio.shared.play("miss", gap: 0.12)
             case "resist", "immune": Audio.shared.play("resist")
@@ -357,6 +421,8 @@ final class BattleScene: SKScene {
             sim.enqueue(.cast(c.id, id, a.id))
             return
         }
+        // Shift-click a party member to target them (for heals and buffs) instead of driving them.
+        if e.modifierFlags.contains(.shift), let c = sim.actor(sim.controlled) { sim.enqueue(.target(c.id, a.id)); return }
         if a.isCharacter { model.armed = nil; sim.enqueue(.control(a.id)) }
         else if let c = sim.actor(sim.controlled) { sim.enqueue(.target(c.id, a.id)) }
     }
@@ -366,7 +432,7 @@ final class BattleScene: SKScene {
         model.armed = nil
         let p = e.location(in: self)
         if let a = actorAt(p), sim.hostile(c, a) {
-            sim.enqueue(.attack(c.id, a.id))
+            sim.enqueue(.target(c.id, a.id))      // targets only: attacking is the Q key
         } else {
             sim.enqueue(.move(c.id, vec(p)))
             moveMarker.position = p; moveMarker.alpha = 1

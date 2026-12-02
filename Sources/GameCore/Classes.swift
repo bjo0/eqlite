@@ -77,7 +77,7 @@ public struct ClassInfo {
     public let weapons: [WeaponKind]
     public let shield: Bool
     public let color: UInt32
-    public let abilities: [(String, Int)]   // (ability id, level learned)
+    public var abilities: [(String, Int)]   // (ability id, level learned)
 }
 
 public enum ClassKind: String, CaseIterable, Codable, Identifiable {
@@ -85,7 +85,18 @@ public enum ClassKind: String, CaseIterable, Codable, Identifiable {
     public var id: String { rawValue }
     public var info: ClassInfo { ClassKind.table[self]! }
 
-    static let table: [ClassKind: ClassInfo] = [
+    /// Spell lines are learned at the level of their first real spell for the class; the levels
+    /// written in `raw` only apply to skills and to lines without a ladder.
+    static let table: [ClassKind: ClassInfo] = {
+        var t = raw
+        for (k, var i) in t {
+            i.abilities = i.abilities.map { id, lv in (id, Abilities.all[id]?.firstLevel(k) ?? lv) }.sorted { ($0.1, $0.0) < ($1.1, $1.0) }
+            t[k] = i
+        }
+        return t
+    }()
+
+    static let raw: [ClassKind: ClassInfo] = [
         .warrior: ClassInfo(
             name: "Warrior", short: "WAR",
             blurb: "The tank. Most hit points, best armor, reliable taunt. No magic, no tricks, no versatility: a warrior alone is a slow death, a warrior with a healer is a wall.",
@@ -98,7 +109,7 @@ public enum ClassKind: String, CaseIterable, Codable, Identifiable {
             armor: .plate, hpl: 10, mpl: 10, acl: 3, castStat: .wis, melee: 0.15, dbl: 0, stance: .ranged, tank: false,
             bonus: Stats([0, 5, 0, 0, 10, 0, 0]), weapons: [.blunt, .staff], shield: true, color: 0xF0F0F0,
             abilities: [("minorheal", 1), ("smite", 1), ("fortitude", 5), ("lull", 8), ("greaterheal", 10), ("holymight", 12),
-                        ("rez", 14), ("divineaura", 16), ("completeheal", 20), ("groupheal", 24)]),
+                        ("rez", 14), ("divineaura", 16), ("completeheal", 20), ("groupheal", 24), ("lingerheal", 26)]),
         .paladin: ClassInfo(
             name: "Paladin", short: "PAL",
             blurb: "Holy knight. A tank with a few cleric spells, stuns for holding aggro, and Lay on Hands: one full heal on a very long timer.",
@@ -119,14 +130,14 @@ public enum ClassKind: String, CaseIterable, Codable, Identifiable {
             armor: .plate, hpl: 15, mpl: 4, acl: 4, castStat: .int, melee: 0.35, dbl: 0.012, stance: .melee, tank: true,
             bonus: Stats([10, 5, 0, 0, 0, 10, 0]), weapons: [.blade, .blunt, .pierce, .great], shield: true, color: 0x9E4B4B,
             abilities: [("taunt", 1), ("bash", 1), ("harmtouch", 1), ("lifetap", 5), ("fear", 8), ("plague", 10), ("darksnare", 12),
-                        ("feign", 16), ("skeleton", 20)]),
+                        ("feign", 24), ("skeleton", 20)]),
         .druid: ClassInfo(
             name: "Druid", short: "DRU",
             blurb: "Nature priest. Snare, root, damage over time, decent heals, run speed, thorns, evacuation. Animals ignore druids unless provoked, and can be charmed.",
             armor: .leather, hpl: 9, mpl: 10, acl: 1.8, castStat: .wis, melee: 0.12, dbl: 0, stance: .ranged, tank: false,
             bonus: Stats([0, 10, 0, 0, 10, 0, 0]), weapons: [.blunt, .staff], shield: false, color: 0xFF7D0A,
             abilities: [("burn", 1), ("minorheal", 1), ("snare", 2), ("thorns", 5), ("root", 6), ("swarm", 8), ("sow", 9), ("lull", 10),
-                        ("charmanimal", 12), ("greaterheal", 16), ("regrowth", 18), ("lavabolt", 20), ("evac", 22)]),
+                        ("charmanimal", 12), ("greaterheal", 16), ("regrowth", 18), ("evac", 22)]),
         .monk: ClassInfo(
             name: "Monk", short: "MNK",
             blurb: "The puller. Top melee damage with bare fists, and Feign Death: drop to the floor and monsters lose interest, some sooner than others. That is how you split a camp.",
@@ -141,17 +152,17 @@ public enum ClassKind: String, CaseIterable, Codable, Identifiable {
             abilities: [("anthem", 1), ("hymn", 4), ("march", 5), ("chant", 8), ("lullaby", 10), ("largo", 12), ("cantata", 15)]),
         .rogue: ClassInfo(
             name: "Rogue", short: "ROG",
-            blurb: "Backstabber. Enormous damage as long as the monster is looking at someone else. Evade sheds hate when it is not.",
+            blurb: "Backstabber. Enormous damage from behind a monster with a piercing weapon. Evade sheds hate when it turns round, and Hide with Sneak walks past monsters unseen.",
             armor: .chain, hpl: 12, mpl: 0, acl: 2.6, castStat: nil, melee: 0.45, dbl: 0.018, stance: .melee, tank: false,
             bonus: Stats([0, 0, 10, 10, 0, 0, 0]), weapons: [.pierce, .blade, .blunt], shield: false, color: 0xFFF569,
-            abilities: [("backstab", 1), ("throw", 1), ("evade", 8), ("envenom", 12)]),
+            abilities: [("backstab", 1), ("throw", 1), ("sneak", 1), ("hide", 3), ("evade", 8), ("envenom", 12)]),
         .shaman: ClassInfo(
             name: "Shaman", short: "SHM",
             blurb: "Tribal priest. Slows monster attacks dramatically, which is worth more than any heal. Also heals, poisons, buffs, and trades its own health for mana.",
             armor: .chain, hpl: 10, mpl: 10, acl: 2.2, castStat: .wis, melee: 0.2, dbl: 0, stance: .ranged, tank: false,
             bonus: Stats([0, 5, 0, 0, 10, 0, 5]), weapons: [.blunt, .staff, .pierce], shield: true, color: 0x2459FF,
             abilities: [("frost", 1), ("minorheal", 1), ("poison", 4), ("root", 6), ("slow", 8), ("sow", 9), ("regrowth", 12),
-                        ("cannibalize", 14), ("greaterheal", 18), ("quicken", 20), ("spirit", 24)]),
+                        ("cannibalize", 23), ("greaterheal", 18), ("quicken", 20), ("spirit", 24)]),
         .necromancer: ClassInfo(
             name: "Necromancer", short: "NEC",
             blurb: "Master of slow death. Stacks damage over time, drains life, fears, snares, commands a skeleton, and can feign death.",
@@ -177,7 +188,7 @@ public enum ClassKind: String, CaseIterable, Codable, Identifiable {
             blurb: "Crowd control. Mesmerize takes extra monsters out of the fight until someone hits them. Also stuns, lull, slow, haste, mana regeneration, and charm: any monster can be your pet, until it isn't.",
             armor: .cloth, hpl: 7, mpl: 10.5, acl: 1, castStat: .int, melee: 0.08, dbl: 0, stance: .ranged, tank: false,
             bonus: Stats([0, 0, 0, 0, 0, 10, 10]), weapons: [.staff, .pierce, .blunt], shield: false, color: 0xB070E0,
-            abilities: [("mez", 1), ("choke", 2), ("dazzle", 3), ("lull", 4), ("tash", 5), ("root", 6), ("languor", 9), ("quicken", 10),
+            abilities: [("animation", 1), ("mez", 1), ("choke", 2), ("dazzle", 3), ("lull", 4), ("tash", 5), ("root", 6), ("languor", 9), ("quicken", 10),
                         ("charm", 12), ("clarity", 14), ("blur", 16), ("rune", 18), ("aemez", 22)]),
     ]
 }

@@ -34,10 +34,12 @@ struct GuildView: View {
                     }
                 }
                 Text(groupLine).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
-                Button("Recruit…") { recruiting = true }
-                Button("Adventure") { model.screen = .adventure }
+                Button { model.screen = .adventure } label: { Label("Adventure", systemImage: "map.fill") }
+                    .buttonStyle(MajorButton(primary: true))
                     .keyboardShortcut(.defaultAction)
                     .disabled(model.save.roster.isEmpty)
+                Button { recruiting = true } label: { Label("Recruit", systemImage: "person.badge.plus") }
+                    .buttonStyle(MajorButton())
                 Button("New game…") { confirmNew = true }.buttonStyle(.borderless).font(.caption)
             }
             .padding(14)
@@ -53,7 +55,8 @@ struct GuildView: View {
                     Text("Every guild starts with one adventurer.").font(.title2).bold()
                     Text("Create yours. You set out alone; companions join as you grow: a second at level 3, a third at 6, and a full group of six by level 15.")
                         .foregroundColor(.secondary).multilineTextAlignment(.center).frame(maxWidth: 420)
-                    Button("Create your first adventurer") { recruiting = true }.keyboardShortcut(.defaultAction)
+                    Button { recruiting = true } label: { Label("Create your first adventurer", systemImage: "person.badge.plus") }
+                        .buttonStyle(MajorButton(primary: true)).frame(width: 300).keyboardShortcut(.defaultAction)
                     Spacer()
                 }.frame(maxWidth: .infinity)
             }
@@ -97,7 +100,7 @@ struct RecruitSheet: View {
             Picker("Class", selection: $cls) { ForEach(race.info.classes) { Text($0.info.name).tag($0) } }
             Text(cls.info.blurb).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
             Text(model.save.roster.isEmpty ? "Starts at level 1." :
-                 "Joins at level 1. To bring them up quickly, send them out with a veteran who buffs and heals (thorns, regeneration, run speed) but lets the recruit do the killing: experience is judged against the highest-level character who damaged the monster.")
+                 "Joins at level 1. To bring them up quickly, take a veteran along as a helper (on the adventure screen) to buff and heal them: thorns, regeneration, run speed. Experience goes to whoever does most of the direct damage, and thorns count for nobody.")
                 .font(.caption).fixedSize(horizontal: false, vertical: true)
             HStack {
                 Button("Cancel") { open = false }
@@ -135,10 +138,16 @@ struct CharacterDetail: View {
                     }.frame(width: 170).onChange(of: c.stance) { _ in model.persist() }
                 }
                 Text(c.cls.info.blurb).font(.callout).foregroundColor(.secondary)
-                HStack { Text("XP").font(.caption); Bar(value: c.xp / c.xpToNext, color: .purple) }
+                HStack {
+                    Text("XP").font(.caption)
+                    Bar(value: c.xp / c.xpToNext, color: .purple)
+                    Text(c.level >= Character.levelCap ? "level cap" :
+                         "\(Int(c.xp)) / \(Int(c.xpToNext)) · \(Int(max(0, c.xpToNext - c.xp))) to level \(c.level + 1)")
+                        .font(.caption).monospacedDigit().foregroundColor(.secondary).fixedSize()
+                }
 
                 HStack(alignment: .top, spacing: 12) {
-                    Panel(title: "Stats — \(c.unspent) points to spend") {
+                    Panel(title: c.unspent > 0 ? "Stats — \(c.unspent) of \(Character.creationPoints) starting points left to place" : "Stats — set at creation; gear and buffs raise them from here") {
                         ForEach(Stat.allCases) { s in
                             HStack {
                                 Text(s.label).font(.system(.body, design: .monospaced)).frame(width: 40, alignment: .leading)
@@ -187,21 +196,62 @@ struct CharacterDetail: View {
                 }
 
                 Panel(title: "Abilities") {
+                    if c.knownSpells.count > Character.spellSlots || c.benched != nil {
+                        Text("Spells memorized: \(c.memorized.count) of \(Character.spellSlots). Only memorized spells can be cast in a zone; skills are always available.")
+                            .font(.caption).foregroundColor(.secondary)
+                    }
                     ForEach(c.cls.info.abilities, id: \.0) { id, lv in
                         if let ab = Abilities.all[id] {
                             HStack(alignment: .top) {
+                                if ab.spell && lv <= c.level && (c.knownSpells.count > Character.spellSlots || c.benched != nil) {
+                                    let on = c.memorized.contains(id)
+                                    let full = c.memorized.count >= Character.spellSlots
+                                    Toggle("", isOn: Binding(get: { on }, set: { c.setMemorized(id, $0); model.persist() }))
+                                        .toggleStyle(.checkbox).labelsHidden()
+                                        .disabled(!on && full)
+                                        .help(on ? "Memorized. Untick to free the slot." : full ? "No free spell slot: untick another spell first." : "Tick to memorize.")
+                                }
                                 Text("\(lv)").monospacedDigit().frame(width: 22, alignment: .trailing).foregroundColor(.secondary)
                                 VStack(alignment: .leading, spacing: 0) {
                                     Text(ab.name).bold().foregroundColor(lv <= c.level ? .primary : .secondary)
                                     Text(ab.desc).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                                 }
                                 Spacer()
-                                Text(abilityStats(ab)).font(.caption2).foregroundColor(.secondary).monospacedDigit()
+                                VStack(alignment: .trailing, spacing: 1) {
+                                    Text(abilityStats(ab)).font(.caption2).foregroundColor(.secondary).monospacedDigit()
+                                    if lv <= c.level && ab.isBuff {
+                                        let plan = c.buffPlan?[id] ?? []
+                                        Menu(plan.isEmpty ? "auto-buff: off" : plan.contains("*") ? "auto-buff: everyone" : "auto-buff: " + plan.joined(separator: ", ")) {
+                                            Button("Off") { setPlan(id, []) }
+                                            Button((plan.contains("*") ? "✓ " : "") + "Everyone who comes along") { setPlan(id, ["*"]) }
+                                            Divider()
+                                            ForEach(model.save.roster) { m in
+                                                Button((plan.contains(m.name) ? "✓ " : "") + m.name) {
+                                                    var p = plan.filter { $0 != "*" }
+                                                    if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
+                                                    setPlan(id, p)
+                                                }
+                                            }
+                                        }
+                                        .menuStyle(.borderlessButton).fixedSize()
+                                        .font(.caption2)
+                                        .foregroundColor(plan.isEmpty ? .secondary : .green)
+                                    }
+                                    if lv < c.level && (ab.spell || ab.mpl > 0) {
+                                        Stepper(c.castLevel(id) < c.level ? "cast as level \(c.castLevel(id))" : "full power",
+                                                value: Binding(get: { c.castLevel(id) }, set: { c.setRank(id, $0); model.persist() }),
+                                                in: lv...c.level)
+                                            .font(.caption2)
+                                            .foregroundColor(c.castLevel(id) < c.level ? .yellow : .secondary)
+                                    }
+                                }
                             }
                             .opacity(lv <= c.level ? 1 : 0.55)
                         }
                     }
                 }
+
+                MacrosEditor(c: $c)
 
                 RulesEditor(c: $c)
             }
@@ -210,9 +260,19 @@ struct CharacterDetail: View {
         .frame(minWidth: 0, maxWidth: .infinity)
     }
 
-    func abilityStats(_ ab: Ability) -> String {
+    func setPlan(_ id: String, _ names: [String]) {
+        var plan = c.buffPlan ?? [:]
+        plan[id] = names.isEmpty ? nil : names
+        c.buffPlan = plan
+        model.persist()
+    }
+
+    func abilityStats(_ line: Ability) -> String {
         var p: [String] = []
-        let cost = ab.cost(level: c.level)
+        let ab = line.resolved(level: c.castLevel(line.id), cls: c.cls)
+        let cost = ab.cost(level: c.castLevel(ab.id))
+        let n = line.ranks(for: c.cls).count
+        if n > 1 { p.append("rank \((line.ranks(for: c.cls).lastIndex { ($0.levels[c.cls] ?? 1) <= c.castLevel(line.id) } ?? 0) + 1) of \(n)") }
         if cost > 0 { p.append("\(Int(cost)) mana") }
         if ab.cast > 0 { p.append("\(String(format: "%.1f", ab.cast))s cast") }
         if ab.cd > 0 { p.append("\(Int(ab.cd))s cd") }
@@ -222,7 +282,7 @@ struct CharacterDetail: View {
     func equipBest() {
         for s in Slot.allCases {
             let cur = c[s]?.score(for: c.cls) ?? -1
-            guard let best = model.save.stash.filter({ $0.slot == s && $0.usable(by: c.cls) && $0.level <= c.level + 5 })
+            guard let best = model.save.stash.filter({ $0.slot == s && $0.canEquip(c) })
                 .max(by: { $0.score(for: c.cls) < $1.score(for: c.cls) }), best.score(for: c.cls) > cur else { continue }
             model.save.stash.removeAll { $0.id == best.id }
             if let old = c.equip(best) { model.save.stash.append(old) }
@@ -237,12 +297,25 @@ struct RulesEditor: View {
     @EnvironmentObject var model: AppModel
     @Binding var c: Character
 
-    var actions: [String] { c.cls.info.abilities.map { $0.0 } + [Special.pull, Special.stand] }
+    var actions: [String] { c.cls.info.abilities.map { $0.0 } + [Special.pull, Special.stand, Special.heal, Special.tap] }
 
     var body: some View {
         Panel(title: "Script — what \(c.name) does when you are not driving") {
             Text("Checked top to bottom several times a second; the first rule that applies and is ready fires. With no rule firing, melee characters attack the party's target and everyone else holds formation. Rules for abilities not yet learned are skipped.")
                 .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Text("By themselves they:").font(.caption)
+                Picker("", selection: $c.tactics) {
+                    Text("Usual: full script in the group, support only as a helper").tag(Tactics?.none)
+                    ForEach(Tactics.allCases) { t in Text("\(t.label): \(t.help)").tag(Tactics?.some(t)) }
+                }.labelsHidden().frame(maxWidth: 460)
+            }
+            if let off = c.scriptOff, !off.isEmpty {
+                HStack {
+                    Text("Never cast by the script: " + off.map { Abilities.all[$0]?.name ?? $0 }.joined(separator: ", ")).font(.caption).foregroundColor(.orange)
+                    Button("Clear") { c.scriptOff = nil; model.persist() }
+                }
+            }
             ForEach(Array(c.rules.enumerated()), id: \.element.id) { i, r in
                 HStack(spacing: 6) {
                     Text("\(i + 1)").monospacedDigit().foregroundColor(.secondary).frame(width: 18)
@@ -267,36 +340,162 @@ struct RulesEditor: View {
             }
         }
         .onChange(of: c.rules) { _ in model.persist() }
+        .onChange(of: c.tactics) { _ in model.persist() }
     }
+}
+
+struct MacrosEditor: View {
+    @EnvironmentObject var model: AppModel
+    @Binding var c: Character
+    @State var showHelp = false
+
+    var body: some View {
+        Panel(title: "Hotkeys — your own commands for when you are driving \(c.name)") {
+            Text("Each hotkey runs a list of slash commands in order. Give it a key, a trigger, or both. A hotkey's key overrides the built-in use of that key.")
+                .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+            ForEach(Array((c.macros ?? []).enumerated()), id: \.element.id) { i, _ in
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        TextField("Name", text: bind(i).name).frame(width: 130)
+                        TextField("Key", text: bind(i).key).frame(width: 44)
+                            .onChange(of: c.macros?[i].key ?? "") { v in if v.count > 1 { c.macros?[i].key = String(v.suffix(1)) } }
+                        Picker("", selection: bind(i).trigger) { ForEach(MacroTrigger.allCases) { Text($0.label).tag($0) } }
+                            .labelsHidden().frame(width: 240)
+                        Spacer()
+                        Button("×") { c.macros?.remove(at: i); model.persist() }.buttonStyle(.borderless)
+                    }
+                    TextEditor(text: bind(i).text)
+                        .font(.system(.callout, design: .monospaced))
+                        .frame(height: 58)
+                        .overlay(RoundedRectangle(cornerRadius: 4).stroke(Color.white.opacity(0.15)))
+                }
+                .textFieldStyle(.roundedBorder)
+                .padding(.vertical, 2)
+            }
+            HStack {
+                Button("Add hotkey") {
+                    c.macros = (c.macros ?? []) + [Macro(name: "Open", text: "/assist\n/attack on")]
+                    model.persist()
+                }
+                Button(showHelp ? "Hide commands" : "Show commands") { showHelp.toggle() }
+            }
+            if showHelp {
+                Text(Macro.help).font(.system(size: 11, design: .monospaced)).foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true).textSelection(.enabled)
+            }
+        }
+        .onChange(of: c.macros) { _ in model.persist() }
+    }
+
+    func bind(_ i: Int) -> Binding<Macro> {
+        Binding(get: { (c.macros ?? [])[safe: i] ?? Macro(name: "", text: "") },
+                set: { if i < (c.macros?.count ?? 0) { c.macros?[i] = $0 } })
+    }
+}
+
+extension Array {
+    subscript(safe i: Int) -> Element? { indices.contains(i) ? self[i] : nil }
 }
 
 struct StashView: View {
     @EnvironmentObject var model: AppModel
+    @State var search = ""
+    @State var slot: Slot?
+    @State var rarity = -1              // -1 any, else minimum rarity
+    @State var onlyUsable = false
+    @State var onlyUpgrades = false
+    @State var sort = "level"
+
+    var who: Character? { model.index(of: model.selected).map { model.save.roster[$0] } }
+
+    /// How much better (or worse) an item is than what the selected character is wearing in that slot.
+    func gain(_ it: Item, _ c: Character) -> Double { it.score(for: c.cls) - (c[it.slot]?.score(for: c.cls) ?? 0) }
+
+    var shown: [Item] {
+        let c = who
+        let q = search.lowercased()
+        var items = model.save.stash.filter { it in
+            if let s = slot, it.slot != s { return false }
+            if it.rarity < rarity { return false }
+            if !q.isEmpty && !(it.name.lowercased().contains(q) || it.summary.lowercased().contains(q)) { return false }
+            if let c = c {
+                if onlyUsable && !it.canEquip(c) { return false }
+                if onlyUpgrades && !(it.canEquip(c) && gain(it, c) > 0) { return false }
+            }
+            return true
+        }
+        switch sort {
+        case "slot": items.sort { ($0.slot.rawValue, -$0.level) < ($1.slot.rawValue, -$1.level) }
+        case "rarity": items.sort { ($0.rarity, $0.level) > ($1.rarity, $1.level) }
+        case "best": if let c = c { items.sort { gain($0, c) > gain($1, c) } }
+        default: items.sort { ($0.level, $0.rarity) > ($1.level, $1.rarity) }
+        }
+        return items
+    }
 
     var body: some View {
+        let all = shown
+        let stacks = stacked(all)
         VStack(alignment: .leading, spacing: 6) {
-            Text("STASH — \(model.save.stash.count) items").font(.caption).bold().foregroundColor(.secondary)
+            Text("STASH — \(all.count) of \(model.save.stash.count) items").font(.caption).bold().foregroundColor(.secondary)
+            TextField("Search name or stat (e.g. WIS, plate, CLR)", text: $search).textFieldStyle(.roundedBorder)
+            HStack(spacing: 4) {
+                Picker("", selection: $slot) {
+                    Text("Any slot").tag(Slot?.none)
+                    ForEach(Slot.allCases) { Text($0.label).tag(Slot?.some($0)) }
+                }.labelsHidden()
+                Picker("", selection: $rarity) {
+                    Text("Any quality").tag(-1); Text("Magic +").tag(1); Text("Rare").tag(2)
+                }.labelsHidden()
+            }
+            if let c = who {
+                Toggle("\(c.name) can equip", isOn: $onlyUsable).font(.caption)
+                Toggle("Upgrades for \(c.name) only", isOn: $onlyUpgrades).font(.caption)
+            }
+            Picker("Sort", selection: $sort) {
+                Text("Level").tag("level"); Text("Slot").tag("slot"); Text("Quality").tag("rarity")
+                if who != nil { Text("Best for me").tag("best") }
+            }.pickerStyle(.segmented).labelsHidden()
             ScrollView {
-                VStack(alignment: .leading, spacing: 4) {
-                    ForEach(model.save.stash.sorted { ($0.slot.rawValue, -$0.level) < ($1.slot.rawValue, -$1.level) }) { it in
-                        let sel = model.index(of: model.selected)
-                        let ok = sel.map { it.usable(by: model.save.roster[$0].cls) } ?? false
+                LazyVStack(alignment: .leading, spacing: 5) {
+                    ForEach(stacks, id: \.item.id) { stack in
+                        let it = stack.item
+                        let c = who
+                        let ok = c.map { it.canEquip($0) } ?? false
+                        let tooLow = c.map { it.usable(by: $0.cls) && $0.level < it.requiredLevel } ?? false
+                        let g = c.map { gain(it, $0) } ?? 0
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 0) {
-                                Text(it.name).foregroundColor(rarityColor(it.rarity))
+                                HStack(spacing: 4) {
+                                    Text(it.name).foregroundColor(rarityColor(it.rarity))
+                                    if stack.count > 1 { Text("×\(stack.count)").font(.caption).bold().foregroundColor(.secondary) }
+                                    if ok && g > 0.5 { Text("▲").font(.caption2).foregroundColor(.green) }
+                                    if ok && g < -0.5 { Text("▼").font(.caption2).foregroundColor(.red) }
+                                }
                                 Text("\(it.slot.label) · lv \(it.level) · \(it.summary)").font(.caption2).foregroundColor(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                if tooLow { Text("needs level \(it.requiredLevel)").font(.caption2).foregroundColor(.orange) }
                             }
                             Spacer()
                             Button("Equip") {
-                                guard let i = sel else { return }
+                                guard let i = model.index(of: model.selected) else { return }
                                 model.save.stash.removeAll { $0.id == it.id }
                                 if let old = model.save.roster[i].equip(it) { model.save.stash.append(old) }
                                 model.persist()
                             }.disabled(!ok)
                             Button("×") { model.save.stash.removeAll { $0.id == it.id }; model.persist() }
+                                .help(stack.count > 1 ? "Throw one away" : "Throw away")
+                            if stack.count > 1 {
+                                Button("all") {
+                                    var plain = it
+                                    plain.id = 0
+                                    model.save.stash.removeAll { var o = $0; o.id = 0; return o == plain }
+                                    model.persist()
+                                }.font(.caption2).help("Throw away all \(stack.count)")
+                            }
                         }
                         .buttonStyle(.borderless)
-                        .opacity(ok ? 1 : 0.5)
+                        .opacity(ok || c == nil ? 1 : 0.5)
                     }
                 }
             }

@@ -1,0 +1,291 @@
+# Spell ladders used by the game.
+#
+# Source: EverQuest Legends wiki (eqlwiki.com) class spell tables, classic era, levels 1-50,
+# read 2026-12-01. That server is classic EverQuest with its own tuning, so some levels and
+# numbers differ from 1999 EverQuest (and Complete Heal is missing from it altogether).
+# The Project 1999 wiki, the closer source, refuses automated readers.
+#
+# One row per real spell. scripts/gen-ladders.py turns this file into
+# Sources/GameCore/SpellLadders.swift; edit here and re-run it.
+#
+# line | source spell | class:level ... | mana | cast s | recast s | effects
+#
+# Effects: "lo-hi@a-b" grows from lo at caster level a to hi at level b; a bare number is fixed.
+#   dmg, heal, tap (lifetap), managain, selfdmg           instant amounts
+#   dot N secs, regen N secs                              N is per 6-second tick, as in the source
+#   mana N secs                                           mana per tick (see Scaling in formulas doc)
+#   snare/slow/haste/speed/atk N secs                     N is a percentage
+#   vuln N secs                                           resist points removed
+#   ds/hp/ac/rune N secs                                  damage shield per hit, max HP, AC, absorb
+#   stun/root/mez/lull/fear/invuln secs
+#   charm secs [animal|undead], pet LEVEL, rez, evac, blur, max N (highest monster level affected)
+#
+# Class codes: CLR PAL RNG SHD DRU SHM NEC WIZ MAG ENC BRD
+
+# ---- Heals
+minorheal | Minor Healing | CLR:1 DRU:1 SHM:1 PAL:1 RNG:1 | 10 | 1.5 | 0 | heal 12-20@1-5
+minorheal | Light Healing | CLR:4 DRU:9 SHM:9 PAL:10 RNG:16 | 28 | 2.0 | 0 | heal 47-65@4-10
+minorheal | Healing | CLR:10 DRU:19 SHM:19 PAL:20 RNG:28 | 65 | 2.5 | 0 | heal 135-175@10-20
+greaterheal | Greater Healing | CLR:20 DRU:29 SHM:29 PAL:30 RNG:38 | 115 | 3.0 | 0 | heal 280-350@20-30
+greaterheal | Superior Healing | CLR:30 DRU:44 SHM:45 PAL:46 | 185 | 3.5 | 0 | heal 500-600@30-40
+greaterheal | Healing Light | CLR:45 | 238 | 3.75 | 0 | heal 800
+groupheal | Word of Health | CLR:30 | 302 | 3.5 | 0 | heal 380-485@30-45
+groupheal | Word of Healing | CLR:45 | 425 | 4.0 | 0 | heal 658-708@45-50
+regrowth | Regeneration | DRU:34 SHM:23 | 100 | 6.0 | 0 | regen 5-9@23-36 1230
+regrowth | Chloroplast | DRU:42 SHM:39 | 200 | 6.0 | 0 | regen 10-16@39-50 1230
+
+# ---- Priest damage and utility
+smite | Strike | CLR:1 PAL:1 | 7 | 1.5 | 0 | dmg 8-10@1-4
+smite | Furor | CLR:5 PAL:8 | 19 | 2.0 | 0 | dmg 25-33@5-13
+smite | Smite | CLR:14 PAL:19 | 43 | 2.45 | 0 | dmg 74-88@14-28
+smite | Wrath | CLR:29 PAL:34 | 77 | 3.0 | 0 | dmg 148-176@29-43
+smite | Retribution | CLR:44 PAL:49 | 144 | 4.0 | 0 | dmg 372-390@44-50
+fortitude | Courage | CLR:1 PAL:8 | 12 | 2.0 | 0 | hp 11-20@1-10 1620, ac 2-3@1-10 1620
+fortitude | Center | CLR:7 PAL:20 | 40 | 2.25 | 0 | hp 42-85@7-50 1620, ac 4-5@7-14 1620
+fortitude | Daring | CLR:17 PAL:37 | 60 | 2.5 | 0 | hp 82-115@17-50 2160, ac 6-7@17-26 2160
+fortitude | Bravery | CLR:22 | 70 | 2.75 | 0 | hp 112-140@22-50 2700, ac 7-8@22-30 2700
+fortitude | Valor | CLR:32 PAL:47 | 90 | 3.0 | 0 | hp 164-200@32-50 3240, ac 10-11@32-40 3240
+fortitude | Resolution | CLR:42 | 110 | 3.5 | 0 | hp 226-250@42-50 3780, ac 12-13@42-50 3780
+lull | Lull | CLR:1 PAL:10 ENC:1 | 10 | 1.5 | 3 | lull 120, max 30
+lull | Soothe | CLR:5 PAL:25 ENC:6 | 30 | 2.0 | 4 | lull 150, max 40
+lull | Harmony | DRU:5 RNG:22 | 25 | 3.0 | 12 | lull 120, max 40
+lull | Calm | CLR:15 PAL:43 ENC:18 | 50 | 2.5 | 5 | lull 42, max 50
+lull | Harmony of Nature | DRU:29 | 100 | 2.5 | 3 | lull 42, max 65
+lull | Pacify | CLR:36 PAL:49 ENC:35 | 100 | 3.0 | 6 | lull 42, max 55
+holymight | Cease | PAL:7 | 15 | 1.5 | 9 | stun 1
+holymight | Desist | PAL:13 | 25 | 1.75 | 10 | stun 2.5
+holymight | Stun | CLR:2 PAL:28 | 35 | 1.5 | 12 | stun 4
+holymight | Holy Might | CLR:16 PAL:42 | 60 | 2.0 | 18 | dmg 26-60@16-50, stun 6
+holymight | Force | CLR:31 | 90 | 2.5 | 18 | dmg 71-90@31-50, stun 6
+holymight | Sound of Force | CLR:46 | 120 | 3.0 | 24 | dmg 220, stun 8
+rez | Reanimation | CLR:12 PAL:22 | 150 | 7.0 | 20 | rez
+rez | Reconstitution | CLR:18 PAL:30 | 250 | 6.5 | 20 | rez
+rez | Reparation | CLR:22 PAL:31 | 350 | 6.0 | 20 | rez
+rez | Revive | CLR:27 PAL:39 | 450 | 5.5 | 20 | rez
+rez | Renewal | CLR:32 PAL:49 | 550 | 4.5 | 20 | rez
+rez | Resuscitate | CLR:37 | 650 | 3.95 | 20 | rez
+rez | Restoration | CLR:42 | 700 | 3.45 | 20 | rez
+rez | Resurrection | CLR:47 | 700 | 3.0 | 20 | rez
+divineaura | Divine Aura | CLR:1 PAL:48 | 10 | 1.0 | 900 | invuln 18
+
+# ---- Control
+root | Root | CLR:7 PAL:19 SHM:12 NEC:34 WIZ:3 ENC:6 | 30 | 2.0 | 0 | root 48
+root | Grasping Roots | DRU:2 RNG:15 | 35 | 2.0 | 0 | dmg 10, root 48
+root | Instill | CLR:27 SHM:33 WIZ:17 ENC:25 | 60 | 2.5 | 0 | root 96
+root | Ensnaring Roots | DRU:21 RNG:45 | 60 | 2.5 | 0 | dmg 31-60@21-50, root 96
+root | Immobilize | CLR:46 WIZ:39 ENC:39 | 80 | 1.75 | 0 | root 60
+root | Enveloping Roots | DRU:36 | 80 | 1.75 | 0 | dmg 82-110@36-50, root 60
+snare | Snare | DRU:1 RNG:6 | 15 | 2.0 | 4 | snare 41-55@1-15 234
+snare | Ensnare | DRU:26 | 35 | 1.75 | 4 | snare 56 840
+snare | Bonds of Force | WIZ:27 | 75 | 2.5 | 0 | snare 55 120
+fear | Fear | NEC:2 SHD:12 | 40 | 3.5 | 7 | fear 18
+fear | Invoke Fear | NEC:30 SHD:43 | 100 | 2.5 | 7 | fear 42
+mez | Mesmerize | ENC:2 | 15 | 2.5 | 0 | mez 24
+mez | Enthrall | ENC:13 | 45 | 2.5 | 0 | mez 48
+mez | Entrance | ENC:30 | 75 | 2.5 | 3.75 | mez 72
+mez | Dazzle | ENC:47 | 110 | 2.5 | 5 | mez 96
+aemez | Mesmerization | ENC:16 | 60 | 3.0 | 0 | mez 24
+dazzle | Color Flux | ENC:3 | 20 | 1.0 | 12 | stun 4
+dazzle | Color Shift | ENC:20 | 40 | 1.5 | 12 | stun 6
+dazzle | Color Skew | ENC:43 | 60 | 2.0 | 12 | stun 8
+tash | Tashina | ENC:2 | 10 | 1.0 | 0 | vuln 7-13@2-8 840
+tash | Tashani | ENC:18 | 20 | 1.0 | 0 | vuln 19-23@18-26 840
+tash | Tashania | ENC:41 | 30 | 1.0 | 0 | vuln 29-33@41-48 840
+malaise | Malaise | MAG:22 SHM:18 | 60 | 3.0 | 6 | vuln 15-20@18-28 840
+malaise | Malaisement | MAG:44 SHM:32 | 100 | 4.0 | 6 | vuln 36-40@32-40 840
+languor | Languid Pace | ENC:9 | 50 | 2.25 | 0 | slow 17-27@9-50 210
+languor | Tepid Deeds | ENC:23 | 100 | 3.5 | 0 | slow 31-45@23-50 210
+languor | Shiftless Deeds | ENC:41 | 200 | 6.0 | 0 | slow 46-55@41-50 210
+slow | Drowsy | SHM:5 | 20 | 2.5 | 5 | slow 11-22@5-50 210
+slow | Walking Sleep | SHM:13 | 60 | 3.25 | 5 | slow 23-32@13-50 210
+slow | Tagar's Insects | SHM:27 | 125 | 4.25 | 5 | slow 33-45@27-50 210
+slow | Togor's Insects | SHM:38 | 175 | 5.0 | 5 | slow 48-60@38-50 210
+blur | Memory Blur | ENC:10 | 40 | 2.5 | 12 | blur
+charm | Charm | ENC:11 | 60 | 2.4 | 0 | charm 1230, max 25
+charm | Beguile | ENC:23 | 120 | 3.5 | 0 | charm 1230, max 37
+charm | Cajoling Whispers | ENC:37 | 195 | 5.5 | 0 | charm 1230, max 46
+charm | Allure | ENC:46 | 245 | 6.0 | 0 | charm 1230, max 51
+charmanimal | Befriend Animal | DRU:13 SHM:25 | 70 | 4.0 | 8 | charm 1230 animal, max 24
+charmanimal | Charm Animals | DRU:23 SHM:32 | 120 | 5.0 | 10 | charm 1230 animal, max 33
+charmanimal | Beguile Animals | DRU:33 | 170 | 6.0 | 12 | charm 1230 animal, max 43
+charmanimal | Allure of the Wild | DRU:43 | 220 | 9.0 | 24 | charm 1230 animal, max 49
+charmundead | Dominate Undead | NEC:18 | 100 | 5.0 | 10 | charm 1230 undead, max 32
+charmundead | Beguile Undead | NEC:31 | 170 | 6.0 | 12 | charm 1230 undead, max 46
+charmundead | Cajole Undead | NEC:47 | 245 | 9.0 | 20 | charm 1230 undead, max 51
+
+# ---- Buffs
+sow | Spirit of Wolf | DRU:10 SHM:9 RNG:28 | 40 | 4.5 | 3.5 | speed 34-55@9-50 2160
+sow | Pack Spirit | DRU:35 | 120 | 6.5 | 9 | speed 47-55@35-50 2160
+thorns | Shield of Thistles | DRU:7 RNG:24 | 40 | 2.5 | 0 | ds 4-6@7-12 900
+thorns | Shield of Barbs | DRU:17 | 60 | 2.5 | 0 | ds 7-9@17-24 900
+thorns | Shield of Brambles | DRU:27 RNG:43 | 80 | 2.5 | 0 | ds 10-12@27-32 900
+thorns | Shield of Spikes | DRU:37 | 100 | 3.0 | 0 | ds 14-17@37-48 900
+thorns | Shield of Thorns | DRU:47 | 120 | 3.0 | 0 | ds 24 900
+fireshield | Shield of Fire | MAG:7 | 40 | 2.0 | 0 | ds 4-6@7-12 900
+fireshield | Shield of Flame | MAG:19 | 60 | 4.0 | 0 | ds 7-9@19-24 900
+fireshield | Inferno Shield | MAG:28 | 80 | 3.5 | 0 | ds 13-15@28-36 900
+fireshield | Barrier of Combustion | MAG:38 | 100 | 4.5 | 0 | ds 18-20@38-44 900
+fireshield | Shield of Lava | MAG:45 | 120 | 4.5 | 0 | ds 25 900
+quicken | Quickness | ENC:15 SHM:26 | 80 | 3.1 | 0 | haste 27-30@15-20 660
+quicken | Alacrity | ENC:21 SHM:42 | 115 | 4.0 | 0 | haste 32-40@21-36 660
+quicken | Celerity | ENC:39 | 185 | 8.0 | 0 | haste 47-50@39-44 960
+quicken | Swift Like the Wind | ENC:47 | 250 | 8.0 | 0 | haste 60 960
+burnout | Burnout | MAG:11 | 35 | 6.5 | 0 | haste 12-15@11-18 3600, atk 5 3600
+burnout | Burnout II | MAG:29 | 75 | 6.5 | 0 | haste 29-35@29-40 3600, atk 12 3600
+burnout | Burnout III | MAG:47 | 150 | 6.5 | 0 | haste 60 3600, atk 15 3600
+clarity | Breeze | ENC:14 | 35 | 2.5 | 0 | mana 4-6@14-20 1620
+clarity | Clarity | ENC:26 | 75 | 3.1 | 0 | mana 7-9@26-32 1620
+rune | Rune I | ENC:13 | 41 | 3.5 | 0 | rune 27-55@13-21 2160
+rune | Rune II | ENC:22 | 83 | 4.0 | 0 | rune 71-118@22-30 3240
+rune | Rune III | ENC:33 | 149 | 4.5 | 0 | rune 168-230@33-41 4320
+rune | Rune IV | ENC:40 | 236 | 5.0 | 0 | rune 305-394@40-50 5400
+pact | Dark Pact | NEC:6 | 5 | 3.0 | 6 | mana 2 3600, dot 3 3600
+pact | Allure of Death | NEC:18 | 5 | 3.0 | 6 | mana 4 3600, dot 6 3600
+pact | Call of Bones | NEC:31 | 5 | 3.0 | 6 | mana 8 3600, dot 11 3600
+pact | Lich | NEC:48 | 5 | 3.0 | 6 | mana 20 3600, dot 22 3600
+
+# ---- Direct damage
+burn | Burst of Flame | DRU:1 MAG:1 | 4 | 1.5 | 0 | dmg 3-5@1-4
+burn | Burst of Fire | DRU:3 RNG:14 | 7 | 1.5 | 0 | dmg 11-14@3-8
+burn | Burn | MAG:4 | 7 | 1.5 | 0 | dmg 13-14@4-5
+burn | Flame Bolt | MAG:5 | 25 | 2.0 | 0 | dmg 45-55@5-15
+burn | Ignite | DRU:8 RNG:19 | 21 | 2.0 | 0 | dmg 38-46@8-16
+burn | Shock of Flame | MAG:15 | 48 | 2.5 | 0 | dmg 115-122@15-22
+burn | Careless Lightning | DRU:16 RNG:37 | 37 | 2.5 | 0 | dmg 96-105@16-25
+burn | Combust | DRU:28 | 85 | 2.5 | 0 | dmg 156-182@28-41
+burn | Blaze | MAG:31 | 136 | 4.0 | 0 | dmg 418
+burn | Firestrike | DRU:38 | 138 | 4.0 | 0 | dmg 402-422@38-43
+burn | Starfire | DRU:48 | 186 | 5.0 | 0 | dmg 634
+lavabolt | Bolt of Flame | MAG:18 | 102 | 3.0 | 0 | dmg 261-297@18-36
+lavabolt | Cinder Bolt | MAG:33 | 165 | 4.0 | 0 | dmg 499-510@33-37
+lavabolt | Lava Bolt | MAG:47 | 238 | 5.5 | 0 | dmg 817
+frost | Burst of Flame | SHM:1 | 4 | 1.5 | 0 | dmg 3-5@1-4
+frost | Frost Rift | SHM:4 | 19 | 2.0 | 0 | dmg 26-29@4-10
+frost | Spirit Strike | SHM:14 | 44 | 2.5 | 0 | dmg 72-78@14-20
+frost | Frost Strike | SHM:23 | 78 | 3.0 | 0 | dmg 142-156@23-30
+frost | Winter's Roar | SHM:33 | 116 | 3.5 | 0 | dmg 236-246@33-38
+frost | Blizzard Blast | SHM:44 | 147 | 4.0 | 0 | dmg 332-346@44-49
+shock | Blast of Cold | WIZ:1 | 8 | 1.5 | 0 | dmg 11-18@1-8
+shock | Shock of Fire | WIZ:4 | 10 | 1.5 | 0 | dmg 14-20@4-10
+shock | Shock of Ice | WIZ:8 | 23 | 2.0 | 0 | dmg 46-58@8-14
+shock | Shock of Lightning | WIZ:10 | 50 | 2.2 | 0 | dmg 74-83@10-15
+shock | Lightning Bolt | WIZ:16 | 53 | 2.5 | 0 | dmg 130-157@16-25
+shock | Frost Shock | WIZ:24 | 93 | 3.0 | 0 | dmg 276-314@24-34
+shock | Ice Shock | WIZ:34 | 150 | 4.0 | 0 | dmg 410-490@34-50
+shock | Ice Comet | WIZ:49 | 203 | 5.0 | 0 | dmg 808
+conflag | Fire Bolt | WIZ:5 | 28 | 2.0 | 0 | dmg 45-65@5-15
+conflag | Flame Shock | WIZ:15 | 65 | 2.5 | 0 | dmg 145-175@15-25
+conflag | Inferno Shock | WIZ:26 | 185 | 4.0 | 0 | dmg 430-550@26-50
+conflag | Conflagration | WIZ:43 | 250 | 5.0 | 0 | dmg 900
+thunderclap | Numbing Cold | WIZ:1 | 6 | 1.0 | 12 | dmg 14
+thunderclap | Fingers of Fire | WIZ:5 | 47 | 1.85 | 6 | dmg 19-28@5-14
+thunderclap | Project Lightning | WIZ:14 | 85 | 2.5 | 6 | dmg 55-62@14-21
+thunderclap | Cast Force | WIZ:24 | 123 | 3.15 | 6 | dmg 90-101@24-30
+thunderclap | Thunderclap | WIZ:30 | 175 | 3.15 | 12 | dmg 210-232@30-38, stun 1
+thunderclap | Supernova | WIZ:45 | 875 | 6.3 | 12 | dmg 854
+pillar | Icestrike | WIZ:6 | 15 | 2.0 | 12 | dmg 16
+pillar | Column of Frost | WIZ:8 | 39 | 2.7 | 6 | dmg 27-31@8-12
+pillar | Pillar of Fire | WIZ:15 | 84 | 3.15 | 6 | dmg 66-76@15-20
+pillar | Column of Lightning | WIZ:24 | 130 | 3.6 | 6 | dmg 128-136@24-28
+pillar | Circle of Force | WIZ:31 | 175 | 4.5 | 6 | dmg 193-216@31-39
+pillar | Frost Storm | WIZ:41 | 271 | 5.0 | 12 | dmg 512
+# Rains land in three waves in the source; one cast here does all three at once.
+bladerain | Rain of Blades | MAG:10 | 62 | 2.75 | 12 | dmg 78
+bladerain | Rain of Fire | MAG:17 | 125 | 3.5 | 12 | dmg 225
+bladerain | Rain of Spikes | MAG:26 | 162 | 4.5 | 12 | dmg 273
+bladerain | Rain of Lava | MAG:35 | 250 | 5.5 | 12 | dmg 516
+bladerain | Rain of Swords | MAG:49 | 375 | 7.5 | 12 | dmg 972
+concuss | Tishan's Clash | WIZ:19 | 65 | 2.5 | 18 | dmg 29-50@19-40, stun 5
+concuss | Markar's Clash | WIZ:47 | 200 | 3.3 | 24 | dmg 200, stun 8
+harvest | Harvest | WIZ:32 | 1 | 10.0 | 600 | managain 161-251@32-50
+evac | Lesser Succor / Lesser Evacuate | DRU:18 WIZ:18 | 150 | 10.5 | 0 | evac
+
+# ---- Damage over time
+swarm | Flame Lick | DRU:1 RNG:3 | 12 | 1.5 | 0 | dot 1-17@1-32 36
+swarm | Stinging Swarm | DRU:10 RNG:25 | 71 | 3.0 | 0 | dot 27-42@10-25 54
+swarm | Creeping Crud | DRU:24 | 167 | 3.0 | 0 | dot 77-85@24-32 48
+swarm | Drones of Doom | DRU:32 | 287 | 3.0 | 0 | dot 148-156@32-40 48
+swarm | Drifting Death | DRU:40 | 370 | 3.0 | 0 | dot 185-195@40-50 54
+poison | Sicken | SHM:4 | 11 | 2.5 | 0 | dmg 8, dot 3-11@4-20 84
+poison | Tainted Breath | SHM:8 | 58 | 2.5 | 0 | dmg 10, dot 14-22@8-24 42
+poison | Envenomed Breath | SHM:24 | 173 | 3.0 | 0 | dmg 21, dot 77-90@24-37 42
+poison | Venom of the Snake | SHM:37 | 203 | 3.0 | 0 | dmg 33, dot 205-220@34-49 36
+plague | Disease Cloud | NEC:1 SHD:5 | 10 | 1.5 | 6 | dmg 5, dot 1 360
+plague | Heart Flutter | NEC:13 SHD:36 | 41 | 3.0 | 7 | dot 24 36
+plague | Scourge | NEC:35 | 199 | 3.0 | 0 | dmg 58, dot 88-98@31-50 72
+boil | Heat Blood | NEC:10 SHD:28 | 88 | 3.0 | 4 | dot 28-43@10-25 36
+boil | Boil Blood | NEC:28 | 136 | 3.0 | 0 | dot 67 42
+boil | Ignite Blood | NEC:47 | 218 | 3.0 | 0 | dot 124-125@47-48 42
+choke | Suffocating Sphere | ENC:4 | 38 | 2.5 | 0 | dmg 13, dot 8-10@4-8 42
+choke | Choke | ENC:11 | 73 | 3.0 | 0 | dmg 32-35@11-16, dot 19-22@11-16 48
+choke | Suffocate | ENC:26 | 115 | 3.0 | 0 | dmg 81-86@26-31, dot 40-42@26-30 48
+choke | Gasping Embrace | ENC:47 | 150 | 3.0 | 0 | dmg 113, dot 86-89@47-50 48
+darksnare | Clinging Darkness | NEC:4 SHD:11 | 20 | 1.75 | 0 | snare 24-30@4-10 48, dot 8 48
+darksnare | Engulfing Darkness | NEC:11 SHD:20 | 60 | 2.0 | 0 | snare 40 60, dot 11 60
+darksnare | Dooming Darkness | NEC:27 SHD:44 | 120 | 3.0 | 0 | snare 48-59@27-48 90, dot 20 90
+darksnare | Cascading Darkness | NEC:47 | 300 | 3.0 | 0 | snare 60 96, dot 72 96
+lifetap | Lifetap | NEC:1 SHD:1 | 8 | 1.5 | 0 | tap 4-8@1-8
+lifetap | Lifespike | NEC:3 SHD:5 | 13 | 1.5 | 0 | tap 8-16@3-18
+lifetap | Lifebite | NEC:8 SHD:10 | 35 | 1.75 | 0 | tap 42
+lifetap | Lifedraw | NEC:12 SHD:15 | 86 | 2.0 | 0 | tap 102-105@12-15
+lifetap | Siphon Life | NEC:20 SHD:30 | 115 | 2.75 | 0 | tap 140-150@20-25
+lifetap | Spirit Tap | NEC:26 SHD:36 | 152 | 3.0 | 0 | tap 202-210@26-30
+lifetap | Drain Spirit | NEC:39 SHD:49 | 213 | 3.2 | 0 | tap 314
+lifetap | Drain Soul | NEC:48 | 248 | 3.2 | 0 | tap 394-400@48-50
+
+# ---- Pets. Pet level is from the source for skeletons; the others do not list one, so they
+# ---- follow the same curve (about equal to the spell level early, 0.87 of it later).
+skeleton | Cavorting Bones | NEC:1 | 15 | 5.0 | 4 | pet 1
+skeleton | Leering Corpse | NEC:4 SHD:7 | 40 | 6.0 | 9.5 | pet 5
+skeleton | Bone Walk | NEC:8 SHD:14 | 80 | 7.0 | 9.5 | pet 9
+skeleton | Convoke Shadow | NEC:12 SHD:22 | 120 | 8.0 | 11 | pet 11
+skeleton | Restless Bones | NEC:16 SHD:30 | 160 | 9.0 | 0 | pet 16
+skeleton | Animate Dead | NEC:20 SHD:38 | 200 | 10.0 | 0 | pet 19
+skeleton | Haunting Corpse | NEC:24 | 240 | 11.0 | 0 | pet 22
+skeleton | Summon Dead | NEC:29 SHD:46 | 290 | 12.0 | 0 | pet 25
+skeleton | Invoke Shadow | NEC:33 | 340 | 13.0 | 0 | pet 29
+skeleton | Malignant Dead | NEC:39 | 390 | 14.0 | 0 | pet 33
+skeleton | Cackling Bones | NEC:44 | 450 | 15.0 | 0 | pet 37
+skeleton | Invoke Death | NEC:48 | 490 | 16.0 | 0 | pet 41
+elemental | Elementalkin | MAG:5 | 40 | 6.0 | 0 | pet 5
+elemental | Elementaling | MAG:9 | 80 | 7.0 | 0 | pet 9
+elemental | Elemental | MAG:13 | 120 | 8.0 | 0 | pet 12
+elemental | Minor Summoning | MAG:17 | 160 | 9.0 | 0 | pet 16
+elemental | Lesser Summoning | MAG:21 | 200 | 10.0 | 0 | pet 19
+elemental | Summoning | MAG:25 | 240 | 12.0 | 0 | pet 22
+elemental | Greater Summoning | MAG:29 | 200 | 10.0 | 0 | pet 25
+elemental | Minor Conjuration | MAG:34 | 200 | 10.0 | 0 | pet 29
+elemental | Lesser Conjuration | MAG:39 | 200 | 10.0 | 0 | pet 33
+elemental | Conjuration | MAG:44 | 200 | 10.0 | 0 | pet 37
+elemental | Greater Conjuration | MAG:46 | 200 | 10.0 | 0 | pet 39
+spirit | Companion Spirit | SHM:32 | 350 | 10.0 | 20 | pet 28
+spirit | Vigilant Spirit | SHM:37 | 400 | 11.0 | 22 | pet 32
+spirit | Guardian Spirit | SHM:41 | 450 | 14.0 | 28 | pet 35
+spirit | Frenzied Spirit | SHM:45 | 500 | 16.0 | 32 | pet 38
+animation | Pendril's Animation | ENC:1 | 12 | 1.5 | 0 | pet 1
+animation | Juli's Animation | ENC:2 | 24 | 2.0 | 4 | pet 2
+animation | Mircyl's Animation | ENC:7 | 45 | 3.0 | 6 | pet 7
+animation | Kilan's Animation | ENC:9 | 65 | 4.0 | 8 | pet 9
+animation | Shalee's Animation | ENC:14 | 85 | 5.0 | 10 | pet 13
+animation | Sisna's Animation | ENC:17 | 105 | 6.0 | 12 | pet 16
+animation | Sagar's Animation | ENC:22 | 130 | 7.0 | 14 | pet 20
+animation | Uleen's Animation | ENC:29 | 150 | 8.0 | 16 | pet 25
+animation | Boltran's Animation | ENC:31 | 175 | 9.0 | 18 | pet 27
+animation | Aanya's Animation | ENC:37 | 200 | 10.0 | 20 | pet 32
+animation | Yegoreff's Animation | ENC:41 | 250 | 11.0 | 22 | pet 35
+animation | Kintaz's Animation | ENC:48 | 300 | 12.0 | 24 | pet 41
+
+# ---- Bard songs: no mana, three-second cast, twelve seconds of effect.
+chant | Chords of Dissonance | BRD:2 | 0 | 3.0 | 0 | dot 2-14@2-50 12
+chant | Denon's Disruptive Discord | BRD:18 | 0 | 3.0 | 0 | dot 8-16@18-50 12
+march | Selo's Accelerando | BRD:5 | 0 | 3.0 | 0 | speed 20-65@5-50 12
+hymn | Hymn of Restoration | BRD:6 | 0 | 3.0 | 0 | regen 2-9@6-50 12
+anthem | Anthem de Arms | BRD:10 | 0 | 3.0 | 0 | haste 10 12, atk 3-10@10-50 12
+anthem | Vilia's Verses of Celerity | BRD:36 | 0 | 3.0 | 0 | haste 20 12, atk 10 12
+anthem | Verses of Victory | BRD:50 | 0 | 3.0 | 0 | haste 30 12, atk 10 12
+lullaby | Kelin's Lucid Lullaby | BRD:15 | 0 | 3.0 | 0 | mez 18, max 30
+lullaby | Crission's Pixie Strike | BRD:28 | 0 | 3.0 | 0 | mez 18, max 45
+lullaby | Sionachie's Dreams | BRD:40 | 0 | 3.0 | 0 | mez 18, max 53
+cantata | Cassindra's Chant of Clarity | BRD:20 | 0 | 3.0 | 0 | mana 2 12
+cantata | Cassindra's Chorus of Clarity | BRD:32 | 0 | 3.0 | 0 | mana 5-7@32-48 12
+largo | Selo's Consonant Chain | BRD:23 | 0 | 3.0 | 0 | snare 53-80@23-50 12, slow 16-30@23-50 12

@@ -23,6 +23,9 @@ final class AppModel: ObservableObject {
     @Published var summary: BattleSummary?
     /// Ability waiting for the player to click a monster to use it on.
     @Published var armed: String?
+    @Published var showKeys = !UserDefaults.standard.bool(forKey: "hideKeys") {
+        didSet { UserDefaults.standard.set(!showKeys, forKey: "hideKeys") }
+    }
     @Published var muted = UserDefaults.standard.bool(forKey: "muted") {
         didSet { UserDefaults.standard.set(muted, forKey: "muted"); Audio.shared.muted = muted }
     }
@@ -41,11 +44,20 @@ final class AppModel: ObservableObject {
     init() {
         if let d = try? Data(contentsOf: saveURL), let s = try? JSONDecoder().decode(SaveData.self, from: d) {
             save = s
+            // Saves from when levels granted stat points: keep what was placed, drop any unplaced excess.
+            for i in save.roster.indices {
+                save.roster[i].unspent = max(0, min(save.roster[i].unspent, Character.creationPoints - save.roster[i].placedPoints))
+                save.roster[i].upgradeHealScript(); save.roster[i].upgradeTapScript()
+            }
         }
         // No save: the roster starts empty and the player builds their own first adventurer.
         selected = save.roster.first?.id
-        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] e in
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] e in
             guard let self = self, self.screen == .battle, self.summary == nil else { return e }
+            if e.type == .keyUp {
+                if self.arrows.remove(e.keyCode) != nil { self.sendSteer(); return nil }
+                return e
+            }
             return self.handleKey(e) ? nil : e
         }
     }
@@ -67,16 +79,16 @@ final class AppModel: ObservableObject {
 
     // MARK: Battle lifecycle
 
-    func startBattle(_ s: Scenario, party: [UUID]) {
-        let chars = party.compactMap { id in save.roster.first { $0.id == id } }
+    func startBattle(_ s: Scenario, party: [UUID], helpers: [UUID] = []) {
+        let chars = (party + helpers).compactMap { id in save.roster.first { $0.id == id } }
         guard !chars.isEmpty else { return }
         before = Dictionary(uniqueKeysWithValues: chars.map { ($0.id, $0.level) })
-        let sim = Simulation(scenario: s, party: chars, seed: UInt64(Date().timeIntervalSince1970))
+        let sim = Simulation(scenario: s, party: chars, outside: Set(helpers), seed: UInt64(Date().timeIntervalSince1970))
         self.sim = sim
         // Start in control of the first character.
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
         scene = BattleScene(model: self, sim: sim)
-        paused = false; speed = 1; summary = nil; armed = nil
+        paused = false; speed = 1; summary = nil; armed = nil; arrows = []
         Audio.shared.muted = muted
         screen = .battle
     }
@@ -95,6 +107,11 @@ final class AppModel: ObservableObject {
                 save.roster[i].level = c.level
                 save.roster[i].xp = c.xp
                 save.roster[i].skills = c.skills
+                save.roster[i].ranks = c.ranks
+                save.roster[i].autoUse = c.autoUse
+                save.roster[i].buffPlan = c.buffPlan
+                save.roster[i].tactics = c.tactics
+                save.roster[i].scriptOff = c.scriptOff
                 save.roster[i].unspent += c.unspent - save.roster[i].unspent
             }
         }
@@ -112,6 +129,19 @@ final class AppModel: ObservableObject {
     // MARK: Input
 
     var controlled: Actor? { sim?.actor(sim?.controlled) }
+
+    /// Arrow keys currently held down (by key code: 123 left, 124 right, 125 down, 126 up).
+    private var arrows = Set<UInt16>()
+
+    private func sendSteer() {
+        guard let sim = sim, let a = controlled else { return }
+        var d = Vec2.zero
+        if arrows.contains(123) { d.x -= 1 }
+        if arrows.contains(124) { d.x += 1 }
+        if arrows.contains(126) { d.y -= 1 }      // up the screen
+        if arrows.contains(125) { d.y += 1 }
+        sim.enqueue(.steer(a.id, d.length > 0 ? d : nil))
+    }
 
     func cast(_ index: Int) {
         guard let sim = sim, let a = controlled, index < a.abilities.count else { return }
@@ -135,6 +165,23 @@ final class AppModel: ObservableObject {
         sim.enqueue(.control(chars[(i + dir + chars.count) % chars.count].id))
     }
 
+    /// Always the closest living monster in sight, unlike Tab, which steps outward through them.
+    func targetNearest() {
+        guard let sim = sim, let a = controlled else { return }
+        let foe = sim.actors.filter { $0.alive && sim.hostile(a, $0) && $0.pos.dist(a.pos) < 25 && sim.map.sees(a.pos, $0.pos) }
+            .min { $0.pos.dist(a.pos) < $1.pos.dist(a.pos) }
+        if let f = foe { sim.enqueue(.target(a.id, f.id)) }
+    }
+
+    /// Steps through living party members and pets, for aiming heals and buffs from the keyboard.
+    func nextFriendly() {
+        guard let sim = sim, let a = controlled else { return }
+        let friends = sim.actors.filter { $0.alive && !sim.hostile(a, $0) }
+        guard !friends.isEmpty else { return }
+        let i = friends.firstIndex { $0.id == a.target }.map { ($0 + 1) % friends.count } ?? 0
+        sim.enqueue(.target(a.id, friends[i].id))
+    }
+
     func nextTarget() {
         guard let sim = sim, let a = controlled else { return }
         let foes = sim.actors.filter { $0.alive && sim.hostile(a, $0) && $0.pos.dist(a.pos) < 18 }
@@ -147,16 +194,34 @@ final class AppModel: ObservableObject {
     func handleKey(_ e: NSEvent) -> Bool {
         guard let sim = sim else { return false }
         if e.modifierFlags.contains(.command) { return false }
+        if (123...126).contains(e.keyCode) {
+            // Held arrows walk the character; ignore the keyboard's auto-repeat so a cast is not re-interrupted.
+            if !e.isARepeat { arrows.insert(e.keyCode); sendSteer() }
+            return true
+        }
         switch e.keyCode {
         case 49: paused.toggle(); return true                      // space
         case 48: nextTarget(); return true                         // tab
+        case 100: targetNearest(); return true                     // F8, as in EverQuest
         case 53:                                                   // esc: cancel a pending ability first, else drop target
             if armed != nil { armed = nil } else if let a = controlled { sim.enqueue(.target(a.id, nil)) }
             return true
         default: break
         }
+        // The player's own hotkeys win over the built-in ones, which is also how you rebind a key.
+        if let a = controlled, let typed = e.charactersIgnoringModifiers?.lowercased(), !typed.isEmpty,
+           let m = a.character?.macros?.first(where: { !$0.key.isEmpty && $0.key.lowercased() == typed }) {
+            sim.enqueue(.macro(a.id, m.text))
+            return true
+        }
+        // Number row by key position, so Shift+number still reads as that number.
+        if let slot = [18, 19, 20, 21, 23, 22, 26, 28, 25, 29].firstIndex(of: Int(e.keyCode)) {
+            if e.modifierFlags.contains(.shift) {
+                if let a = controlled, slot < a.abilities.count { sim.enqueue(.autoUse(a.id, a.abilities[slot])) }
+            } else { cast(slot) }
+            return true
+        }
         guard let ch = e.charactersIgnoringModifiers?.lowercased().first else { return false }
-        if let d = ch.wholeNumberValue { cast(d == 0 ? 9 : d - 1); return true }
         switch ch {
         case "f": sim.enqueue(.mode(.follow))
         case "h": sim.enqueue(.mode(.hold))
@@ -164,10 +229,16 @@ final class AppModel: ObservableObject {
         case "s": if let a = controlled { sim.enqueue(.stop(a.id)) }
         case "x": if let a = controlled { sim.enqueue(.stand(a.id)) }
         case ",": if let a = controlled { sim.enqueue(.sit(a.id)) }
-        case "q": cycleControl(-1)
-        case "e": cycleControl(1)
-        case "a": sim.enqueue(.control(nil))
+        case "d": if let a = controlled { sim.enqueue(.duck(a.id)) }
+        case "[": cycleControl(-1)
+        case "]": cycleControl(1)
+        case "a": if let a = controlled { sim.enqueue(.autoAttack(a.id)) }
+        case "t": targetNearest()
+        case "y": nextTarget()
+        case "u": nextFriendly()
+        case "r": sim.enqueue(.control(nil))
         case "m": muted.toggle()
+        case "/", "?": showKeys.toggle()
         case "=", "+": speed = min(4, speed * 2)
         case "-": speed = max(0.5, speed / 2)
         default: return false

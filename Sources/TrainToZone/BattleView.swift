@@ -22,6 +22,12 @@ struct HUD: View {
 
     var ctrl: Actor? { sim.actor(sim.controlled) }
 
+    // The controls panel can be folded away and dragged; both are remembered.
+    @AppStorage("controlsCollapsed") var collapsed = false
+    @AppStorage("controlsX") var panelX = 0.0
+    @AppStorage("controlsY") var panelY = 0.0
+    @GestureState var panelDrag = CGSize.zero
+
     var body: some View {
         VStack(spacing: 0) {
             HStack(alignment: .top) {
@@ -43,6 +49,28 @@ struct HUD: View {
         .padding(10)
     }
 
+    static let keys: [(String, String)] = [
+        ("T / F8", "target nearest monster"),
+        ("Y / Tab", "cycle through nearby monsters"),
+        ("U", "cycle through friends (for heals and buffs)"),
+        ("Click", "target a monster, or drive a party member"),
+        ("Shift-click", "target a party member"),
+        ("Arrows", "walk (or right-click the ground)"),
+        ("A", "auto-attack on / off"),
+        ("1–9", "abilities; with none targeted, then click a monster"),
+        ("Shift 1–9", "auto-repeat that ability"),
+        ("Right-click", "an ability: cast weaker, auto-repeat, never cast by itself"),
+        ("Right-click", "a party member: how much they do by themselves"),
+        (",", "sit to recover (monsters go for sitters)"),
+        ("D", "duck: breaks your cast, no spells while down"),
+        ("X  S", "stand up · stop"),
+        ("H  F", "camp here · party follows"),
+        ("G", "everyone on my target"),
+        ("[ ]  R", "switch character · release to scripts"),
+        ("Space  − =", "pause · speed"),
+        ("Scroll", "zoom"),
+    ]
+
     var partyFrames: some View {
         VStack(alignment: .leading, spacing: 3) {
             ForEach(sim.characters, id: \.id) { a in
@@ -52,11 +80,31 @@ struct HUD: View {
                             Circle().fill(color(a.color)).frame(width: 8, height: 8)
                             Text(a.name).font(.caption).bold().lineLimit(1)
                             Spacer()
+                            if !a.grouped { Text("helper").font(.system(size: 8, weight: .bold)).foregroundColor(.green) }
+                            if sim.tactics(a) != .full {
+                                Text(sim.tactics(a) == .support ? "support" : "manual").font(.system(size: 8, weight: .bold)).foregroundColor(.yellow)
+                            }
                             Text("\(a.character?.cls.info.short ?? "") \(a.level)").font(.caption2).foregroundColor(.secondary)
                         }
                         Bar(value: a.alive ? a.hp / max(1, a.effMaxHP) : 0, color: a.alive ? .green : .gray, height: 7)
                         if a.maxMana > 0 { Bar(value: a.mana / a.maxMana, color: .blue, height: 4) }
+                        if let c = a.character, c.level < Character.levelCap {
+                            Bar(value: c.xp / c.xpToNext, color: .purple, height: 3)
+                            if a.id == sim.controlled || sim.characters.count <= 6 {
+                                Text("\(Int(c.xp)) / \(Int(c.xpToNext)) xp · \(Int(max(0, c.xpToNext - c.xp))) to level \(c.level + 1)")
+                                    .font(.system(size: 9)).foregroundColor(Color(red: 0.8, green: 0.6, blue: 1)).lineLimit(1)
+                            }
+                        }
                         Text(line(a)).font(.system(size: 9)).foregroundColor(.cyan).lineLimit(1)
+                        let fx = effectList(a)
+                        if !fx.good.isEmpty {
+                            Text(fx.good.joined(separator: " · ")).font(.system(size: 9)).foregroundColor(Color(red: 0.55, green: 0.9, blue: 0.55))
+                                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                        }
+                        if !fx.bad.isEmpty {
+                            Text(fx.bad.joined(separator: " · ")).font(.system(size: 9)).foregroundColor(Color(red: 1, green: 0.5, blue: 0.45))
+                                .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     .padding(5)
                     .frame(width: 180)
@@ -65,6 +113,12 @@ struct HUD: View {
                     .cornerRadius(5)
                     .contentShape(Rectangle())
                 }.buttonStyle(.plain)
+                .contextMenu {
+                    Text("When you are not driving \(a.name):")
+                    ForEach(Tactics.allCases) { t in
+                        Button((sim.tactics(a) == t ? "✓ " : "") + "\(t.label): \(t.help)") { sim.enqueue(.tactics(a.id, t)) }
+                    }
+                }
             }
         }
     }
@@ -73,7 +127,12 @@ struct HUD: View {
         if !a.alive { return "DEAD" }
         if a.feigned { return "feigning death" }
         if a.sitting { return "sitting" }
-        if let c = a.cast { return "casting \(c.ability.name)" }
+        if a.ducking { return "ducking" }
+        if a.hidden { return a.sneaking ? "hidden, sneaking" : "hidden" }
+        if a.sneaking { return "sneaking" }
+        if a.melody.count > 1 { return "singing " + a.melody.compactMap { Abilities.all[$0.ability]?.name }.joined(separator: ", ") }
+        if let c = a.cast { return "\(sim.isSong(a, c.ability) ? "singing" : "casting") \(c.ability.name)" }
+        if sim.recovery(a) != nil { return "recovering" }
         var s = a.effects.filter { [.mez, .stun, .root, .snare, .fear, .slow, .dot].contains($0.kind) }.map { $0.kind.short }
         switch a.pull { case .going: s.append("pulling"); case .returning: s.append("bringing it back"); case .none: break }
         return s.isEmpty ? " " : s.joined(separator: " ")
@@ -93,6 +152,21 @@ struct HUD: View {
                 }
                 .padding(8).frame(width: 300)
                 .background(Color.black.opacity(0.65)).cornerRadius(6)
+            } else if let c = ctrl, c.alive {
+                // Nothing targeted: say how to get a target, right where the target would be.
+                HStack(spacing: 6) {
+                    Text("No target").bold()
+                    Text("T").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundColor(.yellow)
+                    Text("nearest")
+                    Text("Y").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundColor(.yellow)
+                    Text("cycle")
+                    Text("U").font(.system(size: 11, weight: .bold, design: .monospaced)).foregroundColor(.yellow)
+                    Text("friends")
+                    Text("or click a monster").foregroundColor(.secondary)
+                }
+                .font(.caption)
+                .padding(8)
+                .background(Color.black.opacity(0.65)).cornerRadius(6)
             }
         }
     }
@@ -103,8 +177,26 @@ struct HUD: View {
         return d >= 3 ? .red : d >= 1 ? .yellow : d == 0 ? .white : d >= -4 ? Color(red: 0.4, green: 0.6, blue: 1) : .green
     }
 
+    static let harmful: Set<StatusKind> = [.mez, .stun, .root, .snare, .fear, .slow, .dot, .vuln, .lull, .charm]
+
+    func span(_ secs: Double) -> String { secs >= 90 ? "\(Int((secs / 60).rounded()))m" : "\(max(0, Int(secs)))s" }
+
+    /// Everything on a unit, one entry per spell, named after the spell: buffs and afflictions apart.
+    func effectList(_ t: Actor) -> (good: [String], bad: [String]) {
+        var order: [String] = [], left: [String: Double] = [:], bad: Set<String> = []
+        for e in t.effects where e.until > sim.time {
+            let name = Abilities.all[e.ability]?.name ?? e.kind.short
+            if left[name] == nil { order.append(name) }
+            left[name] = max(left[name] ?? 0, e.until - sim.time)
+            if HUD.harmful.contains(e.kind) && e.src != t.id { bad.insert(name) }
+        }
+        let text = { (n: String) in "\(n) \(self.span(left[n] ?? 0))" }
+        return (order.filter { !bad.contains($0) }.map(text), order.filter { bad.contains($0) }.map(text))
+    }
+
     func effects(_ t: Actor) -> String {
-        var s = t.effects.map { "\($0.kind.short) \(Int($0.until - sim.time))s" }
+        let fx = effectList(t)
+        var s = fx.good + fx.bad
         if t.ai == .fleeing { s.append("FLEEING") }
         if sim.isEnemyMob(t) && t.ai == .idle { s.append("unaware") }
         return s.isEmpty ? " " : s.joined(separator: "  ")
@@ -112,6 +204,25 @@ struct HUD: View {
 
     var controls: some View {
         VStack(alignment: .trailing, spacing: 5) {
+            // Title bar: drag it to move the panel, click the arrow to fold it away.
+            HStack(spacing: 6) {
+                Text("⠿").foregroundColor(.secondary)
+                Text(collapsed ? "Controls" : "Controls · drag to move").font(.caption).foregroundColor(.secondary)
+                Spacer(minLength: 12)
+                if collapsed {
+                    Button(model.paused ? "▶" : "❚❚") { model.paused.toggle() }
+                    Text(model.speed == 0.5 ? "½×" : "\(Int(model.speed))×").font(.caption).foregroundColor(.secondary)
+                }
+                if panelX != 0 || panelY != 0 {
+                    Button("Reset") { panelX = 0; panelY = 0 }.help("Put the panel back in the corner")
+                }
+                Button(collapsed ? "▸" : "▾") { collapsed.toggle() }.help(collapsed ? "Show the controls" : "Fold the controls away")
+            }
+            .contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance: 3)
+                .updating($panelDrag) { v, st, _ in st = v.translation }
+                .onEnded { v in panelX += v.translation.width; panelY += v.translation.height })
+            if !collapsed {
             HStack {
                 Button(model.paused ? "▶ Resume" : "❚❚ Pause") { model.paused.toggle() }
                 Picker("", selection: $model.speed) {
@@ -121,43 +232,95 @@ struct HUD: View {
             HStack {
                 Button("Follow (F)") { sim.enqueue(.mode(.follow)) }.foregroundColor(sim.mode == .follow ? .accentColor : .primary)
                 Button("Camp here (H)") { sim.enqueue(.mode(.hold)) }.foregroundColor(sim.mode == .hold ? .accentColor : .primary)
-                Button(sim.controlled == nil ? "All scripted" : "Release (A)") { sim.enqueue(.control(nil)) }
+                Button(sim.controlled == nil ? "All scripted" : "Release (R)") { sim.enqueue(.control(nil)) }
             }
             HStack {
+                Button(model.showKeys ? "Hide keys (/)" : "Keys (/)") { model.showKeys.toggle() }
                 Button(model.muted ? "Sound off (M)" : "Sound on (M)") { model.muted.toggle() }
                 Button("Leave zone") { model.finishBattle() }.disabled(sim.partyInCombat)
             }
-            Text("""
-                Click a party member to drive them · Q/E cycle
-                Right-click ground: move · right-click monster: attack
-                Click monster or Tab: target · 1–9: abilities
-                No target? Press the ability, then click a monster
-                Out of range? Your character runs in and fires
-                Heals and buffs land on whoever is under the cursor
-                Comma: sit to recover mana and health (monsters go for sitters)
-                G: everyone on my target · S: stop · X: stand up
-                Space: pause · − / =: speed · scroll: zoom
-                """)
-                .font(.system(size: 10)).foregroundColor(.secondary).multilineTextAlignment(.trailing)
+            if model.showKeys {
+                VStack(alignment: .leading, spacing: 2) {
+                    ForEach(HUD.keys, id: \.0) { k, what in
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(k).font(.system(size: 10, weight: .bold, design: .monospaced)).foregroundColor(.yellow)
+                                .frame(width: 92, alignment: .trailing)
+                            Text(what).font(.system(size: 10)).foregroundColor(.white.opacity(0.85))
+                        }
+                    }
+                }
+            }
+            }
             Text("Objective: slay \(sim.scenario.objectiveName)").font(.caption).foregroundColor(.yellow)
         }
         .padding(8)
+        .fixedSize()
         .background(Color.black.opacity(0.65)).cornerRadius(6)
+        .offset(x: panelX + panelDrag.width, y: panelY + panelDrag.height)
     }
 
     var abilityBar: some View {
+        VStack(spacing: 4) {
+            if let a = ctrl, a.alive, let macros = a.character?.macros, !macros.isEmpty {
+                HStack(spacing: 4) {
+                    ForEach(macros) { m in
+                        Button { sim.enqueue(.macro(a.id, m.text)) } label: {
+                            HStack(spacing: 4) {
+                                if !m.key.isEmpty { Text(m.key.uppercased()).font(.system(size: 9, weight: .bold)).foregroundColor(.yellow) }
+                                Text(m.name.isEmpty ? "macro" : m.name).font(.system(size: 10, weight: .semibold)).lineLimit(1)
+                                if m.trigger != .none { Text("⚡").font(.system(size: 9)) }
+                            }
+                            .padding(.horizontal, 8).frame(height: 22)
+                            .background(Color.black.opacity(0.7))
+                            .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.yellow.opacity(0.4)))
+                            .cornerRadius(5)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .help(m.lines.joined(separator: "\n") + (m.trigger != .none ? "\n\(m.trigger.label)" : ""))
+                    }
+                }
+            }
+            abilityRow
+        }
+    }
+
+    var abilityRow: some View {
         HStack(spacing: 4) {
             if let a = ctrl, a.alive {
+                Button { sim.enqueue(.autoAttack(a.id)) } label: {
+                    VStack(spacing: 1) {
+                        Text("A").font(.system(size: 9)).foregroundColor(.secondary)
+                        Text("Attack").font(.system(size: 10, weight: .semibold))
+                        Text(a.autoAttack ? "ON" : "off").font(.system(size: 9, weight: .bold)).foregroundColor(a.autoAttack ? .red : .secondary)
+                    }
+                    .frame(width: 56, height: 52)
+                    .background(Color.black.opacity(0.7))
+                    .overlay(RoundedRectangle(cornerRadius: 5).stroke(a.autoAttack ? Color.red : Color.white.opacity(0.3), lineWidth: a.autoAttack ? 2 : 1))
+                    .cornerRadius(5)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help("Auto-attack your target, closing to melee range. It only turns on when you press it.")
                 ForEach(Array(a.abilities.prefix(10).enumerated()), id: \.offset) { i, id in
                     if let ab = Abilities.all[id] {
                         let cd = sim.cooldownLeft(a, ab)
                         let cost = sim.cost(a, ab)
                         let far = tooFar(a, ab)
-                        let ok = cd <= 0 && a.mana >= cost
+                        let ok = cd <= 0 && a.mana >= cost && (sim.isSong(a, ab) || (sim.recovery(a) == nil && a.cast == nil))
                         let pending = model.armed == id || a.queued?.ability == id
+                        let auto = a.character?.autoUse?.contains(id) ?? false
+                        let off = a.character?.scriptOff?.contains(id) ?? false
                         Button { model.cast(i) } label: {
                             VStack(spacing: 1) {
-                                Text("\((i + 1) % 10)").font(.system(size: 9)).foregroundColor(.secondary)
+                                HStack(spacing: 3) {
+                                    Text("\((i + 1) % 10)").font(.system(size: 9)).foregroundColor(.secondary)
+                                    if auto { Text("AUTO").font(.system(size: 8, weight: .bold)).foregroundColor(.green) }
+                                    if off { Text("OFF").font(.system(size: 8, weight: .bold)).foregroundColor(.red) }
+                                    if sim.castLevel(a, ab) < a.level {
+                                        Text("as L\(sim.castLevel(a, ab))").font(.system(size: 8, weight: .bold)).foregroundColor(.yellow)
+                                    }
+                                }
                                 Text(ab.name).font(.system(size: 10, weight: .semibold)).multilineTextAlignment(.center).lineLimit(2)
                                 Text(model.armed == id ? "click target" : a.queued?.ability == id ? "moving…" : cd > 0 ? "\(Int(cd.rounded(.up)))s" : far ? "will run in" : cost > 0 ? "\(Int(cost))" : " ")
                                     .font(.system(size: 9)).foregroundColor(pending ? .green : cd > 0 ? .orange : far ? .yellow : .blue)
@@ -170,7 +333,28 @@ struct HUD: View {
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
-                        .help(ab.desc)
+                        .help(ab.desc + "\nShift+number or right-click: auto-repeat. Right-click: cast as a lower level, or stop the script casting it.")
+                        .contextMenu {
+                            Button(auto ? "Stop auto-repeat" : "Auto-repeat when ready") { sim.enqueue(.autoUse(a.id, id)) }
+                            Button(off ? "Let the script cast this again" : "Never cast by itself (only when I press it)") { sim.enqueue(.scriptOff(a.id, id)) }
+                            if ab.isBuff {
+                                let plan = a.character?.buffPlan?[id] ?? []
+                                Divider()
+                                Button((plan.contains("*") ? "✓ " : "") + "Keep up on everyone") { sim.enqueue(.buffPlan(a.id, id, plan.contains("*") ? nil : ["*"])) }
+                                ForEach(sim.characters, id: \.id) { m in
+                                    Button((plan.contains(m.name) ? "✓ " : "") + "Keep up on \(m.name)") {
+                                        var p = plan.filter { $0 != "*" }
+                                        if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
+                                        sim.enqueue(.buffPlan(a.id, id, p))
+                                    }
+                                }
+                            }
+                            Divider()
+                            Button("Full power (level \(a.level))") { sim.enqueue(.rank(a.id, id, nil)) }
+                            ForEach(rankChoices(a, id), id: \.self) { l in
+                                Button("Cast as level \(l)") { sim.enqueue(.rank(a.id, id, l)) }
+                            }
+                        }
                     }
                 }
             } else {
@@ -178,6 +362,17 @@ struct HUD: View {
                     .font(.caption).padding(8).background(Color.black.opacity(0.65)).cornerRadius(6)
             }
         }
+    }
+
+    /// Up to eight lower levels to offer, from just below your own down to where you learned it.
+    func rankChoices(_ a: Actor, _ id: String) -> [Int] {
+        guard let c = a.character else { return [] }
+        let lo = c.learnedAt(id), hi = c.level - 1
+        guard hi >= lo else { return [] }
+        let step = max(1, (hi - lo + 7) / 8)
+        var out = Array(stride(from: hi, through: lo, by: -step))
+        if out.last != lo { out.append(lo) }
+        return out
     }
 
     /// Enemy-targeted ability whose current target is out of reach.
@@ -200,6 +395,7 @@ struct HUD: View {
     func logColor(_ l: String) -> Color {
         if l.hasPrefix("DING") || l.hasPrefix("Victory") { return .yellow }
         if l.hasPrefix("Loot") { return .orange }
+        if l.hasPrefix("You gain") || l.hasPrefix("Experience:") { return Color(red: 0.8, green: 0.6, blue: 1) }
         if l.contains("slain") { return Color(red: 1, green: 0.6, blue: 0.6) }
         return .white.opacity(0.85)
     }
@@ -221,11 +417,13 @@ struct SummaryView: View {
             ForEach(s.levels, id: \.self) { Text($0).foregroundColor(.green) }
             if !s.loot.isEmpty {
                 Text("Loot sent to the stash").font(.caption).foregroundColor(.secondary)
-                ForEach(s.loot) { it in
-                    Text("\(it.name) — \(it.summary)").font(.callout).foregroundColor(rarityColor(it.rarity))
+                ForEach(stacked(s.loot), id: \.item.id) { stack in
+                    let it = stack.item
+                    Text("\(it.name)\(stack.count > 1 ? " ×\(stack.count)" : "") — \(it.summary)").font(.callout).foregroundColor(rarityColor(it.rarity))
                 }
             }
-            Button("Return to the Guild Hall") { model.leaveBattle() }.keyboardShortcut(.defaultAction)
+            Button { model.leaveBattle() } label: { Label("Return to the Guild Hall", systemImage: "house.fill") }
+                .buttonStyle(MajorButton(primary: true)).frame(width: 280).keyboardShortcut(.defaultAction)
         }
         .padding(26)
         .background(Color.black.opacity(0.88))

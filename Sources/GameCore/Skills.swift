@@ -7,7 +7,7 @@ public enum Skills {
 
     /// Melee abilities that have a skill of their own, named after the ability.
     public static let abilitySkills: Set<String> = [
-        "taunt", "kick", "bash", "feign", "flyingkick", "mend", "stunfist", "backstab", "evade", "envenom", "aimedshot", "throw",
+        "taunt", "kick", "bash", "feign", "flyingkick", "mend", "stunfist", "backstab", "evade", "hide", "sneak", "envenom", "aimedshot", "throw",
     ]
     static let general = ["offense", "defense"]
     static let caster = ["meditate", "channeling"]
@@ -45,7 +45,9 @@ public enum Skills {
         case "taunt": return "Chance for Taunt to work."
         case "feign": return "Chance for Feign Death to fool anyone."
         case "mend": return "Amount healed by Mend."
-        case "evade": return "Improves with use."
+        case "evade": return "Chance for Evade to work."
+        case "hide": return "Chance to hide, and to stay unnoticed."
+        case "sneak": return "Chance to start sneaking, and how fast you move while you do."
         default: return "Damage of this attack. Improves with use."
         }
     }

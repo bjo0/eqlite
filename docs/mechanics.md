@@ -18,12 +18,13 @@ Code pointers are to `Sources/GameCore/`.
 | Every monster keeps a hate list; it attacks whoever is on top | `Actor.hate: [ActorID: Double]`, `topHate()` picks the highest valid entry, ties broken by id for determinism | `SimAI.swift` |
 | Proximity aggro within a radius | `proximity()`: nearest party member inside `aggro` radius (default 5.5 tiles) with line of sight. Monsters more than 8 levels below you ignore you | `SimAI.swift` |
 | Social aggro: nearby friends join | `callForHelp()`: idle monsters of the same `faction` within their `assist` radius (default 5) join. Repeated every second while fighting, so dragging a monster past its friends builds a train | `Sim.swift` |
-| Damage generates hate | hate += damage × racial hate multiplier | `damage()` |
-| Healing generates hate | Every engaged monster that hates the healed target or the healer adds 0.5 × amount healed to the healer | `heal()` |
+| Damage generates hate | hate += damage × racial hate multiplier, the same for melee and spells | `damage()` |
+| Hate fades | Every second each entry keeps 92% of its value (half gone in about 8 seconds, never below 1), so a monster goes for whoever has hurt it most *lately* | `tickSecond()` |
+| Healing generates hate | Healing someone a monster is fighting counts the same as damaging it: 1 × amount healed, on every monster that hates the target or the healer | `heal()` |
 | Debuffs generate a lot of hate | 12 + 3 × caster level per hostile status; 10 + 2 × level if resisted | `hateFor()`, `resolve()` |
-| Taunt puts you on top | 85% chance: your hate = current max + 10 + level | `.taunt` |
+| Taunt puts you on top | 85% chance (plus skill, minus 5% per level the monster is above you): your hate = 1.3 × current max + 10. The lead fades like everything else | `.taunt` |
 | Monsters do not leash | None. They chase forever. Bosses flagged `summons` teleport a target that gets more than 7 tiles away (8s cooldown) | `mobThink()` |
-| Sitting draws aggro | A sitting character jumps to the top of the hate list of anything fighting nearby; see `formulas-and-status.md` |
+| Sitting draws aggro | A sitting character's hate counts half again plus a small flat bonus with anything fighting nearby, so monsters lean toward them without it being automatic; see `formulas-and-status.md` |
 | Rooted monsters hit whoever is closest | A rooted monster prefers anything within melee reach over its top hate | `topHate()` |
 
 ## Pulling and splitting
@@ -60,7 +61,10 @@ Slow is deliberately left usable on bosses.
 
 - **Fleeing.** Non-undead monsters flee once at under 20% health unless rooted. They run to the
   nearest idle same-faction monster within 30 tiles and bring it back; with no friend in range they
-  run away from the attacker. Lasts 10s or until above 40% health. Flee speed × 0.8.
+  run away from the attacker. Lasts 10s or until above 40% health. A fleeing monster limps: 25%
+  slower when it turns at 20% health, 65% slower near death. Snare adds to that rather than
+  multiplying, so a monster under a 60% snare flees at 15% speed at the moment it turns and
+  stops dead once it is below about 13% health.
 - **Casters.** Monster abilities are in the same catalog as player abilities, paced by cooldown,
   no mana. Healers pick the lowest ally under 55%. Casts can be interrupted by stun, or 30% per
   non-DoT hit.
@@ -80,16 +84,19 @@ Slow is deliberately left usable on bosses.
 | Ranger | Aimed Shot, snare, root, small heal | Animals ignore |
 | Druid | Snare, root, DoT, heals, run speed, thorns, Charm Animal, evacuate | Animals ignore |
 | Monk | Feign Death at level 1 (EQ: 17), Mend, stun | The scripted puller. Fights bare-handed |
-| Bard | Free 16s songs that must be re-sung: haste, regen, mana, speed, mez, snare, DoT | No mana |
-| Rogue | Backstab ×3.2 only when the monster is targeting someone else; Evade halves hate | |
+| Bard | Free 12s songs, sung while fighting and moving; a song loops until stopped, and singing another chains it in: haste, regen, mana, speed, mez, snare, DoT | No mana |
+| Rogue | Backstab ×3.2 from behind with a piercing weapon; Evade sheds 30–60% of hate; Hide and Sneak to pass monsters unseen (see "Rogues" in formulas-and-status.md) | |
 | Shaman | Slow, heals, DoT, Cannibalize (HP → mana), haste, pet | |
 | Necromancer | DoT stacking, life tap, pet, fear, snare, Feign Death at 16, Dominate Undead | |
 | Wizard | Biggest nukes, two AEs, stun, root, evacuate, Harvest | |
 | Magician | Elemental pet from level 1, nukes, damage shield, pet haste | |
 | Enchanter | Mesmerize, AE stun, lull, slow, haste, charm, mana regen, rune, memory blur | |
 
-Ability levels are compressed into 1–26 so kits are complete before the level-35 cap. Each ability
-scales linearly with caster level rather than having ranks. Full list: `Abilities.swift`,
+Spells come in ranks copied from a classic EverQuest spell list: each line (direct heal, root,
+fire nuke…) upgrades to a new spell at the level that class really got it, with that spell's
+mana, cast time and power. Eight spells can be memorized at a time; the rest are set aside in the
+guild hall. See "Spell ladders" and "Spell slots" in `formulas-and-status.md`. Melee skills still
+scale linearly with level. Full list: `Abilities.swift`,
 class tables: `Classes.swift`.
 
 ## Races
@@ -109,14 +116,18 @@ Lorekin +5% mana, Gnome +3% mana. Ogre, Troll and Saurian learn 13–15% slower.
 - The **assist target** is chosen by the first tank in party order: casters and healers first,
   then lowest health. A player attack order overrides it in follow mode; `G` overrides explicitly.
 - With no rule firing, melee characters attack the assist target and casters hold position.
+- Healers use one rule, "Heal as needed", which picks the target and the spell from predicted
+  damage, heals already on the way, mana efficiency and aggro, and splits the work: the best
+  healer takes the tank, the others take everyone else and patch the tank in an emergency.
+  Details in `formulas-and-status.md` under "Scripted healing".
 
 ## Power-leveling
 
-Source mechanic: a high-level character stands outside the group and keeps a low-level one alive
-with damage shields, regeneration, heals and run speed while the low-level one gets the kill
-credit. Druids were the classic choice. Ours: recruits start at level 1, and experience is judged
-against the highest-level character who damaged the monster, so the veteran must not attack.
-Details and test numbers in `formulas-and-status.md`.
+Source mechanic: a high-level character stays outside the group and keeps a low-level one alive
+with damage shields, regeneration, heals and run speed. Experience goes to whoever did the most
+damage, and damage-shield damage belongs to nobody, so the low-level character only has to land
+one blow. Druids were the classic choice. Ours follows that: recruits start at level 1, veterans
+come along as ungrouped helpers, and kill credit works as described in `formulas-and-status.md`.
 
 ## Content
 

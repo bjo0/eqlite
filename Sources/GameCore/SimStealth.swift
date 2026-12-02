@@ -1,0 +1,97 @@
+import Foundation
+
+/// Facing, backstab position, and the rogue's hide, sneak and evade.
+extension Simulation {
+    /// Half the width of the arc behind a monster that counts as "behind", as a cosine:
+    /// 0 means the whole rear half.
+    static let behindCos = 0.0
+    /// Evade leaves a monster with this share of its hate for you (picked evenly in the range).
+    static let evadeKeep = (0.4, 0.7)
+    /// Cosine of half the cone in front of a monster where it notices someone sneaking (56 degrees each side).
+    static let sightCos = 0.559
+
+    /// Monsters look at what they are fighting; everyone else looks where they are going.
+    /// Something stunned, mesmerized or playing dead does not turn.
+    func face(_ a: Actor, movedFrom old: Vec2) {
+        if incapacitated(a) || a.feigned { return }
+        var d = Vec2.zero
+        if let t = actor(a.target), t.alive, t !== a, hostile(a, t), a.autoAttack || a.cast != nil { d = t.pos - a.pos }
+        if d.length < 0.05 { d = a.pos - old }
+        if d.length > 1e-4 { a.facing = d.norm }
+    }
+
+    /// Is `a` standing behind `t`?
+    public func behind(_ a: Actor, _ t: Actor) -> Bool {
+        let d = a.pos - t.pos
+        if d.length < 0.05 { return true }
+        let n = d.norm
+        return t.facing.x * n.x + t.facing.y * n.y < -Simulation.behindCos
+    }
+
+    /// Would a backstab count right now?
+    public func canBackstab(_ a: Actor, _ t: Actor) -> Bool { (a.pierce || !a.isCharacter) && behind(a, t) }
+
+    func reveal(_ a: Actor) {
+        guard a.hidden else { return }
+        a.hidden = false
+        fx.append(.text(a.id, "revealed"))
+    }
+
+    /// Only rogues can move while hidden, and only while sneaking.
+    func movedWhileHidden(_ a: Actor) {
+        if a.hidden && !(a.sneaking && a.character?.cls == .rogue) { reveal(a) }
+    }
+
+    /// Sneaking is slow at low level and improves with level and skill: under half speed at level 1,
+    /// about three quarters at the level cap.
+    func sneakSpeed(_ a: Actor) -> Double { clamp(0.45 + 0.3 * Double(a.level) / 35 + skillMod(a, "sneak", 0.3), 0.35, 0.85) }
+
+    /// Does this monster notice this character by itself (before anyone has attacked it)?
+    func notices(_ m: Actor, _ a: Actor) -> Bool {
+        // Named monsters see through hiding. Nothing else does, undead included.
+        if a.hidden && !m.named { return false }
+        if a.sneaking {
+            // A sneaker is only noticed inside the cone the monster is looking down (about 112 degrees wide).
+            let n = (a.pos - m.pos).norm
+            return m.facing.x * n.x + m.facing.y * n.y > Simulation.sightCos
+        }
+        return true
+    }
+
+    func stealthChance(_ a: Actor, _ skill: String) -> Double { clamp(0.8 + skillMod(a, skill, 0.6), 0.3, 0.98) }
+
+    func hide(_ a: Actor) {
+        a.cooldowns["evade"] = a.cooldowns["hide"]
+        if a.hidden { a.hidden = false; fx.append(.text(a.id, "steps out")); return }
+        // Something is already after you: hiding now is an evade.
+        if actors.contains(where: { $0.alive && isEnemyMob($0) && $0.hate[a.id] != nil }) { evade(a); return }
+        a.autoAttack = false; a.chase = false
+        if rng.chance(stealthChance(a, "hide")) {
+            a.hidden = true
+            fx.append(.text(a.id, "hides"))
+        } else { fx.append(.text(a.id, "hide failed")) }
+    }
+
+    func sneak(_ a: Actor) {
+        if a.sneaking {
+            a.sneaking = false
+            fx.append(.text(a.id, "stops sneaking"))
+            movedWhileHidden(a)
+            return
+        }
+        if rng.chance(stealthChance(a, "sneak")) { a.sneaking = true; fx.append(.text(a.id, "sneaks")) }
+        else { fx.append(.text(a.id, "sneak failed")) }
+    }
+
+    /// Duck out of the fight for a moment. Each monster after you keeps only part of its hate for you.
+    func evade(_ a: Actor) {
+        a.cooldowns["hide"] = max(a.cooldowns["hide"] ?? 0, a.cooldowns["evade"] ?? 0)
+        guard rng.chance(stealthChance(a, a.character?.known.contains("hide") == true ? "hide" : "evade")) else {
+            fx.append(.text(a.id, "evade failed")); return
+        }
+        for m in actors where isEnemyMob(m) {
+            if let h = m.hate[a.id] { m.hate[a.id] = max(1, h * rng.range(Simulation.evadeKeep.0, Simulation.evadeKeep.1)) }
+        }
+        fx.append(.text(a.id, "evades"))
+    }
+}

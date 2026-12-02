@@ -52,22 +52,74 @@ public enum Effect {
     case manaGain(Double, Double)
     case selfDmg(Double, Double)
     case dropHate(Double)
+    case hide, sneak
 
     static func st(_ k: StatusKind, _ dur: Double, _ mag: Double = 1, _ pl: Double = 0) -> Effect { .status(k, dur, mag, pl) }
 }
 
+/// One real spell in a spell line: what a class casts once it reaches that spell's level.
+/// Numeric effect pairs are (base, per caster level), with the level held between `from` and `to`.
+public struct Rank {
+    public let source: String                   // the EverQuest spell these numbers come from
+    public let levels: [ClassKind: Int]         // level at which each class learns it
+    public let from: Int, to: Int
+    public let mana: Double, cast: Double, cd: Double
+    public let effects: [Effect]
+    public let maxTarget: Int?                  // highest monster level it works on
+    public let pet: Int?                        // level of the pet it summons
+
+    init(_ source: String, _ levels: [ClassKind: Int], _ from: Int, _ to: Int, mana: Double, cast: Double, cd: Double,
+         _ effects: [Effect], max: Int?, pet: Int?) {
+        self.source = source; self.levels = levels; self.from = from; self.to = to
+        self.mana = mana; self.cast = cast; self.cd = cd; self.effects = effects; maxTarget = max; self.pet = pet
+    }
+
+    func level(_ cls: ClassKind?) -> Int? { cls.map { levels[$0] } ?? levels.values.min() }
+}
+
 public struct Ability {
     public let id: String
-    public let name: String
-    public let mana: Double, mpl: Double
-    public let cast: Double
-    public let cd: Double
+    public var name: String
+    public var mana: Double, mpl: Double
+    public var cast: Double
+    public var cd: Double
     public let range: Double
     public let target: TargetKind
     public let radius: Double
     public let spell: Bool
-    public let effects: [Effect]
+    public var effects: [Effect]
     public let desc: String
+    /// A spell line's real spells, weakest first. Empty for skills and monster abilities.
+    public var ranks: [Rank] = []
+    /// Set on a resolved rank: caster levels its effects scale between, and its limits.
+    public var from = 0, to = 1000
+    public var maxTarget: Int?
+    public var petLevel: Int?
+    public var source = ""
+
+    static let numerals = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV"]
+
+    /// The ranks a class ever gets, in order.
+    public func ranks(for cls: ClassKind?) -> [Rank] { ranks.filter { $0.level(cls) != nil } }
+
+    /// The level at which a class first gets this line, if it does.
+    public func firstLevel(_ cls: ClassKind) -> Int? { ranks.compactMap { $0.levels[cls] }.min() }
+
+    /// The spell actually cast at a given level: the highest rank the class has by then. Abilities
+    /// without ranks come back unchanged.
+    public func resolved(level: Int, cls: ClassKind?) -> Ability {
+        guard !ranks.isEmpty else { return self }
+        let mine = ranks(for: cls)
+        guard !mine.isEmpty else { return self }
+        let i = mine.lastIndex { ($0.level(cls) ?? 1) <= level } ?? 0
+        let r = mine[i]
+        var a = self
+        a.ranks = []
+        if mine.count > 1 { a.name = "\(name) \(Ability.numerals[min(i, Ability.numerals.count - 1)])" }
+        a.mana = r.mana; a.mpl = 0; a.cast = r.cast; a.cd = r.cd; a.effects = r.effects
+        a.from = r.from; a.to = r.to; a.maxTarget = r.maxTarget; a.petLevel = r.pet; a.source = r.source
+        return a
+    }
 
     public var statusKinds: [StatusKind] {
         effects.compactMap { if case .status(let k, _, _, _) = $0 { return k }; return nil }
@@ -75,10 +127,17 @@ public struct Ability {
     public var isLongBuff: Bool {
         effects.contains { if case .status(_, let d, _, _) = $0 { return d >= 60 }; return false }
     }
+    public var isBackstab: Bool { effects.contains { if case .weapon(_, true) = $0 { return true }; return false } }
     public var isHeal: Bool {
         effects.contains {
             switch $0 { case .heal, .healPct: return true; default: return false }
         }
+    }
+    public var isLifetap: Bool { effects.contains { if case .lifetap = $0 { return true }; return false } }
+    /// A lasting beneficial effect you would want kept up on people.
+    public var isBuff: Bool {
+        !target.hostile && target != .corpse && !statusKinds.isEmpty
+            && !statusKinds.contains(.invuln) && !statusKinds.contains(.mitigate)
     }
     public func cost(level: Int) -> Double { (mana + mpl * Double(level)).rounded() }
 }
@@ -86,7 +145,14 @@ public struct Ability {
 public enum Abilities {
     public static let all: [String: Ability] = {
         var d: [String: Ability] = [:]
-        for a in build() { d[a.id] = a }
+        for var a in build() {
+            // Spell lines take their numbers from the real ladder; the entry below only names the line.
+            if let r = ladders[a.id], let first = r.first {
+                a.ranks = r
+                a.mana = first.mana; a.mpl = 0; a.cast = first.cast; a.cd = first.cd; a.effects = first.effects
+            }
+            d[a.id] = a
+        }
         return d
     }()
 
@@ -110,8 +176,10 @@ public enum Abilities {
         A("flyingkick", "Flying Kick", cd: 6, range: 2, spell: false, [.dmg(5, 2)], "Heavy kick.")
         A("mend", "Mend", cd: 120, tgt: .me, spell: false, [.healPct(0.3)], "Heal 30% of your own hit points.")
         A("stunfist", "Stunning Fist", cd: 14, range: 2, spell: false, [.dmg(3, 1), st(.stun, 2.5)], "Stun that interrupts spellcasting.")
-        A("backstab", "Backstab", cd: 7, range: 2, spell: false, [.weapon(3.2, backstab: true)], "Triple damage, but only if the monster is attacking somebody else.")
-        A("evade", "Evade", cd: 14, tgt: .me, spell: false, [.dropHate(0.5)], "Halve your hate with every monster.")
+        A("backstab", "Backstab", cd: 7, range: 2, spell: false, [.weapon(3.2, backstab: true)], "Triple damage with a piercing weapon, but only from behind the monster. From the front it is an ordinary swing.")
+        A("evade", "Evade", cd: 10, tgt: .me, spell: false, [.dropHate(0.5)], "Duck out of the fight for a moment: every monster after you loses a third to two thirds of its hate for you. Works less often with a low Hide skill. Shares its timer with Hide.")
+        A("hide", "Hide", cd: 10, tgt: .me, spell: false, [.hide], "Vanish from view while nothing is after you: monsters do not notice you. Moving breaks it unless you are sneaking; so does attacking, using an ability or being hurt. In a fight it is an Evade instead.")
+        A("sneak", "Sneak", cd: 2, tgt: .me, spell: false, [.sneak], "Move slowly and quietly, on or off. Monsters you come up behind do not notice you, and you can move while hidden.")
         A("envenom", "Envenom", cd: 20, range: 2, spell: false, [st(.dot, 18, 2, 0.6)], "Poisoned strike: damage over 18 seconds.")
         A("aimedshot", "Aimed Shot", cast: 1, cd: 5, range: 13, spell: false, [.weapon(1.6, backstab: false)], "A carefully placed arrow.")
         A("layhands", "Lay on Hands", cd: 900, range: 3, tgt: .ally, spell: false, [.healPct(1)], "Completely heal one ally. Fifteen minute cooldown.")
@@ -120,8 +188,10 @@ public enum Abilities {
         // --- Heals
         A("minorheal", "Minor Healing", mana: 6, mpl: 1.4, cast: 2, tgt: .ally, [.heal(12, 5)], "Small, fast heal.")
         A("greaterheal", "Greater Healing", mana: 12, mpl: 3.2, cast: 3.2, tgt: .ally, [.heal(25, 11)], "Larger, slower heal.")
-        A("completeheal", "Complete Restoration", mana: 100, mpl: 3, cast: 10, tgt: .ally, [.healPct(1)],
+        A("completeheal", "Complete Restoration", mana: 400, cast: 10, tgt: .ally, [.healPct(1)],
           "Restores ALL hit points. Ten second cast: start it before the tank needs it. By far the most efficient heal on anyone with a big health bar.")
+        A("lingerheal", "Lingering Light", mana: 150, cast: 4, tgt: .ally, [st(.regen, 24, 20)],
+          "Heals 20 a second for 24 seconds. Slow, but monsters barely notice it.")
         A("groupheal", "Word of Health", mana: 30, mpl: 6, cast: 4, tgt: .group, [.heal(15, 7)], "Heals the whole party.")
         A("regrowth", "Regrowth", mana: 10, mpl: 2, cast: 3, tgt: .ally, [st(.regen, 120, 1, 0.5)], "Regeneration for two minutes.")
 
@@ -171,7 +241,7 @@ public enum Abilities {
         A("bladerain", "Rain of Blades", mana: 16, mpl: 4, cast: 3.5, tgt: .targetAE, radius: 4, [.dmg(8, 4.5)], "Damages every monster near the target.")
         A("concuss", "Concussive Burst", mana: 8, mpl: 1.5, cast: 1.2, cd: 12, [.dmg(3, 1.5), st(.stun, 3)], "Stun that interrupts spellcasting.")
         A("harvest", "Harvest", cast: 3, cd: 240, tgt: .me, [.manaGain(40, 6)], "Recover a chunk of mana.")
-        A("cannibalize", "Cannibalize", cast: 1.5, cd: 4, tgt: .me, [.selfDmg(8, 2.5), .manaGain(6, 2)], "Convert your own hit points to mana.")
+        A("cannibalize", "Cannibalize", cast: 1.25, cd: 1.5, tgt: .me, [.selfDmg(50, 0), .manaGain(14.4, 0.2)], "Convert your own hit points to mana.")
         A("swarm", "Stinging Swarm", mana: 8, mpl: 2.4, cast: 2, [st(.dot, 24, 1, 0.5)], "Damage over 24 seconds.")
         A("poison", "Envenomed Breath", mana: 8, mpl: 2.4, cast: 2, [st(.dot, 30, 1.2, 0.45)], "Damage over 30 seconds.")
         A("plague", "Plague", mana: 8, mpl: 2, cast: 2, [st(.dot, 30, 1, 0.4)], "Disease damage over 30 seconds.")
@@ -183,6 +253,7 @@ public enum Abilities {
         // --- Pets
         A("skeleton", "Raise Dead", mana: 20, mpl: 3, cast: 5, tgt: .me, [.pet("skeleton")], "Summon a skeleton to fight for you.")
         A("elemental", "Summon Elemental", mana: 20, mpl: 3, cast: 5, tgt: .me, [.pet("elemental")], "Summon a sturdy elemental to fight for you.")
+        A("animation", "Animation", mana: 12, cast: 1.5, tgt: .me, [.pet("animation")], "Animate a sword and shield to fight for you.")
         A("spirit", "Spirit Companion", mana: 20, mpl: 3, cast: 5, tgt: .me, [.pet("spirit")], "Summon a spirit wolf to fight for you.")
 
         // --- Bard songs: free, short. Keep several going.
@@ -191,7 +262,7 @@ public enum Abilities {
         A("march", "Marching Tune", cast: 2.5, tgt: .group, [st(.speed, 16, 0.5)], "Party runs 50% faster for 16 seconds.")
         A("chant", "Chant of Embers", cast: 2.5, tgt: .pbae, radius: 5, [st(.dot, 16, 0.6, 0.25)], "Burns every monster around you for 16 seconds.")
         A("lullaby", "Lullaby", cast: 2.5, [st(.mez, 16)], "Mesmerizes one monster for 16 seconds.")
-        A("largo", "Largo", cast: 2.5, tgt: .pbae, radius: 6, [st(.snare, 16, 0.5)], "Snares every monster around you for 16 seconds.")
+        A("largo", "Largo", cast: 2.5, [st(.snare, 16, 0.5)], "Snares one monster and slows its attacks.")
         A("cantata", "Cantata of Thought", cast: 2.5, tgt: .group, [st(.manaRegen, 16, 0.5, 0.12)], "Party regenerates mana for 16 seconds.")
 
         // --- Monster abilities

@@ -42,6 +42,15 @@ public enum Command {
     case stop(ActorID)
     case stand(ActorID)
     case sit(ActorID)       // toggle
+    case duck(ActorID)      // toggle: breaks a cast, and no spells until you stand
+    case autoAttack(ActorID)   // toggle
+    case autoUse(ActorID, String)   // toggle: repeat this ability whenever it is ready
+    case tactics(ActorID, Tactics?)   // how much it does by itself; nil = the usual for where it stands
+    case scriptOff(ActorID, String)   // toggle: the script leaves this ability alone
+    case buffPlan(ActorID, String, [String]?)   // keep this buff up on these names ("*" = everyone); nil = stop
+    case steer(ActorID, Vec2?)      // walk in a direction until told otherwise (keyboard movement); nil stops
+    case macro(ActorID, String)     // run slash commands, separated by new lines or semicolons
+    case rank(ActorID, String, Int?)   // cast this ability as a lower level; nil = full power
     case control(ActorID?)
     case mode(GroupMode)
     case assist(ActorID)
@@ -64,12 +73,24 @@ public final class Actor {
     public var alive = true, feigned = false
     /// Sitting restores mana and health far faster, and makes you the first thing a monster goes for.
     public var sitting = false
+    public var ducking = false
+    /// Unit vector this actor is looking along. A monster looks at what it is fighting, otherwise where it walks.
+    public var facing = Vec2(0, 1)
+    /// Hidden: monsters that are not already after you do not notice you. Sneaking: slow, quiet movement.
+    public var hidden = false, sneaking = false
+    /// Wielding a piercing weapon (needed to backstab).
+    public var pierce = false
+    /// Recent damage taken, fading by a quarter each second: a quarter of it is damage per second.
+    var hurt = 0.0
     public var target: ActorID?
     public var autoAttack = false, chase = false
     public var hate: [ActorID: Double] = [:]
     public var effects: [Status] = []
     public var cooldowns: [String: Double] = [:]
     public var cast: Cast?
+    /// The songs a bard is singing in a loop, in order, each with who it is sung at.
+    public var melody: [(ability: String, target: ActorID)] = []
+    var melodyAt = 0
     public var moveGoal: MoveGoal?
     public var ai: MobAI = .idle
     public var abilities: [String] = []
@@ -79,8 +100,15 @@ public final class Actor {
     public var pull: PullState = .none
     /// An ability the player ordered that is waiting for the character to get into range.
     public var queued: (ability: String, target: ActorID)?
-    /// Highest level among the characters who have damaged this monster. Experience is judged against it.
-    public var topHitter = 0
+    /// Direction the player is holding on the keyboard, if any.
+    public var steer: Vec2?
+    /// False for helpers who came along outside the group. Each helper counts as on their own.
+    public var grouped = true
+    /// Direct damage this monster has taken, by who gets the credit: 0 for the group as a whole,
+    /// or a helper's own id. Thorns are credited to nobody.
+    var dmgBy: [ActorID: Double] = [:]
+    /// Highest level among the group members who have damaged this monster.
+    var topHitter = 0
     public var roam = 0.0
     public var diedAt = 0.0
     var swingAt = 0.0, thinkAt = 0.0, gcdAt = 0.0, repathAt = 0.0, roamAt = 0.0, summonAt = 0.0, fleeUntil = 0.0, fearAt = 0.0
@@ -88,6 +116,9 @@ public final class Actor {
     var pathGoal: Vec2?
     var fled = false
     var feignedAt = 0.0
+    var gcdLen = 1.0
+    var backOffFrom: ActorID?      // a monster just swung at this caster
+    var hopUntil = 0.0
     var pullFrom = Vec2.zero
     var fleeTo: ActorID?
     var spawn = -1
@@ -113,13 +144,14 @@ public final class Actor {
         maxHP = c.maxHP; maxMana = c.maxMana; ac = c.ac
         let w = c.weapon
         wdmg = w.dmg; wdelay = w.delay
+        pierce = c[.weapon]?.weapon == .pierce
         speed = 4.0 * r.speed
         dex = Double(c.stats[.dex]); agi = Double(c.stats[.agi])
         meleeFactor = i.melee
         dbl = min(0.6, i.dbl * Double(c.level))
         hateMult = r.hate
         color = i.color
-        abilities = c.known
+        abilities = c.loadout
         rules = c.rules
         stance = c.stance
     }
@@ -152,14 +184,23 @@ public final class Simulation {
     public var controlled: ActorID?
     public var assistOverride: ActorID?
     public internal(set) var assist: Actor?          // what the party is killing right now
+    /// Healing attempted and healing that actually filled missing health, for tuning healer scripts.
+    public internal(set) var healTried = 0.0, healLanded = 0.0
+    /// Times a monster turned from someone else onto a character with healing spells.
+    public internal(set) var healerPulls = 0
+    /// Backstabs attempted, and how many of them were from behind with a piercing weapon.
+    public internal(set) var backstabsTried = 0, backstabsBehind = 0
     public internal(set) var mainAssist: Actor?      // who picks it (the tank)
     public internal(set) var engaged: [Actor] = []   // monsters currently fighting the party
     public var partyInCombat: Bool { !engaged.isEmpty }
 
     var pending: [Command] = []
+    var macroRuns: [ActorID: MacroRun] = [:]
+    var trigActor: ActorID?
+    var trigState: [MacroTrigger: Bool] = [:]
     var spawns: [SpawnState] = []
 
-    public init(scenario: Scenario, party: [Character], seed: UInt64) {
+    public init(scenario: Scenario, party: [Character], outside: Set<UUID> = [], seed: UInt64) {
         self.scenario = scenario
         let layout = scenario.build()
         map = layout.map
@@ -170,6 +211,7 @@ public final class Simulation {
             let a = Actor(id: nextID, name: c.name); nextID += 1
             a.baseTeam = .party
             a.refresh(from: c)
+            a.grouped = !outside.contains(c.id)
             a.hp = a.maxHP; a.mana = a.maxMana
             a.pos = slot(i, party.count, around: start)
             add(a)
@@ -223,18 +265,46 @@ public final class Simulation {
     public func isEnemyMob(_ a: Actor) -> Bool { a.baseTeam == .enemy && a.charmedBy == nil }
     func incapacitated(_ a: Actor) -> Bool { a.has(.mez) || a.has(.stun) }
     func meleeRange(_ a: Actor, _ t: Actor) -> Double { 1.0 + a.radius + t.radius }
-    public func cost(_ a: Actor, _ ab: Ability) -> Double { a.baseTeam == .enemy ? 0 : ab.cost(level: a.level) }
+    public func castLevel(_ a: Actor, _ ab: Ability) -> Int { a.character?.castLevel(ab.id) ?? a.level }
+    /// The rank of a spell line this actor casts right now (see Ability.resolved).
+    public func spell(_ a: Actor, _ ab: Ability) -> Ability {
+        ab.ranks.isEmpty ? ab : ab.resolved(level: castLevel(a, ab), cls: a.character?.cls)
+    }
+    public func cost(_ a: Actor, _ ab: Ability) -> Double {
+        a.baseTeam == .enemy ? 0 : spell(a, ab).cost(level: castLevel(a, ab))
+    }
+    /// After finishing an ability there is a short recovery before the next can start.
+    /// Returns how much of it is left, 1 down to 0, or nil when ready.
+    public func recovery(_ a: Actor) -> Double? {
+        time < a.gcdAt ? min(1, (a.gcdAt - time) / max(0.01, a.gcdLen)) : nil
+    }
     public func cooldownLeft(_ a: Actor, _ ab: Ability) -> Double { max(0, (a.cooldowns[ab.id] ?? 0) - time) }
+    /// Recast time of the rank being cast, for display.
+    public func recast(_ a: Actor, _ ab: Ability) -> Double { spell(a, ab).cd }
+    /// Bard songs are sung, not cast: the bard keeps swinging and walking, and a hit does not stop the song.
+    public func isSong(_ a: Actor, _ ab: Ability) -> Bool { ab.spell && a.character?.cls == .bard }
+    /// Busy with a spell that roots you to the spot. A bard mid-song is not.
+    func castingSpell(_ a: Actor) -> Bool { a.cast.map { !isSong(a, $0.ability) } ?? false }
+    /// How much time a buff may have left before it is worth renewing. A song has to be started early
+    /// enough to land as the old one lapses.
+    func renewAt(_ a: Actor, _ ab: Ability) -> Double {
+        isSong(a, ab) ? spell(a, ab).cast * 2 + 1 : (ab.isLongBuff ? 10 : 2)
+    }
+
     public func ready(_ a: Actor, _ ab: Ability) -> Bool {
         cooldownLeft(a, ab) <= 0 && a.mana >= cost(a, ab) && time >= a.gcdAt
     }
 
     func moveSpeed(_ a: Actor) -> Double {
-        var s = a.speed * (1 - a.mag(.snare)) * (1 + a.mag(.speed))
-        if isEnemyMob(a) {
-            if a.ai == .idle || a.ai == .returning { s *= 0.5 }
-            if a.ai == .fleeing { s *= 0.8 }
-        }
+        // Slowing effects add up rather than multiply. A monster hurt badly enough to flee limps
+        // (25% slower when it turns at 20% health, 65% slower near death), and snare stacks on top
+        // of that: a snared runner crawls at first and, a little more hurt, cannot move at all.
+        var slow = a.mag(.snare)
+        let fleeing = isEnemyMob(a) && a.ai == .fleeing
+        if fleeing { slow += 1 - clamp(0.35 + 0.4 * a.hpPct / 20, 0.35, 0.75) }
+        var s = a.speed * max(0, 1 - slow) * (1 + a.mag(.speed))
+        if isEnemyMob(a) && (a.ai == .idle || a.ai == .returning) { s *= 0.5 }
+        if a.sneaking { s *= sneakSpeed(a) }
         return s
     }
 
@@ -251,6 +321,8 @@ public final class Simulation {
         let second = secAccum >= 1
         if second { secAccum -= 1 }
         updateAssist()
+        checkTriggers()
+        runMacros()
         for a in actors where a.alive {
             expire(a)
             if second { tickSecond(a) }
@@ -258,7 +330,10 @@ public final class Simulation {
             think(a)
             guard a.alive else { continue }
             advanceCast(a)
+            if a.id == controlled { continueMelody(a) }
+            let was = a.pos
             move(a, dt)
+            face(a, movedFrom: was)
             melee(a)
             a.idle += dt
         }
@@ -275,6 +350,7 @@ public final class Simulation {
     }
 
     func tickSecond(_ a: Actor) {
+        a.hurt *= 0.75
         for e in a.effects where e.kind == .dot {
             damage(index[e.src], a, e.mag, .dot)
             if !a.alive { return }
@@ -301,6 +377,10 @@ public final class Simulation {
             let p = 0.02 + Double(max(0, a.level - c.level + 3)) * 0.008 - (cha - 75) / 4000
             if rng.chance(max(0.004, p)) { breakCharm(a) }
         }
+        // Hate fades. Nobody drops off the list this way: a monster still knows who it was fighting.
+        if isEnemyMob(a) && !a.hate.isEmpty && a.ai != .idle {
+            for (id, h) in a.hate { a.hate[id] = max(1, h * Simulation.hateKeep) }
+        }
         // Monsters in a fight keep shouting for help: drag one past its friends and they come too.
         if isEnemyMob(a) && (a.ai == .combat || a.ai == .fleeing), let t = topHate(a) { callForHelp(a, t) }
     }
@@ -324,7 +404,19 @@ public final class Simulation {
     // MARK: Movement
 
     func move(_ a: Actor, _ dt: Double) {
-        guard let goal = a.moveGoal, !a.feigned, a.cast == nil else { return }
+        if let dir = a.steer, a.id == controlled {
+            // Keyboard movement: straight in the held direction, sliding along walls.
+            guard !castingSpell(a), !a.feigned, !a.has(.root), !incapacitated(a), !a.has(.fear) else { return }
+            let v = dir.norm * (moveSpeed(a) * dt)
+            let full = a.pos + v
+            if map.walk(full) { a.pos = full }
+            else if map.walk(Vec2(a.pos.x + v.x, a.pos.y)) { a.pos.x += v.x }
+            else if map.walk(Vec2(a.pos.x, a.pos.y + v.y)) { a.pos.y += v.y }
+            a.sitting = false; a.ducking = false; a.idle = 0
+            movedWhileHidden(a)
+            return
+        }
+        guard let goal = a.moveGoal, !a.feigned, !castingSpell(a) else { return }
         if a.has(.root) || incapacitated(a) { return }
         let dest: Vec2
         let stop: Double
@@ -338,7 +430,7 @@ public final class Simulation {
             if case .point = goal { a.moveGoal = nil }
             return
         }
-        a.sitting = false
+        a.sitting = false; a.ducking = false
         var wp = dest
         if map.clear(a.pos, dest) {
             a.path = []
@@ -360,6 +452,7 @@ public final class Simulation {
         else if map.walk(Vec2(a.pos.x + v.x, a.pos.y)) { a.pos.x += v.x }
         else if map.walk(Vec2(a.pos.x, a.pos.y + v.y)) { a.pos.y += v.y }
         a.idle = 0
+        movedWhileHidden(a)
     }
 
     func separate() {
@@ -381,14 +474,24 @@ public final class Simulation {
     // MARK: Melee
 
     func melee(_ a: Actor) {
-        guard a.autoAttack, a.cast == nil, !a.feigned, !incapacitated(a), !a.has(.fear),
+        guard a.autoAttack, !castingSpell(a), !a.feigned, !incapacitated(a), !a.has(.fear),
               let t = actor(a.target), t.alive, hostile(a, t) else { return }
+        // Pets and charmed monsters never wake a mesmerized monster, even mid-fight.
+        if t.has(.mez) && (a.owner != nil || a.charmedBy != nil) { return }
         guard a.pos.dist(t.pos) <= meleeRange(a, t), time >= a.swingAt else { return }
         a.swingAt = time + a.wdelay / (1 + a.mag(.haste)) * (1 + a.mag(.slow))
         a.sitting = false
         a.idle = 0
         swing(a, t)
         if a.alive && t.alive && rng.chance(a.dbl) { swing(a, t) }
+    }
+
+    /// The character you are driving picks up whatever attacks them, if they have nothing targeted.
+    func autoTarget(victim t: Actor, attacker a: Actor) {
+        guard t.id == controlled, isEnemyMob(a), a.alive else { return }
+        if let cur = actor(t.target), cur.alive { return }
+        t.target = a.id
+        if t.autoAttack { t.chase = true }
     }
 
     func weaponHit(_ a: Actor) -> Double {
@@ -399,8 +502,12 @@ public final class Simulation {
         return a.wdmg * rng.range(0.6, 1.2) * (1 + a.mag(.atk))
     }
 
-    func swing(_ a: Actor, _ t: Actor, mult: Double = 1) {
+    func swing(_ a: Actor, _ t: Actor, mult: Double = 1, floor: Double = 1) {
         train(a, "offense"); train(t, "defense")
+        reveal(a); a.sneaking = false
+        autoTarget(victim: t, attacker: a)
+        // Scripted casters step back once each time something swings at them (see partyThink).
+        if t.isCharacter && t.stance == .ranged && t.id != controlled && isEnemyMob(a) { t.backOffFrom = a.id }
         let hit = clamp(0.8 + Double(a.level - t.level) * 0.03 + (a.dex - t.agi) / 1000
                         + skillMod(a, "offense", 0.25) - skillMod(t, "defense", 0.25), 0.25, 0.97)
         if !rng.chance(hit) {
@@ -410,16 +517,18 @@ public final class Simulation {
         }
         let ac = t.ac + t.mag(.acBuff)
         let d = weaponHit(a) * mult * (1 - ac / (ac + 10 + 10 * Double(a.level)))
-        damage(a, t, max(1, d), .melee)
+        damage(a, t, max(floor, d), .melee)
         let ds = t.mag(.ds)
-        if ds > 0 && a.alive { damage(t, a, ds, .dot) }
+        // Thorns hurt the attacker but are nobody's damage when the experience is handed out.
+        if ds > 0 && a.alive { damage(t, a, ds, .dot, credit: false) }
     }
 
     // MARK: Damage, healing, hate
 
     @discardableResult
-    func damage(_ src: Actor?, _ t: Actor, _ raw: Double, _ kind: DmgKind) -> Double {
+    func damage(_ src: Actor?, _ t: Actor, _ raw: Double, _ kind: DmgKind, credit: Bool = true) -> Double {
         guard t.alive else { return 0 }
+        if let s = src, kind != .dot { autoTarget(victim: t, attacker: s) }
         var amt = t.has(.invuln) ? 0 : raw * (1 - t.mag(.mitigate))
         if amt > 0, let i = t.effects.firstIndex(where: { $0.kind == .rune }) {
             let ab = min(amt, t.effects[i].mag)
@@ -428,20 +537,26 @@ public final class Simulation {
         }
         amt = amt.rounded()
         if let s = src, s !== t, isEnemyMob(t), team(s) == .party {
-            // Pets and charmed monsters count as their master. Thorns count as whoever is wearing them,
-            // not whoever cast them: that is what makes power-leveling work.
-            if amt > 0 { t.topHitter = max(t.topHitter, (s.character ?? actor(s.owner ?? s.charmedBy)?.character)?.level ?? 0) }
+            // Who gets the credit for this damage. Pets and charmed monsters count as their master.
+            if amt > 0 && credit, let who = s.isCharacter ? s : actor(s.owner ?? s.charmedBy) {
+                t.dmgBy[who.grouped ? 0 : who.id, default: 0] += amt
+                if who.grouped { t.topHitter = max(t.topHitter, who.level) }
+            }
             addHate(t, s, max(1, amt) * s.hateMult)
         }
         guard amt > 0 else { return 0 }
         t.hp -= amt
+        t.hurt += amt
+        reveal(t); if kind != .dot { t.sneaking = false }
         fx.append(.number(t.id, amt, kind))
+        // Being hit gets you to your feet. Lingering damage over time does not, or you could never rest it off.
+        if t.sitting && kind != .dot && src !== t { t.sitting = false; fx.append(.text(t.id, "stands")) }
         if t.has(.mez) {
             t.effects.removeAll { $0.kind == .mez }
             fx.append(.text(t.id, "awakened"))
         }
         if kind == .spell && t.has(.root) && rng.chance(0.3) { t.effects.removeAll { $0.kind == .root } }
-        if kind != .dot, let c = t.cast, c.ability.spell {
+        if kind != .dot, let c = t.cast, c.ability.spell, !isSong(t, c.ability) {
             train(t, "channeling")
             if rng.chance(0.3 - skillMod(t, "channeling", 0.4)) { interrupt(t) }
         }
@@ -452,13 +567,14 @@ public final class Simulation {
     func heal(_ src: Actor, _ t: Actor, _ amount: Double) {
         guard t.alive else { return }
         let healed = min(amount, t.effMaxHP - t.hp).rounded()
+        if team(src) == .party && src !== t || src.isCharacter { healTried += amount; healLanded += max(0, healed) }
         guard healed > 0 else { return }
         t.hp += healed
         fx.append(.heal(t.id, healed))
         guard team(src) == .party else { return }
         // Healing someone makes everything fighting them hate the healer.
         for m in engaged where m.alive && (m.hate[t.id] != nil || m.hate[src.id] != nil) {
-            m.hate[src.id, default: 0] += healed * 0.5 * src.hateMult
+            m.hate[src.id, default: 0] += healed * Simulation.healHate * src.hateMult
         }
     }
 
@@ -496,6 +612,7 @@ public final class Simulation {
     }
 
     func interrupt(_ a: Actor) {
+        a.melody = []
         guard a.cast != nil else { return }
         a.cast = nil
         fx.append(.text(a.id, "interrupted"))
@@ -515,10 +632,15 @@ public final class Simulation {
         guard t.alive else { return }
         let wasEnemy = isEnemyMob(t)
         t.alive = false; t.hp = 0; t.diedAt = time
-        t.effects = []; t.cast = nil; t.moveGoal = nil; t.hate = [:]; t.feigned = false; t.autoAttack = false
-        t.charmedBy = nil; t.pull = .none; t.queued = nil; t.sitting = false
+        t.effects = []; t.cast = nil; t.melody = []; t.moveGoal = nil; t.hate = [:]; t.feigned = false; t.autoAttack = false
+        t.charmedBy = nil; t.pull = .none; t.queued = nil; t.sitting = false; t.ducking = false
         say("\(t.name) has been slain\(by.map { " by \($0.name)" } ?? "")!")
         fx.append(.sound(t.isCharacter ? "partyDeath" : "death"))
+        // Your target is dead: the character you are driving stops swinging rather than carrying
+        // auto-attack over to whatever comes next.
+        if let c = actor(controlled), c.target == t.id {
+            c.autoAttack = false; c.chase = false; c.target = nil
+        }
         for p in actors where p.alive && p.owner == t.id { kill(p, by: nil) }
         for c in actors where c.alive && c.charmedBy == t.id { breakCharm(c) }
         if t.isCharacter { deaths += 1 }
@@ -543,16 +665,28 @@ public final class Simulation {
         guard let t = m.tmpl else { return }
         kills += 1
         if t.key == scenario.objective { objectiveDead = true }
-        let living = actors.filter { $0.alive && $0.isCharacter }
+        // Experience goes to whoever did most of the direct damage: the group as a whole, or a
+        // helper outside it. Thorns count for nobody, so a recruit wearing a veteran's thorns
+        // only has to land one blow of their own to claim the kill.
+        let alive = actors.filter { $0.alive && $0.isCharacter }
+        let winner = m.dmgBy.max { ($0.value, -$0.key) < ($1.value, -$1.key) }?.key
+        var living: [Actor] = []
+        if winner == 0 { living = alive.filter { $0.grouped } }
+        else if let w = actor(winner), w.alive { living = [w] }
+        if winner == nil { say("Nobody landed a blow of their own on \(t.name): no experience.") }
+        else if let w = actor(winner), winner != 0 { say("\(w.name) did most of the damage to \(t.name) and takes the experience.") }
         let n = Double(max(1, living.count))
-        // Each member's share shrinks with the square root of group size, not linearly: a soloer
-        // levels faster per kill than a full group, but not six times faster.
+        // Each member's share shrinks with the square root of group size, not linearly.
         let pool = 15 * Double(t.level * t.level) * t.xp / n.squareRoot()
+        var gains: [String] = []
         for a in living {
             guard var c = a.character else { continue }
-            // A veteran doing the killing makes the monster trivial for everyone. A veteran who only
-            // buffs and heals does not.
-            let gain = pool * conMult(t.level - max(c.level, m.topHitter)) * c.race.info.xp
+            // Within the group, a veteran who joins in the killing makes the monster trivial for everyone.
+            let gain = (pool * conMult(t.level - max(c.level, a.grouped ? m.topHitter : 0)) * c.race.info.xp).rounded()
+            if gain >= 1 && c.level < Character.levelCap {
+                gains.append(alive.count == 1 ? "\(Int(gain))" : "\(c.name) +\(Int(gain))")
+                fx.append(.text(a.id, "+\(Int(gain)) xp"))
+            }
             if c.addXP(gain) {
                 let pct = a.hpPct
                 a.refresh(from: c)
@@ -561,19 +695,34 @@ public final class Simulation {
                 fx.append(.text(a.id, "LEVEL \(c.level)!")); fx.append(.sound("ding"))
             } else { a.character = c }
         }
-        if t.named {
-            let short = t.name.split(separator: " ").last.map(String.init) ?? t.name
-            let it = Item.generate(level: t.level + 2, rarity: 2, rng: &rng, owner: short)
-            loot.append(it); say("Loot: \(it.name)"); fx.append(.sound("loot"))
-            if rng.chance(0.6) { let b = Item.generate(level: t.level + 1, rarity: 1, rng: &rng); loot.append(b); say("Loot: \(b.name)") }
+        if living.isEmpty {} else if gains.isEmpty { say("\(t.name) was too easy to teach anyone anything.") }
+        else { say(alive.count == 1 ? "You gain \(gains[0]) experience." : "Experience: " + gains.joined(separator: ", ")) }
+        if let drops = Loot.roll(t.key, level: t.level, rng: &rng) {
+            // Each kind of monster has its own table: see LootTables.swift.
+            for it in drops { loot.append(it); say("Loot: \(it.name)") }
+            if !drops.isEmpty { fx.append(.sound("loot")) }
         } else if rng.chance(0.2) {
-            let r = rng.unit()
-            let it = Item.generate(level: t.level, rarity: r < 0.06 ? 2 : r < 0.35 ? 1 : 0, rng: &rng)
+            let it = Item.generate(level: t.level, rarity: 0, rng: &rng)
             loot.append(it); say("Loot: \(it.name)"); fx.append(.sound("loot"))
         }
     }
 
     var objectiveDead = false
+
+    /// Aggro tuning.
+    /// - A point of damage is a point of hate, whoever deals it and however.
+    /// - Healing someone a monster is fighting counts the same as damaging the monster.
+    /// - Hate fades: each second every entry keeps `hateKeep` of its value (half gone in about
+    ///   eight seconds). So what a monster cares about is who has hurt it lately. A fighter doing
+    ///   steady damage loses the monster to a caster who starts out-damaging them mid-fight.
+    static let healHate = 1.0
+    static let hateKeep = 0.92
+    static let tauntLead = 1.3
+    /// Sitting: a monster weighs a sitter's hate at `sitHateMult` times its value, plus
+    /// `sitHateBase + sitHatePerLevel` x the monster's level. Tempting, not automatic.
+    static let sitHateMult = 1.5
+    static let sitHateBase = 1.0
+    static let sitHatePerLevel = 0.25
 
     func respawnCheck() {
         for i in spawns.indices {
@@ -608,8 +757,10 @@ public final class Simulation {
     }
 
     @discardableResult
-    public func tryCast(_ a: Actor, _ ab: Ability, _ tgtIn: Actor?) -> CastResult {
+    public func tryCast(_ a: Actor, _ line: Ability, _ tgtIn: Actor?) -> CastResult {
+        let ab = spell(a, line)
         guard a.alive, a.cast == nil, !incapacitated(a), !a.has(.fear) else { return .notReady }
+        if ab.spell && a.ducking { return .notReady }
         guard ready(a, ab) else { return .notReady }
         let needsTarget = ab.target == .enemy || ab.target == .targetAE || ab.target == .ally || ab.target == .corpse
         let t = needsTarget ? tgtIn : a
@@ -620,8 +771,9 @@ public final class Simulation {
             if !map.sees(a.pos, tgt.pos) { return .noLOS }
         }
         if a.feigned { a.feigned = false }
+        if ab.id != "hide" && ab.id != "sneak" { reveal(a) }
         a.sitting = false
-        a.moveGoal = nil
+        if !isSong(a, ab) { a.moveGoal = nil }
         a.idle = 0
         a.cast = Cast(ability: ab, target: tgt.id, start: time, done: time + ab.cast)
         if ab.cast <= 0 { advanceCast(a) }
@@ -633,22 +785,47 @@ public final class Simulation {
         a.cast = nil
         let ab = c.ability
         guard let t = index[c.target], validTarget(a, ab, t) else { return }
+        // A song that has been sung through joins the loop, or takes it over if it was not part of it.
+        if isSong(a, ab) {
+            if let i = a.melody.firstIndex(where: { $0.ability == ab.id }) { a.melody[i].target = t.id; a.melodyAt = i + 1 }
+            else { a.melody = [(ab.id, t.id)]; a.melodyAt = 0 }
+        }
         if let ch = a.character {
             let id = ab.spell ? Skills.school(ab, cls: ch.cls) : ab.id
             if ab.spell || Skills.abilitySkills.contains(id) { train(a, id) }
             // A spell cast with poor skill can fizzle: half the mana gone, nothing happens.
             if ab.spell && rng.chance(clamp(0.30 - 0.36 * ratio(a, id), 0.01, 0.30)) {
                 a.mana -= (cost(a, ab) / 2).rounded()
-                a.gcdAt = time + 1.0
-                fx.append(.text(a.id, "fizzle"))
-                if a.id == controlled { say("\(a.name)'s \(ab.name) fizzles!") }
+                a.gcdAt = time + 1.0; a.gcdLen = 1.0
+                let song = isSong(a, ab)
+                fx.append(.text(a.id, song ? "missed note" : "fizzle"))
+                if a.id == controlled { say(song ? "\(a.name) misses a note." : "\(a.name)'s \(ab.name) fizzles!") }
                 return
             }
         }
         a.mana -= cost(a, ab)
         if ab.cd > 0 { a.cooldowns[ab.id] = time + ab.cd }
-        a.gcdAt = time + (ab.spell ? 1.0 : 0.4)
+        // One song runs straight into the next: that is what lets a bard weave several.
+        a.gcdLen = isSong(a, ab) ? 0.1 : ab.spell ? 1.0 : 0.4
+        a.gcdAt = time + a.gcdLen
         resolve(a, ab, t)
+    }
+
+    /// A bard sings its melody round and round: one song loops by itself, several take turns.
+    /// It goes on until the bard is stopped. Songs whose target is gone drop out.
+    func continueMelody(_ a: Actor) {
+        guard !a.melody.isEmpty, a.cast == nil, time >= a.gcdAt, !a.feigned, !incapacitated(a), !a.has(.fear) else { return }
+        var tries = a.melody.count
+        while tries > 0, !a.melody.isEmpty {
+            tries -= 1
+            let i = a.melodyAt % a.melody.count
+            let m = a.melody[i]
+            // A scripted bard lets a lullaby go once the party turns to kill what it is on.
+            guard let ab = Abilities.all[m.ability], let t = index[m.target], validTarget(a, ab, t),
+                  !(a.id != controlled && ab.statusKinds.contains(.mez) && t === assist) else { a.melody.remove(at: i); continue }
+            if tryCast(a, ab, t) == .ok { return }
+            a.melodyAt = i + 1
+        }
     }
 
     func resisted(_ a: Actor, _ t: Actor, _ ab: Ability) -> Bool {
@@ -685,7 +862,10 @@ public final class Simulation {
     }
 
     func applyEffect(_ e: Effect, _ a: Actor, _ t: Actor, _ ab: Ability) {
-        let L = Double(a.level)
+        let L = Double(min(max(castLevel(a, ab), ab.from), ab.to))
+        if let mx = ab.maxTarget, isEnemyMob(t), t.level > mx {
+            fx.append(.text(t.id, "too powerful")); hateFor(ab, a, t); return
+        }
         // Melee abilities with their own skill hit harder (or softer) with practice.
         let knack = Skills.abilitySkills.contains(ab.id) ? 1 + skillMod(a, ab.id, 0.5) : 1
         switch e {
@@ -694,9 +874,14 @@ public final class Simulation {
         case .dmgVs(let k, let b, let pl):
             if t.kind == k { damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), .spell) }
         case .weapon(let m, let backstab):
-            let watched = t.target == a.id
-            if backstab && watched { fx.append(.text(a.id, "it's watching you")) }
-            swing(a, t, mult: backstab && watched ? 1 : m * knack)
+            // A backstab needs a piercing weapon and the monster's back. Without them it is an ordinary swing.
+            var ok = true
+            if backstab {
+                if !a.pierce && a.isCharacter { ok = false; fx.append(.text(a.id, "needs a piercing weapon")) }
+                else if !behind(a, t) { ok = false; fx.append(.text(a.id, "not behind it")) }
+                backstabsTried += 1; if ok { backstabsBehind += 1 }
+            }
+            swing(a, t, mult: ok ? m * knack : 1, floor: backstab && ok ? Double(a.level) : 1)
         case .heal(let b, let pl):
             heal(a, t, (b + pl * L) * rng.range(0.95, 1.05))
         case .healPct(let p):
@@ -713,7 +898,7 @@ public final class Simulation {
             t.effects.removeAll { $0.ability == ab.id && $0.kind == k }
             t.effects.append(Status(kind: k, mag: mag, until: time + dur, src: a.id, ability: ab.id))
             switch k {
-            case .stun, .mez: interrupt(t); t.moveGoal = nil; if k == .mez { fx.append(.sound("mez")) }
+            case .stun, .mez: interrupt(t); t.moveGoal = nil; if k == .mez && fresh { fx.append(.sound("mez")) }
             case .hpBuff: if fresh { t.hp += mag }
             case .fear: t.fearAt = 0; interrupt(t)
             default: break
@@ -721,9 +906,12 @@ public final class Simulation {
             if k != .lull && k != .dot || ab.target.hostile && k == .dot { hateFor(ab, a, t) }
         case .taunt:
             guard isEnemyMob(t) else { return }
-            if rng.chance(0.85 + skillMod(a, "taunt", 0.5)) {
+            // Harder to taunt something above your level.
+            if rng.chance(0.85 + skillMod(a, "taunt", 0.5) - 0.05 * Double(max(0, t.level - a.level))) {
                 let mx = t.hate.values.max() ?? 0
-                t.hate[a.id] = mx + 10 + L
+                // Taunt puts you clear of the top of the list for now. The lead fades with everything
+                // else, and a big enough nuke or heal takes the monster straight back.
+                t.hate[a.id] = max(t.hate[a.id] ?? 0, mx * Simulation.tauntLead + 10)
                 addHate(t, a, 0)
                 fx.append(.text(t.id, "taunted"))
             } else { fx.append(.text(t.id, "taunt failed")) }
@@ -766,14 +954,17 @@ public final class Simulation {
             fx.append(.text(t.id, "charmed"))
         case .pet(let k):
             for o in actors where o.alive && o.owner == a.id { o.alive = false; o.diedAt = time - 100 }
-            makePet(a, k)
+            makePet(a, k, level: ab.petLevel)
         case .manaGain(let b, let pl):
             a.mana = min(a.maxMana, a.mana + b + pl * L)
         case .selfDmg(let b, let pl):
             a.hp = max(1, a.hp - (b + pl * L))
-        case .dropHate(let f):
-            for m in actors where isEnemyMob(m) { if let h = m.hate[a.id] { m.hate[a.id] = h * (1 - f) } }
-            fx.append(.text(a.id, "evades"))
+        case .dropHate:
+            evade(a)
+        case .hide:
+            hide(a)
+        case .sneak:
+            sneak(a)
         }
     }
 
@@ -781,12 +972,12 @@ public final class Simulation {
         if ab.target.hostile, isEnemyMob(t), team(a) == .party { addHate(t, a, (12 + Double(a.level) * 3) * a.hateMult) }
     }
 
-    func makePet(_ o: Actor, _ kind: String) {
+    func makePet(_ o: Actor, _ kind: String, level: Int? = nil) {
         let (nm, hm, dm, col): (String, Double, Double, UInt32) =
-            kind == "elemental" ? ("elemental", 0.75, 0.6, 0xC08040) : kind == "spirit" ? ("spirit wolf", 0.5, 0.55, 0xA0C0FF) : ("skeleton", 0.55, 0.6, 0xE0E0D0)
+            kind == "animation" ? ("animation", 0.5, 0.5, 0xB0A0E0) : kind == "elemental" ? ("elemental", 0.75, 0.6, 0xC08040) : kind == "spirit" ? ("spirit wolf", 0.5, 0.55, 0xA0C0FF) : ("skeleton", 0.55, 0.6, 0xE0E0D0)
         let p = Actor(id: nextID, name: "\(o.name)'s \(nm)"); nextID += 1
         p.baseTeam = .party; p.owner = o.id
-        p.level = max(1, o.level - 1)
+        p.level = max(1, level ?? o.level - 1)
         p.maxHP = (mobHP(p.level) * hm).rounded(); p.hp = p.maxHP
         p.wdmg = mobDmg(p.level) * dm; p.wdelay = 2
         p.ac = Double(p.level) * 3; p.speed = 4.8; p.radius = 0.3; p.color = col
@@ -800,6 +991,7 @@ public final class Simulation {
     func apply(_ c: Command) {
         switch c {
         case .control(let id):
+            actor(controlled)?.steer = nil
             controlled = id
             if let a = actor(id) { a.pull = .none }
         case .mode(let m):
@@ -813,7 +1005,7 @@ public final class Simulation {
         case .move(let id, let p):
             guard let a = actor(id), a.alive, map.walk(p) else { return }
             if a.feigned { a.feigned = false }
-            if a.cast != nil { interrupt(a) }
+            if castingSpell(a) { interrupt(a) }
             a.moveGoal = .point(p); a.chase = false; a.path = []; a.queued = nil
         case .attack(let id, let tid):
             guard let a = actor(id), a.alive, let t = actor(tid), t.alive, hostile(a, t) else { return }
@@ -821,33 +1013,113 @@ public final class Simulation {
             a.target = tid; a.autoAttack = true; a.chase = true; a.queued = nil
             if mode == .follow { assistOverride = tid }
         case .target(let id, let tid):
-            actor(id)?.target = tid
+            guard let a = actor(id) else { return }
+            a.target = tid
+            if a.autoAttack { a.chase = true }      // attack is on: go after the new target
+        case .autoAttack(let id):
+            // Auto-attack is only ever switched on by the player asking for it.
+            guard let a = actor(id), a.alive else { return }
+            if a.autoAttack { a.autoAttack = false; a.chase = false; return }
+            a.feigned = false; a.sitting = false; a.queued = nil
+            a.autoAttack = true; a.chase = true
+            if mode == .follow, let t = actor(a.target), t.alive, hostile(a, t) { assistOverride = t.id }
         case .stop(let id):
             guard let a = actor(id) else { return }
             a.moveGoal = nil; a.autoAttack = false; a.chase = false; a.queued = nil
-            if a.cast != nil { interrupt(a) }
+            interrupt(a)
+        case .buffPlan(let id, let abID, let names):
+            guard let a = actor(id), var c = a.character else { return }
+            var plan = c.buffPlan ?? [:]
+            if let n = names, !n.isEmpty { plan[abID] = n } else { plan[abID] = nil }
+            c.buffPlan = plan
+            a.character = c
+        case .steer(let id, let dir):
+            guard let a = actor(id), a.alive else { return }
+            if let d = dir, d.length > 0.01 {
+                // Starting to walk does what a move order does: stands you up, breaks a cast, drops other orders.
+                if a.feigned { a.feigned = false }
+                if castingSpell(a) { interrupt(a) }
+                a.steer = d; a.moveGoal = nil; a.path = []; a.chase = false; a.queued = nil
+            } else { a.steer = nil }
+        case .macro(let id, let text):
+            let lines = Macro(name: "", text: text).lines
+            if actor(id) != nil && !lines.isEmpty { macroRuns[id] = MacroRun(lines: lines) }
+        case .autoUse(let id, let abID):
+            guard let a = actor(id), var c = a.character else { return }
+            var list = c.autoUse ?? []
+            if let i = list.firstIndex(of: abID) { list.remove(at: i) } else {
+                list.append(abID)
+                c.scriptOff?.removeAll { $0 == abID }      // asking for it outranks having switched it off
+            }
+            c.autoUse = list
+            a.character = c
+        case .tactics(let id, let t):
+            guard let a = actor(id), var c = a.character else { return }
+            c.tactics = t
+            a.character = c
+            a.pull = .none
+        case .scriptOff(let id, let abID):
+            guard let a = actor(id), var c = a.character else { return }
+            var list = c.scriptOff ?? []
+            if let i = list.firstIndex(of: abID) { list.remove(at: i) } else {
+                list.append(abID)
+                c.autoUse?.removeAll { $0 == abID }
+            }
+            c.scriptOff = list.isEmpty ? nil : list
+            a.character = c
+        case .rank(let id, let abID, let lvl):
+            guard let a = actor(id), var c = a.character else { return }
+            c.setRank(abID, lvl)
+            a.character = c
         case .sit(let id):
             guard let a = actor(id), a.alive, !a.feigned else { return }
             if a.sitting { a.sitting = false; return }
-            if a.cast != nil { interrupt(a) }
-            a.sitting = true; a.moveGoal = nil; a.autoAttack = false; a.chase = false; a.queued = nil
+            interrupt(a)
+            a.sitting = true; a.ducking = false; a.moveGoal = nil; a.autoAttack = false; a.chase = false; a.queued = nil
+        case .duck(let id):
+            guard let a = actor(id), a.alive, !a.feigned else { return }
+            if a.ducking { a.ducking = false; return }
+            // Ducking is the quick way to abandon a spell: it breaks the cast and drops any cast you had lined up.
+            interrupt(a)
+            a.ducking = true; a.sitting = false; a.queued = nil
         case .stand(let id):
-            actor(id)?.sitting = false
+            actor(id)?.sitting = false; actor(id)?.ducking = false
             if let a = actor(id), a.feigned { a.feigned = false; say("\(a.name) stands up.") }
         case .cast(let id, let abID, let tid):
             guard let a = actor(id), a.alive, let ab = Abilities.all[abID], a.abilities.contains(abID) else { return }
             a.queued = nil
+            if ab.spell && a.ducking { say("\(a.name) cannot cast while ducking."); return }
             var t = actor(tid)
             switch ab.target {
             case .enemy, .targetAE:
                 if t == nil || !t!.alive || !hostile(a, t!) { t = actor(a.target) }
             case .ally:
                 if t == nil || !t!.alive || hostile(a, t!) {
+                    // A friendly target you picked (U key, or clicking) wins over guessing.
+                    if let cur = actor(a.target), cur.alive, !hostile(a, cur) { t = cur } else {
                     t = ab.isHeal ? actors.filter { $0.alive && team($0) == .party }.min { $0.hpPct < $1.hpPct } : a
+                    }
                 }
             case .corpse:
                 if t == nil || t!.alive { t = actors.first { !$0.alive && $0.isCharacter } }
             default: t = a
+            }
+            // A bard already singing chains the new song onto the loop; picking one that is in a
+            // chain of several takes it back out.
+            if isSong(a, ab), let c = a.cast, isSong(a, c.ability), a.melody.isEmpty { a.melody = [(c.ability.id, c.target)] }
+            if isSong(a, ab), !a.melody.isEmpty, let t = t, validTarget(a, ab, t) {
+                if let i = a.melody.firstIndex(where: { $0.ability == ab.id }) {
+                    if a.melody.count > 1 {
+                        a.melody.remove(at: i); say("\(a.name) drops \(ab.name) from the melody.")
+                        if a.cast?.ability.id == ab.id { a.cast = nil }
+                    }
+                    return
+                }
+                if a.melody.count >= 4 { a.melody.removeFirst() }
+                a.melody.append((ab.id, t.id))
+                a.melodyAt = a.melody.count - 1
+                say("\(a.name) adds \(ab.name) to the melody.")
+                if a.cast != nil || time < a.gcdAt { return }
             }
             switch tryCast(a, ab, t) {
             case .ok: break
