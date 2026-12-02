@@ -1,5 +1,5 @@
 {
- "spent": 15562,
+ "spent": 16012,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -1281,6 +1281,34 @@
    "sig": "22c3c294b843",
    "cost": 70,
    "text": "[brisk, plain] Put your name on the roster, then come and find me in the hall, here in Fordwatch. [drier] There's work, and I'd sooner explain it to your face."
+  },
+  "edda-c3141962d2aed91e": {
+   "speaker": "edda",
+   "scene": "hint//drive",
+   "sig": "9ee01ace5ec2",
+   "cost": 106,
+   "text": "[dry, patient, teaching] There's more than one of you now, and you can only be one at a time. Click a face at the top left and you are that one; the rest get on with what they know. The R key lets go of everyone, [wry] and then they all do."
+  },
+  "edda-ab6f3dcbdbac7d63": {
+   "speaker": "edda",
+   "scene": "hint//engage",
+   "sig": "322a085e1477",
+   "cost": 131,
+   "text": "[level, practical] The others pile in the moment you start swinging. If you'd rather choose the moment, find Group attacks in the Controls corner and set it to only on your call. [firm] Then nobody moves until you pick a target and press the G key. The F key has them follow you again after a camp."
+  },
+  "edda-55eabc197d6f8cff": {
+   "speaker": "edda",
+   "scene": "hint//tactics",
+   "sig": "2886350aab82",
+   "cost": 106,
+   "text": "[low, teaching] Right-click a face and you can say how much that one does unasked: everything they know, healing and helping only, or nothing but what you've told them. [knowing] A healer who only heals has the breath for it when it counts."
+  },
+  "edda-1f9150785a11cbd6": {
+   "speaker": "edda",
+   "scene": "hint//auto",
+   "sig": "6c8a846d8112",
+   "cost": 107,
+   "text": "[brisk, practical] Right-click a spell on your bar to have it cast itself whenever it's ready, or never unless you press it. The Spells button holds everything that isn't on the bar, and any blessing in there can be kept up on whoever you name."
   }
  }
 }

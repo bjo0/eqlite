@@ -18,9 +18,6 @@ takes the next number (23) and goes under the category it fits.
 **Graphics**
 - 21. A graphics upgrade
 
-**Tutorial**
-- 18. Tutorial text and speech for the group controls (written; recordings left)
-
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element, ammunition
 
@@ -66,18 +63,6 @@ what, so the lesser spells stop once the reserve is reached.
 ### 21. A graphics upgrade
 
 Better-looking sprites, ground, effects and interface. To be scoped: what to upgrade first and how.
-
-## Tutorial
-
-### 18. Tutorial text and speech for the group controls
-
-Check that there is a field-book note, with a recording, for each of the less obvious controls,
-such as setting how the group attacks (the engage rule). Add the ones that are missing.
-
-Written: four notes from Edda that appear once there is more than one of you, after 1, 2, 4 and 6
-kills: switching who you drive (and R), the Group attacks setting with G and F, right-clicking a
-face for how much someone does unasked, and right-clicking a bar spell plus the Spells button.
-Their voice direction is in acting.txt. Left: recording them (about 1,000 credits).
 
 ---
 
@@ -239,3 +224,15 @@ with the gap, and how it sits with helpers, who come along outside the group to 
 
 Done: see "Out of your depth" in docs/formulas-and-status.md. It starts 5 levels under the group's
 highest; helpers outside the group are neither counted nor penalised.
+
+## Tutorial
+
+### 18. Tutorial text and speech for the group controls
+
+Check that there is a field-book note, with a recording, for each of the less obvious controls,
+such as setting how the group attacks (the engage rule). Add the ones that are missing.
+
+Done: four notes from Edda that appear once there is more than one of you, after 1, 2, 4 and 6
+kills: switching who you drive (and R), the Group attacks setting with G and F, right-clicking a
+face for how much someone does unasked, and right-clicking a bar spell plus the Spells button.
+Their voice direction is in acting.txt, and all four are recorded.
