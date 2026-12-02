@@ -182,13 +182,35 @@ final class AppModel: ObservableObject {
         sim.enqueue(.target(a.id, friends[i].id))
     }
 
+    /// Monsters already stepped through in the current run of Y presses, and the last one picked.
+    private var cycled: Set<ActorID> = []
+    private var cycledLast: ActorID?
+    private var cycledAt = Date.distantPast
+
+    /// Steps through nearby monsters closest first. A fresh run of presses (after a pause, or after
+    /// the target changed some other way) starts from the closest monster that is not already the
+    /// target, and each press then takes the closest one not yet visited, so monsters moving about
+    /// cannot make it skip one or bounce between two.
     func nextTarget() {
         guard let sim = sim, let a = controlled else { return }
         let foes = sim.actors.filter { $0.alive && sim.hostile(a, $0) && $0.pos.dist(a.pos) < 18 }
-            .sorted { $0.pos.dist(a.pos) < $1.pos.dist(a.pos) }
         guard !foes.isEmpty else { return }
-        let i = foes.firstIndex { $0.id == a.target }.map { ($0 + 1) % foes.count } ?? 0
-        sim.enqueue(.target(a.id, foes[i].id))
+        let now = Date()
+        if a.target != cycledLast || now.timeIntervalSince(cycledAt) > 4 { cycled = [] }
+        if let t = a.target { cycled.insert(t) }
+        var left = foes.filter { !cycled.contains($0.id) }
+        if left.isEmpty {
+            cycled = a.target.map { [$0] } ?? []
+            left = foes.filter { !cycled.contains($0.id) }
+            if left.isEmpty { left = foes }
+        }
+        // Monsters in sight come before ones behind a wall, then by distance.
+        func rank(_ m: Actor) -> Double { m.pos.dist(a.pos) + (sim.map.sees(a.pos, m.pos) ? 0 : 100) }
+        guard let pick = left.min(by: { rank($0) < rank($1) }) else { return }
+        cycled.insert(pick.id)
+        cycledLast = pick.id
+        cycledAt = now
+        sim.enqueue(.target(a.id, pick.id))
     }
 
     func handleKey(_ e: NSEvent) -> Bool {
