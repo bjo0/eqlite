@@ -3,6 +3,10 @@ import Foundation
 public typealias ActorID = Int
 public enum Team { case party, enemy }
 public enum GroupMode { case follow, hold }
+/// When the scripted group joins a fight the player starts.
+/// auto: following, as soon as you attack; camped, when the monster reaches camp (at once if you drive the tank).
+/// withMe: as soon as you attack, in either mode. onCall: only what you call, or what turns on one of them.
+public enum EngageRule: String, CaseIterable { case auto, withMe, onCall }
 public enum Outcome { case victory, defeat }
 public enum DmgKind { case melee, spell, dot }
 public enum FX {
@@ -47,6 +51,8 @@ public enum Command {
     case autoUse(ActorID, String)   // toggle: repeat this ability whenever it is ready
     case tactics(ActorID, Tactics?)   // how much it does by itself; nil = the usual for where it stands
     case scriptOff(ActorID, String)   // toggle: the script leaves this ability alone
+    case scriptBackup(ActorID, String) // toggle: the script casts it only when nobody else with it can
+    case bar(ActorID, String)         // toggle: on the numbered bar, or in the spell menu
     case buffPlan(ActorID, String, [String]?)   // keep this buff up on these names ("*" = everyone); nil = stop
     case steer(ActorID, Vec2?)      // walk in a direction until told otherwise (keyboard movement); nil stops
     case macro(ActorID, String)     // run slash commands, separated by new lines or semicolons
@@ -54,6 +60,7 @@ public enum Command {
     case control(ActorID?)
     case mode(GroupMode)
     case assist(ActorID)
+    case engage(EngageRule)
 }
 
 public final class Actor {
@@ -67,12 +74,17 @@ public final class Actor {
     public var level = 1
     public var maxHP = 10.0, hp = 10.0, maxMana = 0.0, mana = 0.0
     public var ac = 0.0, wdmg = 1.0, wdelay = 2.0, speed = 4.0, radius = 0.36
+    public var rdmg = 0.0, rdelay = 0.0     // the bow or thrown weapon in the ranged slot, if any
+    public var proc: Ability?
+    public var castHaste = 0.0, buffHaste = 0.0, buffExtend = 0.0   // worn spellcasting bonuses
     public var dex = 75.0, agi = 75.0, meleeFactor = 0.0, dbl = 0.0, hateMult = 1.0
     public var color: UInt32 = 0xFFFFFF
     public var pos = Vec2.zero, home = Vec2.zero
     public var alive = true, feigned = false
     /// Sitting restores mana and health far faster, and makes you the first thing a monster goes for.
     public var sitting = false
+    /// Scripted caster low on mana in a fight, with nothing after it: sits between casts and holds its nukes.
+    public internal(set) var meditating = false
     public var ducking = false
     /// Unit vector this actor is looking along. A monster looks at what it is fighting, otherwise where it walks.
     public var facing = Vec2(0, 1)
@@ -127,8 +139,16 @@ public final class Actor {
 
     public func has(_ k: StatusKind) -> Bool { effects.contains { $0.kind == k } }
     public func mag(_ k: StatusKind) -> Double { effects.reduce(0) { $1.kind == k ? max($0, $1.mag) : $0 } }
+    /// The worst debuff of a kind (a negative magnitude), or 0.
+    public func neg(_ k: StatusKind) -> Double { effects.reduce(0) { $1.kind == k ? min($0, $1.mag) : $0 } }
     public func sum(_ k: StatusKind) -> Double { effects.reduce(0) { $1.kind == k ? $0 + $1.mag : $0 } }
-    public var effMaxHP: Double { maxHP + mag(.hpBuff) }
+    /// Hit point and armor buffs from different spells add up; stat buffs do not (the best one counts).
+    public var effMaxHP: Double {
+        maxHP + sum(.hpBuff) + mag(.sta) / 150 * Double(level) * (character?.cls.info.hpl ?? 0)
+    }
+    /// The numbered bar and the spell menu: everything usable, split by where it is shown.
+    public var bar: [String] { abilities.filter { character?.onBar($0) ?? true } }
+    public var menu: [String] { abilities.filter { !(character?.onBar($0) ?? true) } }
     public var hpPct: Double { 100 * hp / max(1, effMaxHP) }
     public var manaPct: Double { maxMana > 0 ? 100 * mana / maxMana : 100 }
     public var isCharacter: Bool { character != nil }
@@ -151,7 +171,10 @@ public final class Actor {
         dbl = min(0.6, i.dbl * Double(c.level))
         hateMult = r.hate
         color = i.color
-        abilities = c.loadout
+        abilities = c.loadout + c.itemAbilities
+        rdmg = c[.ranged]?.dmg ?? 0; rdelay = c[.ranged]?.delay ?? 0
+        proc = c.proc
+        (castHaste, buffHaste, buffExtend) = c.focus
         rules = c.rules
         stance = c.stance
     }
@@ -175,14 +198,19 @@ public final class Simulation {
     public var log: [String] = []
     public var fx: [FX] = []
     public var loot: [Item] = []
+    /// Weapon procs that went off, by name, for the harness.
+    public var procs: [String: Int] = [:]
     public var outcome: Outcome?
     public var kills = 0
     public var deaths = 0
 
     public var mode: GroupMode = .follow
     public var camp: Vec2
+    /// Counts for the harness: steps casters took out of a monster's reach, and those that ended inside an idle monster's notice range.
+    public var hops = 0, hopsIntoAdds = 0
     public var controlled: ActorID?
     public var assistOverride: ActorID?
+    public internal(set) var engageRule = EngageRule.auto
     public internal(set) var assist: Actor?          // what the party is killing right now
     /// Healing attempted and healing that actually filled missing health, for tuning healer scripts.
     public internal(set) var healTried = 0.0, healLanded = 0.0
@@ -190,6 +218,12 @@ public final class Simulation {
     public internal(set) var healerPulls = 0
     /// Backstabs attempted, and how many of them were from behind with a piercing weapon.
     public internal(set) var backstabsTried = 0, backstabsBehind = 0
+    /// Swings a monster turned back on the attacker, counted per attacker.
+    public internal(set) var riposted: [ActorID: Int] = [:]
+    /// Bookkeeping for simcheck: per ability, how often a status was put on top of one still running
+    /// (count, most time thrown away, sum of the fraction thrown away), and how often it landed at all.
+    public internal(set) var clipped: [String: (Int, Double, Double)] = [:]
+    public internal(set) var landed: [String: Int] = [:]
     public internal(set) var mainAssist: Actor?      // who picks it (the tank)
     public internal(set) var engaged: [Actor] = []   // monsters currently fighting the party
     public var partyInCombat: Bool { !engaged.isEmpty }
@@ -264,7 +298,7 @@ public final class Simulation {
     public func hostile(_ a: Actor, _ b: Actor) -> Bool { team(a) != team(b) }
     public func isEnemyMob(_ a: Actor) -> Bool { a.baseTeam == .enemy && a.charmedBy == nil }
     func incapacitated(_ a: Actor) -> Bool { a.has(.mez) || a.has(.stun) }
-    func meleeRange(_ a: Actor, _ t: Actor) -> Double { 1.0 + a.radius + t.radius }
+    public func meleeRange(_ a: Actor, _ t: Actor) -> Double { 1.0 + a.radius + t.radius }
     public func castLevel(_ a: Actor, _ ab: Ability) -> Int { a.character?.castLevel(ab.id) ?? a.level }
     /// The rank of a spell line this actor casts right now (see Ability.resolved).
     public func spell(_ a: Actor, _ ab: Ability) -> Ability {
@@ -285,10 +319,12 @@ public final class Simulation {
     public func isSong(_ a: Actor, _ ab: Ability) -> Bool { ab.spell && a.character?.cls == .bard }
     /// Busy with a spell that roots you to the spot. A bard mid-song is not.
     func castingSpell(_ a: Actor) -> Bool { a.cast.map { !isSong(a, $0.ability) } ?? false }
-    /// How much time a buff may have left before it is worth renewing. A song has to be started early
-    /// enough to land as the old one lapses.
+    /// How much time a buff, debuff or song may have left before it is worth casting again. Anything
+    /// short is started so that it lands just as the old one runs out; a long buff, which only goes
+    /// up between fights, gets a little more room.
     func renewAt(_ a: Actor, _ ab: Ability) -> Double {
-        isSong(a, ab) ? spell(a, ab).cast * 2 + 1 : (ab.isLongBuff ? 10 : 2)
+        let sp = spell(a, ab)
+        return sp.isLongBuff && !sp.target.hostile ? 10 : sp.cast + 0.5
     }
 
     public func ready(_ a: Actor, _ ab: Ability) -> Bool {
@@ -351,8 +387,9 @@ public final class Simulation {
 
     func tickSecond(_ a: Actor) {
         a.hurt *= 0.75
-        for e in a.effects where e.kind == .dot {
-            damage(index[e.src], a, e.mag, .dot)
+        for e in a.effects where e.kind == .dot || e.kind == .leech {
+            let d = damage(index[e.src], a, e.mag, .dot)
+            if e.kind == .leech, let s = index[e.src], s.alive { heal(s, s, d) }
             if !a.alive { return }
         }
         // Regeneration
@@ -494,30 +531,47 @@ public final class Simulation {
         if t.autoAttack { t.chase = true }
     }
 
-    func weaponHit(_ a: Actor) -> Double {
+    func weaponHit(_ a: Actor, ranged: Bool = false) -> Double {
         if let c = a.character {
-            let s = Double(c.stats[.str])
-            return (a.wdmg * (0.5 + s / 100) + Double(a.level) * a.meleeFactor) * rng.range(0.7, 1.3) * (1 + a.mag(.atk))
+            // A bow is drawn with the arm but aimed with the hand: dexterity counts as strength does for a blade.
+            let s = Double(c.stats[ranged ? .dex : .str]) + a.mag(ranged ? .dex : .str)
+            return ((ranged ? a.rdmg : a.wdmg) * (0.5 + s / 100) + Double(a.level) * a.meleeFactor) * rng.range(0.7, 1.3) * (1 + a.mag(.atk))
         }
-        return a.wdmg * rng.range(0.6, 1.2) * (1 + a.mag(.atk))
+        return a.wdmg * rng.range(0.6, 1.2) * (1 + a.mag(.atk) + a.neg(.atk))
     }
 
-    func swing(_ a: Actor, _ t: Actor, mult: Double = 1, floor: Double = 1) {
+    func swing(_ a: Actor, _ t: Actor, mult: Double = 1, floor: Double = 1, canRiposte: Bool = true, ranged: Bool = false) {
         train(a, "offense"); train(t, "defense")
         reveal(a); a.sneaking = false
         autoTarget(victim: t, attacker: a)
+        // A monster that can see the blow coming may turn it aside and strike back at once.
+        let rip = canRiposte ? riposteChance(t, against: a) : 0
+        if rip > 0 && rng.chance(rip) {
+            fx.append(.text(t.id, "riposte"))
+            riposted[a.id, default: 0] += 1
+            if team(a) == .party { addHate(t, a, 1) }
+            swing(t, a, canRiposte: false)
+            return
+        }
         // Scripted casters step back once each time something swings at them (see partyThink).
         if t.isCharacter && t.stance == .ranged && t.id != controlled && isEnemyMob(a) { t.backOffFrom = a.id }
-        let hit = clamp(0.8 + Double(a.level - t.level) * 0.03 + (a.dex - t.agi) / 1000
+        let hit = clamp(0.8 + Double(a.level - t.level) * 0.03 + (a.dex + a.mag(.dex) - t.agi - t.mag(.agi)) / 1000
                         + skillMod(a, "offense", 0.25) - skillMod(t, "defense", 0.25), 0.25, 0.97)
         if !rng.chance(hit) {
             fx.append(.text(t.id, "miss"))
             if isEnemyMob(t) && team(a) == .party { addHate(t, a, 1) }
             return
         }
-        let ac = t.ac + t.mag(.acBuff)
-        let d = weaponHit(a) * mult * (1 - ac / (ac + 10 + 10 * Double(a.level)))
+        let ac = max(0, t.ac + t.sum(.acBuff) + t.mag(.agi) / 8)
+        let d = weaponHit(a, ranged: ranged) * mult * (1 - ac / (ac + 10 + 10 * Double(a.level)))
         damage(a, t, max(floor, d), .melee)
+        if ranged { return }
+        // A weapon's proc: about two a minute at 100 dexterity, whatever the weapon's speed.
+        if let p = a.proc, t.alive, a.alive, rng.chance(a.wdelay * (0.5 + (a.dex + a.mag(.dex)) / 200) / 30) {
+            procs[p.name, default: 0] += 1
+            fx.append(.text(a.id, p.name))
+            resolve(a, p, t)
+        }
         let ds = t.mag(.ds)
         // Thorns hurt the attacker but are nobody's damage when the experience is handed out.
         if ds > 0 && a.alive { damage(t, a, ds, .dot, credit: false) }
@@ -749,8 +803,8 @@ public final class Simulation {
 
     func validTarget(_ a: Actor, _ ab: Ability, _ t: Actor) -> Bool {
         switch ab.target {
-        case .enemy, .targetAE: return t.alive && hostile(a, t)
-        case .ally: return t.alive && !hostile(a, t)
+        case .enemy, .targetAE: return t.alive && hostile(a, t) && (ab.onlyVs == nil || ab.onlyVs == t.kind)
+        case .ally: return t.alive && !hostile(a, t) && (!ab.petOnly || t.owner != nil || t.charmedBy != nil)
         case .corpse: return !t.alive && t.isCharacter
         case .me, .group, .pbae: return true
         }
@@ -775,7 +829,14 @@ public final class Simulation {
         a.sitting = false
         if !isSong(a, ab) { a.moveGoal = nil }
         a.idle = 0
-        a.cast = Cast(ability: ab, target: tgt.id, start: time, done: time + ab.cast)
+        // Worn focus effects shorten the cast: spells of two seconds or more, and lasting beneficial ones.
+        var quick = 0.0
+        if ab.spell && !ab.isItem && !isSong(a, ab) {
+            if ab.cast >= 2 { quick = a.castHaste }
+            if ab.cast >= 3 { quick = max(quick, a.mag(.castHaste)) }
+            if ab.isBuff && ab.isLongBuff { quick = max(quick, a.buffHaste) }
+        }
+        a.cast = Cast(ability: ab, target: tgt.id, start: time, done: time + ab.cast * (1 - quick))
         if ab.cast <= 0 { advanceCast(a) }
         return .ok
     }
@@ -794,7 +855,7 @@ public final class Simulation {
             let id = ab.spell ? Skills.school(ab, cls: ch.cls) : ab.id
             if ab.spell || Skills.abilitySkills.contains(id) { train(a, id) }
             // A spell cast with poor skill can fizzle: half the mana gone, nothing happens.
-            if ab.spell && rng.chance(clamp(0.30 - 0.36 * ratio(a, id), 0.01, 0.30)) {
+            if ab.spell && !ab.isItem && rng.chance(clamp(0.30 - 0.36 * ratio(a, id), 0.01, 0.30)) {
                 a.mana -= (cost(a, ab) / 2).rounded()
                 a.gcdAt = time + 1.0; a.gcdLen = 1.0
                 let song = isSong(a, ab)
@@ -805,6 +866,7 @@ public final class Simulation {
         }
         a.mana -= cost(a, ab)
         if ab.cd > 0 { a.cooldowns[ab.id] = time + ab.cd }
+        if ab.id == "shoot" { a.cooldowns[ab.id] = time + max(1, a.rdelay) }
         // One song runs straight into the next: that is what lets a bard weave several.
         a.gcdLen = isSong(a, ab) ? 0.1 : ab.spell ? 1.0 : 0.4
         a.gcdAt = time + a.gcdLen
@@ -823,7 +885,9 @@ public final class Simulation {
             // A scripted bard lets a lullaby go once the party turns to kill what it is on.
             guard let ab = Abilities.all[m.ability], let t = index[m.target], validTarget(a, ab, t),
                   !(a.id != controlled && ab.statusKinds.contains(.mez) && t === assist) else { a.melody.remove(at: i); continue }
-            if tryCast(a, ab, t) == .ok { return }
+            // A song still running is not sung over: its turn comes round again when it is about to lapse.
+            let running = ab.target.hostile ? debuffHolding(a, t, ab) : (!ab.statusKinds.isEmpty && hasEffect(a, ab, minLeft: renewAt(a, ab)))
+            if !running && tryCast(a, ab, t) == .ok { return }
             a.melodyAt = i + 1
         }
     }
@@ -873,6 +937,11 @@ public final class Simulation {
             damage(a, t, (b + pl * L) * rng.range(0.85, 1.15) * knack, ab.spell ? .spell : .melee)
         case .dmgVs(let k, let b, let pl):
             if t.kind == k { damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), .spell) }
+        case .shot(let m):
+            // A bow needs room: no shooting something that is already in your face.
+            let close = a.pos.dist(t.pos) <= meleeRange(a, t) + 1
+            if a.rdmg > 0 && close && ab.id == "shoot" { fx.append(.text(a.id, "too close")); return }
+            if a.rdmg > 0 && !close { swing(a, t, mult: m * knack, canRiposte: false, ranged: true) } else { swing(a, t, mult: m * knack) }
         case .weapon(let m, let backstab):
             // A backstab needs a piercing weapon and the monster's back. Without them it is an ordinary swing.
             var ok = true
@@ -894,7 +963,21 @@ public final class Simulation {
             if let im = t.tmpl?.immune, im.contains(k) { fx.append(.text(t.id, "immune")); hateFor(ab, a, t); return }
             if k == .stun, let r = t.character?.race.info.stunResist, rng.chance(r) { fx.append(.text(t.id, "shrugs it off")); return }
             let mag = m + pl * L
+            let dur = !ab.target.hostile && dur >= 60 && !ab.isItem ? dur * (1 + a.buffExtend) : dur
             let fresh = !t.effects.contains { $0.ability == ab.id && $0.kind == k }
+            if let old = t.effects.first(where: { $0.ability == ab.id && $0.kind == k }), a.isCharacter {
+                let left = old.until - time
+                var c = clipped[ab.id] ?? (0, 0, 0)
+                c.0 += 1; c.1 = max(c.1, left); c.2 += left / max(1, dur)
+                clipped[ab.id] = c
+            }
+            landed[ab.id, default: 0] += 1
+            // Buffs in one stacking group do not add up: a weaker one does not take hold over a stronger.
+            if let g = ab.stack {
+                func rival(_ e: Status) -> Bool { e.kind == k && e.ability != ab.id && Abilities.all[e.ability]?.stack == g }
+                if t.effects.contains(where: { rival($0) && $0.mag > mag }) { return }
+                t.effects.removeAll(where: rival)
+            }
             t.effects.removeAll { $0.ability == ab.id && $0.kind == k }
             t.effects.append(Status(kind: k, mag: mag, until: time + dur, src: a.id, ability: ab.id))
             switch k {
@@ -1000,6 +1083,9 @@ public final class Simulation {
                 camp = (actor(controlled) ?? mainAssist ?? characters.first)?.pos ?? start
                 say("Camp set. The party holds here.")
             } else { say("The party follows.") }
+        case .engage(let r):
+            engageRule = r
+            if r == .onCall { assistOverride = nil }
         case .assist(let id):
             assistOverride = id
         case .move(let id, let p):
@@ -1011,7 +1097,7 @@ public final class Simulation {
             guard let a = actor(id), a.alive, let t = actor(tid), t.alive, hostile(a, t) else { return }
             if a.feigned { a.feigned = false }
             a.target = tid; a.autoAttack = true; a.chase = true; a.queued = nil
-            if mode == .follow { assistOverride = tid }
+            if mode == .follow && engageRule != .onCall { assistOverride = tid }
         case .target(let id, let tid):
             guard let a = actor(id) else { return }
             a.target = tid
@@ -1022,7 +1108,7 @@ public final class Simulation {
             if a.autoAttack { a.autoAttack = false; a.chase = false; return }
             a.feigned = false; a.sitting = false; a.queued = nil
             a.autoAttack = true; a.chase = true
-            if mode == .follow, let t = actor(a.target), t.alive, hostile(a, t) { assistOverride = t.id }
+            if mode == .follow, engageRule != .onCall, let t = actor(a.target), t.alive, hostile(a, t) { assistOverride = t.id }
         case .stop(let id):
             guard let a = actor(id) else { return }
             a.moveGoal = nil; a.autoAttack = false; a.chase = false; a.queued = nil
@@ -1058,6 +1144,12 @@ public final class Simulation {
             c.tactics = t
             a.character = c
             a.pull = .none
+        case .bar(let id, let abID):
+            guard let a = actor(id), var c = a.character else { return }
+            var pins = c.barPins ?? [:]
+            pins[abID] = !c.onBar(abID)
+            c.barPins = pins
+            a.character = c
         case .scriptOff(let id, let abID):
             guard let a = actor(id), var c = a.character else { return }
             var list = c.scriptOff ?? []
@@ -1066,6 +1158,17 @@ public final class Simulation {
                 c.autoUse?.removeAll { $0 == abID }
             }
             c.scriptOff = list.isEmpty ? nil : list
+            if c.scriptBackup != nil { c.scriptBackup?.removeAll { $0 == abID }; if c.scriptBackup?.isEmpty ?? true { c.scriptBackup = nil } }
+            a.character = c
+        case .scriptBackup(let id, let abID):
+            guard let a = actor(id), var c = a.character else { return }
+            var list = c.scriptBackup ?? []
+            if let i = list.firstIndex(of: abID) { list.remove(at: i) } else {
+                list.append(abID)
+                c.scriptOff?.removeAll { $0 == abID }
+                if c.scriptOff?.isEmpty ?? false { c.scriptOff = nil }
+            }
+            c.scriptBackup = list.isEmpty ? nil : list
             a.character = c
         case .rank(let id, let abID, let lvl):
             guard let a = actor(id), var c = a.character else { return }

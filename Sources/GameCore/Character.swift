@@ -69,12 +69,17 @@ public enum Special {
     public static let heal = "@heal"
     /// Lifetap when the health is needed (see smartTap in SimHealing.swift). The condition is ignored.
     public static let tap = "@tap"
+    /// Put every damage-over-time spell on the group's target (see smartDots in SimAI.swift). The condition is ignored.
+    public static let dots = "@dots"
+    public static let root = "@root"
     public static func name(_ id: String) -> String {
         switch id {
         case pull: return "Pull nearest monster to camp"
         case stand: return "Stand up"
         case heal: return "Heal as needed (picks who and which spell)"
         case tap: return "Lifetap as needed (when I need the health)"
+        case dots: return "Damage over time on the group's target"
+        case root: return "Root adds nobody can mesmerize"
         default: return Abilities.all[id]?.name ?? id
         }
     }
@@ -85,7 +90,7 @@ public func defaultRules(_ c: ClassKind) -> [Rule] {
     case .warrior:
         return [Rule(.lostAggro, 0, "taunt"), Rule(.enemyCasting, 0, "bash"), Rule(.selfHPBelow, 35, "bulwark"), Rule(.always, 0, "kick")]
     case .cleric:
-        return [Rule(.always, 0, Special.heal), Rule(.selfHPBelow, 25, "divineaura"), Rule(.allyDead, 0, "rez"),
+        return [Rule(.always, 0, Special.heal), Rule(.always, 0, Special.root), Rule(.selfHPBelow, 25, "divineaura"), Rule(.allyDead, 0, "rez"),
                 Rule(.allyMissingBuff, 0, "fortitude"), Rule(.enemyCasting, 0, "holymight"), Rule(.selfManaAbove, 75, "smite")]
     case .paladin:
         return [Rule(.lostAggro, 0, "taunt"), Rule(.allyHPBelow, 20, "layhands"), Rule(.enemyCasting, 0, "bash"),
@@ -99,7 +104,7 @@ public func defaultRules(_ c: ClassKind) -> [Rule] {
                 Rule(.targetLacksEffect, 0, "darksnare"), Rule(.targetLacksEffect, 0, "plague"), Rule(.noPet, 0, "skeleton")]
     case .druid:
         return [Rule(.always, 0, Special.heal), Rule(.enemyFleeing, 0, "snare"),
-                Rule(.adds, 1, "root"), Rule(.targetLacksEffect, 0, "snare"), Rule(.targetLacksEffect, 0, "swarm"),
+                Rule(.always, 0, Special.root), Rule(.targetLacksEffect, 0, "snare"), Rule(.always, 0, Special.dots),
                 Rule(.allyMissingBuff, 0, "sow"), Rule(.selfManaAbove, 60, "burn")]
     case .monk:
         return [Rule(.rememberedByAtMost, 1, Special.stand), Rule(.enemiesOnMe, 2, "feign"), Rule(.selfHPBelow, 40, "mend"),
@@ -110,22 +115,23 @@ public func defaultRules(_ c: ClassKind) -> [Rule] {
     case .rogue:
         return [Rule(.enemiesOnMe, 1, "evade"), Rule(.always, 0, "backstab"), Rule(.targetLacksEffect, 0, "envenom")]
     case .shaman:
-        return [Rule(.targetLacksEffect, 0, "slow"), Rule(.always, 0, Special.heal),
-                Rule(.targetLacksEffect, 0, "poison"), Rule(.selfManaBelow, 40, "cannibalize"), Rule(.noPet, 0, "spirit"),
+        return [Rule(.targetLacksEffect, 0, "slow"), Rule(.always, 0, Special.heal), Rule(.always, 0, Special.root),
+                Rule(.always, 0, Special.dots), Rule(.selfManaBelow, 40, "cannibalize"), Rule(.noPet, 0, "spirit"),
                 Rule(.allyMissingBuff, 0, "sow"), Rule(.selfManaAbove, 70, "frost")]
     case .necromancer:
         return [Rule(.noPet, 0, "skeleton"), Rule(.always, 0, Special.tap), Rule(.enemyFleeing, 0, "darksnare"),
-                Rule(.targetLacksEffect, 0, "darksnare"), Rule(.targetLacksEffect, 0, "boil"), Rule(.targetLacksEffect, 0, "plague")]
+                Rule(.always, 0, Special.root), Rule(.targetLacksEffect, 0, "darksnare"), Rule(.always, 0, Special.dots),
+                Rule(.allyMissingBuff, 0, "shielding"), Rule(.allyMissingBuff, 0, "pethaste"), Rule(.allyHPBelow, 50, "petheal")]
     case .wizard:
-        return [Rule(.selfManaBelow, 20, "harvest"), Rule(.enemyCasting, 0, "concuss"), Rule(.enemiesNearMe, 3, "thunderclap"),
-                Rule(.targetHPBelow, 90, "conflag"), Rule(.targetHPBelow, 90, "shock")]
+        return [Rule(.selfManaBelow, 20, "harvest"), Rule(.always, 0, Special.root), Rule(.enemyCasting, 0, "concuss"), Rule(.enemiesNearMe, 3, "thunderclap"),
+                Rule(.allyMissingBuff, 0, "shielding"), Rule(.targetHPBelow, 90, "conflag"), Rule(.targetHPBelow, 90, "shock")]
     case .magician:
-        return [Rule(.noPet, 0, "elemental"), Rule(.allyMissingBuff, 0, "fireshield"), Rule(.targetHPBelow, 90, "lavabolt"),
+        return [Rule(.noPet, 0, "elemental"), Rule(.allyHPBelow, 50, "petheal"), Rule(.allyMissingBuff, 0, "shielding"), Rule(.allyMissingBuff, 0, "fireshield"), Rule(.targetHPBelow, 90, "lavabolt"),
                 Rule(.targetHPBelow, 90, "burn")]
     case .enchanter:
-        return [Rule(.adds, 1, "mez"), Rule(.targetLacksEffect, 0, "languor"), Rule(.allyMissingBuff, 0, "clarity"),
+        return [Rule(.adds, 1, "mez"), Rule(.always, 0, Special.root), Rule(.targetLacksEffect, 0, "languor"), Rule(.allyMissingBuff, 0, "clarity"), Rule(.allyMissingBuff, 0, "shielding"),
                 Rule(.targetLacksEffect, 0, "tash"),
-                Rule(.targetHPBelow, 85, "choke")]
+                Rule(.always, 0, Special.dots)]
     }
 }
 
@@ -181,13 +187,22 @@ public struct Character: Codable, Identifiable {
     /// Buffs this character keeps up without being asked: ability id -> who gets it.
     /// "*" means everyone who came along; otherwise character names. Optional for old saves.
     public var buffPlan: [String: [String]]?
-    /// Known spells deliberately left out of the spell slots.
+    /// Left over from when spells had to be memorized. Unused; kept so old saves still load.
     public var benched: [String]?
+    /// Set once the script has been offered the "@dots" rule, so removing it by hand sticks.
+    public var dotsOffered: Bool?
+    /// The same for "@root".
+    public var rootOffered: Bool?
+    /// Abilities moved on to or off the numbered bar by hand: id -> on the bar. Optional for old saves.
+    public var barPins: [String: Bool]?
     /// How much this character does by itself when you are not driving. Absent means the usual:
     /// the whole script in the group, support only as a helper outside it. Optional for old saves.
     public var tactics: Tactics?
     /// Abilities the script must leave alone. You can still cast them yourself. Optional for old saves.
     public var scriptOff: [String]?
+    /// Abilities this character is only the back-up for: the script leaves them to another member
+    /// who has the same spell and can cast it now, and steps in when nobody can. Optional for old saves.
+    public var scriptBackup: [String]?
 
     public static let levelCap = 35
     public static let creationPoints = 20
@@ -246,6 +261,27 @@ public struct Character: Codable, Identifiable {
         if cls == .monk { return (3 + Double(level) * 0.5, 2.2 / h) }
         return (2, 2.8 / h)
     }
+    /// What the gear adds to the abilities: click effects, and Shoot with something in the ranged slot.
+    public var itemAbilities: [String] {
+        var out = Slot.allCases.compactMap { self[$0]?.click?.id }
+        if self[.ranged] != nil { out.append("shoot") }
+        return out.reduce(into: []) { if !$0.contains($1) { $0.append($1) } }
+    }
+    /// Worn spellcasting bonuses: the best of each kind.
+    public var focus: (castHaste: Double, buffHaste: Double, buffExtend: Double) {
+        var f = (0.0, 0.0, 0.0)
+        for it in gear.values {
+            switch it.focus {
+            case .castHaste(let v): f.0 = max(f.0, v)
+            case .buffHaste(let v): f.1 = max(f.1, v)
+            case .buffExtend(let v): f.2 = max(f.2, v)
+            case nil: break
+            }
+        }
+        return f
+    }
+    /// The weapon's proc, if this character is high enough for it to work.
+    public var proc: Ability? { self[.weapon].flatMap { level >= $0.procLevel ? $0.proc : nil } }
     public func learnedAt(_ id: String) -> Int { cls.info.abilities.first { $0.0 == id }?.1 ?? 1 }
 
     /// The level an ability is cast as: your own, unless you have turned it down. Never below
@@ -258,30 +294,16 @@ public struct Character: Codable, Identifiable {
         ranks = r
     }
 
-    public var known: [String] { cls.info.abilities.filter { $0.1 <= level }.map { $0.0 } }
-
-    /// How many spells can be memorized at once. Skills (kick, taunt, feign death) do not use slots.
-    public static let spellSlots = 8
+    /// Everything learned by this level: the class's original kit first, then the rest, each by level.
+    /// Keeping the original kit in front means the number keys stay where they were.
+    public var known: [String] {
+        let got = cls.info.abilities.filter { $0.1 <= level }.map { $0.0 }
+        let core = ClassKind.core[cls] ?? []
+        return got.filter(core.contains) + got.filter { !core.contains($0) }
+    }
 
     public var knownSpells: [String] { known.filter { Abilities.all[$0]?.spell ?? false } }
 
-    /// The spells ready to cast. Until you choose otherwise, the ones the character's script uses
-    /// come first and the rest fill the remaining slots in the order they were learned.
-    public var memorized: [String] {
-        let out = Set(benched ?? [])
-        let pool = knownSpells.filter { !out.contains($0) }
-        guard pool.count > Character.spellSlots else { return pool }
-        var keep: [String] = []
-        let heals = pool.filter { id in
-            guard let ab = Abilities.all[id], !ab.target.hostile else { return false }
-            return ab.isHeal || ab.statusKinds.contains(.regen)
-        }
-        let wanted = rules.flatMap { $0.action == Special.heal ? heals : $0.action == Special.tap ? ["lifetap"] : [$0.action] }
-        for id in wanted + pool where pool.contains(id) && !keep.contains(id) && keep.count < Character.spellSlots {
-            keep.append(id)
-        }
-        return pool.filter(keep.contains)
-    }
 
     /// Scripts written before "@heal" existed used one fixed rule per heal spell. For the priest
     /// classes, swap those rules for the single smart one, leaving the rest of the script alone.
@@ -293,6 +315,43 @@ public struct Character: Codable, Identifiable {
         guard let i = rules.firstIndex(where: old) else { return }
         rules[i] = Rule(.always, 0, Special.heal)
         rules = rules.enumerated().filter { $0.offset == i || !old($0.element) }.map { $0.element }
+    }
+
+    /// Scripts written before "@dots" existed had one rule per damage-over-time spell, or none for the
+    /// newer ones. Once per character: swap those rules for the single smart one where the first
+    /// stood, or add it ahead of the plain damage spells (so after the debuffs).
+    public mutating func upgradeDotScript() {
+        guard dotsOffered != true else { return }
+        dotsOffered = true
+        guard [.druid, .shaman, .necromancer, .enchanter].contains(cls), !rules.contains(where: { $0.action == Special.dots }) else { return }
+        func old(_ r: Rule) -> Bool { Abilities.all[r.action]?.isDotLine ?? false }
+        func nuke(_ r: Rule) -> Bool {
+            guard let ab = Abilities.all[r.action], ab.target.hostile, !ab.isDotLine else { return false }
+            return ab.effects.allSatisfy { if case .dmg = $0 { return true }; return false }
+        }
+        if let i = rules.firstIndex(where: old) {
+            rules[i] = Rule(.always, 0, Special.dots)
+            rules = rules.enumerated().filter { $0.offset == i || !old($0.element) }.map { $0.element }
+        } else {
+            rules.insert(Rule(.always, 0, Special.dots), at: rules.firstIndex(where: nuke) ?? rules.count)
+        }
+    }
+
+    /// Once per character: casters with Root get the smart "@root" rule, in place of an old
+    /// "adds: root" rule where there was one, otherwise straight after the smart heal (or first).
+    public mutating func upgradeRootScript() {
+        guard rootOffered != true else { return }
+        rootOffered = true
+        guard [.cleric, .druid, .shaman, .wizard, .enchanter, .necromancer].contains(cls), !rules.contains(where: { $0.action == Special.root }) else { return }
+        if let i = rules.firstIndex(where: { $0.action == "root" && $0.cond == .adds }) {
+            rules[i] = Rule(.always, 0, Special.root)
+        } else if let h = rules.firstIndex(where: { $0.action == Special.heal }) {
+            rules.insert(Rule(.always, 0, Special.root), at: h + 1)
+        } else if let m = rules.firstIndex(where: { $0.action == "mez" }) {
+            rules.insert(Rule(.always, 0, Special.root), at: m + 1)
+        } else {
+            rules.insert(Rule(.always, 0, Special.root), at: 0)
+        }
     }
 
     /// Scripts written before "@tap" existed lifetapped on a fixed health or mana threshold.
@@ -307,23 +366,11 @@ public struct Character: Codable, Identifiable {
         rules = rules.enumerated().filter { $0.offset == i || !old($0.element) }.map { $0.element }
     }
 
-    /// What the character can actually use in a zone: every skill, plus the memorized spells.
-    public var loadout: [String] {
-        let mem = Set(memorized)
-        return known.filter { !(Abilities.all[$0]?.spell ?? false) || mem.contains($0) }
-    }
+    /// What the character can use in a zone: everything it knows. There are no spell slots.
+    public var loadout: [String] { known }
 
-    /// Memorize or set aside a spell. Memorizing only works while a slot is free. The first
-    /// change makes the current choice explicit, so nothing else shuffles in or out by itself.
-    public mutating func setMemorized(_ id: String, _ on: Bool) {
-        let mem = memorized
-        var b = knownSpells.filter { !mem.contains($0) }
-        if on {
-            guard mem.count < Character.spellSlots else { return }
-            b.removeAll { $0 == id }
-        } else if !b.contains(id) { b.append(id) }
-        benched = b.isEmpty ? nil : b
-    }
+    /// Whether an ability sits on the numbered bar or in the spell menu. Lasting buffs start in the menu.
+    public func onBar(_ id: String) -> Bool { barPins?[id] ?? (Abilities.all[id]?.barByDefault ?? true) }
 
     /// Returns true if at least one level was gained.
     public mutating func addXP(_ x: Double) -> Bool {

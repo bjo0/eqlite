@@ -41,6 +41,7 @@ public struct Macro: Codable, Identifiable, Equatable {
         /cast <ability> [on self | target | tank | <name>]
         /auto <ability> [on|off] auto-repeat an ability
         /scriptoff <ability> [on|off]   the script never casts it by itself
+        /backup <ability> [on|off]      the script casts it only when nobody else who has it can
         /tactics full | support | manual | default   how much this character does when not driven
         /sit   /stand   /stop
         /duck [on|off]           breaks your cast; no spells until you stand
@@ -218,6 +219,16 @@ extension Simulation {
             guard let ab = findAbility(name, for: a) else { return .fail("you do not know that ability.") }
             let cur = a.character?.scriptOff?.contains(ab.id) ?? false
             if (want ?? !cur) != cur { apply(.scriptOff(a.id, ab.id)) }
+            return .done
+
+        case "backup":
+            var name = arg
+            var want: Bool?
+            if low.hasSuffix(" on") { want = true; name = String(arg.dropLast(3)) }
+            else if low.hasSuffix(" off") { want = false; name = String(arg.dropLast(4)) }
+            guard let ab = findAbility(name, for: a) else { return .fail("you do not know that ability.") }
+            let cur = a.character?.scriptBackup?.contains(ab.id) ?? false
+            if (want ?? !cur) != cur { apply(.scriptBackup(a.id, ab.id)) }
             return .done
 
         case "auto":

@@ -30,13 +30,11 @@ only what I set), helpers default to support only, auto-repeat carries on when y
 and any ability can be marked "never cast by itself". See "Tactics" in
 `docs/formulas-and-status.md`.
 
-## 5. Buffs and debuffs: recast only when due
+## 5. Buffs and debuffs: recast only when due (done)
 
-Reported while playing: buffs and debuffs get recast while they still have plenty of time left.
-A buff or debuff should not be cast again until it is about to run out, or just after it has run
-out, whichever suits the case (for example: refresh a long buff shortly before it lapses between
-fights, but let a debuff or a short song lapse first rather than clip it mid-fight). Applies to
-scripts, kept-up buffs and auto-repeat alike.
+Scripts, buff plans, auto-repeat and a bard's melody now start a buff, debuff or song only so late
+that it lands as the old one lapses (long buffs: 10 seconds before, between fights). See
+"Recasting only when due" in `docs/formulas-and-status.md`.
 
 ## 6. Pets should not break mesmerize (done)
 
@@ -46,15 +44,25 @@ master's target, and hold their swing if the one they are fighting gets mesmeriz
 ## 7. Real loot tables (done)
 
 Every monster now drops from a table taken from its EverQuest counterpart; see "Loot tables" in
-`docs/formulas-and-status.md`. Left out: item procs and click effects, resists, ranged weapons,
-and real stats for plain gear (rusty, bronze, netted, mesh), which still comes from the generator.
+`docs/formulas-and-status.md`. Weapon procs, the one useful click effect, spell focus effects,
+a ranged slot with bows and thrown weapons, and real plain gear are in too. Left out: resists
+(nothing resists by element), ammunition, and scripted characters using bows or click effects
+without a rule telling them to.
 
-## 8. Discard trash gear in bulk
+## 8. Discard trash gear in bulk (done)
 
-A way to throw away unwanted gear from the stash many items at a time, instead of one by one.
+The stash has a "Throw away all N shown…" button that discards everything the filters are showing,
+after a confirmation that counts rare, magic and plain items. A "Trash only" checkbox narrows the
+list to gear that is no upgrade for anyone on the roster whose class can use it.
 
 ## 9. Helper druid chain-casts snare (done)
 
 Snare set to auto-repeat was cast again the moment it was ready, on a monster already snared.
 Auto-repeat now holds any debuff that does no direct damage until its last 10 seconds. Scripts
-were not changed: they already wait for a debuff to run out. Item 5 still covers buffs.
+were not changed: they already wait for a debuff to run out. Item 5 has since tightened this.
+
+## 10. Scripted members should not break mesmerize
+
+Scripted and auto-repeating characters should not damage a mesmerized monster and wake it.
+Debuffing one is allowed. When it is time to wake it, a warrior, if one is present, should
+normally taunt it first and be the one to break it.

@@ -9,6 +9,7 @@ extension Abilities {
         ],
         "greaterheal": [
             Rank("Greater Healing", [.cleric: 20, .druid: 29, .paladin: 30, .ranger: 38, .shaman: 29], 20, 30, mana: 115, cast: 3, cd: 0, [.heal(140, 7)], max: nil, pet: nil),
+            Rank("Healing Water", [.druid: 34], 34, 50, mana: 150, cast: 0.75, cd: 6, [.heal(175, 5)], max: nil, pet: nil),
             Rank("Superior Healing", [.cleric: 30, .druid: 44, .paladin: 46, .shaman: 45], 30, 40, mana: 185, cast: 3.5, cd: 0, [.heal(200, 10)], max: nil, pet: nil),
             Rank("Healing Light", [.cleric: 45], 45, 45, mana: 238, cast: 3.75, cd: 0, [.heal(800, 0)], max: nil, pet: nil),
         ],
@@ -63,6 +64,7 @@ extension Abilities {
         ],
         "divineaura": [
             Rank("Divine Aura", [.cleric: 1, .paladin: 48], 1, 1, mana: 10, cast: 1, cd: 900, [.status(.invuln, 18, 1, 0)], max: nil, pet: nil),
+            Rank("Harmshield", [.necromancer: 20], 20, 20, mana: 85, cast: 1, cd: 600, [.status(.invuln, 18, 1, 0)], max: nil, pet: nil),
         ],
         "root": [
             Rank("Root", [.cleric: 7, .enchanter: 6, .necromancer: 34, .paladin: 19, .shaman: 12, .wizard: 3], 3, 3, mana: 30, cast: 2, cd: 0, [.status(.root, 48, 1, 0)], max: nil, pet: nil),
@@ -80,12 +82,15 @@ extension Abilities {
         "fear": [
             Rank("Fear", [.necromancer: 2, .shadowKnight: 12], 2, 2, mana: 40, cast: 3.5, cd: 7, [.status(.fear, 18, 1, 0)], max: nil, pet: nil),
             Rank("Invoke Fear", [.necromancer: 30, .shadowKnight: 43], 30, 30, mana: 100, cast: 2.5, cd: 7, [.status(.fear, 42, 1, 0)], max: nil, pet: nil),
+            Rank("Chase the Moon", [.enchanter: 16], 16, 16, mana: 70, cast: 3.5, cd: 0, [.status(.fear, 36, 1, 0)], max: nil, pet: nil),
+            Rank("Inspire Fear", [.cleric: 21], 21, 21, mana: 80, cast: 4, cd: 8, [.status(.fear, 30, 1, 0)], max: nil, pet: nil),
         ],
         "mez": [
             Rank("Mesmerize", [.enchanter: 2], 2, 2, mana: 15, cast: 2.5, cd: 0, [.status(.mez, 24, 1, 0)], max: nil, pet: nil),
             Rank("Enthrall", [.enchanter: 13], 13, 13, mana: 45, cast: 2.5, cd: 0, [.status(.mez, 48, 1, 0)], max: nil, pet: nil),
             Rank("Entrance", [.enchanter: 30], 30, 30, mana: 75, cast: 2.5, cd: 3.75, [.status(.mez, 72, 1, 0)], max: nil, pet: nil),
             Rank("Dazzle", [.enchanter: 47], 47, 47, mana: 110, cast: 2.5, cd: 5, [.status(.mez, 96, 1, 0)], max: nil, pet: nil),
+            Rank("Screaming Terror", [.necromancer: 22], 22, 22, mana: 60, cast: 2.6, cd: 6.5, [.status(.mez, 18, 1, 0)], max: nil, pet: nil),
         ],
         "aemez": [
             Rank("Mesmerization", [.enchanter: 16], 16, 16, mana: 60, cast: 3, cd: 0, [.status(.mez, 24, 1, 0)], max: nil, pet: nil),
@@ -152,6 +157,11 @@ extension Abilities {
             Rank("Inferno Shield", [.magician: 28], 28, 36, mana: 80, cast: 3.5, cd: 0, [.status(.ds, 900, 6, 0.25)], max: nil, pet: nil),
             Rank("Barrier of Combustion", [.magician: 38], 38, 44, mana: 100, cast: 4.5, cd: 0, [.status(.ds, 900, 5.3333, 0.3333)], max: nil, pet: nil),
             Rank("Shield of Lava", [.magician: 45], 45, 45, mana: 120, cast: 4.5, cd: 0, [.status(.ds, 900, 25, 0)], max: nil, pet: nil),
+            Rank("O`Keil's Radiation", [.wizard: 2], 2, 2, mana: 15, cast: 3, cd: 6, [.status(.ds, 180, 2, 0)], max: nil, pet: nil),
+            Rank("O`Keil's Embers", [.wizard: 10], 10, 10, mana: 35, cast: 3, cd: 6, [.status(.ds, 180, 3, 0)], max: nil, pet: nil),
+            Rank("Banshee Aura", [.necromancer: 15], 15, 36, mana: 60, cast: 5, cd: 9.5, [.status(.ds, 3600, 5.1429, 0.1905)], max: nil, pet: nil),
+            Rank("Feedback", [.enchanter: 25], 25, 28, mana: 75, cast: 4, cd: 6, [.status(.ds, 900, 1.6667, 0.3333)], max: nil, pet: nil),
+            Rank("O`Keil's Flickering Flame", [.wizard: 31], 31, 31, mana: 115, cast: 4, cd: 6, [.status(.ds, 300, 5, 0)], max: nil, pet: nil),
         ],
         "quicken": [
             Rank("Quickness", [.enchanter: 15, .shaman: 26], 15, 20, mana: 80, cast: 3.1, cd: 0, [.status(.haste, 660, 0.18, 0.006)], max: nil, pet: nil),
@@ -229,6 +239,8 @@ extension Abilities {
             Rank("Cast Force", [.wizard: 24], 24, 30, mana: 123, cast: 3.15, cd: 6, [.dmg(46, 1.8333)], max: nil, pet: nil),
             Rank("Thunderclap", [.wizard: 30], 30, 38, mana: 175, cast: 3.15, cd: 12, [.dmg(127.5, 2.75), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
             Rank("Supernova", [.wizard: 45], 45, 45, mana: 875, cast: 6.3, cd: 12, [.dmg(854, 0)], max: nil, pet: nil),
+            Rank("Fire Flux", [.magician: 1], 1, 8, mana: 23, cast: 1.75, cd: 6, [.dmg(7.4286, 0.5714)], max: nil, pet: nil),
+            Rank("Flame Flux", [.magician: 22], 22, 29, mana: 123, cast: 3.5, cd: 6, [.dmg(67, 1)], max: nil, pet: nil),
         ],
         "pillar": [
             Rank("Icestrike", [.wizard: 6], 6, 6, mana: 15, cast: 2, cd: 12, [.dmg(16, 0)], max: nil, pet: nil),
@@ -373,6 +385,173 @@ extension Abilities {
         ],
         "largo": [
             Rank("Selo's Consonant Chain", [.bard: 23], 23, 50, mana: 0, cast: 3, cd: 0, [.status(.snare, 12, 0.3, 0.01), .status(.slow, 12, 0.0407, 0.0052)], max: nil, pet: nil),
+        ],
+        "skin": [
+            Rank("Skin like Wood", [.druid: 1, .ranger: 7], 1, 10, mana: 10, cast: 3, cd: 6, [.status(.hpBuff, 1620, 10, 1), .status(.acBuff, 1620, 1.8889, 0.1111)], max: nil, pet: nil),
+            Rank("Inner Fire", [.shaman: 1], 1, 10, mana: 10, cast: 3, cd: 0, [.status(.hpBuff, 1620, 10, 1), .status(.acBuff, 1620, 0.8889, 0.1111)], max: nil, pet: nil),
+            Rank("Skin like Rock", [.druid: 14, .ranger: 21], 14, 50, mana: 60, cast: 5, cd: 8, [.status(.hpBuff, 1620, 40, 1), .status(.acBuff, 1620, 4.6111, 0.0278)], max: nil, pet: nil),
+            Rank("Skin like Steel", [.druid: 24, .ranger: 38], 24, 50, mana: 100, cast: 6, cd: 9, [.status(.hpBuff, 2160, 50, 1), .status(.acBuff, 2160, 8, 0)], max: nil, pet: nil),
+            Rank("Talisman of Tnarg", [.shaman: 32], 32, 50, mana: 125, cast: 5, cd: 5, [.status(.hpBuff, 4320, 100, 1)], max: nil, pet: nil),
+            Rank("Skin like Diamond", [.druid: 36], 36, 50, mana: 200, cast: 6, cd: 10, [.status(.hpBuff, 3240, 100, 2), .status(.acBuff, 3240, 7.4286, 0.0714)], max: nil, pet: nil),
+        ],
+        "groupskin": [
+            Rank("Protection of Wood", [.druid: 9], 9, 10, mana: 25, cast: 4.5, cd: 6, [.status(.hpBuff, 1620, 10, 1), .status(.acBuff, 1620, 3, 0)], max: nil, pet: nil),
+            Rank("Protection of Rock", [.druid: 19], 19, 50, mana: 150, cast: 6.5, cd: 8, [.status(.hpBuff, 1620, 40, 1), .status(.acBuff, 1620, 6, 0)], max: nil, pet: nil),
+            Rank("Protection of Steel", [.druid: 27], 27, 50, mana: 250, cast: 7, cd: 9, [.status(.hpBuff, 2160, 50, 1), .status(.acBuff, 2160, 8, 0)], max: nil, pet: nil),
+        ],
+        "symbol": [
+            Rank("Symbol of Transal", [.cleric: 11, .paladin: 24], 11, 21, mana: 55, cast: 3.5, cd: 0, [.status(.hpBuff, 1620, -8.9, 3.9)], max: nil, pet: nil),
+            Rank("Symbol of Ryltan", [.cleric: 21, .paladin: 33], 21, 31, mana: 111, cast: 4, cd: 0, [.status(.hpBuff, 2160, -40.4, 6.4)], max: nil, pet: nil),
+            Rank("Symbol of Pinzarn", [.cleric: 31, .paladin: 46], 31, 41, mana: 200, cast: 4.5, cd: 0, [.status(.hpBuff, 2700, -33.3, 8.3)], max: nil, pet: nil),
+        ],
+        "armor": [
+            Rank("Holy Armor", [.cleric: 1, .paladin: 15], 1, 5, mana: 20, cast: 2, cd: 0, [.status(.acBuff, 1620, 3.75, 0.25)], max: nil, pet: nil),
+            Rank("Scale Skin", [.shaman: 3], 3, 9, mana: 25, cast: 2.5, cd: 4.5, [.status(.acBuff, 1620, 2, 0.3333)], max: nil, pet: nil),
+            Rank("Haze", [.enchanter: 3], 3, 3, mana: 25, cast: 2, cd: 4, [.status(.acBuff, 1620, 3, 0)], max: nil, pet: nil),
+            Rank("Mist", [.enchanter: 10], 10, 16, mana: 30, cast: 3, cd: 0, [.status(.acBuff, 1620, 0.6667, 0.3333)], max: nil, pet: nil),
+            Rank("Turtle Skin", [.shaman: 11], 11, 18, mana: 50, cast: 5, cd: 7.5, [.status(.acBuff, 2160, 5.4286, 0.1429)], max: nil, pet: nil),
+            Rank("Spirit Armor", [.cleric: 15, .necromancer: 16, .paladin: 30], 15, 24, mana: 75, cast: 6, cd: 0, [.status(.acBuff, 2160, 5.6667, 0.2222)], max: nil, pet: nil),
+            Rank("Cloud", [.enchanter: 17], 17, 25, mana: 40, cast: 4, cd: 0, [.status(.acBuff, 2160, 1.75, 0.25)], max: nil, pet: nil),
+            Rank("Protect", [.shaman: 20], 20, 28, mana: 75, cast: 6, cd: 0, [.status(.acBuff, 2160, 4, 0.25)], max: nil, pet: nil),
+            Rank("Guard", [.cleric: 25, .paladin: 39], 25, 34, mana: 80, cast: 3, cd: 0, [.status(.acBuff, 2700, 8.4444, 0.2222)], max: nil, pet: nil),
+            Rank("Obscure", [.enchanter: 27], 27, 34, mana: 50, cast: 5, cd: 0, [.status(.acBuff, 2700, 1.2857, 0.2857)], max: nil, pet: nil),
+            Rank("Shifting Shield", [.shaman: 31], 31, 35, mana: 80, cast: 3, cd: 6, [.status(.acBuff, 2700, 6.25, 0.25)], max: nil, pet: nil),
+            Rank("Armor of Faith", [.cleric: 35, .paladin: 48], 35, 44, mana: 150, cast: 6, cd: 0, [.status(.acBuff, 3780, 11.2222, 0.2222)], max: nil, pet: nil),
+        ],
+        "shielding": [
+            Rank("Minor Shielding", [.enchanter: 1, .magician: 1, .necromancer: 1, .wizard: 1], 1, 5, mana: 10, cast: 2.5, cd: 0, [.status(.hpBuff, 3600, 5, 1), .status(.acBuff, 3600, 1.75, 0.25)], max: nil, pet: nil),
+            Rank("Lesser Shielding", [.enchanter: 6, .magician: 5, .necromancer: 8, .wizard: 6], 5, 18, mana: 25, cast: 4, cd: 0, [.status(.hpBuff, 3600, 12, 1), .status(.acBuff, 3600, 2.8462, 0.2308)], max: nil, pet: nil),
+            Rank("Shielding", [.enchanter: 16, .magician: 16, .necromancer: 16, .wizard: 15], 15, 20, mana: 50, cast: 5, cd: 0, [.status(.hpBuff, 3600, 30, 1), .status(.acBuff, 3600, 4, 0.3333)], max: nil, pet: nil),
+            Rank("Major Shielding", [.enchanter: 23, .magician: 24, .necromancer: 24, .wizard: 23], 23, 30, mana: 80, cast: 5, cd: 0, [.status(.hpBuff, 3600, 45, 1), .status(.acBuff, 3600, 6.4286, 0.2857)], max: nil, pet: nil),
+            Rank("Greater Shielding", [.enchanter: 31, .magician: 32, .necromancer: 33, .wizard: 33], 31, 40, mana: 120, cast: 6, cd: 0, [.status(.hpBuff, 3600, 60, 1), .status(.acBuff, 3600, 9.1111, 0.2222)], max: nil, pet: nil),
+        ],
+        "selfrune": [
+            Rank("Shieldskin", [.necromancer: 14, .shadowKnight: 31, .wizard: 13], 13, 21, mana: 41, cast: 3.5, cd: 0, [.status(.rune, 2160, -18.5, 3.5)], max: nil, pet: nil),
+            Rank("Leatherskin", [.necromancer: 22, .wizard: 21], 21, 30, mana: 83, cast: 4, cd: 0, [.status(.rune, 3240, -38.6667, 5.2222)], max: nil, pet: nil),
+            Rank("Steelskin", [.necromancer: 32, .wizard: 30], 30, 41, mana: 149, cast: 4.5, cd: 0, [.status(.rune, 4320, -1.0909, 5.6364)], max: nil, pet: nil),
+        ],
+        "strength": [
+            Rank("Strengthen", [.enchanter: 1, .shaman: 1], 1, 6, mana: 10, cast: 2, cd: 0, [.status(.str, 1620, 4, 1)], max: nil, pet: nil),
+            Rank("Strength of Earth", [.druid: 7, .ranger: 26], 7, 20, mana: 40, cast: 5, cd: 0, [.status(.str, 1620, 4.2308, 0.5385)], max: nil, pet: nil),
+            Rank("Spirit Strength", [.shaman: 18], 18, 22, mana: 40, cast: 5, cd: 0, [.status(.str, 2160, 7, 0.5)], max: nil, pet: nil),
+            Rank("Raging Strength", [.shaman: 28], 28, 34, mana: 60, cast: 3.5, cd: 0, [.status(.str, 2700, 9, 0.5)], max: nil, pet: nil),
+            Rank("Strength of Stone", [.druid: 34], 34, 40, mana: 65, cast: 5, cd: 0, [.status(.str, 2160, 5, 0.5)], max: nil, pet: nil),
+        ],
+        "dexterity": [
+            Rank("Dexterous Aura", [.shaman: 1], 1, 6, mana: 10, cast: 3, cd: 0, [.status(.dex, 1620, 4, 1)], max: nil, pet: nil),
+            Rank("Spirit of Monkey", [.shaman: 21], 21, 22, mana: 40, cast: 5, cd: 0, [.status(.dex, 2160, -2, 1)], max: nil, pet: nil),
+            Rank("Rising Dexterity", [.shaman: 25], 25, 29, mana: 60, cast: 5, cd: 0, [.status(.dex, 2700, 1, 1)], max: nil, pet: nil),
+        ],
+        "agility": [
+            Rank("Feet like Cat", [.ranger: 12, .shaman: 3], 3, 9, mana: 40, cast: 5, cd: 0, [.status(.agi, 2160, 9, 1)], max: nil, pet: nil),
+            Rank("Spirit of Cat", [.shaman: 18], 18, 23, mana: 60, cast: 5, cd: 0, [.status(.agi, 2700, 4, 1)], max: nil, pet: nil),
+            Rank("Nimble", [.shaman: 31], 31, 40, mana: 80, cast: 5, cd: 0, [.status(.agi, 3240, 13.7778, 0.5556)], max: nil, pet: nil),
+        ],
+        "stamina": [
+            Rank("Spirit of Bear", [.shaman: 6], 6, 14, mana: 40, cast: 5, cd: 0, [.status(.sta, 2160, 8, 0.5)], max: nil, pet: nil),
+            Rank("Spirit of Ox", [.shaman: 21], 21, 28, mana: 60, cast: 5, cd: 0, [.status(.sta, 2700, 7, 0.5714)], max: nil, pet: nil),
+            Rank("Health", [.shaman: 30], 30, 38, mana: 80, cast: 5, cd: 0, [.status(.sta, 3240, 12, 0.5)], max: nil, pet: nil),
+        ],
+        "coat": [
+            Rank("Thistlecoat", [.druid: 7, .ranger: 13], 7, 14, mana: 25, cast: 2, cd: 0, [.status(.acBuff, 3600, 1, 0.2857), .status(.ds, 3600, 1, 0)], max: nil, pet: nil),
+            Rank("Barbcoat", [.druid: 17, .ranger: 30], 17, 24, mana: 50, cast: 2, cd: 0, [.status(.acBuff, 3600, 3.1429, 0.2857), .status(.ds, 3600, 2, 0)], max: nil, pet: nil),
+            Rank("Bramblecoat", [.druid: 27, .ranger: 34], 27, 34, mana: 75, cast: 2, cd: 0, [.status(.acBuff, 3600, 10.1429, 0.1429), .status(.ds, 3600, 3, 0)], max: nil, pet: nil),
+        ],
+        "selfatk": [
+            Rank("Grim Aura", [.necromancer: 3, .shadowKnight: 16], 3, 10, mana: 25, cast: 3, cd: 0, [.status(.atk, 3600, 0.0214, 0.0029)], max: nil, pet: nil),
+            Rank("Firefist", [.druid: 6, .ranger: 17], 6, 18, mana: 30, cast: 3.5, cd: 7, [.status(.atk, 3600, 0.005, 0.0025)], max: nil, pet: nil),
+        ],
+        "pethaste": [
+            Rank("Focus Death", [.necromancer: 11], 11, 30, mana: 35, cast: 6.5, cd: 0, [.status(.haste, 3600, 0.0868, 0.0021), .status(.atk, 3600, 0.0543, 0.0014), .status(.acBuff, 3600, 1.9524, 0.0952)], max: nil, pet: nil),
+            Rank("Feral Spirit", [.druid: 18], 18, 32, mana: 50, cast: 6.5, cd: 0, [.status(.haste, 3600, 0.1086, 0.0029), .status(.atk, 3600, 0.0543, 0.0014), .status(.acBuff, 3600, 3.75, 0.125)], max: nil, pet: nil),
+            Rank("Intensify Death", [.necromancer: 23], 23, 40, mana: 50, cast: 6.5, cd: 0, [.status(.haste, 3600, 0.0882, 0.0053), .status(.atk, 3600, 0.0859, 0.0015), .status(.acBuff, 3600, 4.08, 0.04)], max: nil, pet: nil),
+            Rank("Strengthen Death", [.shadowKnight: 29], 29, 29, mana: 50, cast: 6.5, cd: 0, [.status(.haste, 3600, 0.2, 0), .status(.atk, 3600, 0.03, 0), .status(.acBuff, 3600, 1, 0)], max: nil, pet: nil),
+            Rank("Augment Death", [.necromancer: 35], 35, 45, mana: 200, cast: 6.5, cd: 0, [.status(.haste, 3600, 0.1, 0.01), .status(.atk, 3600, 0.0867, 0.0027), .status(.acBuff, 3600, 3.3333, 0.1333)], max: nil, pet: nil),
+        ],
+        "piety": [
+            Rank("Blessing of Piety", [.cleric: 15], 15, 15, mana: 100, cast: 6, cd: 0, [.status(.castHaste, 2400, 0.1, 0)], max: nil, pet: nil),
+            Rank("Blessing of Faith", [.cleric: 35], 35, 35, mana: 200, cast: 6, cd: 0, [.status(.castHaste, 2400, 0.1, 0)], max: nil, pet: nil),
+        ],
+        "lingerheal": [
+            Rank("Budding Heal", [.druid: 4], 4, 4, mana: 20, cast: 2, cd: 2, [.status(.regen, 24, 2.5833, 0)], max: nil, pet: nil),
+            Rank("Sprouting Heal", [.druid: 10], 10, 10, mana: 70, cast: 2, cd: 2, [.status(.regen, 24, 9.1667, 0)], max: nil, pet: nil),
+            Rank("Celestial Remedy", [.cleric: 19], 19, 30, mana: 75, cast: 4, cd: 0, [.status(.regen, 24, 5.8333, 0.1667)], max: nil, pet: nil),
+            Rank("Flowering Heal", [.druid: 20], 20, 20, mana: 130, cast: 2, cd: 2, [.status(.regen, 24, 18.1667, 0)], max: nil, pet: nil),
+            Rank("Celestial Health", [.cleric: 29], 29, 29, mana: 155, cast: 3.5, cd: 0, [.status(.regen, 24, 19.1667, 0)], max: nil, pet: nil),
+            Rank("Blooming Heal", [.druid: 30], 30, 30, mana: 195, cast: 2, cd: 2, [.status(.regen, 24, 27.5, 0)], max: nil, pet: nil),
+        ],
+        "petheal": [
+            Rank("Mend Bones / Renew Elements", [.magician: 7, .necromancer: 7], 7, 17, mana: 15, cast: 2, cd: 0, [.heal(15, 1)], max: nil, pet: nil),
+            Rank("Renew Summoning", [.magician: 18], 18, 24, mana: 36, cast: 2.5, cd: 0, [.heal(39, 2)], max: nil, pet: nil),
+            Rank("Renew Bones", [.necromancer: 26], 26, 44, mana: 64, cast: 3, cd: 0, [.heal(43, 3)], max: nil, pet: nil),
+            Rank("Refresh Summoning", [.magician: 34], 34, 44, mana: 93, cast: 3.75, cd: 0, [.heal(43, 3)], max: nil, pet: nil),
+        ],
+        "whirl": [
+            Rank("Whirling Wind", [.druid: 3], 3, 10, mana: 7, cast: 1.5, cd: 12, [.dmg(7.2857, 0.5714), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
+            Rank("Chaotic Feedback", [.enchanter: 7], 7, 14, mana: 16, cast: 2, cd: 0, [.dmg(24, 0.5714), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
+            Rank("Dizzying Wind", [.druid: 16], 16, 30, mana: 50, cast: 2, cd: 12, [.dmg(65, 1), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
+            Rank("Sanity Warp", [.enchanter: 16], 16, 22, mana: 38, cast: 2.5, cd: 0, [.dmg(65, 1), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
+            Rank("Force Snap", [.wizard: 17], 17, 26, mana: 69, cast: 2.5, cd: 13, [.dmg(153.7778, 3.7778), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
+            Rank("Chaos Flux", [.enchanter: 21], 21, 33, mana: 67, cast: 3, cd: 0, [.dmg(111.75, 1.9167), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
+            Rank("Thunder Strike", [.wizard: 28], 28, 28, mana: 150, cast: 3.5, cd: 12, [.dmg(263, 0), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
+            Rank("Fury of Air", [.druid: 30], 30, 30, mana: 85, cast: 2.5, cd: 12, [.dmg(170, 0), .status(.stun, 2.5, 1, 0)], max: nil, pet: nil),
+            Rank("Anarchy", [.enchanter: 32], 32, 38, mana: 99, cast: 3.5, cd: 0, [.dmg(205.3333, 1.8333), .status(.stun, 1, 1, 0)], max: nil, pet: nil),
+        ],
+        "storm": [
+            Rank("Invoke Lightning", [.druid: 4, .ranger: 15], 4, 9, mana: 32, cast: 2.5, cd: 6, [.dmg(16, 1)], max: nil, pet: nil),
+            Rank("Cascade of Hail", [.druid: 12], 12, 12, mana: 62, cast: 2.75, cd: 12, [.dmg(81, 0)], max: nil, pet: nil),
+            Rank("Pogonip", [.druid: 22], 22, 22, mana: 125, cast: 3.5, cd: 12, [.dmg(186, 0)], max: nil, pet: nil),
+            Rank("Lightning Strike", [.druid: 31], 31, 38, mana: 149, cast: 4.5, cd: 6, [.dmg(70, 3)], max: nil, pet: nil),
+        ],
+        "word": [
+            Rank("Word of Pain", [.cleric: 9], 9, 14, mana: 47, cast: 2.1, cd: 9, [.dmg(15, 1)], max: nil, pet: nil),
+            Rank("Word of Shadow", [.cleric: 19, .necromancer: 20], 19, 25, mana: 85, cast: 2.75, cd: 9, [.dmg(33, 1)], max: nil, pet: nil),
+            Rank("Tremor", [.druid: 21], 21, 29, mana: 200, cast: 4, cd: 10, [.dmg(64, 2)], max: nil, pet: nil),
+            Rank("Word of Spirit", [.cleric: 26, .necromancer: 27], 26, 33, mana: 133, cast: 3.5, cd: 9, [.dmg(42.7143, 1.8571)], max: nil, pet: nil),
+            Rank("Earthquake", [.druid: 31], 31, 39, mana: 375, cast: 4.5, cd: 24, [.dmg(90, 4)], max: nil, pet: nil),
+        ],
+        "blight": [
+            Rank("Spike of Disease", [.shadowKnight: 1], 1, 1, mana: 9, cast: 0.5, cd: 45, [.dmg(15, 0)], max: nil, pet: nil),
+            Rank("Shock of Poison", [.necromancer: 21], 21, 50, mana: 99, cast: 3, cd: 0, [.dmg(150, 1)], max: nil, pet: nil),
+            Rank("Torbas' Acid Blast", [.necromancer: 32], 32, 41, mana: 147, cast: 3.5, cd: 0, [.dmg(250, 2)], max: nil, pet: nil),
+            Rank("Spear of Disease", [.shadowKnight: 34], 34, 34, mana: 118, cast: 0.5, cd: 45, [.dmg(251, 0)], max: nil, pet: nil),
+            Rank("Shock of the Tainted", [.shaman: 34], 34, 37, mana: 131, cast: 3, cd: 0, [.dmg(180, 2)], max: nil, pet: nil),
+        ],
+        "firearrow": [
+            Rank("Searing Arrow", [.ranger: 15], 15, 15, mana: 35, cast: 0.5, cd: 10, [.dmg(58, 0), .status(.dot, 6, 4.8333, 0)], max: nil, pet: nil),
+            Rank("Flaming Arrow", [.ranger: 26], 26, 26, mana: 55, cast: 0.5, cd: 10, [.dmg(102, 0), .status(.dot, 6, 8.5, 0)], max: nil, pet: nil),
+            Rank("Burning Arrow", [.ranger: 36], 36, 36, mana: 85, cast: 0.5, cd: 10, [.dmg(155, 0), .status(.dot, 6, 13, 0)], max: nil, pet: nil),
+        ],
+        "wardundead": [
+            Rank("Ward Undead", [.cleric: 4, .necromancer: 6, .paladin: 1, .shadowKnight: 18], 1, 10, mana: 5, cast: 1.5, cd: 0, [.dmgVs(.undead, 6.4444, 0.5556)], max: nil, pet: nil),
+            Rank("Expulse Undead", [.cleric: 13, .necromancer: 19, .paladin: 30], 13, 20, mana: 36, cast: 2, cd: 0, [.dmgVs(.undead, 86, 1)], max: nil, pet: nil),
+            Rank("Dismiss Undead", [.cleric: 23, .necromancer: 28], 23, 31, mana: 63, cast: 2.5, cd: 0, [.dmgVs(.undead, 152.875, 1.875)], max: nil, pet: nil),
+            Rank("Expel Undead", [.cleric: 33], 33, 45, mana: 93, cast: 3, cd: 0, [.dmgVs(.undead, 205.5, 2.8333)], max: nil, pet: nil),
+        ],
+        "immolate": [
+            Rank("Immolate", [.druid: 25], 25, 50, mana: 72, cast: 2.5, cd: 0, [.status(.dot, 48, 2.8333, 0.1667), .status(.acBuff, 48, -5, -0.12)], max: nil, pet: nil),
+        ],
+        "affliction": [
+            Rank("Affliction", [.shaman: 19], 19, 31, mana: 71, cast: 3.5, cd: 0, [.status(.dot, 84, 1.1667, 0.1667), .dmg(42, 0)], max: nil, pet: nil),
+            Rank("Curse", [.shaman: 34], 34, 49, mana: 212, cast: 3, cd: 6, [.status(.dot, 30, 16.5, 0.1667)], max: nil, pet: nil),
+        ],
+        "venom": [
+            Rank("Poison Bolt", [.necromancer: 4], 4, 4, mana: 18, cast: 2, cd: 0, [.dmg(6, 0), .status(.dot, 24, 1.6667, 0)], max: nil, pet: nil),
+            Rank("Cancelling of Life", [.necromancer: 8, .shadowKnight: 18], 8, 8, mana: 60, cast: 2, cd: 0, [.status(.dot, 60, 1.8333, 0)], max: nil, pet: nil),
+            Rank("Negation of Life", [.necromancer: 18, .shadowKnight: 31], 18, 18, mana: 120, cast: 3, cd: 0, [.status(.dot, 90, 3.3333, 0)], max: nil, pet: nil),
+        ],
+        "leech": [
+            Rank("Leech", [.necromancer: 9], 9, 9, mana: 72, cast: 2.4, cd: 10, [.status(.leech, 54, 1.3333, 0)], max: nil, pet: nil),
+            Rank("Vampiric Curse", [.necromancer: 29], 29, 29, mana: 144, cast: 4, cd: 10, [.status(.leech, 54, 3.5, 0)], max: nil, pet: nil),
+        ],
+        "battle": [
+            Rank("Chant of Battle", [.bard: 1], 1, 50, mana: 0, cast: 3, cd: 0, [.status(.acBuff, 12, 0.9388, 0.0612), .status(.str, 12, 4.7551, 0.2449), .status(.dex, 12, 4.7551, 0.2449)], max: nil, pet: nil),
+        ],
+        "binding": [
+            Rank("Largo's Melodic Binding", [.bard: 20], 20, 50, mana: 0, cast: 3, cd: 0, [.status(.slow, 12, 0.05, 0.005), .status(.acBuff, 12, -0.3333, -0.1333)], max: nil, pet: nil),
+        ],
+        "psalm": [
+            Rank("Psalm of Warmth", [.bard: 25], 25, 50, mana: 0, cast: 3, cd: 0, [.status(.ds, 12, 1, 0.16), .status(.acBuff, 12, 0, 0.08)], max: nil, pet: nil),
         ],
     ]
 }

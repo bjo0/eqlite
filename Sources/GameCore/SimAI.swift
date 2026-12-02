@@ -11,9 +11,25 @@ extension Simulation {
         if let o = actor(assistOverride), o.alive, isEnemyMob(o) { assist = o; return }
         assistOverride = nil
         guard let ma = mainAssist else { assist = nil; return }
-        if ma.id == controlled, let t = actor(ma.target), t.alive, isEnemyMob(t), ma.autoAttack { assist = t; return }
-        // In hold mode the party only fights what reaches camp. That is what makes pulling work.
-        let cands = engaged.filter { mode == .hold ? $0.pos.dist(camp) <= 11 : $0.pos.dist(ma.pos) <= 22 }
+        // What the player is attacking. Whether the group piles in on it is the player's setting.
+        let me = actor(controlled)
+        if engageRule != .onCall, let c = me, c.alive, c.autoAttack, engageRule == .withMe || c === ma,
+           let t = actor(c.target), t.alive, isEnemyMob(t) { assist = t; return }
+        var cands: [Actor]
+        if engageRule == .onCall, let c = me, c.alive {
+            // Waiting for the call: the group only defends itself. A monster that is on the player, or
+            // on the player's pet, is left alone.
+            cands = engaged.filter { m in
+                guard let t = actor(m.target), t.alive, team(t) == .party else { return false }
+                return t !== c && t.owner != c.id && t.charmedBy != c.id
+            }
+        } else {
+            // In hold mode the party only fights what reaches camp. That is what makes pulling work.
+            cands = engaged.filter { mode == .hold ? $0.pos.dist(camp) <= 11 : $0.pos.dist(ma.pos) <= 22 }
+            // Nothing at camp, but something held just outside it (crowd control reaches out to 14):
+            // go and kill that rather than keep it mesmerized for ever.
+            if cands.isEmpty && mode == .hold { cands = engaged.filter { $0.pos.dist(camp) <= 14 && ($0.has(.mez) || $0.has(.root)) } }
+        }
         if let cur = assist, cur.alive, !cur.has(.mez), cands.contains(where: { $0 === cur }) { return }
         let awake = cands.filter { !$0.has(.mez) }
         func order(_ a: Actor, _ b: Actor) -> Bool {
@@ -24,7 +40,9 @@ extension Simulation {
             if a.hpPct != b.hpPct { return a.hpPct < b.hpPct }
             return a.id < b.id
         }
-        assist = (awake.isEmpty ? cands : awake).min(by: order)
+        // Loose monsters before parked ones: a rooted add is left standing until the rest are dead.
+        let loose = awake.filter { !$0.has(.root) }
+        assist = (loose.isEmpty ? (awake.isEmpty ? cands : awake) : loose).min(by: order)
     }
 
     // MARK: Monsters
@@ -172,6 +190,7 @@ extension Simulation {
         if let t = t {
             p.target = t.id; p.autoAttack = true
             p.moveGoal = .actor(t.id, meleeRange(p, t) - 0.3)
+            if let spot = rearSpot(p, t) { p.moveGoal = .point(spot) }
         } else {
             p.autoAttack = false; p.target = nil
             p.moveGoal = p.pos.dist(o.pos) > 2.5 ? .actor(o.id, 1.5) : nil
@@ -213,13 +232,17 @@ extension Simulation {
         }
         guard time >= a.thinkAt else { return }
         a.thinkAt = time + 0.25
-        if partyInCombat { a.sitting = false }      // incoming: on your feet
+        // Incoming: on your feet. A caster running low sits back down between casts while nothing wants it.
+        a.meditating = partyInCombat && wantsToMeditate(a)
+        if partyInCombat && !a.meditating { a.sitting = false }
         if castingSpell(a) { if a.rules.contains(where: { $0.action == Special.heal }) { dropWastedHeal(a) }; return }
         if a.feigned {
             for r in a.rules where r.action == Special.stand {
                 // Lying next to a camp that will never look away: after a while, just get up and run.
                 if (wouldReturn(a) <= r.value && safeToStand(a)) || time - a.feignedAt > 20 {
                     a.feigned = false
+                    // Get some distance before flopping again, or a puller noticed on standing never leaves the spot.
+                    a.pullFrom = a.pos
                     say("\(a.name) stands up.")
                     break
                 }
@@ -229,18 +252,15 @@ extension Simulation {
         // A caster who has just been swung at takes one short step out of reach and then stops,
         // rather than running: far enough to break melee, not so far the tank loses the monster.
         if time < a.hopUntil { return }
+        if a.backOffFrom == nil, a.stance == .ranged, let parked = parkedInReach(a) { a.backOffFrom = parked.id }
         if let mid = a.backOffFrom {
             a.backOffFrom = nil
             if let m = index[mid], m.alive, !a.has(.root), a.pos.dist(m.pos) < meleeRange(m, a) + 0.5 {
-                var away = (a.pos - m.pos).norm
-                if away.length < 0.5 { away = Vec2(1, 0) }
-                for ang in [0.0, 0.7, -0.7, 1.4, -1.4] {
-                    let dir = Vec2(away.x * cos(ang) - away.y * sin(ang), away.x * sin(ang) + away.y * cos(ang))
-                    let p = a.pos + dir * 2.6
-                    if map.walk(p) && map.clear(a.pos, p) {
-                        a.moveGoal = .point(p); a.hopUntil = time + 0.75; a.sitting = false
-                        return
-                    }
+                if let p = hopSpot(a, from: m) {
+                    hops += 1
+                    if actors.contains(where: { $0.alive && isEnemyMob($0) && $0.ai == .idle && $0.pos.dist(p) <= ($0.tmpl?.aggro ?? 5) }) { hopsIntoAdds += 1 }
+                    a.moveGoal = .point(p); a.hopUntil = time + 0.75; a.sitting = false
+                    return
                 }
             }
         }
@@ -258,6 +278,78 @@ extension Simulation {
         // Nothing better to start: carry on with the song already going.
         if partyInCombat { continueMelody(a) }
         defaultBehavior(a)
+        if a.meditating, a.cast == nil, a.moveGoal == nil, time >= a.gcdAt { a.sitting = true }
+    }
+
+    /// Where a caster steps to get out of a monster's reach. Tries a ring of spots and takes the best:
+    /// out of reach, close to the rest of the group, and not inside the notice range of a monster
+    /// that is not in the fight yet (nor next to another one that is). nil when boxed in.
+    func hopSpot(_ a: Actor, from m: Actor, step: Double = 2.6) -> Vec2? {
+        var away = (a.pos - m.pos).norm
+        if away.length < 0.5 { away = Vec2(1, 0) }
+        let others = characters.filter { $0 !== a && $0.alive }
+        var center = a.pos
+        if !others.isEmpty { center = others.reduce(Vec2(0, 0)) { $0 + $1.pos } * (1.0 / Double(others.count)) }
+        let mobs = actors.filter { $0.alive && $0 !== m && isEnemyMob($0) && !$0.has(.mez) }
+        let reach = meleeRange(m, a)
+        var best: Vec2?, bestScore = Double.infinity
+        for i in 0..<12 {
+            let ang = Double(i) * .pi / 6
+            let dir = Vec2(away.x * cos(ang) - away.y * sin(ang), away.x * sin(ang) + away.y * cos(ang))
+            let p = a.pos + dir * step
+            guard map.walk(p), map.clear(a.pos, p) else { continue }
+            let gap = p.dist(m.pos)
+            // Has to open some distance, and not by running through the monster.
+            guard gap > a.pos.dist(m.pos) + 0.5 else { continue }
+            var score = p.dist(center) - min(gap, reach + 2) * 1.5
+            for o in mobs {
+                let d = min(p.dist(o.pos), ((a.pos + p) * 0.5).dist(o.pos))
+                if o.ai == .idle {
+                    let r = o.has(.lull) ? 1.2 : (o.tmpl?.aggro ?? 5)
+                    if d <= r + 1 { score += 100 } else if d <= r + 4 { score += (r + 4 - d) * 3 }
+                } else if o.ai == .combat || o.ai == .fleeing {
+                    let r = meleeRange(o, a) + 1
+                    if d <= r { score += 8 } else if d <= r + 2 { score += (r + 2 - d) * 2 }
+                }
+            }
+            if score < bestScore { bestScore = score; best = p }
+        }
+        return best
+    }
+
+    /// Mid-fight meditation for scripted casters: below half mana (and then on up to 65%), as long as
+    /// sitting down would not bring a monster over.
+    func wantsToMeditate(_ a: Actor) -> Bool {
+        guard Simulation.midFightMeditate, a.stance == .ranged, a.maxMana > 0, a.character?.cls != .bard, !a.feigned, a.id != controlled else { return false }
+        if case .none = a.pull {} else { return false }
+        return a.manaPct < (a.sitting ? 65 : 50) && safeToSit(a)
+    }
+
+    /// Sitting multiplies what a monster thinks of you. Safe means no monster in the fight is on this
+    /// character now, and none would rate it, seated, above 70% of what it feels for its current target.
+    func safeToSit(_ a: Actor) -> Bool {
+        for m in engaged where m.ai == .combat && !m.has(.mez) {
+            if m.target == a.id { return false }
+            let mine: Double
+            if let h = m.hate[a.id] { mine = h }
+            else if a.pos.dist(m.pos) <= (m.tmpl?.aggro ?? 5) + 1 { mine = 1 }
+            else { continue }
+            let top = m.hate[m.target ?? -1] ?? 0
+            let seated = mine * Simulation.sitHateMult + Simulation.sitHateBase + Simulation.sitHatePerLevel * Double(m.level)
+            if seated > top * 0.7 { return false }
+        }
+        return true
+    }
+
+    /// Nothing but damage: the spells a caster saving mana goes without.
+    func onlyDamage(_ ab: Ability) -> Bool {
+        ab.target.hostile && ab.effects.allSatisfy {
+            switch $0 {
+            case .dmg, .dmgVs: return true
+            case .status(let k, _, _, _): return k == .dot
+            default: return false
+            }
+        }
     }
 
     /// How much this character does by itself: what the player chose, or the usual for where it stands.
@@ -267,10 +359,32 @@ extension Simulation {
     /// May the script use this ability without being asked?
     public func scriptMay(_ a: Actor, _ ab: Ability) -> Bool {
         if a.character?.scriptOff?.contains(ab.id) ?? false { return false }
+        if yields(a, ab) { return false }
         switch tactics(a) {
         case .full: return true
         case .support: return !ab.target.hostile
         case .manual: return false
+        }
+    }
+
+    /// Marked as only the back-up for this ability, and someone whose job it is can do it right now.
+    public func yields(_ a: Actor, _ ab: Ability) -> Bool {
+        guard a.character?.scriptBackup?.contains(ab.id) ?? false else { return false }
+        return dutyHolder(besides: a, ab) != nil
+    }
+
+    /// Another member who has this spell (or one from the same stacking group) as a main job and is
+    /// in a state to cast it: alive, awake, nearby, allowed by tactics, with the mana, not on a long
+    /// cooldown. A character the player is driving counts only if it has the spell on auto-repeat.
+    public func dutyHolder(besides a: Actor, _ ab: Ability) -> Actor? {
+        characters.first { o in
+            guard o !== a, o.alive, !incapacitated(o), !o.has(.fear), !o.feigned, o.pos.dist(a.pos) <= 40, let c = o.character else { return false }
+            let theirs = o.abilities.compactMap { Abilities.all[$0] }.first { $0.id == ab.id }
+                ?? o.abilities.compactMap { Abilities.all[$0] }.first { ab.stack != nil && $0.stack == ab.stack }
+            guard let line = theirs, !(c.scriptBackup?.contains(line.id) ?? false) else { return false }
+            guard cooldownLeft(o, line) <= 6, o.mana >= cost(o, line), manaFor(o, spell(o, line)) else { return false }
+            if o.id == controlled { return c.autoUse?.contains(line.id) ?? false }
+            return scriptMay(o, line)
         }
     }
 
@@ -294,6 +408,8 @@ extension Simulation {
         return false
     }
 
+    public func pets(of a: Actor) -> [Actor] { actors.filter { $0.alive && ($0.owner == a.id || $0.charmedBy == a.id) } }
+
     /// Who a planned buff is meant for.
     func buffTargets(_ a: Actor, _ ab: Ability) -> [Actor] {
         guard let names = a.character?.buffPlan?[ab.id] else { return [] }
@@ -304,10 +420,16 @@ extension Simulation {
     func plannedBuff(_ a: Actor, mayMove: Bool) -> Bool {
         guard let plan = a.character?.buffPlan, !plan.isEmpty else { return false }
         for id in a.abilities where plan[id] != nil {
-            guard let ab = Abilities.all[id], ready(a, ab) else { continue }
+            guard let ab = Abilities.all[id], ready(a, ab), !yields(a, ab) else { continue }
             if ab.isLongBuff && partyInCombat { continue }
-            let need = buffTargets(a, ab).first { !hasEffect($0, ab, minLeft: renewAt(a, ab)) }
-            guard let t = need else { continue }
+            // A self-only buff is for the caster whoever is named. A group buff counts only those it
+            // would reach, and a short one (a song) goes by the caster's own copy so that a late
+            // arrival does not cut it short for everyone else.
+            var want = buffTargets(a, ab)
+            if ab.target == .me || (ab.target == .group && !spell(a, ab).isLongBuff) { want = [a] }
+            if ab.target == .group { want = want.filter { $0.pos.dist(a.pos) <= 18 } }
+            if ab.petOnly { want = pets(of: a) }
+            guard let t = want.first(where: { !covered(a, $0, ab, minLeft: renewAt(a, ab)) }) else { continue }
             // Group and self buffs are cast on yourself and reach whoever is near.
             let tgt = (ab.target == .ally) ? t : a
             switch tryCast(a, ab, tgt) {
@@ -326,7 +448,7 @@ extension Simulation {
         // Mesmerize is for the extras, never the monster the party is killing.
         if ab.statusKinds.contains(.mez) {
             let sp = spell(a, ab)
-            let adds = looseAdds().filter { !debuffHolding($0, sp) }
+            let adds = looseAdds().filter { !debuffHolding(a, $0, ab) }
             if ab.target == .pbae {
                 if let k = assist, k.pos.dist(a.pos) <= ab.radius { return nil }
                 return adds.contains { $0.pos.dist(a.pos) <= ab.radius } ? a : nil
@@ -338,15 +460,14 @@ extension Simulation {
         case .enemy, .targetAE:
             guard let t = enemy, t.alive, isEnemyMob(t), t.ai != .idle, !t.has(.mez) else { return nil }
             if ab.isBackstab && !canBackstab(a, t) { return nil }
-            if debuffHolding(t, spell(a, ab)) { return nil }
+            if debuffHolding(a, t, ab) { return nil }
             return t
         case .pbae:
-            let sp = spell(a, ab)
-            return engaged.contains { $0.pos.dist(a.pos) <= ab.radius && !debuffHolding($0, sp) } ? a : nil
+            return engaged.contains { $0.pos.dist(a.pos) <= ab.radius && !debuffHolding(a, $0, ab) } ? a : nil
         case .me, .group:
             // Buffs and songs: recast when about to lapse. Self-heals: when hurt. Anything else is a judgment call.
             if !ab.statusKinds.isEmpty && !ab.statusKinds.contains(.invuln) && !ab.statusKinds.contains(.mitigate) {
-                return hasEffect(a, ab, minLeft: renewAt(a, ab)) ? nil : a
+                return covered(a, a, ab, minLeft: renewAt(a, ab)) ? nil : a
             }
             return ab.isHeal && a.hpPct < 50 ? a : nil
         case .ally:
@@ -374,12 +495,16 @@ extension Simulation {
         let t = assist
         if a.stance == .melee, tactics(a) == .full, let t = t {
             a.target = t.id; a.autoAttack = true
-            a.moveGoal = .actor(t.id, meleeRange(a, t) - 0.3)
-            // Backstabbers work their way round to the monster's back while it is busy with someone else.
-            if a.pierce && a.abilities.contains("backstab") && t.target != a.id && !behind(a, t) {
-                let spot = t.pos - t.facing * (meleeRange(a, t) - 0.4)
-                if map.walk(spot) { a.moveGoal = .point(spot) }
+            // Standing in reach of a parked monster wastes the root: it hits whoever is nearest. Whoever
+            // the kill target is on walks out of its reach and the fight follows; the rest follow the fight.
+            if !t.has(.root), t.target == a.id, time >= a.hopUntil, let parked = parkedInReach(a), let p = hopSpot(a, from: parked, step: 3.5) {
+                a.moveGoal = .point(p); a.hopUntil = time + 1.2
+                return
             }
+            if time < a.hopUntil, case .point = a.moveGoal { return }
+            a.moveGoal = .actor(t.id, meleeRange(a, t) - 0.3)
+            // Anyone the monster is not fighting works their way round to its back, out of reach of ripostes.
+            if let spot = rearSpot(a, t) { a.moveGoal = .point(spot) }
             return
         }
         a.target = t?.id
@@ -406,14 +531,23 @@ extension Simulation {
 
     func runRule(_ a: Actor, _ r: Rule) -> Bool {
         if r.action == Special.stand { return false }
-        if r.action == Special.pull { return tactics(a) == .full && pullStep(a, r) }
+        if r.action == Special.pull { return tactics(a) == .full && engageRule != .onCall && pullStep(a, r) }
         if r.action == Special.heal { return smartHeal(a) }
         if r.action == Special.tap { return smartTap(a) }
+        if r.action == Special.dots { return smartDots(a) }
+        if r.action == Special.root { return smartRoot(a) }
         guard let ab = Abilities.all[r.action], a.abilities.contains(ab.id), scriptMay(a, ab), ready(a, ab) else { return false }
         // A puller flopping right on top of the camp gains nothing: get some distance first.
         guard let tgt = ruleTarget(a, r, ab) else { return false }
         // Save the backstab for when it will count: defaultBehavior is walking us round to the monster's back.
         if ab.isBackstab && !canBackstab(a, tgt) { return false }
+        // Saving mana: heals, crowd control and debuffs still go out, plain damage waits.
+        if a.meditating && onlyDamage(spell(a, ab)) { return false }
+        if !manaFor(a, spell(a, ab)) { return false }
+        // Told to wait for the call, with nothing called yet: no crowd control or taunts either.
+        if ab.target.hostile && engageRule == .onCall && assist == nil && actor(controlled) != nil { return false }
+        // Whatever the rule's condition, a debuff or damage-over-time spell still running is left alone.
+        if ab.target.hostile && tgt !== a && debuffHolding(a, tgt, ab) { return false }
         if r.action == "feign" {
             // Noticed on the way out: that counts as the pull. Turn around before even thinking about flopping.
             if case .going = a.pull { a.pull = .returning; a.pullFrom = a.pos }
@@ -427,23 +561,125 @@ extension Simulation {
         }
     }
 
-    /// A debuff that does no direct damage is not worth casting again while it still has time to
-    /// run: only in its last 10 seconds, or its second half if it is shorter than 20.
-    func debuffHolding(_ t: Actor, _ ab: Ability) -> Bool {
-        var shortest = Double.infinity
+    /// Priests in a group keep their mana for healing: damage over time only above this much, direct
+    /// damage only above the higher mark. Nobody else holds back, and neither does a priest alone.
+    public static var priestDotMana = 70.0, priestNukeMana = 80.0
+
+    func manaFor(_ a: Actor, _ ab: Ability) -> Bool {
+        guard let cls = a.character?.cls, [.cleric, .druid, .shaman].contains(cls), characters.count > 1 else { return true }
+        if ab.isDotLine { return a.manaPct >= Simulation.priestDotMana }
+        if onlyDamage(ab) { return a.manaPct >= Simulation.priestNukeMana }
+        return true
+    }
+
+    /// Puts each damage-over-time spell the script may use on the group's target, one at a time, and
+    /// keeps them up. Only the target everyone is on: an add is likely to be mesmerized, and damage
+    /// would wake it. Not on a monster about to die, where most of the spell would go to waste.
+    func smartDots(_ a: Actor) -> Bool {
+        guard !a.meditating, let m = assist, m.alive, !m.has(.mez), hostile(a, m) else { return false }
+        guard m.hpPct > 30 || m.named else { return false }
+        for line in scriptAbilities(a).compactMap({ Abilities.all[$0] }) where line.isDotLine {
+            guard ready(a, line), manaFor(a, spell(a, line)), !debuffHolding(a, m, line) else { continue }
+            switch tryCast(a, line, m) {
+            case .ok: return true
+            case .outOfRange: a.moveGoal = .actor(m.id, max(1.2, line.range - 1.5)); return true
+            case .noLOS: a.moveGoal = .actor(m.id, 1.5); return true
+            default: continue
+            }
+        }
+        return false
+    }
+
+    /// "@root": park what nobody can mesmerize. Root theory, as players describe it:
+    /// - root is the stand-in for mesmerize, so it is left alone while a mesmerizer can do the job;
+    /// - a rooted monster hits whoever is nearest, so the best time is before it reaches anyone, and
+    ///   the next best is when it is on someone who can step away (a caster, not the tank);
+    /// - it is recast just before it runs out, and nothing is thrown at a parked monster;
+    /// - it also stops a monster that turns to run when nobody has snared it.
+    func smartRoot(_ a: Actor) -> Bool {
+        guard let line = Abilities.all["root"], a.abilities.contains("root"), scriptMay(a, line), ready(a, line) else { return false }
+        let ab = spell(a, line)
+        func rootable(_ m: Actor) -> Bool {
+            m.alive && hostile(a, m) && !m.has(.mez) && !(m.tmpl?.immune.contains(.root) ?? false)
+                && !covered(a, m, ab, minLeft: ab.cast + 1.5)
+        }
+        var pick: Actor?
+        // A runner nobody has slowed: hold it before it fetches friends.
+        if let f = engaged.first(where: { $0.ai == .fleeing && !$0.has(.snare) && rootable($0) }) { pick = f }
+        if pick == nil {
+            var adds = engaged.filter { m in
+                m !== assist && m.ai == .combat && rootable(m) && (mode == .follow || m.pos.dist(camp) <= 16)
+            }
+            // Leave to a mesmerizer what a mesmerizer can hold.
+            if !mezzers(besides: a).isEmpty { adds.removeAll { !($0.tmpl?.immune.contains(.mez) ?? false) } }
+            // Rooted next to a fighter it just keeps hitting the fighter: only one that has not reached the
+            // melee is worth it. On its way in comes first, then one that is on a caster who can step away.
+            let fighters = characters.filter { $0.alive && $0.stance == .melee }
+            adds.removeAll { m in fighters.contains { $0.pos.dist(m.pos) <= meleeRange(m, $0) + 1.2 } }
+            // The main healer leaves it to anyone else who can.
+            if a.character?.cls == .cleric, characters.contains(where: { $0 !== a && $0.alive && $0.abilities.contains("root") && tactics($0) == .full && $0.stance == .ranged }) { adds = [] }
+            func rank(_ m: Actor) -> Double {
+                let reached = characters.contains { $0.alive && $0.pos.dist(m.pos) <= meleeRange(m, $0) + 0.5 }
+                return (reached ? 1 : 0) + m.pos.dist(a.pos) / 100
+            }
+            pick = adds.min { rank($0) < rank($1) }
+        }
+        guard let m = pick else { return false }
+        switch tryCast(a, line, m) {
+        case .ok: return true
+        default: return false     // out of range or sight: not worth walking toward an add for
+        }
+    }
+
+    /// Living party members other than `a` who can mesmerize (enchanter, bard lullaby, necromancer).
+    func mezzers(besides a: Actor) -> [Character] {
+        characters.filter { $0 !== a && $0.alive && !incapacitated($0) && tactics($0) == .full
+            && ($0.abilities.contains("mez") || $0.abilities.contains("lullaby")) }.compactMap { $0.character }
+    }
+
+    /// A parked (rooted) monster that is not the kill target and has this character in reach.
+    func parkedInReach(_ a: Actor) -> Actor? {
+        engaged.first { m in m !== assist && m.has(.root) && !m.has(.mez) && m.pos.dist(a.pos) <= meleeRange(m, a) + 0.6 }
+    }
+
+    /// A debuff is not cast again while it still has time to run: only so late that the new one
+    /// lands as the old one lapses. That goes for damage over time with a hit up front too. A spell
+    /// that is mostly direct damage with a brief rider (a stun) is cast freely.
+    func debuffHolding(_ a: Actor, _ t: Actor, _ line: Ability) -> Bool {
+        let ab = spell(a, line)
+        var longest = 0.0, direct = false
         for e in ab.effects {
             switch e {
-            case .status(_, let d, _, _): shortest = min(shortest, d)
-            case .dmg, .dmgVs, .weapon, .lifetap, .taunt: return false
+            case .status(_, let d, _, _): longest = max(longest, d)
+            case .dmg, .dmgVs, .weapon, .lifetap, .taunt: direct = true
             default: break
             }
         }
-        return shortest < .infinity && hasEffect(t, ab, minLeft: min(10, shortest / 2))
+        guard longest > 0, !(direct && longest < 10) else { return false }
+        return covered(a, t, ab, minLeft: ab.cast + 0.5)
     }
 
-    func hasEffect(_ t: Actor, _ ab: Ability, minLeft: Double = 0) -> Bool {
+    /// The target has this effect with time to spare, or someone else is already casting it there.
+    func covered(_ a: Actor, _ t: Actor, _ ab: Ability, minLeft: Double) -> Bool {
+        if hasEffect(t, ab, minLeft: minLeft, by: a) { return true }
+        return actors.contains { o in
+            guard o !== a, o.alive, let c = o.cast, c.ability.id == ab.id else { return false }
+            return c.target == t.id || (c.ability.target == .group && o.pos.dist(t.pos) <= 18)
+        }
+    }
+
+    func hasEffect(_ t: Actor, _ ab: Ability, minLeft: Double = 0, by: Actor? = nil) -> Bool {
         if ab.effects.contains(where: { if case .charm = $0 { return true }; return false }) { return t.charmedBy != nil }
-        return t.effects.contains { $0.ability == ab.id && $0.until - time > minLeft }
+        if t.effects.contains(where: { $0.ability == ab.id && $0.until - time > minLeft }) { return true }
+        // A buff from the same stacking group counts when it is at least as strong in every way:
+        // casting ours over it would add nothing.
+        guard let g = ab.stack, let a = by else { return false }
+        let sp = spell(a, ab)
+        let L = Double(min(max(castLevel(a, sp), sp.from), sp.to))
+        return sp.effects.allSatisfy { fx in
+            guard case .status(let k, _, let m, let pl) = fx else { return true }
+            return t.effects.contains { $0.kind == k && $0.until - time > minLeft && Abilities.all[$0.ability]?.stack == g && $0.mag >= m + pl * L }
+        }
     }
 
     /// Engaged monsters that are neither the kill target nor already under control.
@@ -480,7 +716,8 @@ extension Simulation {
         case .selfManaBelow: guard a.manaPct < v else { return nil }
         case .selfManaAbove: guard a.manaPct > v else { return nil }
         case .allyHPBelow:
-            guard let p = allies.filter({ $0.hpPct < v }).min(by: { $0.hpPct < $1.hpPct }) else { return nil }
+            let hurt = (ab.petOnly ? pets(of: a) : allies).filter { $0.hpPct < v }
+            guard let p = hurt.min(by: { $0.hpPct < $1.hpPct }) else { return nil }
             allyPick = p
         case .tankHPBelow:
             guard let tk = mainAssist, tk.alive, tk.hpPct < v else { return nil }
@@ -492,16 +729,19 @@ extension Simulation {
             // A buff plan for this ability replaces the blanket rule.
             if a.character?.buffPlan?[ab.id] != nil { return nil }
             if ab.isLongBuff && partyInCombat { return nil }
-            let left = isSong(a, ab) ? renewAt(a, ab) : 2
-            if ab.target == .me { guard !hasEffect(a, ab, minLeft: left) else { return nil } }
+            let left = renewAt(a, ab)
+            if ab.target == .me { guard !covered(a, a, ab, minLeft: left) else { return nil } }
             else {
                 // A group buff only reaches those nearby: someone off pulling is not a reason to cast it.
-                let pool = ab.target == .group ? allies.filter { $0.isCharacter && $0.pos.dist(a.pos) <= 18 } : allies
-                guard let p = pool.first(where: { !hasEffect($0, ab, minLeft: left) }) else { return nil }
+                // A short one (a song) goes by the caster's own copy, so a late arrival does not cut it short.
+                var pool = ab.target == .group ? allies.filter { $0.isCharacter && $0.pos.dist(a.pos) <= 18 } : allies
+                if ab.target == .group && !spell(a, ab).isLongBuff { pool = [a] }
+                if ab.petOnly { pool = pets(of: a) }
+                guard let p = pool.first(where: { !covered(a, $0, ab, minLeft: left) }) else { return nil }
                 allyPick = p
             }
         case .targetLacksEffect:
-            guard let m = assist, !hasEffect(m, ab) else { return nil }
+            guard let m = assist, !covered(a, m, ab, minLeft: 0) else { return nil }
         case .targetHPBelow: guard let m = assist, m.hpPct < v else { return nil }
         case .targetHPAbove: guard let m = assist, m.hpPct > v else { return nil }
         case .adds:

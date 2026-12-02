@@ -66,6 +66,17 @@ skeleton 0.55 / 0.6, spirit wolf 0.5 / 0.55.
   adds sitters within its aggro radius to its list at 1 hate. So a sitter is picked over
   someone the monster barely cares about, but not over whoever is really hurting it.
   Scripted characters sit between fights when below full and stand the moment anything engages.
+- Meditating mid-fight (`wantsToMeditate`, `safeToSit`): a scripted caster (ranged stance, has mana,
+  not a bard) under 50% mana sits down between casts during a fight and stays down until 65%. While
+  it is saving mana it holds spells that are nothing but damage (nukes and plain damage over time);
+  heals, crowd control, debuffs and buffs still go out, and casting stands it up as usual. It only
+  sits while safe: no monster in the fight is on it, and none would rate it, seated, above 70% of
+  what it feels for its current target. It stands the moment that stops being true. The character
+  you drive is left alone. `simcheck meditate`, twelve 20-minute runs over four scenarios: 531
+  kills with it on against 541 off; casters were seated 2% of fighting time and a seated caster
+  became a monster's target 9 times. One of the twelve runs with it on was a wipe (ember2) and none
+  with it off, but over ten seeds of ember2 there was one wipe each way, so the harness shows no
+  clear effect on survival, and no gain in kills either: these groups are rarely under half mana.
 
 ## Skills
 
@@ -99,14 +110,43 @@ The harness sets test parties to 85% of cap.
   2026-12-01; Tuskhold is Crushbone, Mirefang is Upper and Lower Guk, Emberdeep is Solusek's Eye
   and Nagafen's Lair). `simcheck loot` prints every monster's drop rates. The rules:
   - Unique items keep the source's slot, AC, hit points, mana, stats, haste and class list, under
-    our own names (the source name is the `from` field). Resists, procs and click effects are
-    left out, as are ranged weapons. Item level is the level of the monster that dropped it.
+    our own names (the source name is the `from` field). Resists are left out: nothing here
+    resists by element. Item level is the level of the monster that dropped it.
+  - Weapon procs (14 weapons): the source's spell with its numbers, under our own name
+    (`Loot.effects`). A hit sets one off with chance weapon delay × (0.5 + DEX/200) / 30, about
+    two a minute at 100 dexterity whatever the weapon's speed; the source's "+75% rate" on Staff
+    of Writhing is not modelled. The monster can resist it like any spell. A proc needs the
+    source's level or the level of the monster that dropped the weapon, whichever is lower,
+    because levels here are compressed (the cap is 35; Short Sword of the Ykesha asks for 37).
+    Substitutions: Steal Strength is 8% less monster damage for three minutes, Tashania is our
+    25% resist debuff, Rune IV absorbs 350 (the wiki gives 305-394), Haste is a flat 20%.
+    Where the wiki's description and slot data disagree (Dismiss Undead, Chaotic Feedback) the
+    slot data is used.
+  - Click effects: only Bladestopper's rune has any use here; it appears as an ability while the
+    shield is worn, costs no mana and never fizzles. Scripts do not use it unless given a rule
+    for it. Illusion, water breathing and infravision effects are left out.
+  - Focus effects: spell haste (15% off casts of two seconds or more), enhancement haste (30% off
+    lasting beneficial spells) and extended enhancement (15% longer buffs). Best of each counts.
+    The source's level-44 limit on them is ignored. Scripts still time recasts by the unshortened cast.
+  - Ranged slot: bows and thrown weapons. Wearing one grants Shoot (range 13, half-second draw,
+    ready again after the weapon's delay, dexterity in place of strength), which does nothing
+    within a step of melee range. A ranger's Aimed Shot uses the bow from range and the melee
+    weapon up close. Ammunition is not modelled, so the source's Throwing Boulder is a permanent
+    item. Bow damage is converted like melee: against the source's Short Bow (6/40).
+    Three drop: a longbow in Tuskhold, a bone fork in Mirefang, the boulder from forge giants.
   - Drop chances are the source's where it gives them (table chance times the item's share),
     otherwise common about 75% and rare about 25% of the table.
   - Many source items come from a rare monster that appears in place of a common one. Here the
     common monster carries that table at 10% (`Loot.rareSpawn`). Bosses carry theirs in full.
-  - Plain gear (rusty and bronze weapons, cloth, netted, mesh, raw-hide) is a common item from
-    the old generator, 20-35% per kill. Animals drop nothing. Random magic items no longer drop.
+  - Plain gear, 20-35% per kill, is the source's (`Loot.plainItem`): rusty weapons with cloth,
+    tattered, patchwork and raw-hide up to monster level 10; bronze weapons with netted, mesh,
+    leather and ringmail to 19; fine steel with ringmail, banded and bronze armor above. Armor is
+    the source's by slot; weapons keep the source's delay and are converted as above. 30% weapon,
+    5% bow (Hunting Bow, Short Bow, Longbow: not zone drops in the source, added so archers can
+    find one), 10% shield or tome from the old generator (the sets have none), the rest armor.
+    Plain gear follows our armor and weapon rules, not the source's class lists. Average plain
+    blade damage a second is 2.0 / 4.1 / 6.6 at levels 5 / 15 / 28, against 2.3 / 4.2 / 6.9 before.
+    Animals drop nothing. Random magic items no longer drop. `simcheck gear` checks all of this.
   - Weapon damage is converted, because plain weapons here hit harder than in the source: a
     unique weapon keeps its damage-per-second advantage over the source's plain weapon of its
     kind (for example Short Sword of the Ykesha is 75% better than a fine steel sword, so ours
@@ -190,9 +230,7 @@ them becomes their target (`autoTarget(victim:attacker:)`). It never replaces a 
 Any ability of the character you are driving can be set to repeat (Shift+number or its
 right-click menu; saved per character in `autoUse`). It fires as soon as it is ready, but never
 starts a fight and never moves you (`autoTarget`): enemy abilities need your current target to be
-already fighting, awake and in reach; a debuff that does no direct damage (snare, slow, root, a
-pure damage-over-time) is held while the target still has it with more than 10 seconds left, or
-more than half its length if it is shorter than 20 (`debuffHolding`); buffs recast when within 2 seconds of lapsing (songs: one second more than their cast time);
+already fighting, awake and in reach; buffs, debuffs and songs follow "Recasting only when due" below;
 heals go to the most hurt ally under 60% (self-heals under 50%). Scripted characters ignore it
 and use their rules.
 
@@ -220,6 +258,23 @@ Turning auto-repeat on for an ability clears the mark, and setting the mark clea
 Set tactics by right-clicking a party member in a zone, in the Script panel at the guild, or
 with `/tactics full|support|manual|default`. Mark an ability by right-clicking it, or with
 `/scriptoff <ability> [on|off]`. Both are saved with the character.
+
+An ability can instead be marked "back-up only" (`Character.scriptBackup`), for when two members
+have the same spell and one of them should own it. The script skips a back-up ability while another
+member has it as a main job and can cast it now (`Simulation.dutyHolder`): alive, not mesmerized,
+stunned, feared or feigning, within 40 m, allowed by tactics and not switched off, with the mana
+(including the priests' mana reserve), and not more than 6 seconds from being off cooldown. A spell
+from the same stacking group counts as the same spell. A member the player is driving counts only
+if the spell is on auto-repeat. When nobody qualifies, or everyone who has it is marked back-up, the
+back-up casts as usual. It applies to script rules, kept-up buffs, and the scripted heal, root and
+damage-over-time actions; pressing the ability yourself and auto-repeat ignore it. It does not check
+that the owner's script actually has a rule for the spell. Set it by right-clicking the ability
+(or in the Spells menu), in the Script panel at the guild, or with `/backup <ability> [on|off]`.
+Marking an ability back-up clears "never cast by itself" and the other way round.
+
+`simcheck backup [scenario] [level]` (warrior, cleric, monk, two shamans, mire2 level 16, four seeds
+of 15 minutes; casts of slow by each shaman): nobody marked 101 / 62; second marked back-up
+157 / 10; second marked back-up with the first on manual tactics 0 / 97.
 
 `simcheck tactics` (level-18 druid helping a level-8 warrior, class default script, 5 minutes):
 unset → no casts on monsters; full script → Ensnare 9, Root 10, Stinging Swarm 6; full script
@@ -255,16 +310,70 @@ Caveats, all visible in ladders.txt:
 
 `simcheck ladder <class>` prints the rank each line resolves to at levels 1, 10, 20, 30 and 35.
 
-### Spell slots
+### Spell bar and menu
 
-A character can have eight spells memorized (`Character.spellSlots`). Skills (kick, taunt, feign
-death) use no slots. Only memorized spells exist in a zone: not on the bar, not for scripts,
-hotkeys or auto-repeat. Until you choose, the spells a character's script uses are memorized
-first and the rest fill up in the order learned; the guild hall's Abilities panel shows a
-checkbox per spell once a character knows more than eight. The first change freezes the choice
-(`Character.benched` holds the spells set aside); spells learned later fill any free slot.
-Memorization cannot be changed inside a zone, and extra slots from alternate advancement do not
-exist yet. `simcheck slots` and `simcheck slotsall` check this and list what each class drops.
+There are no spell slots: a character can use everything it knows (`Character.loadout`).
+
+- The numbered bar shows the abilities marked "on the bar", and the first ten get keys 1 to 0.
+  A class's original kit comes first, in the order learned, so keys did not move when the
+  extra lines below were added.
+- The Spells button beside the bar holds the rest: lasting buffs (a minute or more) by default,
+  anything moved off the bar by hand, and whatever does not fit in ten slots. Each entry casts on
+  a chosen party member or pet, and buffs can be set to "keep up" (the existing buff plan).
+- Right-click a bar button, or untick an ability in the guild hall, to move it to the menu;
+  "Put on the bar" in the menu moves it back (`Character.barPins`, command `.bar`).
+
+### Extra spell lines
+
+Thirty more lines from the same source, about 120 spells, all in `ladders.txt`:
+
+- Hit points and armor: the druid and shaman skins (single and group), cleric symbols, the
+  armor line (cleric, paladin, shaman, enchanter, necromancer), the self-only caster shieldings
+  and stoneskins, the druid and ranger coats.
+- Stats: strength, dexterity, agility, stamina. Strength adds to melee damage, dexterity to hit
+  chance, procs and bow damage, agility to being missed and to armor (an eighth of it), stamina
+  to hit points by the class's own rate.
+- Pets: necromancer, shadow knight and druid pet haste, necromancer and magician pet heals.
+  These only land on a pet.
+- Other buffs: wizard, enchanter and necromancer damage shields, a self attack buff, the cleric
+  spell-haste blessing (10% off casts of three seconds or more).
+- Heals: the short heals over time for druids and clerics (the smart healer uses them), druid
+  Healing Water.
+- Damage: stun nukes (druid, enchanter, wizard), druid area storms, point-blank words (cleric,
+  necromancer, druid), disease and poison bolts, ranger fire arrows, undead-only nukes, more
+  damage over time (druid, shaman, necromancer), a necromancer leech that heals the caster.
+- Songs: a level-1 bard song (strength, dexterity, armor), an area slow, a damage shield.
+- Evacuate now exists as a castable spell for druids and wizards; before, it was listed and did nothing.
+
+Stacking: hit point and armor buffs from different spells add up, except that Fortitude and the
+skins share a group in which only the stronger holds, per effect (`Ability.stack`). Stat buffs
+of one kind do not add up: the best counts.
+
+Left out because nothing here would make them matter: resists and cures, invisibility, vision,
+levitation, travel and summoned items, illusions, blinds, mana taps, monster strength and attack
+debuffs, proc buffs, the kind-limited fears and roots, reflect and spell-damage wards.
+
+Default scripts cast the cheap self-only ones (caster shielding, necromancer pet haste, pet heals).
+They do not blanket-buff the group with the new lines: at these mana costs that left healers dry
+at the pull. Use "keep up" in the Spells menu for the ones you want.
+
+`simcheck spells [level]` lists every class's bar and menu and checks stacking, stat buffs and
+the pet-only rule.
+
+### Scripted damage over time ("@dots") and the priest reserve
+
+The script action "@dots" puts every damage-over-time spell the character may use on the group's
+target, one at a time, and renews each as it lapses (`smartDots` in `SimAI.swift`). It only ever
+picks the target the group is on, never a mesmerized monster, and not one below 30% health unless
+it is a named. Snares that also hurt stay with their own rules. Default scripts for druids,
+shamans, necromancers and enchanters have it straight after their debuff rules; saved scripts get
+it once, in place of their old per-spell rules or ahead of the first plain damage rule
+(`upgradeDotScript`), and removing it by hand sticks.
+
+Clerics, druids and shamans in a group keep mana for healing: the script casts damage over time
+only at 70% mana or more and direct damage only at 80% or more (`Simulation.priestDotMana`,
+`priestNukeMana`), whatever the rule's own condition says. A priest alone does not hold back, and
+nothing stops you casting by hand. `simcheck dots` checks all of this.
 
 ### Scripted healing ("@heal")
 
@@ -361,11 +470,78 @@ assist radius. Same faction: they join. Any other monster: it joins only if the 
 within 1.5 × its own aggro radius and in sight. Nothing joins against a character more than
 8 levels above it, and animals never join against druids or rangers (`considersPrey`).
 
+### Riposte and standing behind
+
+A monster may riposte a melee swing: the swing does nothing and the monster hits back at once
+with a free swing (which cannot itself be riposted). Chance is 4% + 0.2% per monster level,
+capped at 12%. Only monsters of level 12 and up do it, and never animals or summoned creatures.
+It never happens to a swing from the rear half of the monster, or while the monster is stunned,
+mesmerized or feared. Characters do not riposte.
+
+Scripted melee characters and pets that the monster is not fighting walk round to its back,
+fanned out so they do not share one spot (`rearSpot` in `SimStealth.swift`). The character you
+are driving is not moved for you.
+
+`simcheck riposte` (level 20 warrior, monk, ranger, rogue and cleric on a Cinder Goblin, 8
+seeds): whoever is not being attacked is behind it 95-98% of the time. Ripostes land almost
+only on whoever it is fighting.
+
+### When the group joins your fight
+
+"Group attacks" in the battle panel (`EngageRule`, kept between adventures) decides when the
+scripted group goes for a monster you attack:
+
+- Automatic (the old behaviour): following, as soon as you attack; camped, when the monster comes
+  within 11 of camp, or at once if you are driving the tank.
+- As soon as I attack: in either mode, whoever you are driving.
+- Only on my call (G): they stay put until you target a monster and press G. Until then they use
+  nothing hostile (no mesmerize, root or taunt on it) and scripted pulling is off. They still heal,
+  and they defend themselves if a monster turns on anyone but you or your pet. Each new monster
+  needs its own call.
+
+`simcheck engage`: on "only on my call" none of the other three touched the monster in 25 seconds,
+following or camped, driving the tank or the rogue, and they joined after G.
+
+### Two stalls fixed along the way
+
+- A monster mesmerized between 11 and 14 from camp was close enough to be kept mesmerized but too
+  far to be the kill target, so the enchanter held it for ever and the party stood idle. With
+  nothing else to fight, a camped party now goes for a mesmerized or rooted monster within 14.
+- A puller who was noticed again on standing up from feign death flopped straight back down on the
+  same spot, indefinitely. Standing up now resets the point it must get 9 away from first.
+
+`simcheck <scenario> -t` prints a line every two minutes with what is engaged and where everyone is.
+
 ### Line of sight
 
 Scattered outdoor obstacles (trees, boulders) are "low": they block movement but not sight or
 spells (`GameMap.sees` vs `clear`). Before this, a ranged cast ordered from afar could walk to
 melee range looking for a clear line (`simcheck range` reproduces the check).
+
+### Recasting only when due
+
+Nothing that lasts is cast on top of itself while it still has time to run. This holds for class
+scripts, buff plans, auto-repeat and a bard's melody alike (`renewAt`, `debuffHolding`, `covered`).
+
+- Short buffs, songs and debuffs are started when the time left is the cast time plus half a
+  second, so the new one lands as the old one lapses. Script rules with "assist target lacks this
+  effect" wait for it to be gone altogether.
+- Long buffs (60 seconds and up) are renewed with 10 seconds left, and only between fights.
+- A debuff means anything hostile with a lasting effect, including damage over time with a hit up
+  front (Suffocate, the shaman poisons, damaging roots). Only a spell with direct damage and a
+  rider under 10 seconds (the stuns) is cast freely.
+- If someone else is already casting the same thing on the same target, it counts as there.
+- A short group buff or song goes by the caster's own copy, so somebody walking back into range
+  does not cut it short for everyone else. A long group buff is recast for anyone in reach who
+  lacks it.
+- In a plan, a self-only buff is only ever for the caster, and a group buff ignores anyone more
+  than 18 away.
+- A bard's melody skips a song that is still running and comes back to it when it is due.
+
+`simcheck recast` counts every effect put on top of a running one, for scripts, plans and
+auto-repeat. Before: songs landed with 2.2 seconds left, Suffocate with up to 44, a planned Dark
+Pact was chain-cast 384 times and two casters doubled up on Fortitude 20 times. After: the most
+thrown away anywhere is 0.4 seconds.
 
 ### Buff plans
 
@@ -540,9 +716,9 @@ Checked against the EverQuest Legends wiki's bard page (eqlwiki.com/Bard, read 2
   of several drops it from the chain. A song whose target is gone drops out by itself.
 - Each song lasts 12 seconds and takes 3 to sing (the wiki's figures), so a chain of three
   overlaps comfortably and a chain of four only just, with no room for a missed note.
-- Scripted bards start a song from their rules when it has 7 seconds or less left (twice the cast
-  time plus one), which in practice has them going round their three buff songs without pause;
-  with nothing due, in a fight, they loop the song they sang last. They let a lullaby go once
+- Scripted bards start a song from their rules when it is about to lapse (its cast time plus half
+  a second left; see "Recasting only when due"), which in practice has them going round their
+  three buff songs; a song still running is never sung over. They let a lullaby go once
   the party turns on the monster it is holding.
 - "An ally lacks this buff" now ignores allies more than 18 away for group buffs (all classes),
   so nobody keeps casting for a puller who is out of reach.
@@ -556,3 +732,46 @@ every song lapsed, so three songs are barely up before the monster dies.
 
 `simcheck melody` drives a lone bard: one song restarts every 3.1 seconds while walking, three
 chained songs take turns, picking one again drops it, and the stop order silences the bard.
+
+## Casters stepping out of a monster's reach
+
+A scripted caster who is swung at takes one 2.6 m step and stops (`hopSpot` in `SimAI.swift`).
+It tries twelve directions and keeps the best one that is walkable and opens at least half a
+metre from the attacker. Lower score wins:
+
+- distance from the middle of the other living party members, so the step bends back toward the group;
+- minus 1.5 x the distance opened from the attacker, counted only up to its reach + 2;
+- plus 100 if the spot (or the midpoint of the step) is within an idle monster's notice range + 1,
+  tapering from 9 over the next 3 m;
+- plus 8 if it is within reach + 1 of another monster in the fight, tapering over the next 2 m.
+
+Mesmerized monsters are ignored. With no spot that opens distance, the caster stays put.
+The harness prints the number of steps and how many ended inside an idle monster's notice range
+after each scenario line.
+
+## Scripted root ("@root")
+
+The script action "Root adds nobody can mesmerize" (`smartRoot` in `SimAI.swift`) is in the default
+scripts of clerics, druids, shamans, wizards, enchanters and necromancers. Saved characters of those
+classes get it once on load (`upgradeRootScript`): in place of an old "adds: root" rule, else after
+the smart heal, else after a mesmerize rule, else first. The theory it follows, from player guides
+(Project 1999 wiki and forum: Loraen's Enchanter Guide, The Intrepid Wizard's Guide, a druid thread
+on "root parking"):
+
+- Root stands in for mesmerize. With a living scripted mesmerizer in the group (Mesmerize or the
+  bard's lullaby) only monsters immune to mesmerize are rooted.
+- A rooted monster hits whoever is nearest, so it is rooted before it reaches the fight. Adds with a
+  melee character within reach + 1.2 are skipped. First choice is one nobody is in reach of yet; then
+  one that is on a caster, who steps away.
+- The caster does not walk toward an add to root it, and a cleric leaves it to any other caster who can.
+- It is recast when under cast time + 1.5 s is left. Never on the kill target.
+- A monster that turns to flee with no snare on it is rooted too.
+- The kill target is chosen among loose monsters before parked ones, so nothing is thrown at a parked
+  monster until the rest are dead.
+- A scripted caster in reach of a parked monster steps out without waiting to be hit. A fighter the
+  kill target is on walks 3.5 m out of a parked monster's reach and the fight follows.
+
+`simcheck root [scenario] [level]`: warrior, cleric, monk, wizard, druid, camped, six seeds of
+20 minutes, without and with the rule. mire2 level 11: kills 237 → 274, deaths 10 → 4, wipes 2 → 0.
+ember1 level 19: kills 211 → 227, no deaths either way. Fighters still spend some time in a parked
+monster's reach (about 2% of the run).

@@ -4,9 +4,10 @@ import os, re, sys
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 CLS = {"CLR": "cleric", "PAL": "paladin", "RNG": "ranger", "SHD": "shadowKnight", "DRU": "druid", "SHM": "shaman",
        "NEC": "necromancer", "WIZ": "wizard", "MAG": "magician", "ENC": "enchanter", "BRD": "bard"}
-PCT = {"snare", "slow", "haste", "speed", "atk"}
+PCT = {"snare", "slow", "haste", "speed", "atk", "casthaste"}
 STATUS = {"dot": "dot", "regen": "regen", "mana": "manaRegen", "snare": "snare", "slow": "slow", "haste": "haste", "speed": "speed",
-          "atk": "atk", "vuln": "vuln", "ds": "ds", "hp": "hpBuff", "ac": "acBuff", "rune": "rune"}
+          "atk": "atk", "vuln": "vuln", "ds": "ds", "hp": "hpBuff", "ac": "acBuff", "rune": "rune",
+          "str": "str", "dex": "dex", "agi": "agi", "sta": "sta", "casthaste": "castHaste", "leech": "leech", "acdown": "acBuff"}
 TIMED = {"stun": "stun", "root": "root", "mez": "mez", "lull": "lull", "fear": "fear", "invuln": "invuln"}
 INSTANT = {"dmg": "dmg", "heal": "heal", "tap": "lifetap", "managain": "manaGain", "selfdmg": "selfDmg"}
 
@@ -47,8 +48,10 @@ for n, raw in enumerate(open(os.path.join(root, "docs/eq-spells/ladders.txt")), 
         if k in INSTANT:
             b, pl = line_of(e[1]); out.append(f".{INSTANT[k]}({b}, {pl})")
         elif k in STATUS:
-            scale = 0.01 if k in PCT or k == "vuln" else 1 / 6 if k in ("dot", "regen") else 0.5 if k == "mana" else 1
+            scale = 0.01 if k in PCT or k == "vuln" else 1 / 6 if k in ("dot", "regen", "leech") else 0.5 if k == "mana" else -1 if k == "acdown" else 1
             b, pl = line_of(e[1], scale); out.append(f".status(.{STATUS[k]}, {num(float(e[2]))}, {b}, {pl})")
+        elif k == "undead":
+            b, pl = line_of(e[1]); out.append(f".dmgVs(.undead, {b}, {pl})")
         elif k in TIMED: out.append(f".status(.{TIMED[k]}, {num(float(e[1]))}, 1, 0)")
         elif k == "charm": out.append(f".charm({num(float(e[1]))}, {'.' + e[2] if len(e) > 2 else 'nil'})")
         elif k == "pet": pet = e[1]; out.append(f'.pet("{lid}")')

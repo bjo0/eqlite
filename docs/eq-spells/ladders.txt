@@ -18,6 +18,11 @@
 #   vuln N secs                                           resist points removed
 #   ds/hp/ac/rune N secs                                  damage shield per hit, max HP, AC, absorb
 #   stun/root/mez/lull/fear/invuln secs
+#   str/dex/agi/sta N secs                              stat points
+#   casthaste N secs                                      percent off casts of three seconds or more
+#   leech N secs                                          damage per tick that also heals the caster
+#   acdown N secs                                         AC removed from a monster
+#   undead N                                              damage that only works on the undead
 #   charm secs [animal|undead], pet LEVEL, rez, evac, blur, max N (highest monster level affected)
 #
 # Class codes: CLR PAL RNG SHD DRU SHM NEC WIZ MAG ENC BRD
@@ -27,6 +32,7 @@ minorheal | Minor Healing | CLR:1 DRU:1 SHM:1 PAL:1 RNG:1 | 10 | 1.5 | 0 | heal 
 minorheal | Light Healing | CLR:4 DRU:9 SHM:9 PAL:10 RNG:16 | 28 | 2.0 | 0 | heal 47-65@4-10
 minorheal | Healing | CLR:10 DRU:19 SHM:19 PAL:20 RNG:28 | 65 | 2.5 | 0 | heal 135-175@10-20
 greaterheal | Greater Healing | CLR:20 DRU:29 SHM:29 PAL:30 RNG:38 | 115 | 3.0 | 0 | heal 280-350@20-30
+greaterheal | Healing Water | DRU:34 | 150 | 0.75 | 6 | heal 345-425@34-50
 greaterheal | Superior Healing | CLR:30 DRU:44 SHM:45 PAL:46 | 185 | 3.5 | 0 | heal 500-600@30-40
 greaterheal | Healing Light | CLR:45 | 238 | 3.75 | 0 | heal 800
 groupheal | Word of Health | CLR:30 | 302 | 3.5 | 0 | heal 380-485@30-45
@@ -289,3 +295,139 @@ lullaby | Sionachie's Dreams | BRD:40 | 0 | 3.0 | 0 | mez 18, max 53
 cantata | Cassindra's Chant of Clarity | BRD:20 | 0 | 3.0 | 0 | mana 2 12
 cantata | Cassindra's Chorus of Clarity | BRD:32 | 0 | 3.0 | 0 | mana 5-7@32-48 12
 largo | Selo's Consonant Chain | BRD:23 | 0 | 3.0 | 0 | snare 53-80@23-50 12, slow 16-30@23-50 12
+
+# ---- More buffs
+# Courage and the skins share one stacking group: the stronger one holds. Symbols, wardings,
+# self shields and stat buffs each stack with those.
+skin | Skin like Wood | DRU:1 RNG:7 | 10 | 3 | 6 | hp 11-20@1-10 1620, ac 2-3@1-10 1620
+skin | Inner Fire | SHM:1 | 10 | 3 | 0 | hp 11-20@1-10 1620, ac 1-2@1-10 1620
+skin | Skin like Rock | DRU:14 RNG:21 | 60 | 5 | 8 | hp 54-90@14-50 1620, ac 5-6@14-18 1620
+skin | Skin like Steel | DRU:24 RNG:38 | 100 | 6 | 9 | hp 74-100@24-50 2160, ac 8 2160
+skin | Talisman of Tnarg | SHM:32 | 125 | 5 | 5 | hp 132-150@32-50 4320
+skin | Skin like Diamond | DRU:36 | 200 | 6 | 10 | hp 172-200@36-50 3240, ac 10-11@36-40 3240
+groupskin | Protection of Wood | DRU:9 | 25 | 4.5 | 6 | hp 19-20@9-10 1620, ac 3 1620
+groupskin | Protection of Rock | DRU:19 | 150 | 6.5 | 8 | hp 59-90@19-50 1620, ac 6 1620
+groupskin | Protection of Steel | DRU:27 | 250 | 7 | 9 | hp 77-100@27-50 2160, ac 8 2160
+symbol | Symbol of Transal | CLR:11 PAL:24 | 55 | 3.5 | 0 | hp 34-73@11-21 1620
+symbol | Symbol of Ryltan | CLR:21 PAL:33 | 111 | 4 | 0 | hp 94-158@21-31 2160
+symbol | Symbol of Pinzarn | CLR:31 PAL:46 | 200 | 4.5 | 0 | hp 224-307@31-41 2700
+armor | Holy Armor | CLR:1 PAL:15 | 20 | 2 | 0 | ac 4-5@1-5 1620
+armor | Scale Skin | SHM:3 | 25 | 2.5 | 4.5 | ac 3-5@3-9 1620
+armor | Haze | ENC:3 | 25 | 2 | 4 | ac 3 1620
+armor | Mist | ENC:10 | 30 | 3 | 0 | ac 4-6@10-16 1620
+armor | Turtle Skin | SHM:11 | 50 | 5 | 7.5 | ac 7-8@11-18 2160
+armor | Spirit Armor | CLR:15 PAL:30 NEC:16 | 75 | 6 | 0 | ac 9-11@15-24 2160
+armor | Cloud | ENC:17 | 40 | 4 | 0 | ac 6-8@17-25 2160
+armor | Protect | SHM:20 | 75 | 6 | 0 | ac 9-11@20-28 2160
+armor | Guard | CLR:25 PAL:39 | 80 | 3 | 0 | ac 14-16@25-34 2700
+armor | Obscure | ENC:27 | 50 | 5 | 0 | ac 9-11@27-34 2700
+armor | Shifting Shield | SHM:31 | 80 | 3 | 6 | ac 14-15@31-35 2700
+armor | Armor of Faith | CLR:35 PAL:48 | 150 | 6 | 0 | ac 19-21@35-44 3780
+# "Permanent" in the source is written as an hour here.
+shielding | Minor Shielding | NEC:1 WIZ:1 MAG:1 ENC:1 | 10 | 2.5 | 0 | hp 6-10@1-5 3600, ac 2-3@1-5 3600
+shielding | Lesser Shielding | NEC:8 WIZ:6 MAG:5 ENC:6 | 25 | 4 | 0 | hp 17-30@5-18 3600, ac 4-7@5-18 3600
+shielding | Shielding | NEC:16 WIZ:15 MAG:16 ENC:16 | 50 | 5 | 0 | hp 45-50@15-20 3600, ac 9-11@15-21 3600
+shielding | Major Shielding | NEC:24 WIZ:23 MAG:24 ENC:23 | 80 | 5 | 0 | hp 68-75@23-30 3600, ac 13-15@23-28 3600
+shielding | Greater Shielding | NEC:33 WIZ:33 MAG:32 ENC:31 | 120 | 6 | 0 | hp 91-100@31-40 3600, ac 16-18@31-39 3600
+selfrune | Shieldskin | NEC:14 WIZ:13 SHD:31 | 41 | 3.5 | 0 | rune 27-55@13-21 2160
+selfrune | Leatherskin | NEC:22 WIZ:21 | 83 | 4 | 0 | rune 71-118@21-30 3240
+selfrune | Steelskin | NEC:32 WIZ:30 | 149 | 4.5 | 0 | rune 168-230@30-41 4320
+strength | Strengthen | SHM:1 ENC:1 | 10 | 2 | 0 | str 5-10@1-6 1620
+strength | Strength of Earth | DRU:7 RNG:26 | 40 | 5 | 0 | str 8-15@7-20 1620
+strength | Spirit Strength | SHM:18 | 40 | 5 | 0 | str 16-18@18-22 2160
+strength | Raging Strength | SHM:28 | 60 | 3.5 | 0 | str 23-26@28-34 2700
+strength | Strength of Stone | DRU:34 | 65 | 5 | 0 | str 22-25@34-40 2160
+dexterity | Dexterous Aura | SHM:1 | 10 | 3 | 0 | dex 5-10@1-6 1620
+dexterity | Spirit of Monkey | SHM:21 | 40 | 5 | 0 | dex 19-20@21-22 2160
+dexterity | Rising Dexterity | SHM:25 | 60 | 5 | 0 | dex 26-30@25-29 2700
+agility | Feet like Cat | SHM:3 RNG:12 | 40 | 5 | 0 | agi 12-18@3-9 2160
+agility | Spirit of Cat | SHM:18 | 60 | 5 | 0 | agi 22-27@18-23 2700
+agility | Nimble | SHM:31 | 80 | 5 | 0 | agi 31-36@31-40 3240
+stamina | Spirit of Bear | SHM:6 | 40 | 5 | 0 | sta 11-15@6-14 2160
+stamina | Spirit of Ox | SHM:21 | 60 | 5 | 0 | sta 19-23@21-28 2700
+stamina | Health | SHM:30 | 80 | 5 | 0 | sta 27-31@30-38 3240
+coat | Thistlecoat | DRU:7 RNG:13 | 25 | 2 | 0 | ac 3-5@7-14 3600, ds 1 3600
+coat | Barbcoat | DRU:17 RNG:30 | 50 | 2 | 0 | ac 8-10@17-24 3600, ds 2 3600
+coat | Bramblecoat | DRU:27 RNG:34 | 75 | 2 | 0 | ac 14-15@27-34 3600, ds 3 3600
+# Attack points in the source are written as half that many percent.
+selfatk | Grim Aura | NEC:3 SHD:16 | 25 | 3 | 0 | atk 3-5@3-10 3600
+selfatk | Firefist | DRU:6 RNG:17 | 30 | 3.5 | 7 | atk 2-5@6-18 3600
+# Pet strength in the source is written as half that many percent of attack.
+pethaste | Focus Death | NEC:11 | 35 | 6.5 | 0 | haste 11-15@11-30 3600, atk 7-10@11-32 3600, ac 3-5@11-32 3600
+pethaste | Feral Spirit | DRU:18 | 50 | 6.5 | 0 | haste 16-20@18-32 3600, atk 8-10@18-32 3600, ac 6-10@18-50 3600
+pethaste | Intensify Death | NEC:23 | 50 | 6.5 | 0 | haste 21-30@23-40 3600, atk 12-16@23-50 3600, ac 5-6@23-48 3600
+pethaste | Strengthen Death | SHD:29 | 50 | 6.5 | 0 | haste 20 3600, atk 3 3600, ac 1 3600
+pethaste | Augment Death | NEC:35 | 200 | 6.5 | 0 | haste 45-55@35-45 3600, atk 18-22@35-50 3600, ac 8-10@35-50 3600
+fireshield | O`Keil's Radiation | WIZ:2 | 15 | 3 | 6 | ds 2 180
+fireshield | O`Keil's Embers | WIZ:10 | 35 | 3 | 6 | ds 3 180
+fireshield | Banshee Aura | NEC:15 | 60 | 5 | 9.5 | ds 8-12@15-36 3600
+fireshield | Feedback | ENC:25 | 75 | 4 | 6 | ds 10-11@25-28 900
+fireshield | O`Keil's Flickering Flame | WIZ:31 | 115 | 4 | 6 | ds 5 300
+piety | Blessing of Piety | CLR:15 | 100 | 6 | 0 | casthaste 10 2400
+piety | Blessing of Faith | CLR:35 | 200 | 6 | 0 | casthaste 10 2400
+
+# ---- More heals
+# The druid heals over time end in a burst; it is spread over their four ticks here.
+lingerheal | Budding Heal | DRU:4 | 20 | 2 | 2 | regen 15.5 24
+lingerheal | Sprouting Heal | DRU:10 | 70 | 2 | 2 | regen 55 24
+lingerheal | Celestial Remedy | CLR:19 | 75 | 4 | 0 | regen 54-65@19-30 24
+lingerheal | Flowering Heal | DRU:20 | 130 | 2 | 2 | regen 109 24
+lingerheal | Celestial Health | CLR:29 | 155 | 3.5 | 0 | regen 115 24
+lingerheal | Blooming Heal | DRU:30 | 195 | 2 | 2 | regen 165 24
+petheal | Mend Bones / Renew Elements | NEC:7 MAG:7 | 15 | 2 | 0 | heal 22-32@7-17
+petheal | Renew Summoning | MAG:18 | 36 | 2.5 | 0 | heal 75-87@18-24
+petheal | Renew Bones | NEC:26 | 64 | 3 | 0 | heal 121-175@26-44
+petheal | Refresh Summoning | MAG:34 | 93 | 3.75 | 0 | heal 145-175@34-44
+
+# ---- More damage
+whirl | Whirling Wind | DRU:3 | 7 | 1.5 | 12 | dmg 9-13@3-10, stun 1
+whirl | Chaotic Feedback | ENC:7 | 16 | 2 | 0 | dmg 28-32@7-14, stun 1
+whirl | Dizzying Wind | DRU:16 | 50 | 2 | 12 | dmg 81-95@16-30, stun 1
+whirl | Sanity Warp | ENC:16 | 38 | 2.5 | 0 | dmg 81-87@16-22, stun 1
+whirl | Force Snap | WIZ:17 | 69 | 2.5 | 13 | dmg 218-252@17-26, stun 1
+whirl | Chaos Flux | ENC:21 | 67 | 3 | 0 | dmg 152-175@21-33, stun 1
+whirl | Thunder Strike | WIZ:28 | 150 | 3.5 | 12 | dmg 263, stun 1
+whirl | Fury of Air | DRU:30 | 85 | 2.5 | 12 | dmg 170, stun 2.5
+whirl | Anarchy | ENC:32 | 99 | 3.5 | 0 | dmg 264-275@32-38, stun 1
+# The two rains hit in three waves in the source; all three are counted, as for the other rains.
+storm | Invoke Lightning | DRU:4 RNG:15 | 32 | 2.5 | 6 | dmg 20-25@4-9
+storm | Cascade of Hail | DRU:12 | 62 | 2.75 | 12 | dmg 81
+storm | Pogonip | DRU:22 | 125 | 3.5 | 12 | dmg 186
+storm | Lightning Strike | DRU:31 | 149 | 4.5 | 6 | dmg 163-184@31-38
+word | Word of Pain | CLR:9 | 47 | 2.1 | 9 | dmg 24-29@9-14
+word | Word of Shadow | CLR:19 NEC:20 | 85 | 2.75 | 9 | dmg 52-58@19-25
+word | Tremor | DRU:21 | 200 | 4 | 10 | dmg 106-122@21-29
+word | Word of Spirit | CLR:26 NEC:27 | 133 | 3.5 | 9 | dmg 91-104@26-33
+word | Earthquake | DRU:31 | 375 | 4.5 | 24 | dmg 214-246@31-39
+thunderclap | Fire Flux | MAG:1 | 23 | 1.75 | 6 | dmg 8-12@1-8
+thunderclap | Flame Flux | MAG:22 | 123 | 3.5 | 6 | dmg 89-96@22-29
+blight | Spike of Disease | SHD:1 | 9 | 0.5 | 45 | dmg 15
+blight | Shock of Poison | NEC:21 | 99 | 3 | 0 | dmg 171-200@21-50
+blight | Torbas' Acid Blast | NEC:32 | 147 | 3.5 | 0 | dmg 314-332@32-41
+blight | Spear of Disease | SHD:34 | 118 | 0.5 | 45 | dmg 251
+blight | Shock of the Tainted | SHM:34 | 131 | 3 | 0 | dmg 248-254@34-37
+firearrow | Searing Arrow | RNG:15 | 35 | 0.5 | 10 | dmg 58, dot 29 6
+firearrow | Flaming Arrow | RNG:26 | 55 | 0.5 | 10 | dmg 102, dot 51 6
+firearrow | Burning Arrow | RNG:36 | 85 | 0.5 | 10 | dmg 155, dot 78 6
+wardundead | Ward Undead | PAL:1 CLR:4 NEC:6 SHD:18 | 5 | 1.5 | 0 | undead 7-12@1-10
+wardundead | Expulse Undead | CLR:13 NEC:19 PAL:30 | 36 | 2 | 0 | undead 99-106@13-20
+wardundead | Dismiss Undead | CLR:23 NEC:28 | 63 | 2.5 | 0 | undead 196-211@23-31
+wardundead | Expel Undead | CLR:33 | 93 | 3 | 0 | undead 299-333@33-45
+immolate | Immolate | DRU:25 | 72 | 2.5 | 0 | dot 42-67@25-50 48, acdown 8-11@25-35 48
+affliction | Affliction | SHM:19 | 71 | 3.5 | 0 | dot 26-38@19-31 84, dmg 42
+affliction | Curse | SHM:34 | 212 | 3 | 6 | dot 133-148@34-49 30
+venom | Poison Bolt | NEC:4 | 18 | 2 | 0 | dmg 6, dot 10 24
+venom | Cancelling of Life | NEC:8 SHD:18 | 60 | 2 | 0 | dot 11 60
+venom | Negation of Life | NEC:18 SHD:31 | 120 | 3 | 0 | dot 20 90
+# The caster is healed by what these deal.
+leech | Leech | NEC:9 | 72 | 2.4 | 10 | leech 8 54
+leech | Vampiric Curse | NEC:29 | 144 | 4 | 10 | leech 21 54
+fear | Chase the Moon | ENC:16 | 70 | 3.5 | 0 | fear 36
+fear | Inspire Fear | CLR:21 | 80 | 4 | 8 | fear 30
+mez | Screaming Terror | NEC:22 | 60 | 2.6 | 6.5 | mez 18
+divineaura | Harmshield | NEC:20 | 85 | 1 | 600 | invuln 18
+
+# ---- More songs
+battle | Chant of Battle | BRD:1 | 0 | 3 | 0 | ac 1-4@1-50 12, str 5-17@1-50 12, dex 5-17@1-50 12
+binding | Largo's Melodic Binding | BRD:20 | 0 | 3 | 0 | slow 15-30@20-50 12, acdown 3-7@20-50 12
+psalm | Psalm of Warmth | BRD:25 | 0 | 3 | 0 | ds 5-9@25-50 12, ac 2-4@25-50 12

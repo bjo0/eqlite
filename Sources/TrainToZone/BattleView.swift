@@ -234,6 +234,15 @@ struct HUD: View {
                 Button("Camp here (H)") { sim.enqueue(.mode(.hold)) }.foregroundColor(sim.mode == .hold ? .accentColor : .primary)
                 Button(sim.controlled == nil ? "All scripted" : "Release (R)") { sim.enqueue(.control(nil)) }
             }
+            HStack(spacing: 4) {
+                Text("Group attacks").font(.caption).foregroundColor(.secondary)
+                Picker("", selection: Binding(get: { sim.engageRule }, set: { model.setEngage($0) })) {
+                    Text(sim.mode == .hold ? "Automatic: what reaches camp" : "Automatic: when I attack").tag(EngageRule.auto)
+                    Text("As soon as I attack").tag(EngageRule.withMe)
+                    Text("Only on my call (G)").tag(EngageRule.onCall)
+                }.labelsHidden()
+            }
+            .help("When the rest of the group joins a fight you start. On your call: target a monster and press G. They still defend themselves if something turns on them.")
             HStack {
                 Button(model.showKeys ? "Hide keys (/)" : "Keys (/)") { model.showKeys.toggle() }
                 Button(model.muted ? "Sound off (M)" : "Sound on (M)") { model.muted.toggle() }
@@ -302,7 +311,7 @@ struct HUD: View {
                 }
                 .buttonStyle(.plain)
                 .help("Auto-attack your target, closing to melee range. It only turns on when you press it.")
-                ForEach(Array(a.abilities.prefix(10).enumerated()), id: \.offset) { i, id in
+                ForEach(Array(a.bar.prefix(10).enumerated()), id: \.offset) { i, id in
                     if let ab = Abilities.all[id] {
                         let cd = sim.cooldownLeft(a, ab)
                         let cost = sim.cost(a, ab)
@@ -311,12 +320,14 @@ struct HUD: View {
                         let pending = model.armed == id || a.queued?.ability == id
                         let auto = a.character?.autoUse?.contains(id) ?? false
                         let off = a.character?.scriptOff?.contains(id) ?? false
+                        let backup = a.character?.scriptBackup?.contains(id) ?? false
                         Button { model.cast(i) } label: {
                             VStack(spacing: 1) {
                                 HStack(spacing: 3) {
                                     Text("\((i + 1) % 10)").font(.system(size: 9)).foregroundColor(.secondary)
                                     if auto { Text("AUTO").font(.system(size: 8, weight: .bold)).foregroundColor(.green) }
                                     if off { Text("OFF").font(.system(size: 8, weight: .bold)).foregroundColor(.red) }
+                                    if backup { Text("2ND").font(.system(size: 8, weight: .bold)).foregroundColor(.orange) }
                                     if sim.castLevel(a, ab) < a.level {
                                         Text("as L\(sim.castLevel(a, ab))").font(.system(size: 8, weight: .bold)).foregroundColor(.yellow)
                                     }
@@ -337,6 +348,8 @@ struct HUD: View {
                         .contextMenu {
                             Button(auto ? "Stop auto-repeat" : "Auto-repeat when ready") { sim.enqueue(.autoUse(a.id, id)) }
                             Button(off ? "Let the script cast this again" : "Never cast by itself (only when I press it)") { sim.enqueue(.scriptOff(a.id, id)) }
+                            Button(backup ? "✓ Back-up only (\(backupNote(a, ab)))" : "Back-up only: leave it to others who have it") { sim.enqueue(.scriptBackup(a.id, id)) }
+                            Button("Move to the spell menu") { sim.enqueue(.bar(a.id, id)) }
                             if ab.isBuff {
                                 let plan = a.character?.buffPlan?[id] ?? []
                                 Divider()
@@ -357,10 +370,82 @@ struct HUD: View {
                         }
                     }
                 }
+                spellMenu(a)
             } else {
                 Text(sim.controlled == nil ? "Everyone is following their script. Click a party member to take over." : "Dead. Click another party member.")
                     .font(.caption).padding(8).background(Color.black.opacity(0.65)).cornerRadius(6)
             }
+        }
+    }
+
+    /// Everything that is not on the numbered bar: lasting buffs, anything moved off the bar by hand,
+    /// and whatever does not fit in ten slots. Buffs can be cast on a chosen party member or kept up.
+    /// Who a back-up is standing behind right now, in a few words.
+    func backupNote(_ a: Actor, _ ab: Ability) -> String {
+        sim.dutyHolder(besides: a, ab).map { "\($0.name) has it" } ?? "nobody else can now, so yours"
+    }
+
+    @ViewBuilder func spellMenu(_ a: Actor) -> some View {
+        let ids = a.menu + a.bar.dropFirst(10)
+        if !ids.isEmpty {
+            Menu {
+                ForEach(ids, id: \.self) { id in
+                    if let ab = Abilities.all[id] {
+                        let sp = sim.spell(a, ab)
+                        let cd = sim.cooldownLeft(a, ab)
+                        let cost = sim.cost(a, ab)
+                        let plan = a.character?.buffPlan?[id] ?? []
+                        Menu((plan.isEmpty ? "" : "✓ ") + sp.name + (cd > 0 ? "  (\(Int(cd.rounded(.up)))s)" : cost > 0 ? "  \(Int(cost))" : "")) {
+                            if ab.target == .ally && !ab.petOnly {
+                                ForEach(sim.characters.filter { $0.alive }, id: \.id) { m in
+                                    Button("Cast on \(m.name)") { model.cast(id: id, on: m.id) }
+                                }
+                                ForEach(sim.pets(of: a), id: \.id) { p in
+                                    Button("Cast on \(p.name)") { model.cast(id: id, on: p.id) }
+                                }
+                            } else if ab.petOnly {
+                                ForEach(sim.pets(of: a), id: \.id) { p in
+                                    Button("Cast on \(p.name)") { model.cast(id: id, on: p.id) }
+                                }
+                            } else {
+                                Button("Cast") { model.cast(id: id) }
+                            }
+                            if ab.isBuff {
+                                Divider()
+                                if ab.target == .ally && !ab.petOnly {
+                                    Button((plan.contains("*") ? "✓ " : "") + "Keep up on everyone") { sim.enqueue(.buffPlan(a.id, id, plan.contains("*") ? nil : ["*"])) }
+                                    ForEach(sim.characters, id: \.id) { m in
+                                        Button((plan.contains(m.name) ? "✓ " : "") + "Keep up on \(m.name)") {
+                                            var p = plan.filter { $0 != "*" }
+                                            if let i = p.firstIndex(of: m.name) { p.remove(at: i) } else { p.append(m.name) }
+                                            sim.enqueue(.buffPlan(a.id, id, p))
+                                        }
+                                    }
+                                } else {
+                                    Button((plan.isEmpty ? "" : "✓ ") + "Keep up") { sim.enqueue(.buffPlan(a.id, id, plan.isEmpty ? ["*"] : nil)) }
+                                }
+                            }
+                            Divider()
+                            Button((a.character?.scriptBackup?.contains(id) ?? false) ? "✓ Back-up only (\(backupNote(a, ab)))" : "Back-up only: leave it to others who have it") { sim.enqueue(.scriptBackup(a.id, id)) }
+                            if !(a.character?.onBar(id) ?? true) { Button("Put on the bar") { sim.enqueue(.bar(a.id, id)) } }
+                            Text(ab.desc)
+                        }
+                    }
+                }
+            } label: {
+                VStack(spacing: 1) {
+                    Text("▾").font(.system(size: 9)).foregroundColor(.secondary)
+                    Text("Spells").font(.system(size: 10, weight: .semibold))
+                    Text("\(ids.count)").font(.system(size: 9)).foregroundColor(.blue)
+                }
+                .frame(width: 56, height: 52)
+                .background(Color.black.opacity(0.7))
+                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.white.opacity(0.5)))
+                .cornerRadius(5)
+                .contentShape(Rectangle())
+            }
+            .menuStyle(.borderlessButton).menuIndicator(.hidden).fixedSize()
+            .help("Buffs and everything else that is not on the numbered bar. Pick one to cast it, or have it kept up. Right-click a bar button to move it here.")
         }
     }
 

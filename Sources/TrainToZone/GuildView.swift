@@ -196,20 +196,31 @@ struct CharacterDetail: View {
                 }
 
                 Panel(title: "Abilities") {
-                    if c.knownSpells.count > Character.spellSlots || c.benched != nil {
-                        Text("Spells memorized: \(c.memorized.count) of \(Character.spellSlots). Only memorized spells can be cast in a zone; skills are always available.")
-                            .font(.caption).foregroundColor(.secondary)
+                    Text("Everything you know is ready in a zone. Ticked abilities sit on the numbered bar (the first ten get a key); the rest are in the Spells menu beside it.")
+                        .font(.caption).foregroundColor(.secondary)
+                    ForEach(c.itemAbilities, id: \.self) { id in
+                        if let ab = Abilities.all[id] {
+                            VStack(alignment: .leading, spacing: 1) {
+                                Text("\(ab.name) · from gear").bold().foregroundColor(.yellow)
+                                Text(ab.desc).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
+                    if let pr = c[.weapon]?.proc {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("\(pr.name) · weapon proc" + (c.proc == nil ? " (needs level \(c[.weapon]?.procLevel ?? 1))" : "")).bold().foregroundColor(.yellow)
+                            Text(pr.desc).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     ForEach(c.cls.info.abilities, id: \.0) { id, lv in
                         if let ab = Abilities.all[id] {
                             HStack(alignment: .top) {
-                                if ab.spell && lv <= c.level && (c.knownSpells.count > Character.spellSlots || c.benched != nil) {
-                                    let on = c.memorized.contains(id)
-                                    let full = c.memorized.count >= Character.spellSlots
-                                    Toggle("", isOn: Binding(get: { on }, set: { c.setMemorized(id, $0); model.persist() }))
+                                if lv <= c.level {
+                                    Toggle("", isOn: Binding(get: { c.onBar(id) }, set: { on in
+                                        var pins = c.barPins ?? [:]; pins[id] = on; c.barPins = pins; model.persist()
+                                    }))
                                         .toggleStyle(.checkbox).labelsHidden()
-                                        .disabled(!on && full)
-                                        .help(on ? "Memorized. Untick to free the slot." : full ? "No free spell slot: untick another spell first." : "Tick to memorize.")
+                                        .help(c.onBar(id) ? "On the numbered bar. Untick to move it to the Spells menu." : "In the Spells menu. Tick to put it on the numbered bar.")
                                 }
                                 Text("\(lv)").monospacedDigit().frame(width: 22, alignment: .trailing).foregroundColor(.secondary)
                                 VStack(alignment: .leading, spacing: 0) {
@@ -297,7 +308,7 @@ struct RulesEditor: View {
     @EnvironmentObject var model: AppModel
     @Binding var c: Character
 
-    var actions: [String] { c.cls.info.abilities.map { $0.0 } + [Special.pull, Special.stand, Special.heal, Special.tap] }
+    var actions: [String] { c.cls.info.abilities.map { $0.0 } + c.itemAbilities + [Special.pull, Special.stand, Special.heal, Special.tap, Special.dots, Special.root] }
 
     var body: some View {
         Panel(title: "Script — what \(c.name) does when you are not driving") {
@@ -315,6 +326,22 @@ struct RulesEditor: View {
                     Text("Never cast by the script: " + off.map { Abilities.all[$0]?.name ?? $0 }.joined(separator: ", ")).font(.caption).foregroundColor(.orange)
                     Button("Clear") { c.scriptOff = nil; model.persist() }
                 }
+            }
+            HStack {
+                let mine = c.scriptBackup ?? []
+                Text(mine.isEmpty ? "Back-up only for: nothing" : "Back-up only for: " + mine.map { Abilities.all[$0]?.name ?? $0 }.joined(separator: ", "))
+                    .font(.caption).foregroundColor(mine.isEmpty ? .secondary : .orange)
+                Menu("Change") {
+                    ForEach(c.cls.info.abilities.filter { $0.1 <= c.level }, id: \.0) { id, _ in
+                        Button((mine.contains(id) ? "✓ " : "") + (Abilities.all[id]?.name ?? id)) {
+                            var list = mine
+                            if let i = list.firstIndex(of: id) { list.remove(at: i) } else { list.append(id); c.scriptOff?.removeAll { $0 == id } }
+                            c.scriptBackup = list.isEmpty ? nil : list
+                            model.persist()
+                        }
+                    }
+                }.fixedSize()
+                Text("Left to another member who has the same spell and can cast it; yours when nobody can.").font(.caption).foregroundColor(.secondary)
             }
             ForEach(Array(c.rules.enumerated()), id: \.element.id) { i, r in
                 HStack(spacing: 6) {
@@ -401,10 +428,13 @@ struct StashView: View {
     @EnvironmentObject var model: AppModel
     @State var search = ""
     @State var slot: Slot?
-    @State var rarity = -1              // -1 any, else minimum rarity
-    @State var onlyUsable = false
-    @State var onlyUpgrades = false
-    @State var sort = "level"
+    // The quality filter, the two checkboxes and the sort order are remembered between sessions.
+    @AppStorage("stashRarity") var rarity = -1              // -1 any, else minimum rarity
+    @AppStorage("stashOnlyUsable") var onlyUsable = false
+    @AppStorage("stashOnlyUpgrades") var onlyUpgrades = false
+    @AppStorage("stashSort") var sort = "level"
+    @State var onlyTrash = false
+    @State var confirmDiscard = false
 
     var who: Character? { model.index(of: model.selected).map { model.save.roster[$0] } }
 
@@ -419,6 +449,7 @@ struct StashView: View {
             if it.rarity < rarity { return false }
             if !q.isEmpty && !(it.name.lowercased().contains(q) || it.summary.lowercased().contains(q)) { return false }
             if let c = c {
+                if onlyTrash && !isTrash(it) { return false }
                 if onlyUsable && !it.canEquip(c) { return false }
                 if onlyUpgrades && !(it.canEquip(c) && gain(it, c) > 0) { return false }
             }
@@ -452,6 +483,7 @@ struct StashView: View {
                 Toggle("\(c.name) can equip", isOn: $onlyUsable).font(.caption)
                 Toggle("Upgrades for \(c.name) only", isOn: $onlyUpgrades).font(.caption)
             }
+            Toggle("Trash only: no upgrade for anyone on the roster", isOn: $onlyTrash).font(.caption)
             Picker("Sort", selection: $sort) {
                 Text("Level").tag("level"); Text("Slot").tag("slot"); Text("Quality").tag("rarity")
                 if who != nil { Text("Best for me").tag("best") }
@@ -499,7 +531,25 @@ struct StashView: View {
                     }
                 }
             }
+            Button("Throw away all \(all.count) shown…") { confirmDiscard = true }
+                .disabled(all.isEmpty)
+                .help("Discards every item the filters above are showing.")
+                .confirmationDialog("Throw away \(all.count) item\(all.count == 1 ? "" : "s")?", isPresented: $confirmDiscard) {
+                    Button("Throw away \(all.count)", role: .destructive) {
+                        let ids = Set(all.map { $0.id })
+                        model.save.stash.removeAll { ids.contains($0.id) }
+                        model.persist()
+                    }
+                    Button("Keep them", role: .cancel) {}
+                } message: {
+                    Text("Everything in the list right now goes: \(all.filter { $0.rarity >= 2 }.count) rare, \(all.filter { $0.rarity == 1 }.count) magic, \(all.filter { $0.rarity <= 0 }.count) plain. This cannot be undone.")
+                }
         }
         .padding(12)
+    }
+
+    /// Nobody on the roster whose class can use it would gain from wearing it, now or at a higher level.
+    func isTrash(_ it: Item) -> Bool {
+        !model.save.roster.contains { it.usable(by: $0.cls) && gain(it, $0) > 0 }
     }
 }

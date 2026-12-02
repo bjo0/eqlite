@@ -47,7 +47,7 @@ final class AppModel: ObservableObject {
             // Saves from when levels granted stat points: keep what was placed, drop any unplaced excess.
             for i in save.roster.indices {
                 save.roster[i].unspent = max(0, min(save.roster[i].unspent, Character.creationPoints - save.roster[i].placedPoints))
-                save.roster[i].upgradeHealScript(); save.roster[i].upgradeTapScript()
+                save.roster[i].upgradeHealScript(); save.roster[i].upgradeTapScript(); save.roster[i].upgradeDotScript(); save.roster[i].upgradeRootScript()
             }
         }
         // No save: the roster starts empty and the player builds their own first adventurer.
@@ -79,14 +79,27 @@ final class AppModel: ObservableObject {
 
     // MARK: Battle lifecycle
 
+    /// When the group joins a fight you start. Kept between adventures.
+    func setEngage(_ r: EngageRule) {
+        UserDefaults.standard.set(r.rawValue, forKey: "engageRule")
+        sim?.enqueue(.engage(r))
+        objectWillChange.send()
+    }
+
     func startBattle(_ s: Scenario, party: [UUID], helpers: [UUID] = []) {
         let chars = (party + helpers).compactMap { id in save.roster.first { $0.id == id } }
         guard !chars.isEmpty else { return }
+        // Remembered so the adventure screen opens on the same place and group next time.
+        let d = UserDefaults.standard
+        d.set(s.id, forKey: "lastScenario")
+        d.set(party.map { $0.uuidString }, forKey: "lastParty")
+        d.set(helpers.map { $0.uuidString }, forKey: "lastHelpers")
         before = Dictionary(uniqueKeysWithValues: chars.map { ($0.id, $0.level) })
         let sim = Simulation(scenario: s, party: chars, outside: Set(helpers), seed: UInt64(Date().timeIntervalSince1970))
         self.sim = sim
         // Start in control of the first character.
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
+        if let r = UserDefaults.standard.string(forKey: "engageRule").flatMap(EngageRule.init(rawValue:)) { sim.enqueue(.engage(r)) }
         scene = BattleScene(model: self, sim: sim)
         paused = false; speed = 1; summary = nil; armed = nil; arrows = []
         Audio.shared.muted = muted
@@ -112,6 +125,7 @@ final class AppModel: ObservableObject {
                 save.roster[i].buffPlan = c.buffPlan
                 save.roster[i].tactics = c.tactics
                 save.roster[i].scriptOff = c.scriptOff
+                save.roster[i].scriptBackup = c.scriptBackup
                 save.roster[i].unspent += c.unspent - save.roster[i].unspent
             }
         }
@@ -144,9 +158,14 @@ final class AppModel: ObservableObject {
     }
 
     func cast(_ index: Int) {
-        guard let sim = sim, let a = controlled, index < a.abilities.count else { return }
-        let id = a.abilities[index]
-        guard let ab = Abilities.all[id] else { return }
+        guard let a = controlled, index < a.bar.count else { return }
+        cast(id: a.bar[index])
+    }
+
+    /// Cast by ability id: from the bar, or from the spell menu (where there is no cursor to aim with).
+    func cast(id: String, on explicit: ActorID? = nil) {
+        guard let sim = sim, let a = controlled, let ab = Abilities.all[id] else { return }
+        if let t = explicit { armed = nil; sim.enqueue(.cast(a.id, id, t)); return }
         if ab.target == .enemy || ab.target == .targetAE {
             // Monster under the cursor, else the current target, else wait for a click.
             let pick = [scene?.hoverActor(), sim.actor(a.target)].compactMap { $0 }.first { $0.alive && sim.hostile(a, $0) }
@@ -239,7 +258,7 @@ final class AppModel: ObservableObject {
         // Number row by key position, so Shift+number still reads as that number.
         if let slot = [18, 19, 20, 21, 23, 22, 26, 28, 25, 29].firstIndex(of: Int(e.keyCode)) {
             if e.modifierFlags.contains(.shift) {
-                if let a = controlled, slot < a.abilities.count { sim.enqueue(.autoUse(a.id, a.abilities[slot])) }
+                if let a = controlled, slot < a.bar.count { sim.enqueue(.autoUse(a.id, a.bar[slot])) }
             } else { cast(slot) }
             return true
         }

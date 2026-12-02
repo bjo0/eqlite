@@ -10,6 +10,7 @@ public enum MobKind: String { case humanoid, animal, undead, giant, dragon, summ
 public enum StatusKind: String, Codable {
     case mez, stun, root, snare, fear, lull, slow, haste, speed, hpBuff, acBuff, atk, regen, manaRegen
     case ds, dot, rune, vuln, mitigate, invuln, charm
+    case str, dex, agi, sta, castHaste, leech
     public var short: String {
         switch self {
         case .mez: return "MEZ"
@@ -33,6 +34,12 @@ public enum StatusKind: String, Codable {
         case .mitigate: return "GUARD"
         case .invuln: return "INVULN"
         case .charm: return "CHARM"
+        case .str: return "STR+"
+        case .dex: return "DEX+"
+        case .agi: return "AGI+"
+        case .sta: return "STA+"
+        case .castHaste: return "QUICK"
+        case .leech: return "LEECH"
         }
     }
 }
@@ -41,6 +48,7 @@ public enum StatusKind: String, Codable {
 public enum Effect {
     case dmg(Double, Double)
     case dmgVs(MobKind, Double, Double)         // bonus damage against one kind of monster
+    case shot(Double)                           // ranged weapon x multiplier; a melee swing if you carry none
     case weapon(Double, backstab: Bool)         // weapon swing x multiplier; backstab only multiplies when not being watched
     case heal(Double, Double)
     case healPct(Double)
@@ -139,10 +147,37 @@ public struct Ability {
         !target.hostile && target != .corpse && !statusKinds.isEmpty
             && !statusKinds.contains(.invuln) && !statusKinds.contains(.mitigate)
     }
+    /// Lasting buffs live in the spell menu unless you put them on the bar; everything else starts on the bar.
+    public var barByDefault: Bool { !(isBuff && isLongBuff) }
+    /// Buffs in the same stacking group replace each other: only the stronger one holds.
+    public var stack: String? { Abilities.stackGroup[id] }
+    /// Only lands on a summoned or charmed pet.
+    public var petOnly: Bool { id == "petheal" || id == "pethaste" }
+    /// The one kind of monster this works on, if all it does is hurt that kind.
+    public var onlyVs: MobKind? {
+        guard effects.count == 1, case .dmgVs(let k, _, _) = effects[0] else { return nil }
+        return k
+    }
+    /// A single-target spell whose point is lasting damage: what the script's "@dots" rule casts.
+    /// Snares that also hurt are left to their own rules.
+    public var isDotLine: Bool {
+        guard spell, target == .enemy else { return false }
+        var dot = false
+        for e in effects {
+            guard case .status(let k, let d, _, _) = e else { continue }
+            if (k == .dot || k == .leech) && d >= 12 { dot = true }
+            if [.snare, .mez, .root, .fear, .stun, .charm, .lull].contains(k) { return false }
+        }
+        return dot
+    }
+    /// Granted by a piece of gear rather than learned: a click effect or a weapon's proc.
+    public var isItem: Bool { id.hasPrefix("i.") }
     public func cost(level: Int) -> Double { (mana + mpl * Double(level)).rounded() }
 }
 
 public enum Abilities {
+    static let stackGroup = ["fortitude": "skin", "skin": "skin", "groupskin": "skin"]
+
     public static let all: [String: Ability] = {
         var d: [String: Ability] = [:]
         for var a in build() {
@@ -153,6 +188,7 @@ public enum Abilities {
             }
             d[a.id] = a
         }
+        for a in Loot.effects { d[a.id] = a }
         return d
     }()
 
@@ -181,7 +217,8 @@ public enum Abilities {
         A("hide", "Hide", cd: 10, tgt: .me, spell: false, [.hide], "Vanish from view while nothing is after you: monsters do not notice you. Moving breaks it unless you are sneaking; so does attacking, using an ability or being hurt. In a fight it is an Evade instead.")
         A("sneak", "Sneak", cd: 2, tgt: .me, spell: false, [.sneak], "Move slowly and quietly, on or off. Monsters you come up behind do not notice you, and you can move while hidden.")
         A("envenom", "Envenom", cd: 20, range: 2, spell: false, [st(.dot, 18, 2, 0.6)], "Poisoned strike: damage over 18 seconds.")
-        A("aimedshot", "Aimed Shot", cast: 1, cd: 5, range: 13, spell: false, [.weapon(1.6, backstab: false)], "A carefully placed arrow.")
+        A("aimedshot", "Aimed Shot", cast: 1, cd: 5, range: 13, spell: false, [.shot(1.6)], "A carefully placed arrow. Uses your bow if you carry one.")
+        A("shoot", "Shoot", cast: 0.5, range: 13, spell: false, [.shot(1)], "Fire the weapon in your ranged slot. It is ready again after the weapon's delay.")
         A("layhands", "Lay on Hands", cd: 900, range: 3, tgt: .ally, spell: false, [.healPct(1)], "Completely heal one ally. Fifteen minute cooldown.")
         A("harmtouch", "Harm Touch", cd: 900, range: 2.2, spell: false, [.dmg(20, 12)], "One enormous unresistable hit. Fifteen minute cooldown.")
 
@@ -230,7 +267,33 @@ public enum Abilities {
         A("rune", "Rune", mana: 15, mpl: 2.5, cast: 3, tgt: .ally, [st(.rune, 300, 20, 9)], "Absorbs damage until it is used up.")
         A("pact", "Dark Pact", mana: 0, cast: 2, tgt: .me, [st(.manaRegen, 120, 1, 0.2), st(.dot, 120, 0.5, 0.1)], "Trade your own health for mana regeneration.")
 
+        A("skin", "Barkskin", tgt: .ally, [st(.hpBuff, 1620, 11), st(.acBuff, 1620, 2)], "More hit points and armor. Does not stack with Fortitude: the stronger of the two holds.")
+        A("groupskin", "Circle of Bark", tgt: .group, [st(.hpBuff, 1620, 19), st(.acBuff, 1620, 3)], "Barkskin for the whole party at once.")
+        A("symbol", "Sigil of Life", tgt: .ally, [st(.hpBuff, 1620, 34)], "More hit points. Stacks with Fortitude and Barkskin.")
+        A("armor", "Warding", tgt: .ally, [st(.acBuff, 1620, 4)], "More armor. Stacks with Fortitude and Barkskin.")
+        A("shielding", "Arcane Shield", tgt: .me, [st(.hpBuff, 3600, 6), st(.acBuff, 3600, 2)], "Your own hit points and armor, for an hour. Stacks with everything else.")
+        A("selfrune", "Stoneskin", tgt: .me, [st(.rune, 2160, 27)], "Absorbs damage aimed at you until it is used up.")
+        A("strength", "Might", tgt: .ally, [st(.str, 1620, 5)], "More strength: harder melee hits.")
+        A("dexterity", "Deftness", tgt: .ally, [st(.dex, 1620, 5)], "More dexterity: fewer misses, more weapon procs, harder bow shots.")
+        A("agility", "Cat's Grace", tgt: .ally, [st(.agi, 2160, 12)], "More agility: harder to hit, and a little more armor.")
+        A("stamina", "Bear's Vigor", tgt: .ally, [st(.sta, 2160, 11)], "More stamina: more hit points, the more so for classes with many of them.")
+        A("coat", "Bramble Coat", tgt: .me, [st(.acBuff, 3600, 3), st(.ds, 3600, 1)], "Your own armor, and a few thorns for anything that hits you.")
+        A("selfatk", "Battle Fury", tgt: .me, [st(.atk, 3600, 0.03)], "Your own melee hits land harder for an hour.")
+        A("pethaste", "Empower Servant", tgt: .ally, [st(.haste, 3600, 0.11), st(.atk, 3600, 0.07)], "Your pet attacks faster and harder and gains armor. Pets only.")
+        A("piety", "Blessing of Focus", tgt: .ally, [st(.castHaste, 2400, 0.1)], "Spells that take three seconds or more to cast are 10% quicker.")
+        A("petheal", "Mend Servant", tgt: .ally, [.heal(22, 0)], "Heals a pet. Pets only.")
+
         // --- Damage
+        A("whirl", "Dizzying Blast", [.dmg(9, 0), st(.stun, 1)], "Damage and a one second stun that interrupts spellcasting.")
+        A("storm", "Lightning Storm", tgt: .targetAE, radius: 4, [.dmg(20, 0)], "Damages every monster near the target.")
+        A("word", "Word of Ruin", tgt: .pbae, radius: 5, [.dmg(24, 0)], "Damages every monster around you.")
+        A("blight", "Blight Bolt", [.dmg(15, 0)], "Disease or poison damage.")
+        A("firearrow", "Flame Arrow", range: 13, [.dmg(58, 0), st(.dot, 6, 4.8)], "A burning arrow: damage now and for six seconds after.")
+        A("wardundead", "Banish Undead", [.dmgVs(.undead, 7, 0)], "Cheap, heavy damage that only works on the undead.")
+        A("immolate", "Immolation", [st(.dot, 48, 7), st(.acBuff, 48, -8)], "Fire damage over 48 seconds, and less armor for the monster while it burns.")
+        A("affliction", "Affliction", [st(.dot, 84, 4.3)], "Disease damage over time.")
+        A("venom", "Venom", [st(.dot, 24, 1.7)], "Poison damage over time.")
+        A("leech", "Leeching Curse", [st(.leech, 54, 1.3)], "Damage over 54 seconds that heals you by as much.")
         A("burn", "Burst of Flame", mana: 6, mpl: 2.2, cast: 1.8, [.dmg(8, 5)], "Fire damage.")
         A("frost", "Frost Bite", mana: 6, mpl: 2.2, cast: 1.8, [.dmg(8, 5)], "Cold damage.")
         A("shock", "Shock", mana: 6, mpl: 2.2, cast: 1.6, [.dmg(10, 6)], "Fast lightning damage.")
@@ -240,6 +303,7 @@ public enum Abilities {
         A("pillar", "Pillar of Flame", mana: 18, mpl: 4.5, cast: 3.5, tgt: .targetAE, radius: 4, [.dmg(9, 5)], "Damages every monster near the target.")
         A("bladerain", "Rain of Blades", mana: 16, mpl: 4, cast: 3.5, tgt: .targetAE, radius: 4, [.dmg(8, 4.5)], "Damages every monster near the target.")
         A("concuss", "Concussive Burst", mana: 8, mpl: 1.5, cast: 1.2, cd: 12, [.dmg(3, 1.5), st(.stun, 3)], "Stun that interrupts spellcasting.")
+        A("evac", "Evacuate", mana: 150, cast: 10.5, tgt: .me, [.evac], "Pulls everyone near you out to the zone entrance, and every monster forgets the party. A long cast: start it early.")
         A("harvest", "Harvest", cast: 3, cd: 240, tgt: .me, [.manaGain(40, 6)], "Recover a chunk of mana.")
         A("cannibalize", "Cannibalize", cast: 1.25, cd: 1.5, tgt: .me, [.selfDmg(50, 0), .manaGain(14.4, 0.2)], "Convert your own hit points to mana.")
         A("swarm", "Stinging Swarm", mana: 8, mpl: 2.4, cast: 2, [st(.dot, 24, 1, 0.5)], "Damage over 24 seconds.")
@@ -264,6 +328,10 @@ public enum Abilities {
         A("lullaby", "Lullaby", cast: 2.5, [st(.mez, 16)], "Mesmerizes one monster for 16 seconds.")
         A("largo", "Largo", cast: 2.5, [st(.snare, 16, 0.5)], "Snares one monster and slows its attacks.")
         A("cantata", "Cantata of Thought", cast: 2.5, tgt: .group, [st(.manaRegen, 16, 0.5, 0.12)], "Party regenerates mana for 16 seconds.")
+
+        A("battle", "Battle Chant", cast: 3, tgt: .group, [st(.acBuff, 12, 1), st(.str, 12, 5), st(.dex, 12, 5)], "Party gains strength, dexterity and a little armor for 12 seconds.")
+        A("binding", "Binding Dirge", cast: 3, tgt: .pbae, radius: 5, [st(.slow, 12, 0.15), st(.acBuff, 12, -3)], "Slows the attacks of every monster around you and softens their armor.")
+        A("psalm", "Psalm of Embers", cast: 3, tgt: .group, [st(.ds, 12, 5), st(.acBuff, 12, 2)], "Anything that hits a party member is burned; a little armor too.")
 
         // --- Monster abilities
         A("mobheal", "Mend Wounds", cast: 3, cd: 12, tgt: .ally, [.heal(10, 6)], "")

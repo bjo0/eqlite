@@ -10,6 +10,7 @@ let levelArg = args.count > 2 ? Int(args[2]) : nil
 let seed = args.count > 3 ? UInt64(args[3]) ?? 1 : 1
 let minutes = args.count > 4 ? Double(args[4]) ?? 40 : 40
 let sizeArg = args.count > 5 ? Int(args[5]) : nil
+if args.contains("--nomed") { Simulation.midFightMeditate = false }
 
 func makeParty(level: Int, size: Int) -> [Character] {
     let six: [(String, Race, ClassKind)] = [
@@ -52,10 +53,24 @@ func run(_ s: Scenario) {
     sim.enqueue(.mode(.hold))
     var steps = 0
     let maxSteps = Int(minutes * 600)
-    while sim.outcome == nil && steps < maxSteps { sim.step(0.1); steps += 1 }
+    while sim.outcome == nil && steps < maxSteps {
+        sim.step(0.1); steps += 1
+        // -t: a line every two minutes, to see where a slow run loses its time.
+        if args.contains("-t") && steps % 1200 == 0 {
+            let who = sim.characters.map { String(format: "%@ hp%.0f m%.0f%@%@ %@", $0.character!.cls.info.short, $0.hpPct, $0.manaPct, $0.sitting ? " sit" : "", $0.meditating ? " med" : "", "\($0.pull)") }
+            print(String(format: "  t=%.0f kills %d engaged %d | ", sim.time, sim.kills, sim.engaged.count) + who.joined(separator: " | "))
+            for m in sim.engaged {
+                let fx = m.effects.map { "\($0.kind) \($0.ability)" }.joined(separator: ",")
+                let hate = m.hate.map { k, v in "\(sim.actor(k)?.name ?? "?")=\(Int(v))" }.joined(separator: ",")
+                print(String(format: "      %@ hp%.0f ai %@ at (%.0f,%.0f), %.0f from camp, target %@, goal %@, effects [%@], hate [%@], cast %@", m.name, m.hpPct, "\(m.ai)", m.pos.x, m.pos.y, m.pos.dist(sim.camp), sim.actor(m.target)?.name ?? "-", "\(String(describing: m.moveGoal))", fx, hate, m.cast?.ability.id ?? "-"))
+            }
+            for c in sim.characters { print(String(format: "      %@ at (%.0f,%.0f) cast %@ target %@ feigned %d goal %@", c.name, c.pos.x, c.pos.y, c.cast?.ability.id ?? "-", sim.actor(c.target)?.name ?? "-", c.feigned ? 1 : 0, "\(String(describing: c.moveGoal))")) }
+        }
+    }
     let out = sim.outcome.map { "\($0)" } ?? "timeout"
     let lv = sim.characters.map { "\($0.character!.cls.info.short)\($0.level)\($0.alive ? "" : "†")" }.joined(separator: " ")
     print(String(format: "%-8@ L%-2d x\(party.count) %-8@ %5.1f min  kills %3d  deaths %2d  loot %2d  [%@]", s.id, lvl, out, sim.time / 60, sim.kills, sim.deaths, sim.loot.count, lv))
+    if sim.hops > 0 { print("         caster steps out of reach \(sim.hops), into an idle monster's notice range \(sim.hopsIntoAdds)") }
     if args.contains("-h") {
         print(String(format: "      healing %.0f landed of %.0f cast (%.0f%% wasted)", sim.healLanded, sim.healTried, 100 * (1 - sim.healLanded / max(1, sim.healTried))))
     }
@@ -473,28 +488,152 @@ if which == "ladder" {
     }
 }
 
-// simcheck slots: only eight spells are memorized; skills do not count; setting one aside frees a slot.
-if which == "slots" {
-    var e = Character(name: "Mira", race: .gnome, cls: .enchanter, level: 30)
-    let skills = e.known.count - e.knownSpells.count
-    let before = e.memorized
-    let extra = e.knownSpells.first { !before.contains($0) } ?? "?"
-    e.setMemorized(before[0], false)
-    e.setMemorized(extra, true)
-    let after = e.memorized
-    var m = Character(name: "Bo", race: .human, cls: .monk, level: 30)
-    m.autoSpend()
-    print("slots: enchanter knows \(e.knownSpells.count) spells and \(skills) skills; memorized \(before.count); loadout \(e.loadout.count)")
-    print("slots: swapping \(before[0]) for \(extra): \(after.contains(extra) && !after.contains(before[0]) && after.count == 8)")
-    print("slots: monk loadout \(m.loadout.count) of \(m.known.count) known (skills use no slots)")
+// simcheck spells [level]: what every class has at a level, split into the numbered bar and the spell
+// menu, with the real spell each line resolves to. Also checks buff stacking, stat buffs and pet-only spells.
+if which == "spells" {
+    let L = args.count > 2 ? Int(args[2]) ?? 35 : 35
+    for cls in ClassKind.allCases {
+        let c = Character(name: "x", race: .human, cls: cls, level: L)
+        func names(_ ids: [String]) -> String {
+            ids.compactMap { id in Abilities.all[id].map { $0.resolved(level: L, cls: cls) } }.map { $0.source.isEmpty ? $0.name : $0.source }.joined(separator: ", ")
+        }
+        let bar = c.loadout.filter(c.onBar), menu = c.loadout.filter { !c.onBar($0) }
+        print("\(cls.info.short) L\(L): bar \(bar.count), menu \(menu.count)\n  bar:  \(names(bar))\n  menu: \(names(menu))")
+        for id in c.cls.info.abilities.map({ $0.0 }) where Abilities.all[id] == nil { print("  UNKNOWN ability \(id)") }
+    }
+    var rng = RNG(seed: 5)
+    var party: [Character] = []
+    for (n, cls) in [("Tank", ClassKind.warrior), ("Cler", .cleric), ("Dru", .druid), ("Sham", .shaman), ("Nec", .necromancer)] {
+        var c = Character(name: n, race: .human, cls: cls, level: 30)
+        c.autoSpend(); c.outfit(level: 30, rng: &rng); c.rules = []
+        party.append(c)
+    }
+    let sim = Simulation(scenario: World.scenario("tusk1")!, party: party, seed: 3)
+    let t = sim.characters[0]
+    func cast(_ who: Int, _ id: String, on: Actor) {
+        let a = sim.characters[who]
+        a.mana = a.maxMana
+        sim.enqueue(.cast(a.id, id, on.id))
+        for _ in 0..<(18 * 20) { sim.step(0.05) }
+    }
+    func show(_ what: String) {
+        print("  \(what): max hp \(Int(t.effMaxHP)), armor buffs \(Int(t.sum(.acBuff))), str +\(Int(t.mag(.str))), sta +\(Int(t.mag(.sta)))")
+    }
+    print("stacking on a level 30 warrior:")
+    show("bare")
+    cast(2, "skin", on: t); show("druid skin")
+    cast(1, "fortitude", on: t); show("+ cleric fortitude (same group: stronger holds)")
+    cast(2, "skin", on: t); show("+ druid skin again (must not replace it)")
+    cast(1, "symbol", on: t); show("+ symbol")
+    cast(1, "armor", on: t); show("+ warding")
+    cast(3, "strength", on: t); show("+ strength")
+    cast(3, "stamina", on: t); show("+ stamina")
+    let nec = sim.characters[4]
+    cast(4, "skeleton", on: nec)
+    let pet = sim.actors.first { $0.owner == nec.id }
+    cast(4, "pethaste", on: t)
+    print("  pet haste on the warrior: haste \(t.mag(.haste)) (must be 0)")
+    if let p = pet { cast(4, "pethaste", on: p); print("  pet haste on the pet: haste \(p.mag(.haste))") } else { print("  NO PET") }
+    cast(4, "shielding", on: nec); cast(4, "selfrune", on: nec)
+    print("  necromancer shield: hp +\(Int(nec.sum(.hpBuff))), rune \(Int(nec.mag(.rune)))")
 }
 
-if which == "slotsall" {
-    for L in [15, 25, 35] { for cls in ClassKind.allCases {
-        let c = Character(name: "x", race: .human, cls: cls, level: L)
-        let out = c.knownSpells.filter { !c.memorized.contains($0) }
-        if !out.isEmpty { print("L\(L) \(cls.info.short): keeps \(c.memorized) drops \(out)") }
-    } }
+// simcheck dots: scripted casters put damage over time on the group's target early, after debuffs;
+// priests only spend mana on damage while they have plenty (70% for damage over time, 80% for direct).
+if which == "dots", let s = World.scenario("ember1") {
+    let sim = Simulation(scenario: s, party: makeParty(level: 22, size: 6), seed: seed)
+    sim.enqueue(.mode(.hold))
+    var lowest: [String: Double] = [:], seen = Set<String>(), onAdd = 0, first: [String: Double] = [:], fightStart = 0.0, was = false
+    for _ in 0..<(20 * 600) where sim.outcome == nil {
+        sim.step(0.1)
+        if sim.partyInCombat && !was { fightStart = sim.time }
+        was = sim.partyInCombat
+        for a in sim.characters {
+            guard let c = a.cast, let cls = a.character?.cls else { continue }
+            let key = "\(a.name) \(c.ability.id) \(c.start)"
+            guard !seen.contains(key), c.ability.target.hostile else { continue }
+            seen.insert(key)
+            let line = Abilities.all[c.ability.id]!
+            let dmg = line.isDotLine || line.effects.allSatisfy { if case .dmg = $0 { return true }; return false }
+            guard dmg else { continue }
+            let kind = line.isDotLine ? "dot" : "nuke"
+            if [.cleric, .druid, .shaman].contains(cls) { lowest["\(cls.info.short) \(kind)"] = min(lowest["\(cls.info.short) \(kind)"] ?? 100, a.manaPct) }
+            if line.isDotLine {
+                if c.target != sim.assist?.id { onAdd += 1 }
+                first[c.ability.id] = min(first[c.ability.id] ?? 99, sim.time - fightStart)
+            }
+        }
+    }
+    print("dots: casts landed \(sim.landed.filter { Abilities.all[$0.key]?.isDotLine ?? false })")
+    print("dots: soonest into a fight \(first.mapValues { ($0 * 10).rounded() / 10 })")
+    print("dots: lowest priest mana when starting damage \(lowest.mapValues { $0.rounded() }) (floors 70 dot, 80 nuke)")
+    print("dots: cast on something other than the group's target: \(onAdd)")
+    print("dots: kills \(sim.kills), deaths \(sim.characters.filter { !$0.alive }.count)")
+}
+
+// simcheck root [scenario] [level]: a party with no mesmerizer (warrior, cleric, monk, wizard, druid),
+// camped, with and without the "@root" rule, over six seeds.
+if which == "root" {
+    let zone = args.count > 2 ? args[2] : "mire2"
+    let lvl = args.count > 3 ? Int(args[3]) ?? 14 : 14
+    guard let s = World.scenario(zone) else { fatalError("no scenario") }
+    for on in [false, true] {
+        var kills = 0, deaths = 0, roots = 0, wipes = 0, hits = 0, who: [String: Int] = [:]
+        for sd in 1...6 {
+            var party = makeParty(level: lvl, size: 6); party.remove(at: 2)
+            if !on { for i in party.indices { party[i].rules.removeAll { $0.action == Special.root || $0.action == "root" } } }
+            let sim = Simulation(scenario: s, party: party, seed: UInt64(sd))
+            sim.enqueue(.mode(.hold))
+            for _ in 0..<(20 * 600) where sim.outcome == nil {
+                sim.step(0.1)
+                // Tenths of a second somebody spent inside a parked monster's reach.
+                for m in sim.engaged where m.has(.root) && m !== sim.assist {
+                    if sim.characters.contains(where: { $0.alive && $0.pos.dist(m.pos) <= sim.meleeRange(m, $0) }) { hits += 1 }
+                    for c in sim.characters where c.alive && c.pos.dist(m.pos) <= sim.meleeRange(m, c) { who[c.character!.cls.info.short, default: 0] += 1 }
+                }
+            }
+            kills += sim.kills; deaths += sim.deaths
+            roots += sim.landed["root"] ?? 0
+            if sim.characters.allSatisfy({ !$0.alive }) { wipes += 1 }
+        }
+        print("root: \(zone) level \(lvl), @root \(on ? "on " : "off"): kills \(kills), deaths \(deaths), wipes \(wipes)/6, roots landed \(roots), seconds in a parked monster's reach \(hits / 10) \(who.mapValues { $0 / 10 })")
+    }
+}
+
+// simcheck backup [scenario] [level]: a warrior, a cleric, a monk and two shamans who both slow and both
+// keep the run-speed buff up. Who casts each: nobody marked, the second shaman marked as back-up,
+// and the second marked as back-up while the first is set to do nothing by itself.
+if which == "backup" {
+    let zone = args.count > 2 ? args[2] : "mire2"
+    let lvl = args.count > 3 ? Int(args[3]) ?? 16 : 16
+    guard let s = World.scenario(zone) else { fatalError("no scenario") }
+    for setup in ["nobody marked", "second is back-up", "second is back-up, first on manual"] {
+        var by: [String: [String: Int]] = [:]
+        var kills = 0, deaths = 0
+        for sd in 1...4 {
+            var rng = RNG(seed: 99)
+            var party = [ClassKind.warrior, .cleric, .shaman, .shaman, .monk].enumerated().map { i, c -> Character in
+                var ch = Character(name: ["Brakka", "Ione", "First", "Second", "Tam"][i], race: i == 0 ? .ogre : .dwarf, cls: c, level: lvl)
+                ch.outfit(level: lvl, rng: &rng); ch.autoSpend(); ch.ensureSkills()
+                return ch
+            }
+            if setup != "nobody marked" { party[3].scriptBackup = ["slow", "sow"] }
+            if setup.hasSuffix("manual") { party[2].tactics = .manual }
+            let sim = Simulation(scenario: s, party: party, seed: UInt64(sd))
+            sim.enqueue(.mode(.hold))
+            var was: [ActorID: String] = [:]
+            for _ in 0..<(15 * 600) where sim.outcome == nil {
+                sim.step(0.1)
+                for c in sim.characters {
+                    let now = c.cast?.ability.id ?? ""
+                    if now != was[c.id] ?? "", now == "slow" || now == "sow" { by[now, default: [:]][c.name, default: 0] += 1 }
+                    was[c.id] = now
+                }
+            }
+            kills += sim.kills; deaths += sim.deaths
+        }
+        print("backup: \(zone) level \(lvl), \(setup): slow \(by["slow"] ?? [:]), run-speed buff \(by["sow"] ?? [:]), kills \(kills), deaths \(deaths)")
+    }
 }
 
 // simcheck heal [-v]: a tank and healers against one hard-hitting named monster, new healing
@@ -930,4 +1069,234 @@ if which == "melody", let s = World.scenario("tusk1") {
     log = []
     sim.enqueue(.stop(b.id)); run(5)
     print("after stop: \(log.isEmpty ? "silent" : log.joined(separator: " | "))")
+}
+
+// simcheck riposte: melee who are not tanking get behind the monster, and only the tank is riposted.
+if which == "riposte", let s = World.scenario("ember1") {
+    func mk(_ n: String, _ c: ClassKind, _ lvl: Int, _ rng: inout RNG) -> Character {
+        var ch = Character(name: n, race: .human, cls: c, level: lvl)
+        ch.outfit(level: lvl, rng: &rng); ch.autoSpend()
+        return ch
+    }
+    let names = ["warrior", "monk", "ranger", "rogue", "cleric"]
+    var behindT = [Double](repeating: 0, count: 5), fightT = [Double](repeating: 0, count: 5), rips = [Int](repeating: 0, count: 5)
+    var petRips = 0
+    for sd in 1...8 {
+        var rng = RNG(seed: 7)
+        let party = [mk("Brakka", .warrior, 20, &rng), mk("Mo", .monk, 20, &rng), mk("Ran", .ranger, 20, &rng),
+                     mk("Pip", .rogue, 20, &rng), mk("Ione", .cleric, 20, &rng)]
+        let sim = Simulation(scenario: s, party: party, seed: UInt64(sd))
+        sim.enqueue(.mode(.follow))
+        let cs = sim.characters
+        let m = sim.actors.filter { $0.tmpl?.key == "gob" }.min { $0.pos.dist(cs[0].pos) < $1.pos.dist(cs[0].pos) }!
+        for o in sim.actors where sim.isEnemyMob(o) && o !== m { o.pos = Vec2(-500, -500); o.home = o.pos }
+        m.maxHP = 20000; m.hp = 20000
+        sim.enqueue(.assist(m.id))
+        for _ in 0..<1200 where m.alive {
+            sim.step(0.1)
+            for (i, c) in cs.enumerated() where m.ai == .combat && c.alive && c.pos.dist(m.pos) < 3.5 && m.target != c.id {
+                fightT[i] += 0.1
+                if sim.behind(c, m) { behindT[i] += 0.1 }
+            }
+        }
+        for (i, c) in cs.enumerated() { rips[i] += sim.riposted[c.id] ?? 0 }
+        petRips += sim.riposted.filter { k, _ in !cs.contains { $0.id == k } }.values.reduce(0, +)
+    }
+    for i in 0..<4 {
+        print(String(format: "riposte: %@ behind %.0f%% of the time it is not tanking (%.0f s), riposted %d times",
+                     names[i], 100 * behindT[i] / max(0.1, fightT[i]), fightT[i], rips[i]))
+    }
+    print("riposte: others riposted \(petRips) times")
+}
+
+// simcheck recast [level]: how often a buff, debuff or song is cast on top of one still running.
+// Three ways of casting: the class scripts, a buff plan for everything, and everything on auto-repeat.
+if which == "recast" {
+    let lvl = levelArg ?? 30
+    for setup in ["script", "plan", "auto"] {
+        var clipped: [String: (Int, Double, Double)] = [:], landed: [String: Int] = [:]
+        for (sid, half) in [("tusk3", 0), ("mire1", 1), ("ember1", 0), ("ember1", 1)] {
+            guard let s = World.scenario(sid) else { continue }
+            let all = makeParty(level: lvl, size: 12)
+            var party = Array(half == 0 ? all.prefix(6) : all.suffix(6))
+            if !party.contains(where: { $0.cls == .monk }) { party[0].rules.insert(Rule(.partyRested, 60, Special.pull), at: 0) }
+            for i in party.indices {
+                let own = party[i].loadout.compactMap { Abilities.all[$0] }.filter { !$0.statusKinds.isEmpty }
+                if setup == "plan" {
+                    party[i].buffPlan = Dictionary(uniqueKeysWithValues: own.filter { !$0.target.hostile }.map { ($0.id, ["*"]) })
+                }
+                if setup == "auto" { party[i].autoUse = own.map { $0.id } }
+            }
+            let sim = Simulation(scenario: s, party: party, seed: seed)
+            sim.enqueue(.mode(.hold))
+            var n = 0
+            while sim.outcome == nil && n < 9000 { sim.step(0.1); n += 1 }
+            for (k, v) in sim.clipped { let c = clipped[k] ?? (0, 0, 0); clipped[k] = (c.0 + v.0, max(c.1, v.1), c.2 + v.2) }
+            for (k, v) in sim.landed { landed[k, default: 0] += v }
+        }
+        print("recast (\(setup)): ability, landed, on top of a running one, average share of its time thrown away, most seconds thrown away")
+        for k in landed.keys.sorted() {
+            let c = clipped[k] ?? (0, 0, 0)
+            print(String(format: "  %-14@ %5d %5d  %3.0f%%  %6.1f s", k, landed[k]!, c.0, c.0 > 0 ? 100 * c.2 / Double(c.0) : 0, c.1))
+        }
+    }
+}
+
+// simcheck engage: you attack a monster; does the rest of the group pile in? For each setting,
+// following and camped, driving the tank and driving the rogue: how many of the other three are
+// fight it in the first 25 seconds, and in the 12 seconds after calling it with G.
+if which == "engage", let s = World.scenario("ember1") {
+    func mk(_ n: String, _ c: ClassKind, _ rng: inout RNG) -> Character {
+        var ch = Character(name: n, race: .human, cls: c, level: 20)
+        ch.outfit(level: 20, rng: &rng); ch.autoSpend()
+        return ch
+    }
+    for rule in EngageRule.allCases {
+        for mode in [GroupMode.follow, .hold] {
+            for drive in [0, 2] {
+                var rng = RNG(seed: 7)
+                let party = [mk("Brakka", .warrior, &rng), mk("Mo", .monk, &rng), mk("Pip", .rogue, &rng), mk("Zap", .wizard, &rng)]
+                let sim = Simulation(scenario: s, party: party, seed: seed)
+                let cs = sim.characters, me = cs[drive]
+                let m = sim.actors.filter { $0.tmpl?.key == "gob" }.min { $0.pos.dist(me.pos) < $1.pos.dist(me.pos) }!
+                for o in sim.actors where sim.isEnemyMob(o) && o !== m { o.pos = Vec2(-500, -500); o.home = o.pos }
+                m.maxHP = 50000; m.hp = 50000
+                sim.enqueue(.control(me.id)); sim.enqueue(.mode(mode)); sim.enqueue(.engage(rule))
+                for _ in 0..<10 { sim.step(0.1) }
+                sim.enqueue(.attack(me.id, m.id))
+                func fighting() -> Set<Int> {
+                    Set(cs.filter { c in c !== me && c.alive && (c.autoAttack && c.target == m.id && c.pos.dist(m.pos) < 4 || c.cast?.target == m.id) }.map { $0.id })
+                }
+                var seen = Set<Int>()
+                for _ in 0..<250 { sim.step(0.1); seen.formUnion(fighting()) }
+                let before = seen.count; seen = []
+                let onMe = m.target == me.id
+                sim.enqueue(.assist(m.id))
+                for _ in 0..<120 { sim.step(0.1); seen.formUnion(fighting()) }
+                let most = seen.count
+                print("engage: \(rule.rawValue), \(mode == .follow ? "following" : "camped"), driving the \(drive == 0 ? "tank" : "rogue"): \(before) of 3 joined (monster on \(onMe ? "me" : "someone else")); after G: \(most) of 3")
+            }
+        }
+    }
+}
+
+// simcheck meditate: scripted casters sit mid-fight when under half mana and nothing wants them.
+// With and without: kills, deaths, share of fighting time casters spend seated, how often a seated
+// caster became a monster's target, and average caster mana during fights.
+if which == "meditate" {
+    for on in [false, true] {
+        Simulation.midFightMeditate = on
+        var kills = 0, deaths = 0, seated = 0, fightT = 0, caught = 0, manaSum = 0.0
+        for sid in ["mire1", "mire3", "ember1", "ember2"] {
+            guard let s = World.scenario(sid) else { continue }
+            for sd in 1...3 {
+                let lvl = (s.levels.lowerBound + s.levels.upperBound + 1) / 2
+                let sim = Simulation(scenario: s, party: makeParty(level: lvl, size: GroupRules.cap(for: s, topLevel: lvl)), seed: UInt64(sd))
+                sim.enqueue(.mode(.hold))
+                let casters = sim.characters.filter { $0.stance == .ranged && $0.maxMana > 0 }
+                var was = Set<Int>()
+                var n = 0
+                while sim.outcome == nil && n < 12000 {
+                    sim.step(0.1); n += 1
+                    guard sim.partyInCombat else { was = []; continue }
+                    for c in casters where c.alive {
+                        fightT += 1; manaSum += c.manaPct
+                        if c.sitting { seated += 1 }
+                        let hunted = sim.engaged.contains { $0.target == c.id }
+                        if hunted && was.contains(c.id) { caught += 1 }
+                        if c.sitting && !hunted { was.insert(c.id) } else { was.remove(c.id) }
+                    }
+                }
+                kills += sim.kills; deaths += sim.deaths
+                if args.contains("-v") { print("    \(on ? "on " : "off") \(sid) seed \(sd): kills \(sim.kills), deaths \(sim.deaths)") }
+            }
+        }
+        print(String(format: "meditate %@: kills %d, deaths %d, casters seated %.0f%% of fighting time, seated caster became a target %d times, average caster mana in fights %.0f%%",
+                     on ? "on" : "off", kills, deaths, 100 * Double(seated) / Double(max(1, fightT)), caught, manaSum / Double(max(1, fightT))))
+    }
+}
+
+// simcheck gear: weapon procs, the ranged slot, click effects, spell focus and plain gear.
+if which == "gear", let s = World.scenario("ember1") {
+    var rng = RNG(seed: seed)
+    func dummy(_ c: Character, undead: Bool = false) -> (Simulation, Actor, Actor) {
+        let sim = Simulation(scenario: s, party: [c], seed: seed)
+        let me = sim.characters[0]
+        let m = sim.actors.filter { $0.tmpl?.key == "gob" }.min { $0.pos.dist(me.pos) < $1.pos.dist(me.pos) }!
+        for o in sim.actors where sim.isEnemyMob(o) && o !== m { o.pos = Vec2(-500, -500); o.home = o.pos }
+        m.maxHP = 500000; m.hp = 500000; m.wdmg = 1
+        sim.enqueue(.control(me.id))
+        return (sim, me, m)
+    }
+    for l in Loot.list where l.proc != nil {
+        var out: [String] = []
+        for withProc in [false, true] {
+            var c = Character(name: "T", race: .human, cls: l.classes?.first ?? .warrior, level: 32)
+            c.outfit(level: 32, rng: &rng); c.autoSpend()
+            var it = l.make(level: 32, rng: &rng)
+            if !withProc { it.fixed = nil }      // same weapon, but no longer tied to its table entry
+            c.equip(it)
+            let (sim, me, m) = dummy(c)
+            sim.enqueue(.attack(me.id, m.id))
+            for _ in 0..<3000 { sim.step(0.1) }
+            out.append(String(format: "%6.0f dmg", 500000 - m.hp))
+            if withProc { out.append("\(sim.procs.values.reduce(0, +)) procs in 5 min") }
+        }
+        let it = l.make(level: 32, rng: &rng)
+        print("gear: \(l.name) — \(it.summary)\n      without / with: " + out.joined(separator: ", "))
+    }
+    // Ranged slot: one shot from range, then one from up close.
+    var w = Character(name: "W", race: .human, cls: .warrior, level: 12)
+    w.outfit(level: 12, rng: &rng); w.autoSpend()
+    w.equip(Loot.items["longbow"]!.make(level: 12, rng: &rng))
+    print("gear: \(w[.ranged]!.name) — \(w[.ranged]!.summary); abilities gained: \(w.itemAbilities)")
+    do {
+        let (sim, me, m) = dummy(w)
+        m.pos = me.pos + Vec2(9, 0); m.home = m.pos
+        for _ in 0..<5 { sim.step(0.1) }
+        let d0 = me.pos.dist(m.pos)
+        sim.enqueue(.cast(me.id, "shoot", m.id))
+        for _ in 0..<12 { sim.step(0.1) }
+        let far = 500000 - m.hp, cd = sim.cooldownLeft(me, Abilities.all["shoot"]!)
+        m.pos = me.pos + Vec2(1, 0)
+        for _ in 0..<60 { sim.step(0.1) }
+        let before = 500000 - m.hp
+        me.autoAttack = false
+        sim.enqueue(.cast(me.id, "shoot", m.id))
+        for _ in 0..<12 { sim.step(0.1) }
+        print(String(format: "gear: shot from %.0f away did %.0f, ready again in %.1fs; from melee range did %.0f", d0, far, cd, (500000 - m.hp) - before))
+    }
+    // Click effect and focus.
+    var t = Character(name: "K", race: .human, cls: .warrior, level: 34)
+    t.outfit(level: 34, rng: &rng); t.equip(Loot.items["bulwark"]!.make(level: 34, rng: &rng))
+    do {
+        let (sim, me, _) = dummy(t)
+        sim.enqueue(.cast(me.id, "i.ward", me.id))
+        for _ in 0..<5 { sim.step(0.1) }
+        print("gear: \(t[.offhand]!.name) click → rune of \(Int(me.mag(.rune))), cooldown \(Int(sim.cooldownLeft(me, Abilities.all["i.ward"]!)))s")
+    }
+    for withRobe in [false, true] {
+        var z = Character(name: "Z", race: .human, cls: .wizard, level: 30)
+        z.outfit(level: 30, rng: &rng)
+        if withRobe { z.equip(Loot.items["robes"]!.make(level: 30, rng: &rng)) }
+        let (sim, me, m) = dummy(z)
+        m.pos = me.pos + Vec2(6, 0); m.home = m.pos
+        let slow = me.abilities.compactMap { Abilities.all[$0] }.filter { $0.target == .enemy }.max { sim.spell(me, $0).cast < sim.spell(me, $1).cast }!
+        sim.enqueue(.cast(me.id, slow.id, m.id))
+        for _ in 0..<3 { sim.step(0.1) }
+        if let c = me.cast { print(String(format: "gear: wizard %@ casts %@ in %.2fs", withRobe ? "in Gleaming Robes" : "without focus", c.ability.name, c.done - c.start)) }
+    }
+    // Plain gear by tier, and that every piece has someone who can wear it.
+    for lv in [5, 15, 28] {
+        let items = (0..<3000).map { _ in Loot.plainItem(level: lv, rng: &rng) }
+        let orphans = items.filter { it in !ClassKind.allCases.contains { it.usable(by: $0) } }.count
+        let kinds = Dictionary(grouping: items, by: { $0.slot == .weapon ? "weapon" : $0.slot == .ranged ? "bow" : $0.slot == .offhand ? "offhand" : "armor" }).mapValues { $0.count / 30 }
+        print("gear: plain at level \(lv): \(kinds.sorted { $0.key < $1.key }.map { "\($0.key) \($0.value)%" }.joined(separator: ", ")), \(Set(items.map { $0.name }).count) different, unusable by anyone: \(orphans)")
+        for it in items.prefix(5) { print("      \(it.name) — \(it.summary)") }
+        let old = Item.make(slot: .weapon, level: lv, rarity: 0, weapon: .blade, rng: &rng)
+        let ws = items.filter { $0.weapon == .blade }
+        print(String(format: "      blades average %.1f damage a second; the old generator's: %.1f", ws.reduce(0) { $0 + $1.dmg / $1.delay } / Double(max(1, ws.count)), old.dmg / old.delay))
+    }
+    let dup = Dictionary(grouping: Loot.list, by: { $0.name }).filter { $0.value.count > 1 }.keys
+    if !dup.isEmpty { print("gear: DUPLICATE NAMES", dup) }
 }

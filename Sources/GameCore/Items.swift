@@ -1,7 +1,7 @@
 import Foundation
 
 public enum Slot: String, CaseIterable, Codable, Identifiable {
-    case weapon, offhand, head, face, ear, neck, shoulders, back, chest, arms, wrist, hands, waist, legs, feet, ring
+    case weapon, offhand, ranged, head, face, ear, neck, shoulders, back, chest, arms, wrist, hands, waist, legs, feet, ring
     public var id: String { rawValue }
     public var label: String { rawValue.capitalized }
 }
@@ -32,6 +32,16 @@ public struct Item: Codable, Identifiable, Equatable {
     /// Set on items from the loot tables: the class list alone decides who may use them.
     public var fixed: Bool?
 
+    /// The loot table entry this came from, found by name so that gear in older saves gains its effects too.
+    public var source: LootItem? { fixed == true ? Loot.byName[name] : nil }
+    /// A spell the weapon sometimes casts on what it hits, and the level you must be for it to work.
+    public var proc: Ability? { source?.proc.flatMap { Abilities.all[$0] } }
+    /// Levels here are compressed against the source, so a proc never asks for more than the level of the monster that dropped the weapon.
+    public var procLevel: Int { min(source?.procLevel ?? 1, level) }
+    public var focus: Focus? { source?.focus }
+    /// A spell you can cast from the item while wearing it, at no mana.
+    public var click: Ability? { source?.click.flatMap { Abilities.all[$0] } }
+
     public func usable(by c: ClassKind) -> Bool {
         if let only = classes, !only.contains(c) { return false }
         if fixed == true { return true }
@@ -39,7 +49,9 @@ public struct Item: Codable, Identifiable, Equatable {
         switch slot {
         case .weapon: return weapon.map { i.weapons.contains($0) } ?? false
         case .offhand: return casterOffhand ? i.mpl >= 10 : i.shield
-        case .neck, .ring: return true
+        case .ranged: return [.warrior, .paladin, .ranger, .shadowKnight, .rogue].contains(c)
+        case .ring: return true
+        case .neck: return armor.map { $0 <= i.armor } ?? true
         default: return (armor ?? .cloth) <= i.armor
         }
     }
@@ -58,6 +70,9 @@ public struct Item: Codable, Identifiable, Equatable {
         if mana > 0 { p.append("+\(Int(mana)) mana") }
         if let h = haste, h > 0 { p.append("\(Int((h * 100).rounded()))% haste") }
         for s in Stat.allCases where stats[s] != 0 { p.append("\(stats[s] > 0 ? "+" : "")\(stats[s]) \(s.label)") }
+        if let pr = proc { p.append("procs \(pr.name)" + (procLevel > 1 ? " (level \(procLevel))" : "")) }
+        if let cl = click { p.append("click: \(cl.name)") }
+        if let f = focus { p.append(f.label) }
         if let a = armor, slot != .offhand { p.append(a.label) }
         if let only = classes { p.append(only.map { $0.info.short }.joined(separator: " ")) }
         if requiredLevel > 1 { p.append("requires level \(requiredLevel)") }
@@ -69,7 +84,11 @@ public struct Item: Codable, Identifiable, Equatable {
         let i = c.info
         var s = ac + hp / 6 + (i.mpl > 0 ? mana / 5 : 0) + (haste ?? 0) * (i.mpl >= 10 ? 10 : 60)
         // A rogue without a piercing weapon cannot backstab, which is most of what a rogue does.
-        if dmg > 0 { s += dmg / max(0.5, delay) * 12 * (c == .rogue && weapon != .pierce ? 0.5 : 1) }
+        // A bow is fired now and then, not swung all fight, so its damage counts for much less.
+        if dmg > 0 { s += dmg / max(0.5, delay) * (slot == .ranged ? 3 : 12) * (c == .rogue && weapon != .pierce ? 0.5 : 1) }
+        if proc != nil { s += 4 + Double(level) * 0.3 }
+        if click != nil { s += 2 + Double(level) * 0.15 }
+        if focus != nil && i.mpl > 0 { s += 6 }
         for st in Stat.allCases {
             let w: Double
             if st == i.castStat { w = 1.3 }

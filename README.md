@@ -55,8 +55,8 @@ Each character can also have its own hotkeys: lists of slash commands such as
 of combat. Edit them under Hotkeys in the guild hall; "Show commands" lists the language.
 
 Party frames list each character's buffs in green and afflictions in red, with time left; the
-target frame does the same for your target. Casters can keep eight spells memorized: choose which
-under Abilities in the guild hall.
+target frame does the same for your target. There are no spell slots: the numbered bar holds the first ten abilities,
+and lasting buffs and anything else sit in the Spells menu beside it.
 
 Set a camp with H and a scripted puller (the monk by default) will fetch monsters by itself.
 
@@ -78,4 +78,4 @@ swift run -c release simcheck all
 
 `TrainToZone --sheet out.png` writes every sprite to one image.
 `simcheck <scenario> <level> <seed> <minutes> -v` prints the combat log; `-d` traces the party.
-`simcheck queue`, `range`, `macro`, `buffs`, `pl`, `slots`, `ladder druid`, `heal`, `healroles`, `rogue`, `tactics`, `petmez`, `tap` and others are focused checks; see the bottom of `Sources/simcheck/main.swift`.
+`simcheck queue`, `range`, `macro`, `buffs`, `pl`, `spells`, `ladder druid`, `heal`, `healroles`, `rogue`, `tactics`, `petmez`, `tap` and others are focused checks; see the bottom of `Sources/simcheck/main.swift`.

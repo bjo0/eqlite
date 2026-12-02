@@ -47,7 +47,7 @@ invisibility, sneak, faction standing.
 | Effect | Behaviour |
 |---|---|
 | Mesmerize | Target does nothing. Breaks on any damage, including damage-over-time ticks. Scripted party members will not attack a mezzed assist target unless nothing else is awake |
-| Root | Cannot move, still attacks in reach. 30% chance to break on each direct spell hit |
+| Root | Cannot move, still attacks in reach. 30% chance to break on each direct spell hit. Scripted casters root adds that have not reached the melee when nobody can mesmerize them |
 | Stun | Does nothing; interrupts a cast in progress. Ogres resist 75% |
 | Snare | −55% to −60% movement. Rooted or snared monsters cannot effectively run for help |
 | Fear | Target runs to random nearby points and does not attack. It can run into other camps |
@@ -94,8 +94,8 @@ Slow is deliberately left usable on bosses.
 
 Spells come in ranks copied from a classic EverQuest spell list: each line (direct heal, root,
 fire nuke…) upgrades to a new spell at the level that class really got it, with that spell's
-mana, cast time and power. Eight spells can be memorized at a time; the rest are set aside in the
-guild hall. See "Spell ladders" and "Spell slots" in `formulas-and-status.md`. Melee skills still
+mana, cast time and power. There are no spell slots: everything a character knows is ready. Lasting buffs live in the
+Spells menu beside the numbered bar. See "Spell ladders" and "Spell bar and menu" in `formulas-and-status.md`. Melee skills still
 scale linearly with level. Full list: `Abilities.swift`,
 class tables: `Classes.swift`.
 

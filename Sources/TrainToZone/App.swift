@@ -204,7 +204,19 @@ struct AdventureView: View {
         }
         .onAppear {
             guard party.isEmpty else { return }
-            // Start with whoever you were looking at in the guild hall, then the highest levels.
+            // Pick up the place and group from the last adventure, leaving out anyone no longer on the roster.
+            let d = UserDefaults.standard
+            func ids(_ key: String) -> [UUID] {
+                (d.stringArray(forKey: key) ?? []).compactMap { UUID(uuidString: $0) }.filter { model.index(of: $0) != nil }
+            }
+            let lastParty = ids("lastParty")
+            if !lastParty.isEmpty {
+                if let s = d.string(forKey: "lastScenario"), World.scenario(s) != nil { scenarioID = s }
+                party = Array(lastParty.prefix(cap))
+                helpers = ids("lastHelpers").filter { !party.contains($0) }
+                return
+            }
+            // Otherwise start with whoever you were looking at in the guild hall, then the highest levels.
             var order = model.save.roster.sorted { $0.level > $1.level }.map { $0.id }
             if let sel = model.selected, let i = order.firstIndex(of: sel) { order.insert(order.remove(at: i), at: 0) }
             party = Array(order.prefix(cap))

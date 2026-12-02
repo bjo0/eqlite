@@ -28,6 +28,31 @@ extension Simulation {
         return t.facing.x * n.x + t.facing.y * n.y < -Simulation.behindCos
     }
 
+    /// Monsters that fight with weapons or claws and wits riposte from this level up; animals and summoned things never do.
+    static let riposteLevel = 12
+    /// Off only for the harness, to compare with and without mid-fight meditation.
+    public static var midFightMeditate = true
+
+    /// The chance `t` turns a melee swing from `a` back on them. Only monsters do it, only against
+    /// swings from the front, and not while stunned, mesmerized or running in fear.
+    public func riposteChance(_ t: Actor, against a: Actor) -> Double {
+        guard isEnemyMob(t), let m = t.tmpl, m.level >= Simulation.riposteLevel,
+              m.kind != .animal, m.kind != .summoned,
+              !incapacitated(t), !t.has(.fear), !behind(a, t) else { return 0 }
+        return min(0.12, 0.04 + Double(m.level) * 0.002)
+    }
+
+    /// Where `a` should stand to be at a monster's back, or nil if it is already there or is the one
+    /// the monster is fighting. Attackers fan out so they do not all make for one spot.
+    func rearSpot(_ a: Actor, _ t: Actor) -> Vec2? {
+        guard isEnemyMob(t), t.target != a.id, !behind(a, t) else { return nil }
+        let ang = [0, 0.5, -0.5, 0.9, -0.9][abs(a.id) % 5]
+        let b = Vec2(-t.facing.x, -t.facing.y)
+        let dir = Vec2(b.x * cos(ang) - b.y * sin(ang), b.x * sin(ang) + b.y * cos(ang))
+        let spot = t.pos + dir * (meleeRange(a, t) - 0.4)
+        return map.walk(spot) ? spot : nil
+    }
+
     /// Would a backstab count right now?
     public func canBackstab(_ a: Actor, _ t: Actor) -> Bool { (a.pierce || !a.isCharacter) && behind(a, t) }
 
