@@ -55,6 +55,7 @@
 [sharp, practical] That one in the bone necklace is a shaman, and it will heal everything you do. Kill it first, or stagger it when its hands come up: a bash, a kick, a stun, anything that rattles it breaks the spell.
 [urgent, low] They run when they're nearly done, and they run to their friends and bring them back. Snare it, root it, or drop it before it gets there. Don't chase it into a camp. [quiet, flat] That's how I did it.
 [sharp, urgent] Too many. Don't fight four. Put the spares to sleep or root them where they stand, and kill ONE. Nobody hits a sleeper: the first scratch wakes it. G calls everyone onto your target.
+[quiet, plain, not unkind] So that's dying. [steadier] It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. [flat] But it costs. Past your fifth level every death takes back a little of what you've learned. [dry] And if all of you fall, whatever you were carrying stays where you dropped it.
 [sharp, urgent] Too many, and nobody here can hold one still. Everyone on the same target, G calls it, and the weakest first: every one that drops is one fewer hitting your healer.
 [low, careful, teaching] Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press H to camp there, and bring them to you one room at a time. [firm] Never fight in a doorway you haven't cleared both sides of.
 

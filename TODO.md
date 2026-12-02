@@ -88,7 +88,7 @@ after five pawns were dead, while the journal (J) showed 5/5 and the step ticked
 should follow the same counts as the journal, and move on to the next step ("Report to Edda
 Rourke") when one is finished.
 
-## 13. First death: a voice explains dying, and dying costs experience above level 5 (done, voice not recorded)
+## 13. First death: a voice explains dying, and dying costs experience above level 5 (done)
 
 The first time anyone in the guild dies, a voiced line (field book, most likely Edda) explains what
 death means here. Above level 5, each death should cost a small amount of experience, as a
@@ -96,8 +96,7 @@ disincentive that adds stakes. Check what the rules do today (see "Rewards and p
 docs/formulas-and-status.md) and settle the size of the loss and whether it can cost a level.
 
 Done: above level 5 a death costs 5% of the current level's experience and never a level. It
-replaces the old 10% loss on a wipe. Edda's field-book note appears on the first death. Its voice
-file has not been made yet: `scripts/voices.py make` will pick it up.
+replaces the old 10% loss on a wipe. Edda's field-book note appears on the first death. The note is voiced.
 
 ## 14. Enchanter animations only attack when their owner is hit (done)
 

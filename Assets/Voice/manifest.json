@@ -1,5 +1,5 @@
 {
- "spent": 14607,
+ "spent": 14774,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -1253,6 +1253,13 @@
    "sig": "fac6721c2dbc",
    "cost": 85,
    "text": "[grave, then pitying] He calls back anyone who runs from him. So nobody runs. Stand, and keep the bone knights off your healer. If you lit his vigil he is the weaker for it... [softly] poor man."
+  },
+  "edda-79fbd08e48dc5aea": {
+   "speaker": "edda",
+   "scene": "hint//death",
+   "sig": "810172041155",
+   "cost": 167,
+   "text": "[quiet, plain, not unkind] So that's dying. [steadier] It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. [flat] But it costs. Past your fifth level every death takes back a little of what you've learned. [dry] And if all of you fall, whatever you were carrying stays where you dropped it."
   }
  }
 }
