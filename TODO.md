@@ -16,9 +16,6 @@ takes the next number (46) and goes under the category it fits.
 **Voice and speech**
 - 44. The narrator introduces a person the first time you talk to them
 
-**Interface**
-- 45. Make the Fordwatch legend ("! has work for the guild...") glanceable
-
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
 
@@ -95,14 +92,6 @@ thing here. Research and a plan first; building follows from the plan.
 
 When you enter a conversation with someone for the first time, the default narrator should
 introduce them: read who they are, read their description, and so on, before they speak.
-
-## Interface
-
-### 45. Make the Fordwatch legend glanceable
-
-The line under the town list ("! has work for the guild. ? is waiting to hear how it went. More
-people come to Fordwatch as the guild makes its name.") is a sentence to read. Make it something
-taken in at a glance, in the manner of to-do 40.
 
 ---
 
@@ -509,6 +498,14 @@ face for how much someone does unasked, and right-clicking a bar spell plus the 
 Their voice direction is in acting.txt, and all four are recorded.
 
 ## Interface
+
+### 45. Make the Fordwatch legend glanceable
+
+The line under the town list ("! has work for the guild. ? is waiting to hear how it went. More
+people come to Fordwatch as the guild makes its name.") is a sentence to read. Make it something
+taken in at a glance, in the manner of to-do 40.
+
+Done: the sentence is now a key of the marks themselves with a word each: "! work", "? report", and the green NEW badge with "not yet met". The full sentence is the tooltip (`TownView` in `StoryViews.swift`). Not looked at in the app.
 
 ### 24. The party-size line on the guild screen should be glanceable
 
