@@ -429,5 +429,7 @@ public struct SaveData: Codable {
     public var roster: [Character] = []
     public var stash: [Item] = []
     public var cleared: [String] = []
+    /// The story so far. Optional so that saves from before there was one still load.
+    public var story: QuestLog?
     public init() {}
 }

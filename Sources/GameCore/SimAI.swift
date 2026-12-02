@@ -77,7 +77,20 @@ extension Simulation {
             guard map.sees(m.pos, a.pos) else { continue }
             best = a; bd = d
         }
-        guard let b = best else { return false }
+        guard let b = best else { m.noticeAt = 0; return false }
+        // It takes a moment to react: time enough to duck back round the corner.
+        if Simulation.noticeDelay > 0 {
+            if m.noticeAt == 0 {
+                m.noticeAt = time + Simulation.noticeDelay
+                m.moveGoal = nil; m.path = []
+                let d = (b.pos - m.pos).norm
+                if d != .zero { m.facing = d }
+                fx.append(.text(m.id, "?"))
+                return false
+            }
+            if time < m.noticeAt { return false }
+        }
+        m.noticeAt = 0
         addHate(m, b, 1)
         return true
     }
@@ -92,6 +105,7 @@ extension Simulation {
         switch m.ai {
         case .idle:
             if proximity(m) { return }
+            if m.noticeAt > 0 { return }      // staring at someone: no wandering off
             if m.roam > 0 && m.moveGoal == nil && time >= m.roamAt {
                 m.roamAt = time + rng.range(3, 9)
                 let p = m.home + Vec2(rng.range(-m.roam, m.roam), rng.range(-m.roam, m.roam))

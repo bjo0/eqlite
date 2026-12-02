@@ -35,6 +35,7 @@ struct RootView: View {
     var body: some View {
         switch model.screen {
         case .guild: GuildView()
+        case .town: TownView()
         case .adventure: AdventureView()
         case .battle: BattleView()
         }

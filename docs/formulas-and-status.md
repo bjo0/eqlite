@@ -775,3 +775,73 @@ on "root parking"):
 20 minutes, without and with the rule. mire2 level 11: kills 237 → 274, deaths 10 → 4, wipes 2 → 0.
 ember1 level 19: kills 211 → 227, no deaths either way. Fighters still spend some time in a parked
 monster's reach (about 2% of the run).
+
+## Fog of war and the notice delay
+
+**Fog of war** (`SimSight.swift`, `Simulation.fogOfWar`, on by default; button beside the sound
+toggle in a zone). The player sees only tiles some living party member has a clear line to within
+`sightRadius` (20 m), plus the walls bordering them. Walls block sight; trees and boulders do not.
+Tiles seen before but not now are dimmed and show no monsters; tiles never seen are black.
+Monsters, their corpses, and their floating numbers are hidden outside current view, and cannot be
+clicked or tab-targeted there. Sight is taken from the centre of the tile each member stands on and
+recomputed only when someone changes tile. Pets do not add sight. What has been explored is kept
+for the visit and not saved.
+
+This is display only. Scripted characters, and the puller in particular, still know where every
+monster is; nothing in the simulation's decisions reads the fog, and the harness never computes it.
+
+**Notice delay** (`Simulation.noticeDelay`, 1.2 s). An idle monster that has someone in its notice
+range and in sight no longer attacks at once. It stops, turns to face them, shows "?", and attacks
+only if on a later check, 1.2 s or more after, someone is still in range and in sight. If nobody
+is on any check in between, it forgets and the clock starts again next time. Anything that adds
+hate directly (a spell, a hit, a call for help from a neighbour) skips the delay.
+
+The delay changes scripted play too: a puller running past idle monsters often clears their
+notice range before they react. `simcheck all`, before and after: mire2 116 -> 111 kills, mire3
+114 -> 113, ember1 91 -> 62 (97 -> 63 averaged over three seeds), no deaths in either; the
+two-person and raid runs lose as before, sooner (3.3 and 15.6 minutes). Why ember1 drops by a
+third has not been confirmed; fewer accidental adds per pull is the guess. `NOTICE=<seconds>` in the
+environment overrides the delay for a harness run.
+
+## Story, quests and puzzles
+
+The setting, the people and every solution are in `docs/world.md`. The mechanics:
+
+- **Town.** The guild hall has a Fordwatch button. People there mark `!` when they have work and
+  `?` when they are waiting for a report. Talking is by keyword, as in the source game: the yellow
+  words in what someone says are what you can ask about next. The same word gets different answers
+  as the story moves.
+- **Quest log.** One per guild, not per character, saved with the game (`SaveData.story`). A quest
+  is a list of steps; a step is a list of goals (kill a kind of monster, gather a quest item, do
+  something in a zone, report to someone). A step completes when all its goals are met.
+- **Kills and drops** count only while a step wants them, and only in the zone it names. Quest
+  items drop only for a step that is gathering them.
+- **Progress survives a wipe.** Loot is still lost on a wipe; what was done for a quest is not.
+- **Rewards.** Experience is a fraction of a level for a character of the quest's level, paid to
+  everyone in the group that last went out (the whole roster if none has). Items go to the stash.
+- **Objects in zones.** Signs to read, chests, levers, stones, plates, doors, and people. Click
+  one, or press E for the nearest: the character you are driving walks to it and uses it. A
+  flagstone works by being stood on. Everything read is kept in the journal (J), in or out of a zone.
+- **Puzzles** are sets of objects: use them in an order; light them all where each flips others;
+  hold several down at once; or in order against a clock. A wrong step in an ordered puzzle resets
+  it and may spawn monsters. Solving can open a door, spawn guards, give an item, or weaken a boss.
+- **Doors** are wall until they open. Nothing is spawned behind one until it does, so the puller's
+  script never tries to reach a monster it cannot path to.
+- **The battle pauses** while you read, talk, or have the journal open.
+- **Zone-entry narration** plays once per zone, the first time the guild walks in.
+
+- **The field book.** Notes on how to handle what is in front of you, written in the margins by
+  the people of Fordwatch who know each place (Edda for the hill, Pell and Ilse for the drowned
+  city, Hesk for Emberdeep). A note comes up, without pausing the fight, the first time its moment
+  arrives: two monsters at one fire in view (a different note depending on whether anyone in the
+  party has Lull), a healer in view, a monster turning to run, four on the party at once, the first
+  kill, the first usable object. Each shows once per guild, at most one every 25 seconds, and is
+  kept in the journal. "Field book on/off" in the controls turns them off.
+
+Checked by `swift run simcheck story`: content references, every object reachable, every puzzle
+solvable (logic puzzles by trying every combination), every quest played through its dialogue from
+offer to reward, and a live run confirming kills and drops are counted.
+
+Not built: recorded or synthesized voices (see the end of `docs/world.md` for what is ready),
+cutscenes beyond the entry narration, reputation, and any penalty for killing the frogfolk the
+story asks you to think twice about.

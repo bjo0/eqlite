@@ -126,12 +126,16 @@ public struct Layout {
     public var map: GameMap
     public var spawns: [SpawnPoint]
     public var start: Vec2
+    public var props: [Prop] = []
+    public var puzzles: [Puzzle] = []
 }
 
 /// Tiny level-building DSL: carve rooms and halls out of rock, or start open and drop obstacles.
 public struct MapBuilder {
     public var map: GameMap
     public var spawns: [SpawnPoint] = []
+    public var props: [Prop] = []
+    public var puzzles: [Puzzle] = []
     var rng: RNG
 
     public init(_ w: Int, _ h: Int, open: Bool = false, seed: UInt64 = 1) {
@@ -182,6 +186,7 @@ public struct MapBuilder {
 
     public mutating func finish(start: Vec2) -> Layout {
         fill(Int(start.x) - 1, Int(start.y) - 1, 3, 3, true)
-        return Layout(map: map, spawns: spawns, start: start)
+        for p in props { for t in p.tiles { map.open[t] = false; map.low[t] = false } }
+        return Layout(map: map, spawns: spawns, start: start, props: props, puzzles: puzzles)
     }
 }

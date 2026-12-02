@@ -3,7 +3,7 @@ import Combine
 import GameCore
 import SwiftUI
 
-enum Screen { case guild, adventure, battle }
+enum Screen { case guild, town, adventure, battle }
 
 struct BattleSummary {
     let outcome: Outcome?
@@ -23,8 +23,21 @@ final class AppModel: ObservableObject {
     @Published var summary: BattleSummary?
     /// Ability waiting for the player to click a monster to use it on.
     @Published var armed: String?
+    /// Someone being spoken to, something being read, and the journal: each pauses a battle while it is up.
+    @Published var talk: Conversation?
+    @Published var note: Note?
+    @Published var journal = false
+    /// The field-book note the player has dismissed, so it does not come back.
+    @Published var hintClosed: String?
+    var storyOpen: Bool { talk != nil || note != nil || journal }
     @Published var showKeys = !UserDefaults.standard.bool(forKey: "hideKeys") {
         didSet { UserDefaults.standard.set(!showKeys, forKey: "hideKeys") }
+    }
+    @Published var fog = !UserDefaults.standard.bool(forKey: "noFog") {
+        didSet { UserDefaults.standard.set(!fog, forKey: "noFog"); Simulation.fogOfWar = fog }
+    }
+    @Published var hints = !UserDefaults.standard.bool(forKey: "noHints") {
+        didSet { UserDefaults.standard.set(!hints, forKey: "noHints"); Simulation.hintsOn = hints }
     }
     @Published var muted = UserDefaults.standard.bool(forKey: "muted") {
         didSet { UserDefaults.standard.set(muted, forKey: "muted"); Audio.shared.muted = muted }
@@ -95,7 +108,7 @@ final class AppModel: ObservableObject {
         d.set(party.map { $0.uuidString }, forKey: "lastParty")
         d.set(helpers.map { $0.uuidString }, forKey: "lastHelpers")
         before = Dictionary(uniqueKeysWithValues: chars.map { ($0.id, $0.level) })
-        let sim = Simulation(scenario: s, party: chars, outside: Set(helpers), seed: UInt64(Date().timeIntervalSince1970))
+        let sim = Simulation(scenario: s, party: chars, outside: Set(helpers), seed: UInt64(Date().timeIntervalSince1970), quests: save.story ?? QuestLog())
         self.sim = sim
         // Start in control of the first character.
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
@@ -103,7 +116,11 @@ final class AppModel: ObservableObject {
         scene = BattleScene(model: self, sim: sim)
         paused = false; speed = 1; summary = nil; armed = nil; arrows = []
         Audio.shared.muted = muted
+        Simulation.fogOfWar = fog
+        Simulation.hintsOn = hints
         screen = .battle
+        talk = nil; note = nil; journal = false
+        say("scene", s.id)      // what the place is like, the first time you walk in
     }
 
     /// Ends the run. Experience is always kept; loot is only kept if you walk out alive.
@@ -130,13 +147,19 @@ final class AppModel: ObservableObject {
             }
         }
         if !wiped { save.stash.append(contentsOf: sim.loot) }
+        // What was done for a quest stays done, even on a wipe: only the loot is lost.
+        var story = sim.quests
+        story.lastParty = sim.characters.filter { $0.grouped }.compactMap { $0.character?.id }
+        save.story = story
+        talk = nil; note = nil; journal = false
+        levels += payRewards()
         if won && !save.cleared.contains(sim.scenario.id) { save.cleared.append(sim.scenario.id) }
         summary = BattleSummary(outcome: sim.outcome, scenario: sim.scenario.name, loot: wiped ? [] : sim.loot, levels: levels, kills: sim.kills)
         persist()
     }
 
     func leaveBattle() {
-        sim = nil; scene = nil; summary = nil
+        sim = nil; scene = nil; summary = nil; talk = nil; note = nil; journal = false
         screen = .guild
     }
 
@@ -212,7 +235,7 @@ final class AppModel: ObservableObject {
     /// cannot make it skip one or bounce between two.
     func nextTarget() {
         guard let sim = sim, let a = controlled else { return }
-        let foes = sim.actors.filter { $0.alive && sim.hostile(a, $0) && $0.pos.dist(a.pos) < 18 }
+        let foes = sim.actors.filter { $0.alive && sim.hostile(a, $0) && $0.pos.dist(a.pos) < 18 && sim.inSight($0) }
         guard !foes.isEmpty else { return }
         let now = Date()
         if a.target != cycledLast || now.timeIntervalSince(cycledAt) > 4 { cycled = [] }
@@ -235,6 +258,17 @@ final class AppModel: ObservableObject {
     func handleKey(_ e: NSEvent) -> Bool {
         guard let sim = sim else { return false }
         if e.modifierFlags.contains(.command) { return false }
+        // Reading or talking: Esc or Return closes, numbers pick a line, nothing reaches the battle.
+        if storyOpen {
+            let close = e.keyCode == 53 || e.keyCode == 36 || e.keyCode == 49
+            if note != nil { if close { note = nil } }
+            else if journal { if close || e.charactersIgnoringModifiers?.lowercased() == "j" { journal = false } }
+            else if let t = talk {
+                if let n = e.charactersIgnoringModifiers.flatMap({ Int($0) }), n >= 1, n <= t.options.count { say(t.npc, t.options[n - 1]) }
+                else if e.keyCode == 53 || (close && t.options.isEmpty) { talk = nil }
+            }
+            return true
+        }
         if (123...126).contains(e.keyCode) {
             // Held arrows walk the character; ignore the keyboard's auto-repeat so a cast is not re-interrupted.
             if !e.isARepeat { arrows.insert(e.keyCode); sendSteer() }
@@ -277,6 +311,8 @@ final class AppModel: ObservableObject {
         case "t": targetNearest()
         case "y": nextTarget()
         case "u": nextFriendly()
+        case "e": useNearest()
+        case "j": journal = true
         case "r": sim.enqueue(.control(nil))
         case "m": muted.toggle()
         case "/", "?": showKeys.toggle()

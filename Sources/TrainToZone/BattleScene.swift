@@ -116,6 +116,8 @@ final class BattleScene: SKScene {
     let rangeRing = SKShapeNode(circleOfRadius: 1)
     let rangeLabel = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
     var announcedEnd = false
+    let fog = SKSpriteNode()
+    var propNodes: [String: SKNode] = [:]
 
     init(model: AppModel, sim: Simulation) {
         self.model = model; self.sim = sim
@@ -143,10 +145,32 @@ final class BattleScene: SKScene {
         addChild(rangeLabel)
         moveMarker.strokeColor = .white; moveMarker.fillColor = .clear; moveMarker.zPosition = 4; moveMarker.alpha = 0
         addChild(moveMarker)
+        fog.size = CGSize(width: CGFloat(sim.map.w) * T, height: CGFloat(sim.map.h) * T)
+        fog.anchorPoint = .zero; fog.zPosition = 50; fog.isHidden = true
+        addChild(fog)
+        addProps()
         camera = cam
         cam.position = pt(sim.start)
         cam.setScale(0.9)
         addChild(cam)
+    }
+
+    /// One pixel per tile, stretched smooth: black where nobody has been, dimmed where nobody is looking.
+    func redrawFog() {
+        let m = sim.map
+        guard sim.lit.count == m.w * m.h else { return }
+        var px = [UInt8](repeating: 0, count: m.w * m.h * 4)
+        for i in 0..<(m.w * m.h) {
+            px[i * 4 + 3] = sim.lit[i] ? 0 : sim.explored[i] ? 150 : 255
+        }
+        let img: CGImage? = px.withUnsafeMutableBytes { buf in
+            CGContext(data: buf.baseAddress, width: m.w, height: m.h, bitsPerComponent: 8, bytesPerRow: m.w * 4,
+                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)?.makeImage()
+        }
+        guard let cg = img else { return }
+        let tex = SKTexture(cgImage: cg)
+        tex.filteringMode = .linear
+        fog.texture = tex
     }
 
     func mapSprite() -> SKSpriteNode {
@@ -198,7 +222,9 @@ final class BattleScene: SKScene {
     override func update(_ now: TimeInterval) {
         let dt = last == 0 ? 0 : min(0.1, now - last)
         last = now
-        if !model.paused && model.summary == nil {
+        if let r = sim.reading { sim.reading = nil; model.note = Story.note[r] }
+        if let t = sim.talkTo { sim.talkTo = nil; model.say(t) }
+        if !model.paused && model.summary == nil && !model.storyOpen {
             acc += dt * model.speed
             var n = 0
             while acc >= 0.1 && n < 8 { sim.step(0.1); acc -= 0.1; n += 1 }
@@ -216,6 +242,9 @@ final class BattleScene: SKScene {
 
     func sync(_ dt: Double) {
         let ctrl = sim.actor(sim.controlled)
+        fog.isHidden = !Simulation.fogOfWar
+        syncProps()
+        if Simulation.fogOfWar, sim.updateSight() || fog.texture == nil { redrawFog() }
         var seen = Set<ActorID>()
         for a in sim.actors {
             seen.insert(a.id)
@@ -226,6 +255,7 @@ final class BattleScene: SKScene {
                 nodes[a.id] = n
                 addChild(n)
             }
+            n.isHidden = !sim.inSight(a)
             let target = pt(a.pos)
             let k = CGFloat(min(1, dt * 18))
             let dx = target.x - n.position.x, dy = target.y - n.position.y
@@ -282,12 +312,20 @@ final class BattleScene: SKScene {
         }
         for (id, n) in nodes where !seen.contains(id) { n.removeFromParent(); nodes[id] = nil }
 
-        for f in sim.fx { show(f) }
+        for f in sim.fx {
+            // Nothing floats up out of the dark.
+            switch f {
+            case .number(let id, _, _), .heal(let id, _), .text(let id, _): if nodes[id]?.isHidden ?? false { continue }
+            case .beam(let a, let b, _): if (nodes[a]?.isHidden ?? false) || (nodes[b]?.isHidden ?? false) { continue }
+            case .sound: break
+            }
+            show(f)
+        }
         sim.fx.removeAll()
 
         campMarker.isHidden = sim.mode != .hold
         campMarker.position = pt(sim.camp)
-        if let t = sim.actor(ctrl?.target), t.alive, sim.isEnemyMob(t), t.ai == .idle, let tm = t.tmpl {
+        if let t = sim.actor(ctrl?.target), t.alive, sim.isEnemyMob(t), t.ai == .idle, sim.inSight(t), let tm = t.tmpl {
             aggroRing.isHidden = false
             aggroRing.position = pt(t.pos)
             let sc = CGFloat(t.has(.lull) ? 1.2 : tm.aggro) * T
@@ -401,7 +439,7 @@ final class BattleScene: SKScene {
 
     func actorAt(_ p: CGPoint, alive: Bool = true) -> Actor? {
         let v = vec(p)
-        return sim.actors.filter { $0.alive == alive && $0.pos.dist(v) <= $0.radius + 0.35 }
+        return sim.actors.filter { $0.alive == alive && sim.inSight($0) && $0.pos.dist(v) <= $0.radius + 0.35 }
             .min { $0.pos.dist(v) < $1.pos.dist(v) }
     }
 
@@ -414,7 +452,10 @@ final class BattleScene: SKScene {
     override func mouseDown(with e: NSEvent) {
         if e.modifierFlags.contains(.control) { rightDown(e); return }
         let p = e.location(in: self)
-        guard let a = actorAt(p) else { return }
+        guard let a = actorAt(p) else {
+            if let pr = propAt(p), let c = sim.actor(sim.controlled) { sim.enqueue(.use(c.id, pr.id)) }
+            return
+        }
         if let id = model.armed, let c = sim.actor(sim.controlled), c.alive, sim.hostile(c, a) {
             model.armed = nil
             sim.enqueue(.target(c.id, a.id))
@@ -433,11 +474,65 @@ final class BattleScene: SKScene {
         let p = e.location(in: self)
         if let a = actorAt(p), sim.hostile(c, a) {
             sim.enqueue(.target(c.id, a.id))      // targets only: attacking is the Q key
+        } else if let pr = propAt(p) {
+            sim.enqueue(.use(c.id, pr.id))
         } else {
             sim.enqueue(.move(c.id, vec(p)))
             moveMarker.position = p; moveMarker.alpha = 1
             moveMarker.run(.fadeOut(withDuration: 0.5))
         }
+    }
+
+    // MARK: Objects in the zone
+
+    static let glyphs: [PropKind: String] = [.lever: "⊥", .stone: "◆", .brazier: "♨", .bell: "♪", .banner: "⚑", .idol: "☗", .candle: "✦",
+                                             .plate: "▭", .chest: "▣", .sign: "❡", .cage: "▦", .person: "☺"]
+
+    func addProps() {
+        for p in sim.props {
+            let n = SKNode()
+            n.position = pt(p.pos); n.zPosition = 6
+            if p.kind == .door {
+                let xs = p.tiles.map { $0 % sim.map.w }, ys = p.tiles.map { $0 / sim.map.w }
+                let size = CGSize(width: CGFloat((xs.max() ?? 0) - (xs.min() ?? 0) + 1) * T, height: CGFloat((ys.max() ?? 0) - (ys.min() ?? 0) + 1) * T)
+                let r = SKShapeNode(rectOf: size, cornerRadius: 3)
+                r.fillColor = nsColor(0x6B4A2B); r.strokeColor = nsColor(0xD9B36A); r.lineWidth = 2; r.name = "body"
+                n.addChild(r)
+            } else {
+                let r = SKShapeNode(circleOfRadius: T * (p.kind == .plate ? 0.44 : 0.36))
+                r.lineWidth = 1.5; r.name = "body"
+                n.addChild(r)
+                let g = SKLabelNode(fontNamed: "HelveticaNeue-Bold")
+                g.text = BattleScene.glyphs[p.kind] ?? "?"; g.fontSize = 15; g.verticalAlignmentMode = .center; g.name = "glyph"
+                n.addChild(g)
+            }
+            let l = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
+            l.text = p.name; l.fontSize = 8; l.fontColor = NSColor(white: 1, alpha: 0.75)
+            l.verticalAlignmentMode = .top; l.position = CGPoint(x: 0, y: -T * 0.5)
+            n.addChild(l)
+            propNodes[p.id] = n
+            addChild(n)
+        }
+    }
+
+    func syncProps() {
+        for p in sim.props {
+            guard let n = propNodes[p.id], let b = n.childNode(withName: "body") as? SKShapeNode else { continue }
+            if p.kind == .door { n.isHidden = p.on; continue }
+            let person = p.kind == .person || p.kind == .cage
+            // Things that are part of a puzzle glow while they are set; a chest or sign only dims once used.
+            let lit = p.on && ![.chest, .sign, .person, .cage].contains(p.kind)
+            b.fillColor = lit ? nsColor(0xE08A20) : person ? nsColor(0x2A4A40) : nsColor(0x2A2620)
+            b.strokeColor = lit ? nsColor(0xFFE070) : nsColor(0xC9A45A)
+            (n.childNode(withName: "glyph") as? SKLabelNode)?.fontColor = lit ? .black : nsColor(0xF0D890)
+            n.alpha = p.on && p.kind == .chest ? 0.5 : 1
+        }
+    }
+
+    func propAt(_ p: CGPoint) -> Prop? {
+        let v = vec(p)
+        return sim.props.filter { !($0.kind == .door && $0.on) && $0.pos.dist(v) <= ($0.kind == .door ? 1.3 : 0.65) && model.known($0) }
+            .min { $0.pos.dist(v) < $1.pos.dist(v) }
     }
 
     func scroll(_ e: NSEvent) {

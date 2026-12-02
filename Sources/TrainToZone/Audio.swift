@@ -114,6 +114,8 @@ final class Audio {
         add("partyDeath", mix([(0, sweep(0.95, 220, 55, tri, decay: 3.5, vol: 0.5)), (0.05, sweep(0.9, 165, 41, sine, decay: 3.5, vol: 0.4))]))
         add("ding", notes([523.25, 659.25, 783.99, 1046.5], step: 0.09, len: 0.5, tri, decay: 6, vol: 0.3))
         add("loot", notes([1318.5, 1760], step: 0.07, len: 0.16, sine, decay: 18, vol: 0.22))
+        add("click", notes([660], step: 0.01, len: 0.06, tri, decay: 30, vol: 0.25))
+        add("door", notes([110, 98, 82.4], step: 0.14, len: 0.4, tri, decay: 5, vol: 0.3))
         add("aggro", mix([(0, sweep(0.3, 92, 135, saw, decay: 9, vol: 0.3)), (0, noise(0.25, 400, 900, decay: 10, vol: 0.2))]))
         add("mez", mix([(0, sweep(0.55, 880, 880, sine, decay: 5, vol: 0.2)), (0, sweep(0.55, 887, 893, sine, decay: 5, vol: 0.2)),
                         (0.12, sweep(0.4, 1320, 1320, sine, decay: 7, vol: 0.12))]))

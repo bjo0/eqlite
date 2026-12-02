@@ -1,0 +1,346 @@
+import GameCore
+import SwiftUI
+
+/// One exchange: what you said, what was said back, and what you can ask about next.
+struct Conversation {
+    let npc: String
+    var said: String?
+    var lines: [Spoken]
+    var options: [String]
+    var news: [String]
+}
+
+extension AppModel {
+    /// The guild's quest log: the simulation's copy while out in a zone, the saved one in town.
+    var quests: QuestLog {
+        get { sim?.quests ?? save.story ?? QuestLog() }
+        set { if let s = sim { s.quests = newValue } else { save.story = newValue } }
+    }
+
+    func say(_ who: String, _ key: String = "hail") {
+        var log = quests
+        guard let t = Story.reply(who, key, log, level: topLevel) else { return }
+        var news = Story.perform(t.deeds, &log)
+        quests = log
+        if let s = sim { for n in news { s.log.append(n) } } else { news += payRewards(); persist() }
+        var options = (talk?.npc == who ? talk?.options ?? [] : []).filter { $0 != key }
+        for k in Story.keywords(in: t.say) where !options.contains(k) && k != key { options.append(k) }
+        talk = Conversation(npc: who, said: key == "hail" || who == "scene" ? nil : (t.ask ?? "What about \(key)?"),
+                            lines: Story.lines(who, t), options: options.filter { Story.reply(who, $0, log, level: topLevel) != nil }, news: news)
+    }
+
+    /// Hands over what finished quests earned: experience to the group that last went out, equipment to the stash.
+    @discardableResult
+    func payRewards() -> [String] {
+        guard var log = save.story, !(log.unpaid.isEmpty && log.owed.isEmpty) else { return [] }
+        var news: [String] = []
+        var rng = RNG(seed: UInt64(Date().timeIntervalSince1970))
+        func hand(_ id: String, level: Int) {
+            guard let l = Loot.items[id] else { return }
+            let it = l.make(level: level, rng: &rng)
+            save.stash.append(it)
+            news.append("Reward: \(it.name), sent to the stash.")
+        }
+        for id in log.unpaid {
+            guard let q = Story.quest[id] else { continue }
+            var who = save.roster.indices.filter { log.lastParty.contains(save.roster[$0].id) }
+            if who.isEmpty { who = Array(save.roster.indices) }
+            let L = Double(q.level)
+            let xp = (q.xp * 15 * L * L * Character.killsPerLevel(q.level)).rounded()
+            news.append("\(q.name): \(Int(xp)) experience for \(who.map { save.roster[$0].name }.joined(separator: ", ")).")
+            for i in who where save.roster[i].addXP(xp) { news.append("\(save.roster[i].name) reached level \(save.roster[i].level)!") }
+            for it in q.items { hand(it, level: q.level) }
+        }
+        for id in log.owed { hand(id, level: 5) }
+        log.unpaid = []; log.owed = []
+        save.story = log
+        return news
+    }
+
+    func known(_ p: Prop) -> Bool {
+        guard let sim = sim, Simulation.fogOfWar, !sim.explored.isEmpty else { return true }
+        let x = Int(p.pos.x), y = Int(p.pos.y)
+        return (-1...1).contains { dy in (-1...1).contains { dx in
+            let xx = x + dx, yy = y + dy
+            return xx >= 0 && yy >= 0 && xx < sim.map.w && yy < sim.map.h && sim.explored[yy * sim.map.w + xx]
+        } }
+    }
+
+    func useNearest() {
+        guard let sim = sim, let a = controlled else { return }
+        let near = sim.props.filter { !($0.kind == .door && $0.on) && $0.kind != .plate && $0.pos.dist(a.pos) < 6 && known($0) }
+            .min { $0.pos.dist(a.pos) < $1.pos.dist(a.pos) }
+        if let p = near { sim.enqueue(.use(a.id, p.id)) }
+    }
+}
+
+/// Speech with *stage directions* in italics and the [words you can ask about] picked out.
+func storyText(_ s: String) -> Text {
+    var out = Text("")
+    var rest = Substring(s)
+    while let a = rest.firstIndex(where: { $0 == "[" || $0 == "*" }) {
+        out = out + Text(String(rest[..<a]))
+        let close: Swift.Character = rest[a] == "[" ? "]" : "*"
+        let from = rest.index(after: a)
+        guard let b = rest[from...].firstIndex(of: close) else { rest = rest[from...]; continue }
+        let inner = String(rest[from..<b])
+        out = out + (close == "]" ? Text(inner).bold().foregroundColor(.yellow) : Text(inner).italic())
+        rest = rest[rest.index(after: b)...]
+    }
+    return out + Text(String(rest))
+}
+
+struct DialogueView: View {
+    @EnvironmentObject var model: AppModel
+    let talk: Conversation
+    var farewell = "Farewell"
+
+    var body: some View {
+        let who = Story.npc[talk.npc]
+        VStack(alignment: .leading, spacing: 10) {
+            if let n = who, !n.name.isEmpty {
+                HStack(spacing: 8) {
+                    Circle().fill(color(n.color)).frame(width: 14, height: 14)
+                    Text(n.name).font(.title3).bold()
+                    Text(n.title).foregroundColor(.secondary)
+                }
+            }
+            if let said = talk.said { Text("You: \u{201C}\(said)\u{201D}").foregroundColor(.secondary) }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 9) {
+                    ForEach(talk.lines) { l in
+                        if l.speaker == "narrator" {
+                            Text(l.text).italic().foregroundColor(Color(white: 0.75))
+                        } else {
+                            (l.speaker != talk.npc ? Text("\(l.name): ").bold() : Text("")) + storyText(l.text)
+                        }
+                    }
+                    ForEach(talk.news, id: \.self) { n in
+                        Label(n, systemImage: "scroll.fill").font(.callout).foregroundColor(.green)
+                    }
+                }
+                .font(.system(size: 15, design: .serif)).lineSpacing(3)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            Divider()
+            VStack(alignment: .leading, spacing: 4) {
+                ForEach(Array(talk.options.enumerated()), id: \.element) { i, k in
+                    Button { model.say(talk.npc, k) } label: {
+                        Text("\(i + 1).  \(Story.reply(talk.npc, k, model.quests, level: model.topLevel)?.ask ?? "What about \(k)?")")
+                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                    }.buttonStyle(.plain).foregroundColor(.yellow)
+                }
+                Button { model.talk = nil } label: {
+                    Text(talk.npc == "scene" ? "Continue" : farewell).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
+                }.buttonStyle(.plain).foregroundColor(.secondary).keyboardShortcut(.cancelAction)
+            }
+        }
+    }
+}
+
+struct NoteView: View {
+    @EnvironmentObject var model: AppModel
+    let note: Note
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(note.title).font(.title3).bold()
+            ScrollView { Text(note.text).font(.system(size: 15, design: .serif)).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading) }
+            Text("Kept in the journal.").font(.caption).foregroundColor(.secondary)
+            Button("Close") { model.note = nil }.keyboardShortcut(.cancelAction)
+        }
+    }
+}
+
+/// A parchment-dark card floating over whatever is behind it.
+struct StoryCard<Content: View>: View {
+    var width: CGFloat = 560
+    @ViewBuilder var content: Content
+    var body: some View {
+        content
+            .padding(18)
+            .frame(width: width)
+            .frame(maxHeight: 520)
+            .fixedSize(horizontal: false, vertical: true)
+            .background(Color(red: 0.11, green: 0.10, blue: 0.09).opacity(0.97))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(red: 0.85, green: 0.7, blue: 0.4).opacity(0.6)))
+            .cornerRadius(10)
+            .shadow(radius: 20)
+    }
+}
+
+struct JournalView: View {
+    @EnvironmentObject var model: AppModel
+    var body: some View {
+        let log = model.quests
+        ScrollView {
+            VStack(alignment: .leading, spacing: 10) {
+                let active = Story.quests.filter { log.stage[$0.id] != nil }
+                if active.isEmpty && log.done.isEmpty {
+                    Text("Nothing yet. The people of Fordwatch have work for the guild: start with Edda Rourke.").font(.callout).foregroundColor(.secondary)
+                }
+                ForEach(active) { q in
+                    let s = log.stage[q.id] ?? 0
+                    Panel(title: "\(q.name) — level \(q.level)") {
+                        Text(q.stages[s].journal).font(.callout).fixedSize(horizontal: false, vertical: true)
+                        ForEach(Array(q.stages[s].goals.enumerated()), id: \.offset) { i, g in
+                            let have = Story.progress(q, s, i, log)
+                            HStack(alignment: .firstTextBaseline) {
+                                Image(systemName: have >= g.count ? "checkmark.circle.fill" : "circle").foregroundColor(have >= g.count ? .green : .secondary)
+                                Text(g.text + (g.count > 1 ? " (\(have)/\(g.count))" : "")).font(.callout)
+                                Spacer()
+                                if let sc = g.scenario, let w = World.scenario(sc) { Text(w.name).font(.caption2).foregroundColor(.secondary) }
+                            }
+                        }
+                    }
+                }
+                let carried = Story.questItems.filter { (log.items[$0.id] ?? 0) > 0 }
+                if !carried.isEmpty {
+                    Panel(title: "Carried") {
+                        ForEach(carried, id: \.id) { it in
+                            Text("\(log.items[it.id] ?? 0) × \(it.name)").font(.callout)
+                            Text(it.blurb).font(.caption).foregroundColor(.secondary)
+                        }
+                    }
+                }
+                if !log.notes.isEmpty {
+                    Panel(title: "Read along the way") {
+                        ForEach(log.notes.compactMap { Story.note[$0] }, id: \.id) { n in
+                            Button { model.note = n } label: { Label(n.title, systemImage: "doc.text").frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle()) }
+                                .buttonStyle(.plain)
+                        }
+                    }
+                }
+                let pages = Story.hints.filter { log.has("hint." + $0.id) }
+                if !pages.isEmpty {
+                    Panel(title: "Field book") {
+                        ForEach(pages) { h in
+                            Text(h.text).font(.caption).fixedSize(horizontal: false, vertical: true)
+                            Text("— \(Story.npc[h.who]?.name ?? "")").font(.caption2).foregroundColor(.secondary).frame(maxWidth: .infinity, alignment: .trailing)
+                        }
+                    }
+                }
+                let done = Story.quests.filter { log.done.contains($0.id) }
+                if !done.isEmpty {
+                    Panel(title: "Done") {
+                        ForEach(done) { q in
+                            Text(q.name).bold().font(.callout)
+                            Text(q.closing).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+struct TownView: View {
+    @EnvironmentObject var model: AppModel
+
+    func mark(_ n: NPC) -> String {
+        let log = model.quests, lv = model.topLevel
+        if Story.current(log).contains(where: { c in if case .talk(n.id) = c.goal.kind { return Story.test(.ready(c.quest.id), log, level: lv) }; return false }) { return "?" }
+        // Someone has work when a line of theirs that starts a quest could be said right now.
+        if n.topics.contains(where: { t in t.deeds.contains { if case .start(let q) = $0 { return Story.test(.fresh(q), log, level: lv) }; return false } && Story.test(t.when, log, level: lv) }) { return "!" }
+        return ""
+    }
+
+    var body: some View {
+        let here = Story.people.filter { n in n.inTown.map { Story.test($0, model.quests, level: model.topLevel) } ?? false }
+        HStack(alignment: .top, spacing: 0) {
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Fordwatch").font(.title2).bold()
+                Text("The last toll town on the Orl, between the orc hills and the drowned city.").font(.caption).foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                ForEach(here) { n in
+                    Button { model.say(n.id) } label: {
+                        HStack {
+                            Circle().fill(color(n.color)).frame(width: 10, height: 10)
+                            VStack(alignment: .leading) {
+                                Text(n.name).bold()
+                                Text(n.title).font(.caption).foregroundColor(.secondary)
+                            }
+                            Spacer()
+                            Text(mark(n)).font(.title3).bold().foregroundColor(.yellow)
+                        }
+                        .padding(6)
+                        .background(model.talk?.npc == n.id ? Color.accentColor.opacity(0.3) : Color.clear)
+                        .cornerRadius(5).contentShape(Rectangle())
+                    }.buttonStyle(.plain)
+                }
+                Text("! has work for the guild.  ? is waiting to hear how it went.").font(.caption2).foregroundColor(.secondary)
+                Spacer()
+                Button { model.talk = nil; model.screen = .guild } label: { Label("Guild Hall", systemImage: "chevron.left") }.buttonStyle(MajorButton())
+            }
+            .padding(14).frame(width: 250).background(Color.black.opacity(0.25))
+
+            VStack(alignment: .leading, spacing: 12) {
+                if let t = model.talk, let n = Story.npc[t.npc] {
+                    Text(n.look).font(.callout).italic().foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                    DialogueView(talk: t, farewell: "Take your leave")
+                } else {
+                    Spacer()
+                    Text("Who do you want to speak to?").font(.title3).foregroundColor(.secondary).frame(maxWidth: .infinity)
+                    Text("Click the yellow words in what people say, or the numbered lines beneath, to ask about them.").font(.callout).foregroundColor(.secondary).frame(maxWidth: .infinity)
+                    Spacer()
+                }
+            }
+            .padding(20).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+            VStack(alignment: .leading, spacing: 8) {
+                Text("Journal").font(.title3).bold()
+                JournalView()
+            }
+            .padding(14).frame(width: 340).background(Color.black.opacity(0.25))
+        }
+        .overlay { if let n = model.note { Color.black.opacity(0.5).ignoresSafeArea(); StoryCard { NoteView(note: n) } } }
+    }
+}
+
+/// What the guild is after in the zone it is standing in, kept in the corner of the battle screen.
+struct QuestTracker: View {
+    let sim: Simulation
+    var body: some View {
+        let goals = Story.current(sim.quests, in: sim.scenario.id)
+        if !goals.isEmpty {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("QUESTS HERE  (J: journal)").font(.caption2).bold().foregroundColor(.secondary)
+                ForEach(Array(goals.enumerated()), id: \.offset) { _, c in
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Image(systemName: c.have >= c.goal.count ? "checkmark.circle.fill" : "circle").font(.caption2)
+                            .foregroundColor(c.have >= c.goal.count ? .green : .secondary)
+                        Text(c.goal.text + (c.goal.count > 1 ? " \(c.have)/\(c.goal.count)" : "")).font(.caption)
+                            .foregroundColor(c.have >= c.goal.count ? .secondary : .white)
+                    }
+                }
+            }
+            .padding(7).frame(width: 250, alignment: .leading)
+            .background(Color.black.opacity(0.55)).cornerRadius(6)
+        }
+    }
+}
+
+/// A page of the field book coming to mind: it does not stop the fight, and goes when clicked.
+struct FieldNote: View {
+    @EnvironmentObject var model: AppModel
+    let hint: Hint
+    var body: some View {
+        let who = Story.npc[hint.who]
+        Button { model.hintClosed = hint.id } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 6) {
+                    Image(systemName: "book.closed.fill").foregroundColor(color(who?.color ?? 0xFFFFFF))
+                    Text("FIELD BOOK — in \(who?.name ?? "someone")'s hand").font(.caption2).bold().foregroundColor(.secondary)
+                    Spacer()
+                    Text("click to put away").font(.caption2).foregroundColor(.secondary)
+                }
+                Text(hint.text).font(.system(size: 13, design: .serif)).italic().lineSpacing(2)
+                    .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(10).frame(width: 470, alignment: .leading)
+            .background(Color(red: 0.16, green: 0.13, blue: 0.09).opacity(0.93))
+            .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color(red: 0.85, green: 0.7, blue: 0.4).opacity(0.5)))
+            .cornerRadius(7).contentShape(Rectangle())
+        }.buttonStyle(.plain)
+    }
+}

@@ -38,6 +38,10 @@ struct GuildView: View {
                     .buttonStyle(MajorButton(primary: true))
                     .keyboardShortcut(.defaultAction)
                     .disabled(model.save.roster.isEmpty)
+                Button { model.screen = .town } label: { Label("Fordwatch", systemImage: "building.2.fill") }
+                    .buttonStyle(MajorButton())
+                    .help("The town: people to talk to, work for the guild, and the journal.")
+                    .disabled(model.save.roster.isEmpty)
                 Button { recruiting = true } label: { Label("Recruit", systemImage: "person.badge.plus") }
                     .buttonStyle(MajorButton())
                 Button("New game…") { confirmNew = true }.buttonStyle(.borderless).font(.caption)

@@ -94,6 +94,8 @@ public enum World {
             b.mob("grunt", 33, 15, roam: 5); b.mob("gwolf", 36, 6, roam: 5)
             b.camp(["grunt", "pawn"], 38, 20)
             b.camp(["rukk", "pawn"], 44, 14, respawn: nil)
+            b.prop("tusk1.marker", .sign, "Boundary Stone", 12, 11, note: "marker")
+            b.prop("tusk1.box", .chest, "Rukk's Strongbox", 37, 16, needs: .has("boxkey", 1), refusal: "The strongbox is locked. One of the orcs below must carry the key.", acts: [.item("orders")])
             return b.finish(start: Vec2(3.5, 15.5))
         },
         Scenario(id: "tusk2", name: "Trainer's Hill", blurb: "Pairs, some with shamans who heal. Stun the healer, or kill it first. Kill Taskmaster Vorg.",
@@ -107,6 +109,13 @@ public enum World {
             b.mob("legion", 30, 17, roam: 7)
             b.camp(["cent", "oshm"], 40, 8); b.camp(["cent", "legion"], 42, 26)
             b.camp(["vorg", "cent", "oshm"], 49, 17, respawn: nil)
+            b.prop("tusk2.cairn", .sign, "Cairn", 24, 4, note: "cairn")
+            b.prop("tusk2.drill", .sign, "Drill Post", 37, 16, note: "drill")
+            b.prop("tusk2.shield", .lever, "Shield Peg", 44, 30); b.prop("tusk2.horn", .lever, "Horn Peg", 46, 30); b.prop("tusk2.spear", .lever, "Spear Peg", 48, 30)
+            b.prop("tusk2.jory", .cage, "Stockade Cage", 46, 32, talk: "jory", needs: .flag("solved.tusk2.pegs"), refusal: "The cage is pegged shut three ways. A boy inside whispers: \"The pegs! There's an order, it's on the drill post!\"")
+            b.puzzle("tusk2.pegs", "The stockade pegs", .order, ["tusk2.shield", "tusk2.spear", "tusk2.horn"],
+                     solve: [.say("The last peg slides free and the cage door drops open.")],
+                     fail: [.say("A horn sounds from the stockade wall!"), .spawn("legion", 43, 28), .spawn("legion", 49, 28)])
             return b.finish(start: Vec2(3.5, 17.5))
         },
         Scenario(id: "tusk3", name: "The Warlord's Hall", blurb: "Indoors. Tight rooms, a wanderer in the hall, and a warlord with a healer and a guard who cannot be mesmerized himself.",
@@ -120,6 +129,15 @@ public enum World {
             b.camp(["oleg", "oleg", "oshm2"], 31, 28)
             b.camp(["oguard", "oguard"], 42, 17)
             b.camp(["krag", "oshm2", "oguard"], 49, 17, respawn: nil)
+            b.room(14, 26, 7, 5); b.hall(17, 22, 17, 25)
+            b.door("tusk3.vault", "The vault door", 17, 23, 2, 1)
+            b.prop("tusk3.boast1", .sign, "Daubed Wall", 28, 5, note: "boast1"); b.prop("tusk3.boast2", .sign, "Daubed Wall", 28, 30, note: "boast2")
+            b.prop("tusk3.wolf", .banner, "Wolf Banner", 15, 15); b.prop("tusk3.tower", .banner, "Tower Banner", 20, 15)
+            b.prop("tusk3.sheaf", .banner, "Sheaf Banner", 15, 20); b.prop("tusk3.bear", .banner, "Bear Banner", 20, 20)
+            b.prop("tusk3.pay", .chest, "Pay Chest", 17, 29, acts: [.item("ingot"), .loot("q.kragcloak"), .note("paychit")])
+            b.puzzle("tusk3.banners", "The warlord's banners", .order, ["tusk3.wolf", "tusk3.bear", "tusk3.sheaf", "tusk3.tower"],
+                     solve: [.open("tusk3.vault"), .spawn("oguard", 15, 28), .spawn("oguard", 19, 28), .say("Something heavy moves in the wall to the south.")],
+                     fail: [.say("The banners snap back on their poles. Boots in the hall!"), .spawn("oleg", 22, 17)])
             return b.finish(start: Vec2(5.5, 18.5))
         },
     ])
@@ -159,6 +177,17 @@ public enum World {
             b.camp(["fwar", "fwar", "mystic"], 31, 15); b.camp(["sentinel", "forager"], 35, 20)
             b.camp(["sentinel", "mystic"], 48, 8); b.camp(["sentinel", "fwar", "mystic"], 48, 27)
             b.camp(["oorb", "sentinel", "sentinel"], 54, 18, respawn: nil)
+            b.room(28, 2, 8, 5); b.hall(30, 7, 30, 8)
+            b.door("mire1.cistern", "The cistern door", 30, 7, 2, 2)
+            b.prop("mire1.ebb", .sign, "Office of Ebb", 14, 6, note: "ebb"); b.prop("mire1.flood", .sign, "Office of Flood", 14, 29, note: "flood")
+            b.prop("mire1.slack", .sign, "Office of Slack", 51, 5, note: "slack")
+            b.prop("mire1.high", .stone, "Stone of High Water", 29, 14); b.prop("mire1.ebbs", .stone, "Stone of Ebb", 36, 14)
+            b.prop("mire1.floods", .stone, "Stone of Flood", 29, 21); b.prop("mire1.low", .stone, "Stone of Low Water", 36, 21)
+            b.prop("mire1.oolu", .person, "Oolu the Unsung", 31, 3, talk: "oolu")
+            b.prop("mire1.chest", .chest, "Cistern Coffer", 34, 3, acts: [.loot("q.pendant")])
+            b.puzzle("mire1.dial", "The tide stones", .order, ["mire1.ebbs", "mire1.low", "mire1.floods", "mire1.high"],
+                     solve: [.open("mire1.cistern"), .say("Water runs somewhere behind the north wall, and a door you had taken for stone stands open.")],
+                     fail: [.say("The water answers wrongly. Something slides out of the channel."), .spawn("leech", 31, 18), .spawn("leech", 34, 18)])
             return b.finish(start: Vec2(5.5, 17.5))
         },
         Scenario(id: "mire2", name: "The Drowned Court", blurb: "A pillared great hall with alcoves. Arcanists hit hard from range; the Froglord comes with his whole court.",
@@ -175,6 +204,13 @@ public enum World {
             b.camp(["knight", "arcanist"], 18, 8); b.camp(["cguard", "elder", "knight"], 32, 8)
             b.camp(["crawler", "crawler"], 18, 27); b.camp(["cguard", "cguard", "arcanist"], 32, 27)
             b.camp(["uggul", "cguard", "cguard", "elder", "arcanist"], 54, 18, respawn: nil)
+            b.room(41, 5, 6, 6); b.hall(43, 11, 43, 13)
+            b.door("mire2.vault", "The petitioners' vault", 43, 12, 2, 1)
+            b.prop("mire2.plaque", .sign, "Usher's Plaque", 11, 15, note: "petition")
+            b.prop("mire2.p1", .plate, "Worn Flagstone", 21, 15); b.prop("mire2.p2", .plate, "Worn Flagstone", 31, 15); b.prop("mire2.p3", .plate, "Worn Flagstone", 41, 15)
+            b.prop("mire2.chest", .chest, "Seal Casket", 44, 6, acts: [.item("seal"), .loot("q.sash"), .note("compact")])
+            b.puzzle("mire2.plates", "The audience floor", .together(9), ["mire2.p1", "mire2.p2", "mire2.p3"],
+                     solve: [.open("mire2.vault"), .say("All three flagstones stay down. A door opens in the north wall of the hall.")])
             return b.finish(start: Vec2(4.5, 18.5))
         },
         Scenario(id: "mire3", name: "Halls of the Restless", blurb: "Undead never flee and clerics hurt them badly. The Ghoul Lord drags runners back to him.",
@@ -189,6 +225,14 @@ public enum World {
             b.camp(["bknight", "skel", "skel"], 29, 15); b.camp(["ghoul", "shade"], 31, 20)
             b.camp(["bknight", "bknight", "shade"], 44, 8); b.camp(["bknight", "ghoul", "ghoul", "shade"], 44, 26)
             b.camp(["lord", "bknight", "bknight"], 54, 17, respawn: nil)
+            b.room(27, 1, 7, 5); b.hall(29, 6, 29, 7)
+            b.door("mire3.oratory", "The oratory door", 29, 6, 2, 2, needs: .any([.active("restless"), .done("restless")]), refusal: "The door is sealed with a river over a flame. It wants a word you do not have.")
+            b.prop("mire3.confession", .sign, "The Regent's Altar", 30, 1, note: "confession")
+            for (i, x) in [28, 29, 31, 32, 30].enumerated() { b.prop("mire3.c\(i)", .candle, "Vigil Candle", x, i == 4 ? 4 : (i == 0 || i == 3 ? 3 : 2)) }
+            b.puzzle("mire3.candles", "The vigil", .lights(["mire3.c0": ["mire3.c1", "mire3.c4"], "mire3.c1": ["mire3.c0", "mire3.c2"], "mire3.c2": ["mire3.c1", "mire3.c3"],
+                                                              "mire3.c3": ["mire3.c2", "mire3.c4"], "mire3.c4": ["mire3.c3", "mire3.c0"]]),
+                     ["mire3.c0", "mire3.c1", "mire3.c2", "mire3.c3", "mire3.c4"],
+                     solve: [.weaken("lord", 0.15), .say("Five flames stand steady. Far off in the halls something old feels itself remembered, and is the weaker for it.")])
             return b.finish(start: Vec2(4.5, 17.5))
         },
     ])
@@ -229,6 +273,15 @@ public enum World {
             b.camp(["brute", "brute", "flame"], 51, 25); b.mob("beetle", 48, 22, roam: 3); b.mob("beetle", 54, 28, roam: 3)
             b.camp(["gob", "gob", "flame", "witch"], 35, 26); b.camp(["brute", "brute", "witch", "flame"], 18, 26)
             b.camp(["skrit", "brute", "brute", "witch"], 5, 26, respawn: nil)
+            b.room(28, 13, 9, 6); b.hall(33, 19, 33, 21)
+            b.camp(["witch", "flame"], 34, 17)
+            b.prop("ember1.wall", .sign, "Sooted Wall", 28, 13, note: "backwards")
+            b.prop("ember1.stone", .idol, "Idol of the Stone", 29, 15); b.prop("ember1.chain", .idol, "Idol of the Chain", 31, 14); b.prop("ember1.scale", .idol, "Idol of the Scale", 33, 14)
+            b.prop("ember1.bell", .idol, "Idol of the Bell", 35, 15); b.prop("ember1.flame", .idol, "Idol of the Flame", 30, 17)
+            b.prop("ember1.chest", .chest, "Offering Bowl", 32, 16, needs: .flag("solved.ember1.idols"), refusal: "The bowl is hot enough to blister. The idols are still singing into it.", acts: [.loot("q.idol")])
+            b.puzzle("ember1.idols", "The five idols", .order, ["ember1.bell", "ember1.chain", "ember1.flame", "ember1.scale", "ember1.stone"],
+                     solve: [.say("The long note under the mountain falters. For a moment the tunnels are only tunnels.")],
+                     fail: [.say("The idols shriek. Goblins come running!"), .spawn("gob", 33, 20), .spawn("gob", 34, 20), .spawn("brute", 34, 21)])
             return b.finish(start: Vec2(5.5, 6.5))
         },
         Scenario(id: "ember2", name: "The Giants' Forge", blurb: "Few monsters, each one a wall of hit points that stomps and stuns. Slow them or bleed mana. Kill Forgemaster Brann.",
@@ -242,6 +295,12 @@ public enum World {
             b.camp(["hound", "hound", "hound", "hound"], 46, 27); b.camp(["smelter", "hound", "hound"], 53, 26)
             b.camp(["smelter", "giant"], 43, 9)
             b.camp(["brann", "smelter", "sprite", "sprite"], 52, 9, respawn: nil)
+            b.prop("ember2.slate", .sign, "Shift-Slate", 14, 18, note: "slate")
+            b.prop("ember2.k1", .brazier, "First Crucible", 23, 13); b.prop("ember2.k2", .brazier, "Second Crucible", 23, 22)
+            b.prop("ember2.k3", .brazier, "Third Crucible", 30, 13); b.prop("ember2.k4", .brazier, "Fourth Crucible", 30, 22)
+            b.puzzle("ember2.crucibles", "The four crucibles", .lights(["ember2.k1": ["ember2.k2", "ember2.k3"], "ember2.k2": ["ember2.k4"], "ember2.k3": ["ember2.k4"], "ember2.k4": ["ember2.k1"]]),
+                     ["ember2.k1", "ember2.k2", "ember2.k3", "ember2.k4"],
+                     solve: [.loot("q.chainlink"), .weaken("brann", 0.1), .say("All four crucibles roar. The forge is drawing again, and something far below is the cooler for it. A link of the old chain glows in the nearest coals.")])
             return b.finish(start: Vec2(5.5, 18.5))
         },
         Scenario(id: "ember3", name: "RAID: The Wyrm's Roost", blurb: "Twelve adventurers. Vaskyr breathes fire on everyone, roars the raid into a panicked run, and cannot be controlled. Chain the big heals.",
@@ -254,6 +313,11 @@ public enum World {
             b.camp(["drake", "drake"], 38, 10); b.camp(["drake", "drake"], 38, 30)
             b.camp(["wguard", "zealot", "zealot"], 40, 20)
             b.mob("vaskyr", 52, 20, respawn: nil)
+            b.prop("ember3.clause", .sign, "Bronze Doorframe", 13, 20, note: "clause")
+            b.prop("ember3.crown", .bell, "Bell of the Crown", 15, 13); b.prop("ember3.sheaf", .bell, "Bell of the Sheaf", 26, 13); b.prop("ember3.coin", .bell, "Bell of the Coin", 20, 27)
+            b.puzzle("ember3.bells", "The tithe bells", .chain(9), ["ember3.sheaf", "ember3.coin", "ember3.crown"],
+                     solve: [.strip("vaskyr", "dragonfear"), .say("The third bell is answered from the dark: a sound like a name being admitted to. Vaskyr's roar will hold no terror for you now.")],
+                     fail: [.say("The bells jangle and die. Wings shift in the dark."), .spawn("drake", 27, 19)])
             return b.finish(start: Vec2(5.5, 20.5))
         },
     ])

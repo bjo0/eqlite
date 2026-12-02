@@ -5,6 +5,8 @@ import GameCore
 // usage: simcheck [scenarioID|all] [level] [seed] [minutes]
 
 let args = CommandLine.arguments
+// NOTICE=<seconds> overrides how long an idle monster takes to react (0 = at once, as it used to be).
+if let v = ProcessInfo.processInfo.environment["NOTICE"].flatMap(Double.init) { Simulation.noticeDelay = v }
 let which = args.count > 1 ? args[1] : "all"
 let levelArg = args.count > 2 ? Int(args[2]) : nil
 let seed = args.count > 3 ? UInt64(args[3]) ?? 1 : 1
@@ -33,6 +35,8 @@ func makeParty(level: Int, size: Int) -> [Character] {
         return ch
     }
 }
+
+if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 
 func run(_ s: Scenario) {
     let lvl = levelArg ?? (s.levels.lowerBound + s.levels.upperBound + 1) / 2

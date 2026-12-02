@@ -251,6 +251,20 @@ public enum Loot {
         I("crook", "Elder's Crook", "Hierophant's Crook", .weapon, [.str: 9, .wis: 9, .dex: 9], cls: "DRU", w: (.staff, 20, 44), rare: true, proc: "quake", at: 30),
         I("orb", "Orb of the Wyrm", "Orb of Tishan", .weapon, mana: 35, [.str: 9, .sta: 9], cls: "BRD NEC WIZ MAG ENC", w: (.blunt, 7, 25), rare: true, proc: "unravel", at: 40),
         I("blight", "Scourge Hammer", "Blight, Hammer of the Scourge", .weapon, [.sta: 9, .wis: 9, .int: 9], cls: "SHM", w: (.staff, 23, 47), rare: true, proc: "scourge", at: 30),
+        // Earned in the story (Story.swift): quest rewards and what puzzles guard.
+        I("q.buckler", "Lamplighter's Buckler", "quest", .offhand, ac: 4, hp: 5),
+        I("q.boots", "Rourke's Running Boots", "quest", .feet, ac: 3, [.agi: 3, .sta: 2]),
+        I("q.tamring", "Honest Factor's Signet", "quest", .ring, hp: 10, [.cha: 3]),
+        I("q.hallring", "Lamplighter's Band", "quest", .ring, hp: 10, [.sta: 2]),
+        I("q.kragcloak", "Warlord's Tally Cloak", "quest", .back, ac: 5, [.str: 3, .sta: 3], rare: true),
+        I("q.pendant", "Tidewarden's Pendant", "quest", .neck, hp: 15, mana: 15, [.wis: 4, .int: 4], rare: true),
+        I("q.charm", "Ferryman's Reed Charm", "quest", .ear, hp: 15, [.agi: 2]),
+        I("q.sash", "Petitioner's Sash", "quest", .waist, ac: 6, hp: 20, [.str: 3, .dex: 3], rare: true),
+        I("q.sealring", "Regent's Mourning Ring", "quest", .ring, hp: 25, mana: 25, [.sta: 4], rare: true),
+        I("q.idol", "The Unsung Idol", "quest", .offhand, mana: 40, [.int: 6, .wis: 6], caster: true, rare: true),
+        I("q.chainlink", "Wyrmchain Link", "quest", .neck, ac: 8, hp: 40, [.str: 4, .sta: 6], rare: true),
+        I("q.bell", "Clapper of the Tithe Bell", "quest", .weapon, hp: 30, [.str: 6, .sta: 6], w: (.blunt, 12, 30), rare: true),
+        I("q.mantle", "Marrane Mantle", "quest", .shoulders, ac: 9, hp: 35, mana: 35, rare: true),
     ]
 
     private static func R(_ chance: Double, _ picks: [(String, Double)], count: Int = 1) -> LootRoll { LootRoll(chance: chance, picks: picks, count: count) }

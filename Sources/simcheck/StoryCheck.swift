@@ -1,0 +1,117 @@
+import Foundation
+import GameCore
+
+/// `simcheck story`: checks the story content against the world, proves each puzzle can be solved and
+/// each object reached, and plays every quest through its dialogue. `simcheck story export <file>`
+/// writes every spoken line, with its voice-file id and the speaker's casting note, as tab-separated text.
+func storyCheck(_ args: [String], party: [Character]) {
+    if args.count > 3, args[2] == "export" {
+        // One row per spoken paragraph, in the order it is heard. `scene` groups the lines of one reply,
+        // so a voice generator can give each line the ones before and after it as context.
+        func clean(_ t: String) -> String { t.replacingOccurrences(of: "\t", with: " ").replacingOccurrences(of: "\n", with: " ") }
+        var out = "id\tspeaker\tscene\ttext\n", n = 0, seen = Set<String>()
+        for p in Story.people { for (ti, t) in p.topics.enumerated() { for l in Story.lines(p.id, t) where seen.insert(l.id).inserted {
+            out += "\(l.id)\t\(l.speaker)\t\(p.id)/\(t.key)/\(ti)\t\(clean(l.text))\n"; n += 1
+        } } }
+        for h in Story.hints {
+            out += "\(Story.lineID(h.who, h.text))\t\(h.who)\thint/\(h.place)/\(h.id)\t\(clean(h.text))\n"; n += 1
+        }
+        try? out.write(toFile: args[3], atomically: true, encoding: .utf8)
+        print("wrote \(n) lines to \(args[3])")
+        return
+    }
+    var failures = Story.problems()
+
+    // Every object can be walked to, and every puzzle has a way through.
+    var open = QuestLog()
+    for q in Story.quests { open.stage[q.id] = 0 }
+    open.items["boxkey"] = 1
+    for z in World.zones { for s in z.scenarios {
+        func fresh() -> Simulation { Simulation(scenario: s, party: party, seed: 1, quests: open) }
+        let sim = fresh()
+        guard let me = sim.characters.first else { continue }
+        for (zi, pz) in sim.puzzles.enumerated() {
+            switch pz.kind {
+            case .order, .chain, .together: for id in pz.props { sim.use(id, by: me) }
+            case .lights:
+                // Try every set of objects to press; pressing one twice undoes it, so that is all there is.
+                var found: [String]?
+                for mask in 0..<(1 << pz.props.count) where found == nil {
+                    let t = fresh()
+                    let press = pz.props.enumerated().filter { mask >> $0.offset & 1 == 1 }.map { $0.element }
+                    for id in press { t.use(id, by: t.characters[0]) }
+                    if t.puzzles[zi].solved { found = press }
+                }
+                if let f = found { for id in f { sim.use(id, by: me) }; print("  \(pz.id): press \(f.map { $0.split(separator: ".").last ?? "" }.joined(separator: ", "))") }
+            }
+            if !sim.puzzles[zi].solved { failures.append("\(pz.id): cannot be solved") }
+            if !sim.quests.has("solved." + pz.id) { failures.append("\(pz.id): solving it is not recorded") }
+        }
+        for p in sim.props where p.kind == .door && !p.on { sim.use(p.id, by: me) }
+        for p in sim.props {
+            if p.kind == .door { if !p.on { failures.append("\(p.id): never opens") }; continue }
+            let spots = (-1...1).flatMap { dy in (-1...1).map { dx in Vec2(p.pos.x + Double(dx), p.pos.y + Double(dy)) } }.filter { sim.map.walk($0) }
+            if !spots.contains(where: { !sim.map.path(from: sim.start, to: $0).isEmpty }) { failures.append("\(p.id): cannot be reached") }
+        }
+        for m in sim.actors where !m.isCharacter && sim.map.path(from: sim.start, to: m.pos).isEmpty { failures.append("\(s.id): \(m.name) at \(Int(m.pos.x)),\(Int(m.pos.y)) is walled in") }
+        print("\(s.id): \(sim.props.count) objects, \(sim.puzzles.count) puzzles")
+    } }
+
+    // Play each quest: talk to the giver until it starts, do each step's deeds, talk to whoever wants the report.
+    var log = QuestLog()
+    func converse(_ who: String, until done: () -> Bool) {
+        var asked = Set<String>(), queue = ["hail"]
+        while let k = queue.first, !done() {
+            queue.removeFirst()
+            guard asked.insert(k).inserted, let t = Story.reply(who, k, log, level: 35) else { continue }
+            _ = Story.perform(t.deeds, &log)
+            queue.append(contentsOf: Story.keywords(in: t.say))
+        }
+    }
+    for q in Story.quests {
+        converse(q.giver) { log.stage[q.id] != nil }
+        guard log.stage[q.id] != nil else { failures.append("\(q.id): \(q.giver) never offers it"); continue }
+        var guardCount = 0
+        while let s = log.stage[q.id], guardCount < 10 {
+            guardCount += 1
+            for (i, g) in q.stages[s].goals.enumerated() {
+                switch g.kind {
+                case .kill: log.counts["\(q.id)/\(s)/\(i)"] = g.count
+                case .collect(let it): log.items[it] = g.count
+                case .flag(let f):
+                    if f.hasPrefix("met.") { converse(String(f.dropFirst(4))) { log.has(f) } } else { log.set(f) }
+                case .talk: break
+                }
+            }
+            for g in q.stages[s].goals { if case .talk(let n) = g.kind { converse(n) { log.stage[q.id] != s } } }
+            Story.settle(&log)
+        }
+        if !log.done.contains(q.id) { failures.append("\(q.id): stuck at step \(log.stage[q.id] ?? -1)") }
+    }
+    // In a live zone: a character sent to read a stone walks there and reads it, and a hunting party's kills are counted.
+    if let s = World.scenario("tusk1") {
+        var q = QuestLog(); q.stage["first_pull"] = 0; q.stage["strongbox"] = 0
+        let walk = Simulation(scenario: s, party: party, seed: 1, quests: q)
+        walk.enqueue(.control(walk.characters[0].id))
+        walk.enqueue(.use(walk.characters[0].id, "tusk1.marker"))
+        var t = 0.0
+        while t < 60 && !walk.quests.has("used.tusk1.marker") { walk.step(0.1); t += 0.1 }
+        if walk.reading != "marker" { failures.append("tusk1.marker: sent to read it and did not") } else { print(String(format: "walked to the boundary stone and read it in %.0f s", t)) }
+        var two = makeParty(level: 3, size: 2)
+        two[0].rules.insert(Rule(.partyRested, 60, Special.pull), at: 0)
+        let hunt = Simulation(scenario: s, party: two, seed: 2, quests: q)
+        hunt.enqueue(.mode(.hold))      // camp at the entrance and pull to it, as the scenario harness does
+        t = 0
+        while t < 360 && hunt.outcome == nil { hunt.step(0.1); t += 0.1 }
+        let n = hunt.quests.counts["first_pull/0/0"] ?? 0
+        print("six minutes hunting: \(hunt.kills) kills, \(n)/5 pawns counted, key \(hunt.quests.items["boxkey"] ?? 0)")
+        if n == 0 { failures.append("first_pull: pawns died and none were counted") }
+        let pages = hunt.quests.flags.filter { $0.hasPrefix("hint.") }.map { String($0.dropFirst(5)) }
+        print("field-book notes that came up: \(pages.joined(separator: ", "))")
+        if !pages.contains("walk") || !pages.contains("sit") { failures.append("field book: the opening notes never appeared") }
+    }
+    let script = Story.script()
+    let words = script.reduce(0) { $0 + $1.text.split(separator: " ").count }
+    print("\(Story.quests.count) quests (\(log.done.count) played through), \(Story.people.count - 1) people, \(Story.notes.count) things to read, \(script.count) spoken lines, \(words) words")
+    print(failures.isEmpty ? "story: all good" : "story: \(failures.count) PROBLEMS\n  " + failures.joined(separator: "\n  "))
+}

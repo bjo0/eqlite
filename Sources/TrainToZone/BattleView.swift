@@ -10,6 +10,23 @@ struct BattleView: View {
             if let sim = model.sim {
                 HUD(sim: sim, tick: model.battleTick)
             }
+            if let sim = model.sim, model.summary == nil {
+                QuestTracker(sim: sim).padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                if let id = sim.hint, let h = Story.hint[id], model.hints, model.hintClosed != id {
+                    FieldNote(hint: h).padding(.top, 86).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                }
+                if model.storyOpen { Color.black.opacity(0.45).ignoresSafeArea() }
+                if let n = model.note { StoryCard { NoteView(note: n) } }
+                else if model.journal {
+                    StoryCard(width: 480) {
+                        VStack(alignment: .leading) {
+                            Text("Journal").font(.title3).bold()
+                            JournalView()
+                            Button("Close (J)") { model.journal = false }
+                        }
+                    }
+                } else if let t = model.talk { StoryCard { DialogueView(talk: t) } }
+            }
             if let s = model.summary { SummaryView(s: s) }
         }
     }
@@ -53,6 +70,8 @@ struct HUD: View {
         ("T / F8", "target nearest monster"),
         ("Y / Tab", "cycle through nearby monsters"),
         ("U", "cycle through friends (for heals and buffs)"),
+        ("E", "use the nearest lever, chest, inscription or person (or click it)"),
+        ("J", "journal: quests, and everything you have read"),
         ("Click", "target a monster, or drive a party member"),
         ("Shift-click", "target a party member"),
         ("Arrows", "walk (or right-click the ground)"),
@@ -246,7 +265,14 @@ struct HUD: View {
             HStack {
                 Button(model.showKeys ? "Hide keys (/)" : "Keys (/)") { model.showKeys.toggle() }
                 Button(model.muted ? "Sound off (M)" : "Sound on (M)") { model.muted.toggle() }
+                Button(model.fog ? "Fog of war on" : "Fog of war off") { model.fog.toggle() }
+                    .help("On: you see only what someone in the party can see, and the rest of the zone as you last saw it.")
                 Button("Leave zone") { model.finishBattle() }.disabled(sim.partyInCombat)
+            }
+            HStack {
+                Button(model.hints ? "Field book on" : "Field book off") { model.hints.toggle() }
+                    .help("Notes from the people of Fordwatch on how to handle what is in front of you. Each appears once; all are kept in the journal.")
+                Button("Journal (J)") { model.journal = true }
             }
             if model.showKeys {
                 VStack(alignment: .leading, spacing: 2) {

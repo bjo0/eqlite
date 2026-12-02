@@ -57,6 +57,7 @@ public enum Command {
     case steer(ActorID, Vec2?)      // walk in a direction until told otherwise (keyboard movement); nil stops
     case macro(ActorID, String)     // run slash commands, separated by new lines or semicolons
     case rank(ActorID, String, Int?)   // cast this ability as a lower level; nil = full power
+    case use(ActorID, String)       // walk to an object in the zone and use it
     case control(ActorID?)
     case mode(GroupMode)
     case assist(ActorID)
@@ -88,6 +89,8 @@ public final class Actor {
     public var ducking = false
     /// Unit vector this actor is looking along. A monster looks at what it is fighting, otherwise where it walks.
     public var facing = Vec2(0, 1)
+    /// An idle monster that has spotted someone: when it will act on it. 0 = has not.
+    public var noticeAt = 0.0
     /// Hidden: monsters that are not already after you do not notice you. Sneaking: slow, quiet movement.
     public var hidden = false, sneaking = false
     /// Wielding a piercing weapon (needed to backstab).
@@ -114,6 +117,7 @@ public final class Actor {
     public var queued: (ability: String, target: ActorID)?
     /// Direction the player is holding on the keyboard, if any.
     public var steer: Vec2?
+    var useGoal: String?
     /// False for helpers who came along outside the group. Each helper counts as on their own.
     public var grouped = true
     /// Direct damage this monster has taken, by who gets the credit: 0 for the group as a whole,
@@ -187,7 +191,7 @@ struct SpawnState {
 
 public final class Simulation {
     public let scenario: Scenario
-    public let map: GameMap
+    public internal(set) var map: GameMap
     public let start: Vec2
     public private(set) var actors: [Actor] = []
     var index: [ActorID: Actor] = [:]
@@ -197,7 +201,24 @@ public final class Simulation {
     var secAccum = 0.0
     public var log: [String] = []
     public var fx: [FX] = []
+    /// Fog of war (see SimSight.swift): tiles the party has ever seen, and tiles in view right now.
+    public internal(set) var explored: [Bool] = [], lit: [Bool] = []
+    var sightFrom: [ActorID: Int] = [:], sightTiles: [ActorID: [Int]] = [:]
+    /// How long an idle monster takes between spotting someone and coming for them. Break its line
+    /// of sight or back out of its notice range before then and it loses interest.
+    public static var noticeDelay = 1.2
     public var loot: [Item] = []
+    /// Levers, doors, inscriptions and the like, and the puzzles made of them (see SimProps.swift).
+    public internal(set) var props: [Prop] = []
+    public internal(set) var puzzles: [Puzzle] = []
+    /// The guild's quest log. Kills, finds and solved puzzles are written into it as they happen.
+    public var quests = QuestLog()
+    /// Set when someone reads something or starts talking; the front end shows it and clears it.
+    public var reading: String?
+    public var talkTo: String?
+    /// A field-book note that has just come to mind (see SimHints.swift); shown by the front end, not cleared by it.
+    public var hint: String?
+    var hintAt = 0.0
     /// Weapon procs that went off, by name, for the harness.
     public var procs: [String: Int] = [:]
     public var outcome: Outcome?
@@ -234,8 +255,9 @@ public final class Simulation {
     var trigState: [MacroTrigger: Bool] = [:]
     var spawns: [SpawnState] = []
 
-    public init(scenario: Scenario, party: [Character], outside: Set<UUID> = [], seed: UInt64) {
+    public init(scenario: Scenario, party: [Character], outside: Set<UUID> = [], seed: UInt64, quests: QuestLog = QuestLog()) {
         self.scenario = scenario
+        self.quests = quests
         let layout = scenario.build()
         map = layout.map
         start = layout.start
@@ -254,7 +276,10 @@ public final class Simulation {
             spawns.append(SpawnState(point: sp, respawnAt: nil))
             spawnMob(i)
         }
+        props = layout.props; puzzles = layout.puzzles
+        for z in puzzles { for id in z.start { setOn(id, true) } }
         say("You have entered \(scenario.name). Objective: slay \(scenario.objectiveName).")
+        boons()
     }
 
     func add(_ a: Actor) { actors.append(a); index[a.id] = a }
@@ -357,6 +382,7 @@ public final class Simulation {
         let second = secAccum >= 1
         if second { secAccum -= 1 }
         updateAssist()
+        tickProps()
         checkTriggers()
         runMacros()
         for a in actors where a.alive {
@@ -373,7 +399,7 @@ public final class Simulation {
             melee(a)
             a.idle += dt
         }
-        if second { respawnCheck() }
+        if second { respawnCheck(); checkHints() }
         separate()
         checkOutcome()
     }
@@ -634,6 +660,7 @@ public final class Simulation {
 
     func addHate(_ m: Actor, _ on: Actor, _ amt: Double) {
         m.hate[on.id, default: 0] += amt
+        m.noticeAt = 0
         if m.ai != .combat && m.ai != .fleeing {
             m.ai = .combat
             m.path = []
@@ -719,6 +746,7 @@ public final class Simulation {
         guard let t = m.tmpl else { return }
         kills += 1
         if t.key == scenario.objective { objectiveDead = true }
+        tell(Story.killed(t.key, in: scenario.id, &quests, rng: &rng))
         // Experience goes to whoever did most of the direct damage: the group as a whole, or a
         // helper outside it. Thorns count for nobody, so a recruit wearing a veteran's thorns
         // only has to land one blow of their own to claim the kill.
@@ -1092,7 +1120,10 @@ public final class Simulation {
             guard let a = actor(id), a.alive, map.walk(p) else { return }
             if a.feigned { a.feigned = false }
             if castingSpell(a) { interrupt(a) }
-            a.moveGoal = .point(p); a.chase = false; a.path = []; a.queued = nil
+            a.moveGoal = .point(p); a.chase = false; a.path = []; a.queued = nil; a.useGoal = nil
+        case .use(let id, let pid):
+            guard let a = actor(id) else { return }
+            order(a, toUse: pid)
         case .attack(let id, let tid):
             guard let a = actor(id), a.alive, let t = actor(tid), t.alive, hostile(a, t) else { return }
             if a.feigned { a.feigned = false }

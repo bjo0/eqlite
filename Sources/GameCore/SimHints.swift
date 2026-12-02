@@ -1,0 +1,108 @@
+import Foundation
+
+// The Lamplighters' field book. Before the guild goes anywhere, the people of Fordwatch who know
+// the place write what they know in its margins, and the right page comes to mind when it matters:
+// the first time you see two orcs at one fire, the first time a shaman starts to heal. Each note is
+// in its writer's voice, is shown once per guild, and is kept in the journal afterwards.
+
+public struct Hint: Identifiable {
+    public enum When {
+        case enter                 // walking in
+        case camp(Int)             // this many idle monsters in view standing close enough to help each other
+        case sees([String])        // one of these kinds of monster in view
+        case fleeing               // something you are fighting has turned to run
+        case crowd(Int)            // this many monsters on the party at once
+        case kills(Int)
+        case object                // near something that can be used
+    }
+    public let id: String
+    public let who: String         // npc id of the writer
+    public let place: String       // scenario id, or the start of one ("tusk"), or "" for anywhere
+    public let when: When
+    public let has: [String]       // only if someone in the party has one of these abilities
+    public let lacks: [String]     // only if nobody has any of these
+    public let text: String
+    init(_ id: String, _ who: String, _ place: String, _ when: When, has: [String] = [], lacks: [String] = [], _ text: String) {
+        self.id = id; self.who = who; self.place = place; self.when = when; self.has = has; self.lacks = lacks; self.text = text
+    }
+}
+
+extension Story {
+    public static let hint: [String: Hint] = Dictionary(uniqueKeysWithValues: hints.map { ($0.id, $0) })
+
+    public static let hints: [Hint] = [
+        // Tuskhold: Edda's hill, Edda's hand.
+        Hint("walk", "edda", "tusk1", .enter,
+             "Right-click the ground to walk. T picks the nearest thing that wants you dead, A starts you swinging. Pick the one standing alone. There is always one standing alone, if you wait."),
+        Hint("sit", "edda", "tusk", .kills(1),
+             "Now sit down. Comma. You mend five times faster sitting than standing about looking pleased. But never sit with something awake nearby: they go for whoever is sitting first."),
+        Hint("lull", "edda", "", .camp(2), has: ["lull"],
+             "Two at one fire come as two. Lull the one you don't want: its world shrinks to arm's length and it won't follow its friend. Then pull the other. Cast it from as far back as you can, in case it doesn't take."),
+        Hint("split", "edda", "", .camp(2), lacks: ["lull"],
+             "Two at one fire come as two, and you've nobody who can lull. So hit the near one from as far off as you can reach and back away round a corner. They take a breath to notice you. A breath is enough to be out of sight of the second."),
+        Hint("healer", "edda", "tusk", .sees(["oshm", "oshm2"]),
+             "That one in the bone necklace is a shaman, and it will heal everything you do. Kill it first, or stagger it when its hands come up: a bash, a kick, a stun, anything that rattles it breaks the spell."),
+        Hint("runner", "edda", "", .fleeing, 
+             "They run when they're nearly done, and they run to their friends and bring them back. Snare it, root it, or drop it before it gets there. Don't chase it into a camp. That's how I did it."),
+        Hint("crowd", "edda", "", .crowd(4), has: ["mez", "aemez", "root"],
+             "Too many. Don't fight four. Put the spares to sleep or root them where they stand, and kill one. Nobody hits a sleeper: the first scratch wakes it. G calls everyone onto your target."),
+        Hint("crowd2", "edda", "", .crowd(4), lacks: ["mez", "aemez", "root"],
+             "Too many, and nobody here can hold one still. Everyone on the same target, G calls it, and the weakest first: every one that drops is one fewer hitting your healer."),
+        Hint("camp", "edda", "tusk3", .enter,
+             "Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press H to camp there, and bring them to you one room at a time. Never fight in a doorway you haven't cleared both sides of."),
+        Hint("object", "maren", "", .object,
+             "If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down."),
+        // Orlenne: the ferryman who has carried the bodies, and the priest whose order drowned it.
+        Hint("three", "pell", "mire1", .enter, 
+             "They come in threes down here, with a mystic in every three. More than one shield can hold. I've carried back plenty who thought otherwise. Whoever among you can still a mind, that's who decides how this goes."),
+        Hint("arcanist", "ilse", "mire2", .sees(["arcanist"]),
+             "The ones in pale blue are arcanists. They stand off and throw fire, and they are made of paper. Do not walk your whole party across a hall to reach one. Step out of its sight and let it come round the pillar to you."),
+        Hint("undead", "ilse", "mire3", .sees(["skel", "ghoul", "shade", "bknight"]),
+             "The dead do not tire and they do not run, so you will get no easy ending. But my order's prayers do to them what fire does to straw. A cleric's banishing is worth three swords here. Mind the shades: they put fear in people."),
+        Hint("lord", "ilse", "mire3", .sees(["lord"]),
+             "He calls back anyone who runs from him. So nobody runs. Stand, and keep the bone knights off your healer. If you lit his vigil he is the weaker for it, poor man."),
+        // Emberdeep: the one who grew up in it.
+        Hint("wander", "hesk", "ember1", .enter,
+             "Long tunnels, and the beetles walk them. Before you pull anything, stand still and count to twenty and see what walks past. The pack you can see was never the problem. It's the brute who strolls in halfway through."),
+        Hint("giant", "hesk", "ember2", .sees(["giant", "smelter"]), 
+             "When a giant stamps, everyone near it falls over, healer included. So the healer stands well back. And slow it, if you've anyone who can: a slowed giant swings near half as often, and each swing it doesn't take is a week of your life."),
+        Hint("wyrm", "maren", "ember3", .enter,
+             "Ring the bells before anything else: without them its roar will scatter all twelve of you. Its breath falls on everyone at once, so the healers must take turns, one great heal landing after another. And nobody stands in front of it who is not meant to."),
+    ]
+}
+
+extension Simulation {
+    /// Turned off in the options for players who would rather find out the hard way.
+    public static var hintsOn = true
+
+    func partyHas(_ ids: [String]) -> Bool { characters.contains { c in ids.contains { c.abilities.contains($0) } } }
+
+    /// Once a second: the first note whose moment has come, with a pause between notes so they do not pile up.
+    func checkHints() {
+        guard Simulation.hintsOn, time >= hintAt else { return }
+        let seen = actors.filter { m in m.alive && isEnemyMob(m) && characters.contains { $0.alive && $0.pos.dist(m.pos) < 22 && map.sees($0.pos, m.pos) } }
+        for h in Story.hints where !quests.has("hint." + h.id) && scenario.id.hasPrefix(h.place) {
+            if !h.has.isEmpty && !partyHas(h.has) { continue }
+            if !h.lacks.isEmpty && partyHas(h.lacks) { continue }
+            let now: Bool
+            switch h.when {
+            case .enter: now = time > 2
+            case .camp(let n):
+                now = !partyInCombat && seen.contains { m in
+                    m.ai == .idle && seen.filter { $0.ai == .idle && $0.tmpl?.faction == m.tmpl?.faction && m.tmpl?.faction != "" && $0.pos.dist(m.pos) <= (m.tmpl?.assist ?? 5) }.count >= n
+                }
+            case .sees(let keys): now = seen.contains { keys.contains($0.tmpl?.key ?? "") }
+            case .fleeing: now = engaged.contains { $0.ai == .fleeing }
+            case .crowd(let n): now = engaged.count >= n
+            case .kills(let n): now = kills >= n && !partyInCombat
+            case .object: now = props.contains { p in p.kind != .door && characters.contains { $0.alive && $0.pos.dist(p.pos) < 7 && map.sees($0.pos, p.pos) } }
+            }
+            guard now else { continue }
+            quests.set("hint." + h.id)
+            hint = h.id
+            hintAt = time + 25
+            say("Field book, \(Story.npc[h.who]?.name ?? ""): \(h.text)")
+            return
+        }
+    }
+}
