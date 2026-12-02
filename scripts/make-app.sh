@@ -17,6 +17,11 @@ if ls Assets/Music/*.mp3 >/dev/null 2>&1; then
     mkdir -p "$APP/Contents/Resources/Music"
     cp Assets/Music/*.mp3 "$APP/Contents/Resources/Music/"
 fi
+# The icon (scripts/icon.py draws it).
+if [[ -f Assets/Icon/AppIcon.icns ]]; then
+    mkdir -p "$APP/Contents/Resources"
+    cp Assets/Icon/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+fi
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -24,6 +29,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>Train to Zone</string>
   <key>CFBundleIdentifier</key><string>local.traintozone</string>
   <key>CFBundleExecutable</key><string>TrainToZone</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.1</string>
   <key>LSMinimumSystemVersion</key><string>13.0</string>
