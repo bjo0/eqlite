@@ -341,7 +341,7 @@ extension World {
 
     // MARK: Duos
 
-    static let duos = Zone(id: "duos", name: "Dynamic Duos", blurb: "Two adventurers and no more. Each has two seats, and each seat takes the class it was built for or one of a few that can do the same job.", scenarios: [
+    static let duos = Zone(id: "duos", name: "Dynamic Duos", blurb: "Two adventurers and no more, at 10, 20 and 30. Each has two seats, and each seat takes the class it was built for or one of a few that can do the same job.", scenarios: [
         T("dread10", "Slow and Dread", "Shadow Knight and Shaman. Ogres that would flatten either of you. Slowed, they are a fight; slowed and frightened, they are a meal.",
           lv: 10, [.shadowKnight, .shaman], open: false, floor: stone, wall: dark, [
             X("brute", "Gate Ogre", 9, hp: 1.4, dmg: 1.7, color: 0x907050, size: 0.46),
@@ -388,6 +388,34 @@ extension World {
             X("oshm", "Rat-Piper", 17, hp: 0.8, ab: ["mobheal"], color: 0x7FB0A0),
             X("boss", "The Rat-King", 21, hp: 3.2, dmg: 1.35, flees: false, named: true, color: 0x504030, size: 0.56),
           ], camps: [["snake", "snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "oshm"], ["boss", "snake", "snake", "snake", "oshm"]], alts: [[.paladin, .shadowKnight], []]),
+        T("dread30", "Slowest and Dreadest", "Shadow Knight and Shaman. The giants have brought a rime-singer who mends them, and their Jarl fears nothing. Silence the singer first: frighten her off, or kill her while the giants are slowed.",
+          lv: 30, [.shadowKnight, .shaman], open: false, floor: 0x4A5560, wall: 0x1A2028, [
+            X("giant", "Rime Giant", 28, .giant, hp: 1.6, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], color: 0x8AA8C0, size: 0.6),
+            X("oshm", "Rime-Singer", 28, hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0xB0D0E0),
+            X("boss", "Jarl Hoarfrost", 31, .giant, hp: 3.0, dmg: 1.7, ab: ["stomp"], flees: false, immune: [.charm, .fear], named: true, color: 0x6080A0, size: 0.74),
+          ], camps: [["giant"], ["giant", "oshm"], ["boss", "giant", "oshm"]]),
+        T("leash30", "Two Leashes, One Lamp", "Cleric and Enchanter. Two bound knights stand outside now, and the rooms hold ghouls whose rot does not wash off. Charm one knight, put the other to sleep, and keep the cures coming.",
+          lv: 30, [.cleric, .enchanter], open: false, floor: crypt, wall: night, [
+            X("bknight", "Oath-Bound Knight", 32, .undead, f: "", hp: 1.7, dmg: 1.5, color: 0xB0B0A0, size: 0.46),
+            X("skel", "Vault Skeleton", 28, .undead, color: 0xD8D8C8),
+            X("ghoul", "Vault Ghoul", 29, .undead, hp: 1.15, ab: ["mobdot"], color: 0x7A9A7A),
+            X("shade", "Vault Shade", 29, .undead, hp: 0.75, ab: ["mobnuke", "mobfear"], color: 0x9090C0),
+            X("boss", "The Oath-Keeper", 33, .undead, hp: 3.4, dmg: 1.5, ab: ["mobtap"], immune: [.mez, .charm, .fear], named: true, color: 0x7070C0, size: 0.74),
+          ], camps: [["skel", "ghoul", "ghoul"], ["ghoul", "shade", "skel"], ["boss", "ghoul", "shade"]], loners: ["bknight", "bknight", "bknight", "bknight"], alts: [[], [.bard]]),
+        T("fire30", "The Whole Foundry", "Rogue and Magician. Flamecallers stand beside the witches now, and they aim at whoever is hurting them most. The pet takes the breakers; the rogue has two soft targets and must choose the order.",
+          lv: 30, [.rogue, .magician], open: false, floor: cave, wall: soot, [
+            X("brute", "Foundry Breaker", 26, f: "gob", hp: 1.6, dmg: 1.2, color: 0x905030, size: 0.44),
+            X("witch", "Foundry Witch", 27, f: "gob", hp: 0.8, ab: ["mobheal", "mobdot"], color: 0xA0D060),
+            X("flame", "Foundry Flamecaller", 27, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
+            X("boss", "Forgemaster Clinker", 30, f: "gob", hp: 3.5, dmg: 1.4, flees: false, named: true, color: 0xFFD040, size: 0.54),
+          ], camps: [["brute", "brute"], ["brute", "flame", "witch"], ["boss", "brute", "witch", "flame"]], alts: [[], [.necromancer]]),
+        T("thorn30", "The Wall Itself", "Warrior and Druid. The rats come with wolves that bite hard enough to matter, and a piper to mend them. Thorns will not kill a wolf: pick those off by hand while the rats break on you.",
+          lv: 30, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
+            X("snake", "Sewer Rat", 26, .animal, hp: 0.55, dmg: 0.65, flees: false, color: 0x705848, size: 0.28, speed: 4.8),
+            X("crawler", "Ratter's Wolf", 27, .animal, hp: 1.0, dmg: 1.0, flees: false, color: 0x606068, size: 0.4, speed: 4.4),
+            X("oshm", "Rat-Piper", 27, hp: 0.8, ab: ["mobheal"], color: 0x7FB0A0),
+            X("boss", "The Rat-Emperor", 31, hp: 3.2, dmg: 1.35, flees: false, named: true, color: 0x504030, size: 0.56),
+          ], camps: [["snake", "snake", "snake", "snake", "crawler"], ["snake", "snake", "snake", "snake", "crawler", "oshm"], ["boss", "snake", "snake", "crawler", "oshm"]], alts: [[.paladin, .shadowKnight], []]),
     ])
 
     // MARK: Trios

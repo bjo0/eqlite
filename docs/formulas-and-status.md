@@ -947,7 +947,7 @@ and are listed under them on the adventure screen.
   (`Scenario.wards`) who fights in the group. If the companion dies the trial is lost.
 - **Duos and trios** have a seat for each adventurer and no helpers. `Scenario.classes` is the
   class each seat was built for and `Scenario.alts` the others that may take it;
-  `Scenario.admits` says whether a party fits. Duos, each at 10 and 20: Shadow Knight + Shaman,
+  `Scenario.admits` says whether a party fits. Duos, each at 10, 20 and 30: Shadow Knight + Shaman,
   Cleric + Enchanter/Bard, Rogue + Magician/Necromancer, Warrior/Paladin/Shadow Knight + Druid.
   Trios, at 10: Hold, Mend, Hush (a tank, a healer, Enchanter/Bard); Three Leashes (Magician,
   Necromancer, Enchanter/Shaman); The Long Way Round (Druid/Ranger, Wizard, Bard).
@@ -985,6 +985,13 @@ Duos: Slow and Dread (ogres, then giants, that must be slowed); The Lamp and the
 Leash and the Lamp (undead in threes; at 20 a bound knight to charm while the cleric keeps it
 alive); Behind the Fire (very high hit points: the elemental holds, the rogue backstabs); Thorns
 on the Wall (swarms of weak, fast rats that die on a thorned warrior).
+
+The level 30 duos each add a problem of their own: a healer behind the giants (Slowest and
+Dreadest); two knights to a room, one to charm and one to put to sleep, and ghouls that poison
+(Two Leashes, One Lamp); nukers beside the healers (The Whole Foundry); wolves among the rats that
+thorns will not kill (The Wall Itself). On stock scripts they score about as the level 20 ones do
+(first room or two, then a loss), except The Wall Itself, which gets 6 of 16 where level 20 gets
+11 of 15. Tuned by those numbers only; nobody has played them.
 
 **Tuning.** `swift run -c release simcheck duel <level>` shows what each class can kill alone on
 stock tactics: at 10, the melee classes and the wizard beat a plain level 11, the druid 10, bard,

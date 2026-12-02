@@ -9,7 +9,7 @@ takes the next number (23) and goes under the category it fits.
 ## Open, at a glance
 
 **Content**
-- 2. Challenges: new problems for level 30 (now the level 20 ones scaled), duos at 30, a play-through
+- 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
 
 **Graphics**
@@ -33,11 +33,11 @@ class gear for the class's main role, found nowhere else. Duos and trios have fi
 taking one class or a short list (Shadow Knight + Shaman; Cleric + Enchanter with a charmed pet).
 
 Done: solos at 3, 10, 20 and 30, all with gear; companions for the healers; seats for the duos;
-trios at 10 and 20. See "Solo trials, duos and trios" in docs/formulas-and-status.md.
+trios at 10 and 20; duos at 30, each with a problem of its own. See "Solo trials, duos and trios" in docs/formulas-and-status.md.
 
 Left: the level 30 solos and the level 20 trios are the earlier tier with stronger monsters, new
-names and new briefs, not new problems: give each one of its own. Duos at 30. A play-through of
-the caster trials, which the test script cannot judge. The level cap is 35, so there is no tier
+names and new briefs, not new problems: give each one of its own. A play-through of the caster
+trials and the level 30 duos, which the test script cannot judge. The level cap is 35, so there is no tier
 above 30 until it rises.
 
 ### 20. Epic dungeon and dragon fights
