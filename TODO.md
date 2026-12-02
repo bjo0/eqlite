@@ -11,11 +11,19 @@ Left out, to pick up if wanted: pick pockets, lock picking and traps (nothing in
 them on), disarm, instill doubt, corpse dragging, and a party that waits while the rogue scouts
 in follow mode.
 
-## 2. Class trials at max level
+## 2. Solo, duo and trio challenges every ten levels (levels 3 and 10 done)
 
-One trial per class, unlocked at the level cap. Any class may attempt any trial, but each is
-designed so that only its own class can realistically finish it. For example, a healer trial
-might be keeping a group alive through a fight.
+A solo challenge for every class at 3 and then every ten levels, each built on what the class has
+newly learned. Healers' challenges ask for real healing (a companion to keep alive) and for their
+side skills, such as a cleric's spells against the undead. A solo challenge gives one piece of
+class gear for the class's main role, found nowhere else. Duos and trios have fixed seats, each
+taking one class or a short list (Shadow Knight + Shaman; Cleric + Enchanter with a charmed pet).
+
+Done: level 3 and 10 solos with gear, companions for the healers, seats for the duos, three trios
+at 10. See "Solo trials, duos and trios" in docs/formulas-and-status.md.
+
+Left: gear for the level 20 solos, the tiers at 30 and up to the level cap, more trios, and a
+play-through of the caster trials at 3, which the test script cannot judge.
 
 ## 3. Lifetap logic for shadow knights and necromancers (done)
 
@@ -75,7 +83,7 @@ warrior taunts it and then wakes it, and the rest wait until it is awake; with n
 anyone may. With nobody driving, the group wakes the next one by itself. Your own key presses are never blocked.
 `simcheck mezwake` checks it.
 
-## 11. Voices read key names and punctuation aloud (done, not yet re-recorded)
+## 11. Voices read key names and punctuation aloud (done)
 
 Some spoken lines contain the name of a key as if it were dialogue. Edda on the Lower Slope says
 "Now sit down. Comma." because the field-book note names the sit key. Other field-book notes name
@@ -84,8 +92,7 @@ sit"), or keep key names out of what is sent to the voice and show them only in 
 remake the affected lines.
 
 Done in the script: acting.txt takes {shown|said}, so the text keeps "Comma." and the voice is sent
-"The comma key." Six field-book notes use it (walk, sit, both crowd notes, camp, object). They keep
-their old recordings until `scripts/voices.py make --only act1` is run again.
+"The comma key." Six field-book notes use it (walk, sit, both crowd notes, camp, object), and all six have been recorded again.
 
 ## 12. "Quests here" tracker does not update (done)
 
@@ -112,3 +119,26 @@ replaces the old 10% loss on a wipe. Edda's field-book note appears on the first
 With the engage rule on "on my call", a pet ignored the monster its owner was auto-attacking until
 that monster turned on the owner. A pet now goes for what its owner is swinging at straight away,
 under every rule (`simcheck petattack`). Casting on a monster or calling a target (G) already sent it.
+
+## 15. Aggro penalty for being far below your companions' level
+
+Someone much lower in level than the rest of the group should draw monsters onto themselves: a
+level 1 brought along with level 50s gets picked off straight away. Settle how the penalty grows
+with the gap, and how it sits with helpers, who come along outside the group to power-level.
+
+## 16. A shortcut from a Fordwatch quest to the zone it sends you to
+
+A quest in Fordwatch that asks for something in a particular zone should offer a way to go
+straight there, without backing out to the guild hall first.
+
+## 17. Collapse the speech text in a zone so play can start while the voice carries on
+
+The text of a spoken line should be dismissible, or collapse, so you can start playing while the
+speech continues. One idea: it collapses to a single line near the top that scrolls right to left
+in time with the voice. That needs the timing of each word, which can be measured from the
+recordings with the speech models that ship with macOS.
+
+## 18. Tutorial text and speech for the group controls
+
+Check that there is a field-book note, with a recording, for each of the less obvious controls,
+such as setting how the group attacks (the engage rule). Add the ones that are missing.

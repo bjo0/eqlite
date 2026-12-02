@@ -850,37 +850,50 @@ Voices: generated with ElevenLabs and played when a line is shown; see the Voice
 Not built: cutscenes beyond the entry narration, reputation, and any penalty for killing the frogfolk the
 story asks you to think twice about.
 
-## Solo trials and duos
+## Solo trials, duos and trios
 
-`Sources/GameCore/Trials.swift`. A trial is a short scenario built round what one class, or one
-pair, can do that nobody else can. They sit in `World.trials`, apart from the story zones, and are
-listed under them on the adventure screen.
+`Sources/GameCore/Trials.swift`. A trial is a short scenario built round what one class, one pair
+or one three can do that nobody else can. They sit in `World.trials`, apart from the story zones,
+and are listed under them on the adventure screen.
 
 - **Solo trials** admit one adventurer of one class, with no helpers. There is one for each of the
-  14 classes at level 10 and another at level 20. Only the trials for classes on your roster are listed.
-- **Duos** admit any two adventurers and no helpers. Each names the pair it was built for. There are
-  four pairs, each at 10 and 20: Shadow Knight + Shaman, Cleric + Enchanter, Rogue + Magician,
-  Warrior + Druid.
+  14 classes at level 3, level 10 and level 20. Only the trials for classes on your roster are listed.
+- **Class gear.** Winning a solo trial at 3 or 10 gives one piece of gear locked to that class
+  (`World.trialRewards`, keyed by the trial's id). Nothing drops it. It is given once to each
+  adventurer: not again while they wear it or one sits in the stash. The level 20 trials have none yet.
+- **Companions.** The healers' trials (cleric at 3 and 10, druid and shaman at 10) supply a warrior
+  (`Scenario.wards`) who fights in the group. If the companion dies the trial is lost.
+- **Duos and trios** have a seat for each adventurer and no helpers. `Scenario.classes` is the
+  class each seat was built for and `Scenario.alts` the others that may take it;
+  `Scenario.admits` says whether a party fits. Duos, each at 10 and 20: Shadow Knight + Shaman,
+  Cleric + Enchanter/Bard, Rogue + Magician/Necromancer, Warrior/Paladin/Shadow Knight + Druid.
+  Trios, at 10: Hold, Mend, Hush (a tank, a healer, Enchanter/Bard); Three Leashes (Magician,
+  Necromancer, Enchanter/Shaman); The Long Way Round (Druid/Ranger, Wizard, Bard).
 - Nothing in a trial respawns: each is a fixed problem, three or four camps and a named objective.
 - Trial monsters have keys of the form `x.<art>`. The part after the dot picks the sprite; the
-  whole key has no loot table, so trials drop ordinary gear of their level.
-- `Scenario.classes` carries the class or pair. The next tiers (30 and up) are more entries in the
-  same file.
+  whole key has no loot table, so apart from the reward trials drop ordinary gear of their level.
+- Still to build: the tiers at 30 and up, duos and trios beyond those above, and rewards at 20.
+
+Level 3 trials use only what a class knows by then: warrior, a plain run of bouts; cleric, keep a
+pilgrim alive against the dead; paladin, ward undead and Lay on Hands; ranger, shoot slow trolls;
+shadow knight, blight and Harm Touch; druid, snare and burn; monk, split pairs by feigning; bard,
+keep two songs up; rogue, hide past gatemen; shaman, self buffs and frost; necromancer, rot and
+drain; wizard, burn before they arrive; magician, the elemental tanks; enchanter, mesmerize one of two.
 
 What each one asks for:
 
 | Class | Level 10 | Level 20 |
 |---|---|---|
 | Warrior | Drill Yard: rest between fights, bash the healer | Hold the Stair: bulwark against a heavy hitter |
-| Cleric | Shallow Graves: root one dead thing, banish the other | The Ossuary: fear, rot and a boss that drains |
+| Cleric | Shallow Graves: keep Brother Hale alive; root, banish | The Ossuary: fear, rot and a boss that drains |
 | Paladin | Oath at the Barrow: stun the caster, one Lay on Hands | The Barrow King: lull and root to split graves |
 | Ranger | Long Meadow: bears ignore you; snare and shoot slow brutes | High Pasture: giants that cannot be rooted |
 | Shadow Knight | Dread Road: fear and life tap | Fear and Snare: a boss that cannot be feared |
-| Druid | Thornwalk: wolves ignore you; root and swarm | The Borrowed Bear: charm a bear against poachers |
+| Druid | Thornwalk: thorns and heals on Old Bram; root the second | The Borrowed Bear: charm a bear against poachers |
 | Monk | Three Fires: split camps of three by feigning | Silent Halls: camps of four, stun the caster boss |
 | Bard | The Marching Song: walk and chant | The Long Chorus: four at once |
 | Rogue | The Quiet Door: sneak past wardens, knife the Paymaster | The Counting House: more wardens, a harder mark |
-| Shaman | The Heavy Hand: slow ogres that hit very hard | The Giant's Patience: giants that stomp |
+| Shaman | The Heavy Hand: slow ogres, buff and heal Quarryman Dunn | The Giant's Patience: giants that stomp |
 | Necromancer | Bone and Patience: pet, fear, snare, rot | The Borrowed Dead: dominate a knight |
 | Wizard | Standing Stones: root and burn glass cannons | Four Corners: snare four, one pillar |
 | Magician | The Elemental's Share: the pet tanks | Fire Against Fire: casters behind each fighter |

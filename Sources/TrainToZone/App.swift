@@ -121,12 +121,20 @@ struct AdventureView: View {
     func listed(_ z: Zone) -> [Scenario] {
         z.scenarios.filter { s in !s.solo || model.save.roster.contains { $0.cls == s.classes[0] } }
     }
-    func allowed(_ c: Character, in s: Scenario) -> Bool { !s.solo || c.cls == s.classes[0] }
-    func who(_ s: Scenario) -> String { s.classes.map { $0.info.name }.joined(separator: " + ") }
+    func allowed(_ c: Character, in s: Scenario) -> Bool { s.classes.isEmpty || s.seats.contains { $0.contains(c.cls) } }
+    /// Each seat and who may take it: "Cleric + Enchanter/Bard".
+    func who(_ s: Scenario) -> String { s.seats.map { $0.map { $0.info.name }.joined(separator: "/") }.joined(separator: " + ") }
+    func classes(_ ids: [UUID]) -> [ClassKind] { ids.compactMap { id in model.save.roster.first { $0.id == id }?.cls } }
+    /// The class gear a solo trial gives, as it would be handed over.
+    func prize(_ s: Scenario) -> Item? {
+        var r = RNG(seed: 1)
+        return s.reward.flatMap { Loot.items[$0] }?.make(level: s.levels.lowerBound, rng: &r)
+    }
     /// Keep whoever may go; a solo trial with nobody chosen takes your highest of its class.
     func fit(_ s: Scenario) {
         party = Array(party.filter { id in model.save.roster.first { $0.id == id }.map { allowed($0, in: s) } ?? false }.prefix(model.partyCap(s)))
         if !s.classes.isEmpty { helpers = [] }
+        while !s.admits(classes(party)) { party.removeLast() }
         if s.solo && party.isEmpty, let c = model.save.roster.filter({ $0.cls == s.classes[0] }).max(by: { $0.level < $1.level }) { party = [c.id] }
     }
 
@@ -151,8 +159,8 @@ struct AdventureView: View {
                                         Spacer()
                                         VStack(alignment: .trailing) {
                                             Text("Lv \(s.levels.lowerBound)–\(s.levels.upperBound)").font(.caption).monospacedDigit()
-                                            Text(s.solo ? "\(who(s)) alone" : !s.classes.isEmpty ? "two only" : s.maxParty > 6 ? "raid of \(s.maxParty)" : "up to \(model.partyCap(s))").font(.caption2).foregroundColor(.secondary)
-                                            if s.classes.count == 2 { Text(who(s)).font(.caption2).foregroundColor(.orange) }
+                                            Text(s.solo ? "\(who(s)) alone" : !s.classes.isEmpty ? (s.classes.count == 2 ? "two only" : "three only") : s.maxParty > 6 ? "raid of \(s.maxParty)" : "up to \(model.partyCap(s))").font(.caption2).foregroundColor(.secondary)
+                                            if s.classes.count > 1 { Text(who(s)).font(.caption2).foregroundColor(.orange) }
                                             if model.save.cleared.contains(s.id) { Text("cleared").font(.caption2).foregroundColor(.green) }
                                         }
                                     }
@@ -169,6 +177,10 @@ struct AdventureView: View {
             VStack(alignment: .leading, spacing: 10) {
                 Panel(title: "Party for \(scenario.name) — \(party.count)/\(cap)") {
                     Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
+                    if let it = prize(scenario) {
+                        Text("Reward: \(it.name) (\(it.summary)). Found nowhere else, and given once to each adventurer.")
+                            .font(.caption).foregroundColor(.green).fixedSize(horizontal: false, vertical: true)
+                    }
                     Text(cap == 1 ? "Click a character to take them instead." : "Click to add or remove. When the party is full, clicking someone new swaps out the last one added. The first tank listed leads.").font(.caption).foregroundColor(.secondary)
                     ForEach(model.save.roster) { c in
                         let n = party.firstIndex(of: c.id)
@@ -180,6 +192,8 @@ struct AdventureView: View {
                             if let i = n { party.remove(at: i) } else {
                                 // Full already: the newcomer takes the last place rather than the click doing nothing.
                                 if party.count >= cap && !party.isEmpty { party.removeLast() }
+                                // A trial has a seat for each: whoever is in the newcomer's seat makes way.
+                                while !scenario.admits(classes(party) + [c.cls]) && !party.isEmpty { party.removeLast() }
                                 party.append(c.id)
                             }
                         } label: {
@@ -248,8 +262,11 @@ struct AdventureView: View {
 
     var capLine: String {
         let top = model.topLevel
-        if scenario.solo { return "A solo trial: one \(who(scenario)), nobody else, no helpers. Nothing in it comes back once it is dead." }
-        if isTrial { return "A duo: two adventurers and no helpers. Built for \(who(scenario)), but any two may try." }
+        if scenario.solo {
+            let ward = scenario.wards.first.map { " \($0.name) comes with you and must live." } ?? ""
+            return "A solo trial: one \(who(scenario)), nobody else, no helpers.\(ward) Nothing in it comes back once it is dead."
+        }
+        if isTrial { return "A \(scenario.classes.count == 2 ? "duo: two" : "trio: three") adventurers and no helpers. One seat each: \(who(scenario))." }
         if scenario.maxParty > 6 && cap == scenario.maxParty { return "Raid: up to \(cap) adventurers." }
         let next = GroupRules.nextTier(after: top).map { " The next slot opens at level \($0.level)." } ?? ""
         return "Your highest character is level \(top), so you can take \(cap == 1 ? "one adventurer" : "up to \(cap)").\(next)"

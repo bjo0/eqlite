@@ -101,8 +101,8 @@ public enum Loot {
         return it
     }
 
-    public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0) })
-    public static let byName: [String: LootItem] = Dictionary(list.map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
+    public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: (list + World.trialRewards).map { ($0.id, $0) })
+    public static let byName: [String: LootItem] = Dictionary((list + World.trialRewards).map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
 
     /// The spells items cast: weapon procs and click effects. Ids start "i." (see Ability.isItem).
     /// Numbers are the source spell's; damage over time is per second, as everywhere here.

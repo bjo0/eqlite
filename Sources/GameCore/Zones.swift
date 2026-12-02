@@ -28,11 +28,39 @@ public struct Scenario: Identifiable {
     public let objective: String        // template key that must die
     public let templates: [String: MobTemplate]
     public let floor: UInt32, wall: UInt32
-    /// Trials only. One class: a solo trial that only that class may enter. Two: the pair a duo was built for (any two may try).
+    /// Trials only: the class each seat was built for. One seat is a solo trial, two a duo, three a trio.
     public var classes: [ClassKind] = []
+    /// Other classes that may take each seat instead, seat by seat. Empty: only the class it was built for.
+    public var alts: [[ClassKind]] = []
+    /// Companions the trial supplies. They fight beside you, and the trial is lost if one dies.
+    public var wards: [Ward] = []
+    /// Loot item id of the class gear a solo trial gives for winning it. Found nowhere else.
+    public var reward: String?
     public let build: () -> Layout
     public var solo: Bool { classes.count == 1 }
     public var objectiveName: String { templates[objective]?.name ?? objective }
+    /// The classes that may sit in each seat.
+    public var seats: [[ClassKind]] { classes.indices.map { [classes[$0]] + ($0 < alts.count ? alts[$0] : []) } }
+    /// Whether these adventurers can each take a seat of their own. Any party may enter a scenario that is not a trial.
+    public func admits(_ party: [ClassKind]) -> Bool {
+        if classes.isEmpty { return true }
+        func place(_ i: Int, _ free: [[ClassKind]]) -> Bool {
+            if i == party.count { return true }
+            return free.indices.contains { j in
+                guard free[j].contains(party[i]) else { return false }
+                var rest = free; rest.remove(at: j)
+                return place(i + 1, rest)
+            }
+        }
+        return place(0, seats)
+    }
+}
+
+public struct Ward {
+    public let name: String
+    public let cls: ClassKind
+    public let level: Int
+    public init(_ name: String, _ cls: ClassKind, _ level: Int) { self.name = name; self.cls = cls; self.level = level }
 }
 
 public struct Zone: Identifiable {

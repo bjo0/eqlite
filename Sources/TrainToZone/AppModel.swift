@@ -155,7 +155,14 @@ final class AppModel: ObservableObject {
                 save.roster[i].unspent += c.unspent - save.roster[i].unspent
             }
         }
-        if !wiped { save.stash.append(contentsOf: sim.loot) }
+        // A trial's class gear is given once to each adventurer: not again while they wear it or it sits in the stash.
+        var loot = sim.loot
+        if let prize = sim.scenario.reward.flatMap({ Loot.items[$0] })?.name {
+            let ids = Set(sim.resultCharacters().map { $0.id })
+            let has = save.stash.contains { $0.name == prize } || save.roster.contains { ids.contains($0.id) && $0.gear.values.contains { $0.name == prize } }
+            if has { loot.removeAll { $0.name == prize } }
+        }
+        if !wiped { save.stash.append(contentsOf: loot) }
         // What was done for a quest stays done, even on a wipe: only the loot is lost.
         var story = sim.quests
         story.lastParty = sim.characters.filter { $0.grouped }.compactMap { $0.character?.id }
@@ -163,7 +170,7 @@ final class AppModel: ObservableObject {
         talk = nil; note = nil; journal = false
         levels += payRewards()
         if won && !save.cleared.contains(sim.scenario.id) { save.cleared.append(sim.scenario.id) }
-        summary = BattleSummary(outcome: sim.outcome, scenario: sim.scenario.name, loot: wiped ? [] : sim.loot, levels: levels, kills: sim.kills)
+        summary = BattleSummary(outcome: sim.outcome, scenario: sim.scenario.name, loot: wiped ? [] : loot, levels: levels, kills: sim.kills)
         persist()
     }
 

@@ -1,7 +1,9 @@
 import Foundation
 
-// Trials: short scenarios built around what one class, or one pair, can do that nobody else can.
-// A solo trial admits one adventurer of its class. A duo admits any two, and names the pair it was built for.
+// Trials: short scenarios built around what one class, one pair or one three can do that nobody else can.
+// A solo trial admits one adventurer of its class, and winning it gives a piece of class gear found nowhere else.
+// A duo or trio has a seat for each adventurer, and each seat takes one class or one of a short list.
+// A healer's solo trial supplies a companion to keep alive: lose the companion and the trial is lost.
 // Nothing in a trial comes back once it is dead: each is a fixed problem, not a place to camp.
 //
 // Monster keys here are "x.<art>": the part after the dot picks the sprite, and the key as a whole has no
@@ -46,14 +48,15 @@ private func ground(open: Bool, seed: UInt64, camps: [[String]], loners: [String
 }
 
 private func T(_ id: String, _ name: String, _ blurb: String, lv: Int, _ classes: [ClassKind], open: Bool, floor: UInt32, wall: UInt32,
-               _ mobs: [MobTemplate], camps: [[String]], loners: [String] = []) -> Scenario {
+               _ mobs: [MobTemplate], camps: [[String]], loners: [String] = [], alts: [[ClassKind]] = [], wards: [Ward] = []) -> Scenario {
     let seed = id.unicodeScalars.reduce(UInt64(7)) { $0 &* 31 &+ UInt64($1.value) }
     let key: (String) -> String = { "x." + $0 }
     var s = Scenario(id: id, name: name, blurb: blurb, levels: lv...(lv + 2), maxParty: classes.count, objective: key(camps.last![0]),
                      templates: table(mobs), floor: floor, wall: wall) {
         ground(open: open, seed: seed, camps: camps.map { $0.map(key) }, loners: loners.map(key))
     }
-    s.classes = classes
+    s.classes = classes; s.alts = alts; s.wards = wards
+    if classes.count == 1 && World.trialRewards.contains(where: { $0.id == id }) { s.reward = id }
     return s
 }
 
@@ -61,7 +64,84 @@ private let grass: UInt32 = 0x5C7A3E, wood: UInt32 = 0x2F4A22, stone: UInt32 = 0
 private let crypt: UInt32 = 0x55505E, night: UInt32 = 0x1E1B24, cave: UInt32 = 0x6A4A3A, soot: UInt32 = 0x2A1814
 
 extension World {
-    public static let trials: [Zone] = [soloTen, soloTwenty, duos]
+    public static let trials: [Zone] = [soloThree, soloTen, soloTwenty, duos, trios]
+
+    // MARK: Solo, level 3
+
+    static let soloThree = Zone(id: "solo3", name: "Solo Trials: First Steps", blurb: "One adventurer, alone, with the handful of things their class knows by now. Level 3.", scenarios: [
+        T("war3", "The Practice Ring", "Nothing clever. One at a time, a kick whenever it is ready, and sit down between bouts. The third bout is two at once.",
+          lv: 3, [.warrior], open: false, floor: stone, wall: dark, [
+            X("pawn", "Ring Novice", 2, color: 0x5E8C4A),
+            X("legion", "Ring Bruiser", 3, color: 0x4F7D3C),
+            X("boss", "Sergeant Pell", 4, hp: 1.5, flees: false, named: true, color: 0x2E6B2E),
+          ], camps: [["pawn"], ["legion"], ["legion", "pawn"], ["boss"]]),
+        T("clr3", "The Pilgrim's Road", "Pilgrim Osk does the fighting and you keep him on his feet. Heal before he needs it, not after, and Strike when he does not. If Osk falls, the trial is lost.",
+          lv: 3, [.cleric], open: true, floor: 0x5A5A48, wall: wood, [
+            X("skel", "Roadside Bones", 2, .undead, color: 0xD8D8C8),
+            X("ghoul", "Ditch Ghoul", 3, .undead, hp: 1.1, color: 0x7A9A7A),
+            X("boss", "The Toll-Taker", 4, .undead, hp: 1.8, dmg: 1.1, named: true, color: 0x50C050),
+          ], camps: [["skel"], ["skel", "skel"], ["ghoul", "skel"], ["boss", "skel"]], wards: [Ward("Pilgrim Osk", .warrior, 2)]),
+        T("pal3", "First Vigil", "The dead burn under your ward, and nothing else you know hits as hard. The Vigil-Breaker drinks what he takes from you: keep Lay on Hands for him.",
+          lv: 3, [.paladin], open: false, floor: crypt, wall: night, [
+            X("skel", "Chapel Bones", 3, .undead, color: 0xD8D8C8),
+            X("boss", "The Vigil-Breaker", 4, .undead, hp: 1.6, dmg: 1.1, ab: ["mobtap"], named: true, color: 0xB0B0A0),
+          ], camps: [["skel"], ["skel", "skel"], ["boss"]]),
+        T("rng3", "The Hedge Line", "Hedge trolls: slow, and far too strong to trade blows with. Shoot as they come, set the swarm on them, and give ground.",
+          lv: 3, [.ranger], open: true, floor: grass, wall: wood, [
+            X("brute", "Hedge Troll", 3, hp: 1.2, dmg: 1.6, color: 0x905030, size: 0.44, speed: 3.0),
+            X("boss", "Old Bramblejaw", 4, hp: 1.7, dmg: 1.6, flees: false, named: true, color: 0x704020, speed: 3.1),
+          ], camps: [["brute"], ["brute"], ["boss"]]),
+        T("shd3", "A Small Cruelty", "The footpads are a fair fight. Their chief is not, and was never meant to be: blight him, and when he is winning, touch him.",
+          lv: 3, [.shadowKnight], open: true, floor: 0x5A5A48, wall: wood, [
+            X("legion", "Footpad", 3, color: 0x6A6A5A),
+            X("boss", "Chief Marrow", 4, hp: 1.8, dmg: 1.2, flees: false, named: true, color: 0x8A3030),
+          ], camps: [["legion"], ["legion"], ["boss"]]),
+        T("dru3", "The Briar Patch", "Mud-lumps hit like a falling tree and move like one once snared. Snare, burn, step back, and whirl the one that reaches you.",
+          lv: 3, [.druid], open: true, floor: 0x4E7040, wall: wood, [
+            X("brute", "Mud-Lump", 2, hp: 0.9, dmg: 1.5, flees: false, color: 0x504840, size: 0.44, speed: 3.2),
+            X("boss", "The Big Lump", 3, hp: 1.0, dmg: 1.5, flees: false, named: true, color: 0x303030, speed: 3.2),
+          ], camps: [["brute"], ["brute"], ["boss"]]),
+        T("mnk3", "Play Dead", "Two at every fire and you want one. Walk in, fall down, and get up when one of them has gone home.",
+          lv: 3, [.monk], open: true, floor: grass, wall: wood, [
+            X("pawn", "Fire-Sitter", 2, color: 0x5E8C4A),
+            X("boss", "Cinder", 4, hp: 1.6, flees: false, named: true, color: 0xB03030),
+          ], camps: [["pawn", "pawn"], ["pawn", "pawn"], ["boss", "pawn", "pawn"]]),
+        T("brd3", "First Verse", "Two songs and a sword. The anthem and the chant each last a few breaths: keep both going and you are worth two of yourself.",
+          lv: 3, [.bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
+            X("crawler", "Reed Crawler", 2, .animal, flees: false, color: 0x6A6040, size: 0.4),
+            X("boss", "The Old Snapper", 3, .animal, hp: 1.6, dmg: 1.1, flees: false, named: true, color: 0x405030),
+          ], camps: [["crawler"], ["crawler", "crawler"], ["boss"]]),
+        T("rog3", "The Sleeping Porter", "You learned to hide today. The gatemen would kill you in two blows and do not need to see you. The Porter has his back to the door.",
+          lv: 3, [.rogue], open: false, floor: stone, wall: dark, [
+            X("oguard", "Gateman", 10, hp: 1.3, dmg: 1.1, flees: false, color: 0x2F5F7F),
+            X("boss", "Porter Lubb", 3, hp: 1.7, dmg: 0.85, named: true, color: 0xC0A020),
+          ], camps: [["oguard"], ["oguard", "oguard"], ["boss"]]),
+        T("shm3", "Spirit and Sinew", "Everything you know makes you a little harder to kill. Wear all of it before the first blow, frost them as they come, and mend yourself in the gaps.",
+          lv: 3, [.shaman], open: false, floor: stone, wall: dark, [
+            X("brute", "Quarry Whelp", 1, hp: 1.3, dmg: 1.2, flees: false, color: 0x907050, size: 0.42),
+            X("boss", "Knuckle", 3, hp: 1.0, dmg: 1.2, flees: false, named: true, color: 0x705030, size: 0.48),
+          ], camps: [["brute"], ["brute"], ["boss"]]),
+        T("nec3", "Thin Blood", "They hit softly and take a very long time to fall. So rot them, drink from them, and let the fight pay for itself.",
+          lv: 3, [.necromancer], open: true, floor: 0x505848, wall: wood, [
+            X("legion", "Bog Wader", 2, hp: 1.2, dmg: 0.6, flees: false, color: 0x6A6A5A, speed: 3.8),
+            X("boss", "The Long Wader", 3, hp: 1.5, dmg: 0.7, flees: false, named: true, color: 0x8A3030, speed: 3.8),
+          ], camps: [["legion"], ["legion"], ["boss"]]),
+        T("wiz3", "Glass Jaw", "Glass pups: three of their bites will finish you and two of your shocks will finish them. Start casting from as far away as you can see.",
+          lv: 3, [.wizard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
+            X("wolf", "Glass Pup", 2, hp: 0.6, dmg: 1.5, flees: false, color: 0xA0D0E0, size: 0.3, speed: 3.2),
+            X("boss", "The Glass Mother", 3, hp: 0.75, dmg: 1.6, flees: false, named: true, color: 0x6090B0, speed: 3.2),
+          ], camps: [["wolf"], ["wolf"], ["boss"]]),
+        T("mag3", "The Lent Hand", "Send the elemental first and wait until they are all looking at it. Then burn them from behind it.",
+          lv: 3, [.magician], open: false, floor: cave, wall: soot, [
+            X("gob", "Scrap Goblin", 2, f: "gob", flees: false, color: 0xC07040),
+            X("boss", "Under-Foreman Nib", 3, f: "gob", hp: 1.5, dmg: 1.1, flees: false, named: true, color: 0xFFD040),
+          ], camps: [["gob"], ["gob"], ["boss", "gob"]]),
+        T("enc3", "One Too Many", "Always two, and your animation can hold one. Put the other to sleep, choke the one that is awake, and leave the sleeper alone.",
+          lv: 3, [.enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
+            X("fwar", "Mire Tadpole", 1, f: "frog", flees: false, color: 0x3F8F6A),
+            X("boss", "Bully Gulp", 3, f: "frog", hp: 1.3, dmg: 1.0, flees: false, named: true, color: 0x30B0D0),
+          ], camps: [["fwar", "fwar"], ["fwar", "fwar"], ["boss", "fwar"]]),
+    ])
 
     // MARK: Solo, level 10
 
@@ -72,12 +152,13 @@ extension World {
             X("oshm", "Yard Chanter", 7, hp: 0.8, ab: ["mobheal"], color: 0x7FB0A0),
             X("boss", "Drillmaster Hask", 9, hp: 1.8, dmg: 1.0, flees: false, named: true, color: 0x2E6B2E),
           ], camps: [["legion"], ["legion", "oshm"], ["legion", "legion"], ["boss", "oshm"]]),
-        T("clr10", "The Shallow Graves", "The dead here are your level and above, and they are made of straw to you. Root one, banish the other.",
+        T("clr10", "The Shallow Graves", "Brother Hale holds one of the dead and you hold him up. Root the second, banish the third, and watch for the whisperers who burn him from the back. If Hale falls, the trial is lost.",
           lv: 10, [.cleric], open: false, floor: crypt, wall: night, [
-            X("skel", "Restless Digger", 7, .undead, hp: 0.8, color: 0xD8D8C8),
-            X("ghoul", "Grave Ghoul", 8, .undead, hp: 1.1, color: 0x7A9A7A),
-            X("boss", "The Sexton", 9, .undead, hp: 2.0, dmg: 1.1, named: true, color: 0x50C050),
-          ], camps: [["skel"], ["skel", "skel"], ["ghoul", "skel"], ["boss"]]),
+            X("skel", "Restless Digger", 8, .undead, color: 0xD8D8C8),
+            X("ghoul", "Grave Ghoul", 9, .undead, hp: 1.1, ab: ["mobdot"], color: 0x7A9A7A),
+            X("shade", "Grave Whisperer", 9, .undead, hp: 0.7, ab: ["mobnuke"], color: 0x9090C0),
+            X("boss", "The Sexton", 10, .undead, hp: 2.2, dmg: 1.1, named: true, color: 0x50C050),
+          ], camps: [["skel"], ["skel", "skel"], ["ghoul", "skel", "shade"], ["boss", "shade"]], wards: [Ward("Brother Hale", .warrior, 9)]),
         T("pal10", "Oath at the Barrow", "Whisperers throw fire from the back: a stun stops the spell. The Oathbreaker drinks your blood, and you have one Lay on Hands.",
           lv: 10, [.paladin], open: false, floor: crypt, wall: night, [
             X("skel", "Barrow Guard", 8, .undead, color: 0xD8D8C8),
@@ -95,12 +176,12 @@ extension World {
             X("legion", "Road Deserter", 9, hp: 1.2, dmg: 1.45, color: 0x6A6A5A),
             X("boss", "The Deserters' Captain", 10, hp: 2.2, dmg: 1.4, flees: false, named: true, color: 0x8A3030),
           ], camps: [["legion"], ["legion"], ["boss"]]),
-        T("dru10", "Thornwalk", "Wolves everywhere, and none of them your concern. The charcoal burners are slow and strong: hold them where they stand and let the swarm work.",
+        T("dru10", "Thornwalk", "Old Bram swings at anything and blocks nothing. Put thorns and bark on him, hold the second burner in roots, snare what runs, and mend him between swings. The wolves are not your concern. If Bram falls, the trial is lost.",
           lv: 10, [.druid], open: true, floor: 0x4E7040, wall: wood, [
             X("gwolf", "Thornwalk Wolf", 13, .animal, f: "", color: 0x777777, size: 0.34),
-            X("brute", "Charcoal Burner", 8, hp: 1.4, dmg: 1.3, color: 0x504840, size: 0.44, speed: 3.6),
-            X("boss", "The Axe-Warden", 9, hp: 2.2, dmg: 1.4, flees: false, named: true, color: 0x303030, speed: 3.6),
-          ], camps: [["brute"], ["brute"], ["boss"]], loners: ["gwolf", "gwolf", "gwolf"]),
+            X("brute", "Charcoal Burner", 9, hp: 1.4, dmg: 1.3, color: 0x504840, size: 0.44, speed: 3.6),
+            X("boss", "The Axe-Warden", 11, hp: 2.4, dmg: 1.4, flees: false, named: true, color: 0x303030, speed: 3.6),
+          ], camps: [["brute"], ["brute", "brute"], ["boss", "brute"]], loners: ["gwolf", "gwolf", "gwolf"], wards: [Ward("Old Bram", .warrior, 9)]),
         T("mnk10", "Three Fires", "Three at every fire and you can fight one. Walk in, fall down, and see who loses interest first.",
           lv: 10, [.monk], open: true, floor: grass, wall: wood, [
             X("pawn", "Fire-Watcher", 6, color: 0x5E8C4A),
@@ -117,11 +198,11 @@ extension World {
             X("oguard", "Door Warden", 17, hp: 1.3, dmg: 1.1, flees: false, color: 0x2F5F7F),
             X("boss", "Paymaster Dreg", 8, hp: 1.9, dmg: 0.85, named: true, color: 0xC0A020),
           ], camps: [["oguard", "oguard"], ["oguard", "oguard"], ["boss"]]),
-        T("shm10", "The Heavy Hand", "Each blow from a quarry ogre is a third of you. Slowed, it lands half as many. Slow first, then everything else.",
+        T("shm10", "The Heavy Hand", "Each blow from a quarry ogre is a third of Quarryman Dunn. Slowed, it lands half as many. Slow first, then strength and skin on Dunn, then mend what still gets through. If Dunn falls, the trial is lost.",
           lv: 10, [.shaman], open: false, floor: stone, wall: dark, [
-            X("brute", "Quarry Ogre", 7, hp: 1.2, dmg: 1.6, color: 0x907050, size: 0.46, speed: 3.9),
-            X("boss", "Maul", 8, hp: 1.8, dmg: 1.6, flees: false, named: true, color: 0x705030, size: 0.5, speed: 3.9),
-          ], camps: [["brute"], ["brute"], ["boss"]]),
+            X("brute", "Quarry Ogre", 9, hp: 1.3, dmg: 1.7, color: 0x907050, size: 0.46, speed: 3.9),
+            X("boss", "Maul", 10, hp: 2.0, dmg: 1.7, flees: false, named: true, color: 0x705030, size: 0.5, speed: 3.9),
+          ], camps: [["brute"], ["brute"], ["brute", "brute"], ["boss"]], wards: [Ward("Quarryman Dunn", .warrior, 9)]),
         T("nec10", "Bone and Patience", "Your skeleton holds one; fear and darkness mind the other. Nothing here dies quickly, and nothing here needs to.",
           lv: 10, [.necromancer], open: true, floor: 0x505848, wall: wood, [
             X("legion", "Grave Robber", 8, hp: 1.2, color: 0x6A6A5A),
@@ -237,7 +318,7 @@ extension World {
 
     // MARK: Duos
 
-    static let duos = Zone(id: "duos", name: "Dynamic Duos", blurb: "Two adventurers and no more. Each was built for a particular pair, but any two may try their luck.", scenarios: [
+    static let duos = Zone(id: "duos", name: "Dynamic Duos", blurb: "Two adventurers and no more. Each has two seats, and each seat takes the class it was built for or one of a few that can do the same job.", scenarios: [
         T("dread10", "Slow and Dread", "Shadow Knight and Shaman. Ogres that would flatten either of you. Slowed, they are a fight; slowed and frightened, they are a meal.",
           lv: 10, [.shadowKnight, .shaman], open: false, floor: stone, wall: dark, [
             X("brute", "Gate Ogre", 9, hp: 1.4, dmg: 1.7, color: 0x907050, size: 0.46),
@@ -248,12 +329,12 @@ extension World {
             X("giant", "Gate Giant", 19, .giant, hp: 1.6, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], color: 0xB05A3A, size: 0.6),
             X("boss", "Thane Underhill", 21, .giant, hp: 3.0, dmg: 1.7, ab: ["stomp"], flees: false, immune: [.charm, .fear], named: true, color: 0x905040, size: 0.74),
           ], camps: [["giant"], ["giant", "giant"], ["boss", "giant"]]),
-        T("leash10", "The Lamp and the Lullaby", "Cleric and Enchanter. Three dead to a room. One of you sends them to sleep; the other sends them on.",
+        T("leash10", "The Lamp and the Lullaby", "Cleric with Enchanter or Bard. Three dead to a room. One of you sends them to sleep; the other sends them on.",
           lv: 10, [.cleric, .enchanter], open: false, floor: crypt, wall: night, [
             X("skel", "Chapel Skeleton", 8, .undead, color: 0xD8D8C8),
             X("ghoul", "Chapel Ghoul", 9, .undead, hp: 1.15, ab: ["mobdot"], color: 0x7A9A7A),
             X("boss", "The Verger", 11, .undead, hp: 2.6, dmg: 1.2, immune: [.mez, .charm], named: true, color: 0x50C050, size: 0.5),
-          ], camps: [["skel", "skel", "skel"], ["skel", "ghoul", "ghoul"], ["boss", "skel", "ghoul"]]),
+          ], camps: [["skel", "skel", "skel"], ["skel", "ghoul", "ghoul"], ["boss", "skel", "ghoul"]], alts: [[], [.bard]]),
         T("leash20", "The Leash and the Lamp", "Cleric and Enchanter. A bound knight stands outside each room, worth three of what is inside. Charm it. The cleric keeps it alive, and banishes it the moment the leash slips.",
           lv: 20, [.cleric, .enchanter], open: false, floor: crypt, wall: night, [
             X("bknight", "Bound Knight", 22, .undead, f: "", hp: 1.7, dmg: 1.5, color: 0xB0B0A0, size: 0.46),
@@ -261,30 +342,99 @@ extension World {
             X("shade", "Crypt Shade", 19, .undead, hp: 0.75, ab: ["mobnuke", "mobfear"], color: 0x9090C0),
             X("giant", "Chained Giant", 21, .giant, hp: 1.8, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], color: 0xB05A3A, size: 0.6),
             X("boss", "The Giant-King's Shade", 23, .undead, hp: 3.4, dmg: 1.5, ab: ["mobtap"], immune: [.mez, .charm, .fear], named: true, color: 0x7070C0, size: 0.74),
-          ], camps: [["skel", "skel", "skel"], ["giant", "shade", "skel"], ["boss", "skel", "skel"]], loners: ["bknight", "bknight", "bknight"]),
-        T("fire10", "Behind the Fire", "Rogue and Magician. The elemental holds its attention. The rogue stands where its attention is not. Everything here has far too many hit points for anyone fighting fair.",
+          ], camps: [["skel", "skel", "skel"], ["giant", "shade", "skel"], ["boss", "skel", "skel"]], loners: ["bknight", "bknight", "bknight"], alts: [[], [.bard]]),
+        T("fire10", "Behind the Fire", "Rogue with Magician or Necromancer. The pet holds its attention. The rogue stands where its attention is not. Everything here has far too many hit points for anyone fighting fair.",
           lv: 10, [.rogue, .magician], open: false, floor: cave, wall: soot, [
             X("brute", "Slag Hauler", 9, f: "gob", hp: 1.5, dmg: 1.2, color: 0x905030, size: 0.44),
             X("boss", "Boss Clinker", 11, f: "gob", hp: 3.2, dmg: 1.3, flees: false, named: true, color: 0xFFD040, size: 0.52),
-          ], camps: [["brute"], ["brute", "brute"], ["boss", "brute"]]),
+          ], camps: [["brute"], ["brute", "brute"], ["boss", "brute"]], alts: [[], [.necromancer]]),
         T("fire20", "Further Behind the Fire", "Rogue and Magician. Witches mend from the back of every room: that is where a rogue goes first, unseen.",
           lv: 20, [.rogue, .magician], open: false, floor: cave, wall: soot, [
             X("brute", "Slag Breaker", 17, f: "gob", hp: 1.6, dmg: 1.2, color: 0x905030, size: 0.44),
             X("witch", "Slag Witch", 17, f: "gob", hp: 0.8, ab: ["mobheal", "mobdot"], color: 0xA0D060),
             X("boss", "Clinker's Widow", 20, f: "gob", hp: 3.5, dmg: 1.4, flees: false, named: true, color: 0xFFD040, size: 0.54),
-          ], camps: [["brute", "brute"], ["brute", "brute", "witch"], ["boss", "brute", "witch"]]),
-        T("thorn10", "Thorns on the Wall", "Warrior and Druid. Rats: dozens, fast, feeble, and far too many to kill one at a time. So do not. Wear thorns and let them kill themselves on you.",
+          ], camps: [["brute", "brute"], ["brute", "brute", "witch"], ["boss", "brute", "witch"]], alts: [[], [.necromancer]]),
+        T("thorn10", "Thorns on the Wall", "A tank and a Druid. Rats: dozens, fast, feeble, and far too many to kill one at a time. So do not. Wear thorns and let them kill themselves on you.",
           lv: 10, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
             X("snake", "Ditch Rat", 9, .animal, hp: 0.55, dmg: 0.65, flees: false, color: 0x705848, size: 0.26, speed: 4.8),
             X("boss", "The Rat-Catcher", 12, hp: 3.0, dmg: 1.25, flees: false, named: true, color: 0x504030, size: 0.5),
-          ], camps: [["snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "snake"], ["boss", "snake", "snake", "snake"]]),
+          ], camps: [["snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "snake"], ["boss", "snake", "snake", "snake"]], alts: [[.paladin, .shadowKnight], []]),
         T("thorn20", "More Thorns, Higher Wall", "Warrior and Druid. The rats have grown and brought a piper who mends them. Thorns, regrowth, bulwark, and a bash for the piper.",
           lv: 20, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
             X("snake", "Cellar Rat", 17, .animal, hp: 0.55, dmg: 0.65, flees: false, color: 0x705848, size: 0.28, speed: 4.8),
             X("oshm", "Rat-Piper", 17, hp: 0.8, ab: ["mobheal"], color: 0x7FB0A0),
             X("boss", "The Rat-King", 21, hp: 3.2, dmg: 1.35, flees: false, named: true, color: 0x504030, size: 0.56),
-          ], camps: [["snake", "snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "oshm"], ["boss", "snake", "snake", "snake", "oshm"]]),
+          ], camps: [["snake", "snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "oshm"], ["boss", "snake", "snake", "snake", "oshm"]], alts: [[.paladin, .shadowKnight], []]),
     ])
+
+    // MARK: Trios
+
+    static let trios = Zone(id: "trios", name: "Trios", blurb: "Three adventurers and no more. Each seat takes one class or one of a short list. Level 10.", scenarios: [
+        T("hold10", "Hold, Mend, Hush", "A tank, a healer, and an Enchanter or Bard. Four to a room and a chanter among them. One of you stands in front, one keeps them standing, one decides how many are awake.",
+          lv: 10, [.warrior, .cleric, .enchanter], open: false, floor: stone, wall: dark, [
+            X("legion", "Hall Legionnaire", 10, color: 0x5E8C4A),
+            X("oshm", "Hall Chanter", 10, hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0x7FB0A0),
+            X("boss", "Captain Thrum", 12, hp: 3.2, dmg: 1.4, flees: false, immune: [.mez, .charm, .fear], named: true, color: 0xB03030, size: 0.54),
+          ], camps: [["legion", "legion", "legion"], ["legion", "legion", "legion", "oshm"], ["boss", "legion", "legion", "oshm"]],
+          alts: [[.paladin, .shadowKnight], [.druid, .shaman], [.bard]]),
+        T("leash10x3", "Three Leashes", "Magician, Necromancer, and an Enchanter or Shaman. No armour among you and nobody to heal you. Three pets and three masters who must never be the ones being hit.",
+          lv: 10, [.magician, .necromancer, .enchanter], open: false, floor: cave, wall: soot, [
+            X("brute", "Pit Hauler", 10, f: "gob", hp: 1.5, dmg: 1.3, color: 0x905030, size: 0.44),
+            X("flame", "Pit Flamecaller", 10, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
+            X("boss", "Pit-Boss Cinderjaw", 12, f: "gob", hp: 3.4, dmg: 1.4, flees: false, named: true, color: 0xFFD040, size: 0.54),
+          ], camps: [["brute", "brute"], ["brute", "brute", "flame"], ["boss", "brute", "flame"]],
+          alts: [[], [], [.shaman]]),
+        T("walk10", "The Long Way Round", "Ranger or Druid, Wizard, and Bard. Marsh oxen in threes: too strong to stand before and too slow to catch a marching song. One of you snares, one burns, one keeps everyone walking.",
+          lv: 10, [.druid, .wizard, .bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
+            X("crawler", "Marsh Ox", 10, .animal, hp: 1.4, dmg: 1.7, flees: false, color: 0x6A6040, size: 0.46, speed: 3.3),
+            X("boss", "The Bell-Ox", 12, .animal, hp: 3.0, dmg: 1.8, flees: false, immune: [.root], named: true, color: 0x405030, size: 0.58, speed: 3.4),
+          ], camps: [["crawler", "crawler"], ["crawler", "crawler", "crawler"], ["boss", "crawler", "crawler"]],
+          alts: [[.ranger], [], []]),
+    ])
+
+    // MARK: Trial rewards
+
+    private static func G(_ id: String, _ name: String, _ slot: Slot, _ cls: ClassKind, ac: Double = 0, hp: Double = 0, mana: Double = 0, haste: Double = 0,
+                          _ st: [Stat: Int], w: (WeaponKind, Double, Double)? = nil, caster: Bool = false, focus: Focus? = nil) -> LootItem {
+        var it = LootItem(id: id, name: name, from: "trial", slot: slot)
+        it.ac = ac; it.hp = hp; it.mana = mana; it.haste = haste; it.classes = [cls]; it.caster = caster; it.rare = true; it.focus = focus
+        for (k, v) in st { it.stats[k] = v }
+        if let w = w { it.weapon = w.0; it.dmg = w.1; it.delay = w.2 }
+        return it
+    }
+
+    /// The class gear solo trials give, one piece each, keyed by the trial's id. Nothing drops these.
+    static let trialRewards: [LootItem] = [
+        G("war3", "Ring-Yard Bracer", .wrist, .warrior, ac: 3, hp: 10, [.sta: 2]),
+        G("clr3", "Pilgrim's Token", .neck, .cleric, hp: 5, mana: 15, [.wis: 3]),
+        G("pal3", "Vigil Band", .ring, .paladin, ac: 2, hp: 8, [.sta: 2, .wis: 2]),
+        G("rng3", "Hedge-Cutter's Wristguard", .wrist, .ranger, ac: 2, hp: 5, [.dex: 3, .str: 2]),
+        G("shd3", "Cruel Little Ring", .ring, .shadowKnight, ac: 2, hp: 8, [.str: 2, .int: 2]),
+        G("dru3", "Briar Charm", .neck, .druid, hp: 5, mana: 15, [.wis: 3]),
+        G("mnk3", "Wraps of the Still Breath", .hands, .monk, ac: 2, hp: 5, [.agi: 3, .str: 2]),
+        G("brd3", "First-Verse Cord", .waist, .bard, ac: 2, hp: 6, [.cha: 3, .dex: 2]),
+        G("rog3", "Porter's Needle", .weapon, .rogue, [.dex: 2], w: (.pierce, 3, 19)),
+        G("shm3", "Bone-Rattle Charm", .neck, .shaman, hp: 5, mana: 15, [.wis: 3, .sta: 1]),
+        G("nec3", "Thin-Blood Phial", .waist, .necromancer, hp: 6, mana: 15, [.int: 3]),
+        G("wiz3", "Glass Shard Earring", .ear, .wizard, mana: 18, [.int: 3]),
+        G("mag3", "Binder's Loop", .ring, .magician, hp: 5, mana: 15, [.int: 3]),
+        G("enc3", "Sleeper's Thread", .wrist, .enchanter, mana: 15, [.int: 2, .cha: 3]),
+
+        G("war10", "Drillmaster's Pauldrons", .shoulders, .warrior, ac: 8, hp: 30, [.sta: 5, .str: 3]),
+        G("clr10", "Sexton's Lantern", .offhand, .cleric, hp: 15, mana: 40, [.wis: 6], caster: true, focus: .castHaste(0.10)),
+        G("pal10", "Oathkeeper's Gauntlets", .hands, .paladin, ac: 7, hp: 25, [.sta: 4, .wis: 4]),
+        G("rng10", "Meadow-Warden's Bracer", .wrist, .ranger, ac: 5, hp: 15, haste: 0.08, [.dex: 6, .str: 4]),
+        G("shd10", "Deserter's Black Gorget", .neck, .shadowKnight, ac: 5, hp: 30, [.str: 5, .int: 3]),
+        G("dru10", "Thornwalker's Circlet", .head, .druid, ac: 4, hp: 15, mana: 40, [.wis: 6]),
+        G("mnk10", "Ember-Eye's Sash", .waist, .monk, ac: 5, hp: 20, haste: 0.10, [.agi: 5, .str: 5]),
+        G("brd10", "Marcher's Boots", .feet, .bard, ac: 5, hp: 20, [.cha: 5, .dex: 4, .sta: 3]),
+        G("rog10", "Paymaster's Letter-Opener", .weapon, .rogue, [.dex: 5, .agi: 3], w: (.pierce, 4, 22)),
+        G("shm10", "Maul's Tooth", .neck, .shaman, hp: 20, mana: 35, [.wis: 6, .sta: 4]),
+        G("nec10", "Robber Chief's Grave-Ring", .ring, .necromancer, hp: 25, mana: 35, [.int: 6]),
+        G("wiz10", "Stonebreaker's Focus", .offhand, .wizard, mana: 50, [.int: 7], caster: true),
+        G("mag10", "Foreman's Binding Chain", .waist, .magician, hp: 20, mana: 35, [.int: 5, .sta: 4]),
+        G("enc10", "Ullo's Hypnotic Coin", .neck, .enchanter, hp: 15, mana: 35, [.int: 4, .cha: 6], focus: .buffExtend(0.15)),
+    ]
 }
 
 extension World {

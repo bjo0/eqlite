@@ -272,6 +272,19 @@ public final class Simulation {
             a.pos = slot(i, party.count, around: start)
             add(a)
         }
+        // Companions a trial supplies: outfitted the same way every time, and in the group.
+        var kit = RNG(seed: 4242)
+        for (i, w) in scenario.wards.enumerated() {
+            var c = Character(name: w.name, race: .human, cls: w.cls, level: w.level)
+            c.outfit(level: w.level, rng: &kit); c.autoSpend(); c.ensureSkills()
+            let a = Actor(id: nextID, name: c.name); nextID += 1
+            a.baseTeam = .party
+            a.refresh(from: c)
+            a.hp = a.maxHP; a.mana = a.maxMana
+            a.pos = slot(party.count + i, party.count + scenario.wards.count, around: start)
+            add(a)
+            wardIDs.append(a.id)
+        }
         for (i, sp) in layout.spawns.enumerated() {
             spawns.append(SpawnState(point: sp, respawnAt: nil))
             spawnMob(i)
@@ -807,6 +820,8 @@ public final class Simulation {
 
     var objectiveDead = false
     var objectiveCalled = false
+    /// Companions the trial supplied, who must live.
+    public internal(set) var wardIDs: [ActorID] = []
 
     /// Aggro tuning.
     /// - A point of damage is a point of hate, whoever deals it and however.
@@ -844,6 +859,12 @@ public final class Simulation {
             say("Your party has been wiped out.")
             return
         }
+        if let w = wardIDs.compactMap({ actor($0) }).first(where: { !$0.alive }) {
+            outcome = .defeat
+            fx.append(.sound("defeat"))
+            say("\(w.name) has fallen. The trial is lost.")
+            return
+        }
         guard objectiveDead else { return }
         let fighting = actors.contains { $0.alive && isEnemyMob($0) && ($0.ai == .combat || $0.ai == .fleeing) && !$0.hate.isEmpty }
         if fighting {
@@ -851,6 +872,10 @@ public final class Simulation {
             return
         }
         outcome = .victory; fx.append(.sound("victory")); say("Victory! \(scenario.objectiveName) is dead.")
+        if let r = scenario.reward.flatMap({ Loot.items[$0] }) {
+            let it = r.make(level: scenario.levels.lowerBound, rng: &rng)
+            loot.append(it); say("Trial reward: \(it.name)")
+        }
     }
 
     // MARK: Casting
