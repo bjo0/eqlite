@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (42) and goes under the category it fits.
+takes the next number (43) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -13,6 +13,9 @@ takes the next number (42) and goes under the category it fits.
 **Content**
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
+
+**Characters**
+- 42. Is the variety of races worth its complexity? Evaluate, and say whether and how to simplify
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -75,6 +78,29 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
+
+## Characters
+
+### 42. Is the variety of races worth having?
+
+There are thirteen races (human, barbarian, lorekin, wood elf, high elf, dark elf, half elf, dwarf,
+halfling, gnome, ogre, troll, saurian), each with its own starting stats, list of allowed classes
+and sprite. Work out whether that is useful complexity or useless complexity: does it make the
+game better or not?
+
+An evaluation first, not a change. It should answer:
+
+- What does a race actually do in play today? Which stats, traits, class limits, gear or trial
+  rules depend on it, and how much do they move the outcome of a fight?
+- Is the choice interesting to the player, or is there one right answer for each class that makes
+  the rest a trap?
+- What does it cost: the creation screen, the sprites, balance, things to explain?
+- Should we simplify, and to what (fewer races, races as looks only, or none)?
+- Can we simplify without invalidating a lot of story? List every place the story, the notes, the
+  recorded lines and the world document lean on a race, and what each option would break or force
+  to be re-recorded.
+
+Ends in a recommendation with its reasons. Building follows only if the answer is to change.
 
 ---
 
