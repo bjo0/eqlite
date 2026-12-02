@@ -22,7 +22,6 @@ takes the next number (34) and goes under the category it fits.
 - 32. Icons for items
 
 **Interface**
-- 28. The control pane does not stay where it is put
 - 29. Resize panes, and move the others
 - 30. Getting a quest item should be more noticeable
 - 31. A quest reward item should be called out, with what it does
@@ -106,12 +105,6 @@ Items are shown by name only. Give each an icon, drawn in code like the sprites 
 equipment, quest rewards.
 
 ## Interface
-
-### 28. The control pane does not stay where it is put
-
-Moved to the bottom left, just above the "quests here" pane, the control pane does not stay
-there: it never seems to keep the place it was anchored to. Find out when it loses the place
-(a new battle, a relaunch, a window resize) and make it keep it.
 
 ### 29. Resize panes, and move the others
 
@@ -341,3 +334,11 @@ you out. It should leave you in the zone. Either highlight the leave-zone button
 on the summary that pops up when combat finishes, as one choice beside staying.
 
 Done: when the objective is dead and the fight is over, a card offers "Leave for the Guild Hall" or "Stay"; staying sets the zone going again (`Simulation.stay`), the zone still counts as cleared, and Leave zone in the controls turns yellow. A wipe after staying is still a wipe. Not yet played through.
+
+### 28. The control pane does not stay where it is put
+
+Moved to the bottom left, just above the "quests here" pane, the control pane does not stay
+there: it never seems to keep the place it was anchored to. Find out when it loses the place
+(a new battle, a relaunch, a window resize) and make it keep it.
+
+Done: the pane was an offset from the top right corner, so it drifted whenever the window or the pane itself (folded, keys shown) changed size. It now hangs from whichever of nine anchor points of the window it was dropped nearest, and cannot leave the window (`Panes.swift`). The old saved position is not carried over. Not yet tried in the running game.

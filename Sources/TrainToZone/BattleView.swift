@@ -62,11 +62,8 @@ struct HUD: View {
 
     var ctrl: Actor? { sim.actor(sim.controlled) }
 
-    // The controls panel can be folded away and dragged; both are remembered.
+    // The controls panel can be folded away; where it sits is the pane's business (Panes.swift).
     @AppStorage("controlsCollapsed") var collapsed = false
-    @AppStorage("controlsX") var panelX = 0.0
-    @AppStorage("controlsY") var panelY = 0.0
-    @GestureState var panelDrag = CGSize.zero
     @State var spellsOpen = false
     @State var spellSel: String?
     @State var spellHover: String?
@@ -77,21 +74,26 @@ struct HUD: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .top) {
-                partyFrames
-                Spacer()
-                targetFrame
-                Spacer()
-                controls
-            }
-            Spacer()
-            HStack(alignment: .bottom) {
-                Spacer().frame(width: 200)
-                Spacer()
-                abilityBar
-                Spacer()
-                logView
+        GeometryReader { geo in
+            ZStack {
+                VStack(spacing: 0) {
+                    HStack(alignment: .top) {
+                        partyFrames
+                        Spacer()
+                        targetFrame
+                        Spacer()
+                        Spacer().frame(width: 200)
+                    }
+                    Spacer()
+                    HStack(alignment: .bottom) {
+                        Spacer().frame(width: 200)
+                        Spacer()
+                        abilityBar
+                        Spacer()
+                        logView
+                    }
+                }
+                Pane("controls", name: "Controls", home: PaneSpot(2, 0), arranging: false, bounds: geo.size) { grip in controls(grip) }
             }
         }
         .padding(10)
@@ -278,7 +280,7 @@ struct HUD: View {
         return s.isEmpty ? " " : s.joined(separator: "  ")
     }
 
-    var controls: some View {
+    func controls(_ grip: PaneGrip) -> some View {
         VStack(alignment: .trailing, spacing: 5) {
             // Title bar: drag it to move the panel, click the arrow to fold it away.
             HStack(spacing: 6) {
@@ -289,15 +291,13 @@ struct HUD: View {
                     Button(model.paused ? "▶" : "❚❚") { model.paused.toggle() }
                     Text(model.speed == 0.5 ? "½×" : "\(Int(model.speed))×").font(.caption).foregroundColor(.secondary)
                 }
-                if panelX != 0 || panelY != 0 {
-                    Button("Reset") { panelX = 0; panelY = 0 }.help("Put the panel back in the corner")
+                if grip.moved {
+                    Button("Reset") { grip.reset() }.help("Put the panel back in the corner, at its usual size")
                 }
                 Button(collapsed ? "▸" : "▾") { collapsed.toggle() }.help(collapsed ? "Show the controls" : "Fold the controls away")
             }
             .contentShape(Rectangle())
-            .gesture(DragGesture(minimumDistance: 3)
-                .updating($panelDrag) { v, st, _ in st = v.translation }
-                .onEnded { v in panelX += v.translation.width; panelY += v.translation.height })
+            .gesture(grip.move)
             if !collapsed {
             HStack {
                 Button(model.paused ? "▶ Resume" : "❚❚ Pause") { model.paused.toggle() }
@@ -354,7 +354,6 @@ struct HUD: View {
         .padding(8)
         .fixedSize()
         .background(Color.black.opacity(0.65)).cornerRadius(6)
-        .offset(x: panelX + panelDrag.width, y: panelY + panelDrag.height)
     }
 
     var abilityBar: some View {
