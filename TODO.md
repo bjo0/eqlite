@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (40) and goes under the category it fits.
+takes the next number (41) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -16,6 +16,9 @@ takes the next number (40) and goes under the category it fits.
 
 **Voice and speech**
 - 39. Notes read aloud in the writer's voice: built, but the 41 lines are not recorded yet (up to 5,352 credits)
+
+**Graphics**
+- 40. Icons for the spell effects on a target (Lull, Ensnare, Languor…), so they can be read at a glance
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -70,6 +73,17 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
+
+## Graphics
+
+### 40. Icons for spell effects
+
+The target panel lists what is on a monster as words with times ("Lull 2m  Ensnare 4m  Languor 3m
+Unravel 14m"), and the party frames list buffs and debuffs the same way. Words have to be read;
+give each effect a small picture, drawn in code like the item icons, so a glance tells you what is
+on the target. One picture per kind of effect (a hold on the mind, a snare, a slow, a weakening, a
+damage-over-time by element, a shield, a regeneration and so on), tinted by kind, with the time
+left beside or under it and the name on hover. Do the same on the party frames.
 
 ---
 
