@@ -517,9 +517,6 @@ final class BattleScene: SKScene {
 
     // MARK: Objects in the zone
 
-    static let glyphs: [PropKind: String] = [.lever: "⊥", .stone: "◆", .brazier: "♨", .bell: "♪", .banner: "⚑", .idol: "☗", .candle: "✦",
-                                             .plate: "▭", .chest: "▣", .sign: "❡", .cage: "▦", .person: "☺"]
-
     func addProps() {
         for p in sim.props {
             let n = SKNode()
@@ -528,15 +525,30 @@ final class BattleScene: SKScene {
                 let xs = p.tiles.map { $0 % sim.map.w }, ys = p.tiles.map { $0 / sim.map.w }
                 let size = CGSize(width: CGFloat((xs.max() ?? 0) - (xs.min() ?? 0) + 1) * T, height: CGFloat((ys.max() ?? 0) - (ys.min() ?? 0) + 1) * T)
                 let r = SKShapeNode(rectOf: size, cornerRadius: 3)
-                r.fillColor = nsColor(0x6B4A2B); r.strokeColor = nsColor(0xD9B36A); r.lineWidth = 2; r.name = "body"
+                r.fillColor = nsColor(0x6B4A2B); r.strokeColor = nsColor(0x2A1A0C); r.lineWidth = 2
                 n.addChild(r)
+                // Planks, and a band of iron across them.
+                let along = size.width >= size.height
+                let count = max(2, Int((along ? size.width : size.height) / 8))
+                for i in 1..<count {
+                    let at = -(along ? size.width : size.height) / 2 + CGFloat(i) * (along ? size.width : size.height) / CGFloat(count)
+                    let l = SKSpriteNode(color: nsColor(0x3E2A16), size: along ? CGSize(width: 1.5, height: size.height - 4) : CGSize(width: size.width - 4, height: 1.5))
+                    l.position = along ? CGPoint(x: at, y: 0) : CGPoint(x: 0, y: at)
+                    n.addChild(l)
+                }
+                let band = SKSpriteNode(color: nsColor(0x8A8E94), size: along ? CGSize(width: size.width - 3, height: 3) : CGSize(width: 3, height: size.height - 3))
+                n.addChild(band)
             } else {
-                let r = SKShapeNode(circleOfRadius: T * (p.kind == .plate ? 0.44 : 0.36))
-                r.lineWidth = 1.5; r.name = "body"
-                n.addChild(r)
-                let g = SKLabelNode(fontNamed: "HelveticaNeue-Bold")
-                g.text = BattleScene.glyphs[p.kind] ?? "?"; g.fontSize = 15; g.verticalAlignmentMode = .center; g.name = "glyph"
-                n.addChild(g)
+                let glow = SKShapeNode(circleOfRadius: T * 0.6)
+                glow.fillColor = nsColor(0xFFB030, 0.22); glow.strokeColor = .clear; glow.name = "glow"; glow.zPosition = -1; glow.isHidden = true
+                glow.run(.repeatForever(.sequence([.scale(to: 1.15, duration: 0.7), .scale(to: 0.95, duration: 0.7)])))
+                n.addChild(glow)
+                let sh = SKShapeNode(ellipseOf: CGSize(width: T * 0.75, height: T * 0.25))
+                sh.fillColor = NSColor(white: 0, alpha: 0.3); sh.strokeColor = .clear; sh.position = CGPoint(x: 0, y: -T * 0.36); sh.zPosition = -0.5
+                if p.kind != .plate { n.addChild(sh) }
+                let art = SKSpriteNode(texture: PropArt.texture(p.kind, lit: false))
+                art.size = CGSize(width: T * 1.15, height: T * 1.15); art.name = "art"
+                n.addChild(art)
             }
             let l = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
             l.text = p.name; l.fontSize = 8; l.fontColor = NSColor(white: 1, alpha: 0.75)
@@ -549,14 +561,12 @@ final class BattleScene: SKScene {
 
     func syncProps() {
         for p in sim.props {
-            guard let n = propNodes[p.id], let b = n.childNode(withName: "body") as? SKShapeNode else { continue }
+            guard let n = propNodes[p.id] else { continue }
             if p.kind == .door { n.isHidden = p.on; continue }
-            let person = p.kind == .person || p.kind == .cage
             // Things that are part of a puzzle glow while they are set; a chest or sign only dims once used.
             let lit = p.on && ![.chest, .sign, .person, .cage].contains(p.kind)
-            b.fillColor = lit ? nsColor(0xE08A20) : person ? nsColor(0x2A4A40) : nsColor(0x2A2620)
-            b.strokeColor = lit ? nsColor(0xFFE070) : nsColor(0xC9A45A)
-            (n.childNode(withName: "glyph") as? SKLabelNode)?.fontColor = lit ? .black : nsColor(0xF0D890)
+            (n.childNode(withName: "art") as? SKSpriteNode)?.texture = PropArt.texture(p.kind, lit: lit)
+            n.childNode(withName: "glow")?.isHidden = !lit
             n.alpha = p.on && p.kind == .chest ? 0.5 : 1
         }
     }
