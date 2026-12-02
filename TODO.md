@@ -9,7 +9,6 @@ takes the next number (38) and goes under the category it fits.
 ## Open, at a glance
 
 **Content**
-- 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
 
@@ -17,6 +16,7 @@ takes the next number (38) and goes under the category it fits.
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
 
 **Leftovers from finished items** (pick up only if wanted)
+- 2. Challenges: a play-through of the trials, most of which the test script cannot judge
 - 7. Loot: resists by element
 
 ---
@@ -24,22 +24,6 @@ takes the next number (38) and goes under the category it fits.
 # Open
 
 ## Content
-
-### 2. Solo, duo and trio challenges every ten levels (3, 10, 20 and 30 done)
-
-A solo challenge for every class at 3 and then every ten levels, each built on what the class has
-newly learned. Healers' challenges ask for real healing (a companion to keep alive) and for their
-side skills, such as a cleric's spells against the undead. A solo challenge gives one piece of
-class gear for the class's main role, found nowhere else. Duos and trios have fixed seats, each
-taking one class or a short list (Shadow Knight + Shaman; Cleric + Enchanter with a charmed pet).
-
-Done: solos at 3, 10, 20 and 30, all with gear; companions for the healers; seats for the duos;
-trios at 10 and 20; duos at 30, each with a problem of its own. See "Solo trials, duos and trios" in docs/formulas-and-status.md.
-
-Left: the level 30 solos and the level 20 trios are the earlier tier with stronger monsters, new
-names and new briefs, not new problems: give each one of its own. A play-through of the caster
-trials and the level 30 duos, which the test script cannot judge. The level cap is 35, so there is no tier
-above 30 until it rises.
 
 ### 20. Epic dungeon and dragon fights
 
@@ -80,6 +64,27 @@ kind of spell, which needs the core to say what was cast.
 ---
 
 # Done
+
+## Content
+
+### 2. Solo, duo and trio challenges every ten levels (3, 10, 20 and 30 done)
+
+A solo challenge for every class at 3 and then every ten levels, each built on what the class has
+newly learned. Healers' challenges ask for real healing (a companion to keep alive) and for their
+side skills, such as a cleric's spells against the undead. A solo challenge gives one piece of
+class gear for the class's main role, found nowhere else. Duos and trios have fixed seats, each
+taking one class or a short list (Shadow Knight + Shaman; Cleric + Enchanter with a charmed pet).
+
+Done: solos at 3, 10, 20 and 30, all with gear; companions for the healers; seats for the duos;
+trios at 10 and 20; duos at 30, each with a problem of its own. See "Solo trials, duos and trios" in docs/formulas-and-status.md.
+
+Since added: the level 30 solos and the level 20 trios each have a problem of their own, listed in
+the same section of the docs.
+
+Still out: a play-through. The test script walks up and swings, so it cannot judge the trick
+trials; only the monk's level 30 trial has been checked the intended way (`simcheck feign`). The
+mending rates and levels in the new trials are first guesses. The level cap is 35, so there is no
+tier above 30 until it rises.
 
 ## Classes
 

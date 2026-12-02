@@ -1205,7 +1205,7 @@ public final class Simulation {
                     .sorted { ($0.pos.dist(a.pos), $0.id) > ($1.pos.dist(a.pos), $1.id) }
                 for (i, m) in after.enumerated() {
                     // Something well above you, or with a name, is slower to be fooled.
-                    let stubborn = min(2, max(0.6, 1 + 0.08 * Double(m.level - a.level))) * (m.named ? 1.5 : 1)
+                    let stubborn = min(2, max(1, 1 + 0.08 * Double(m.level - a.level))) * (m.named ? 1.5 : 1)
                     var wait = Simulation.feignFirst + Simulation.feignEach * Double(i)
                     if i == after.count - 1 { wait += Simulation.feignNearest }
                     m.forgetAt[a.id] = time + wait * stubborn

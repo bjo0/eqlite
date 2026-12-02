@@ -194,6 +194,52 @@ if which == "queue", let s = World.scenario("tusk1") {
                  firedAt.map { String(format: "thrown at t=%.1fs from %.1f away (range 11), queued now %@", $0, firedDist, monk.queued == nil ? "clear" : "STILL SET") } ?? "NEVER FIRED"))
 }
 
+// simcheck feign: the monk's level 30 trial by hand. Throw at the runner beside a warden, lie down when
+// the runner arrives, and get up once the warden has lost interest and walked off. The warden should
+// forget first (it is further away), and the runner should come back alone.
+if which == "feign", let s = World.scenario("mnk30") {
+    var alone = 0, ordered = 0, tries = 0
+    var tam = Character(name: "Tam", race: .human, cls: .monk, level: 30)
+    var gearRng = RNG(seed: 99)
+    tam.outfit(level: 30, rng: &gearRng); tam.autoSpend(); tam.ensureSkills()
+    tam.skills = (tam.skills ?? [:]).mapValues { _ in (tam.skillCap * 0.85).rounded() }
+    tam.rules = []
+    for sd in 1...10 {
+        let sim = Simulation(scenario: s, party: [tam], seed: UInt64(sd))
+        let monk = sim.characters[0]
+        guard let gob = sim.actors.filter({ $0.tmpl?.key == "x.gob" }).min(by: { $0.pos.dist(monk.pos) < $1.pos.dist(monk.pos) }),
+              let warden = sim.actors.filter({ $0.tmpl?.key == "x.oguard" }).min(by: { $0.pos.dist(gob.pos) < $1.pos.dist(gob.pos) }) else { continue }
+        sim.enqueue(.control(monk.id))
+        sim.enqueue(.cast(monk.id, "throw", gob.id))
+        for _ in 0..<400 where gob.hate[monk.id] == nil { sim.step(0.1) }
+        sim.enqueue(.move(monk.id, sim.start))
+        for _ in 0..<300 where gob.pos.dist(monk.pos) > 2.5 { sim.step(0.1) }
+        sim.enqueue(.stop(monk.id))
+        for i in 0..<200 where !monk.feigned && monk.alive { if i % 20 == 0 { sim.enqueue(.cast(monk.id, "feign", monk.id)) }; sim.step(0.1) }
+        guard monk.alive, monk.feigned else { print("feign: seed \(sd): never got down (hp \(Int(monk.hpPct)))"); continue }
+        tries += 1
+        let down = sim.time
+        var wardenLeft: Double?, gobLeft: Double?
+        for _ in 0..<400 {
+            sim.step(0.1)
+            if wardenLeft == nil, warden.hate[monk.id] == nil { wardenLeft = sim.time - down }
+            if gobLeft == nil, gob.hate[monk.id] == nil { gobLeft = sim.time - down }
+            if wardenLeft != nil && warden.pos.dist(monk.pos) > 9 { break }
+            if gobLeft != nil { break }
+        }
+        if let w = wardenLeft, gobLeft == nil || w < gobLeft! { ordered += 1 }
+        sim.enqueue(.stand(monk.id))
+        for _ in 0..<40 { sim.step(0.1) }
+        let back = sim.actors.filter { sim.isEnemyMob($0) && $0.alive && $0.hate[monk.id] != nil }
+        if back.count == 1 && back[0] === gob { alone += 1 }
+        print(String(format: "feign: seed %d: warden lost interest after %@, runner %@; on standing: %@", sd,
+                     wardenLeft.map { String(format: "%.1fs", $0) } ?? "never", gobLeft.map { String(format: "%.1fs", $0) } ?? "still waiting",
+                     back.isEmpty ? "nobody" : back.map { $0.name }.joined(separator: ", ")))
+    }
+    print("feign: the further one forgot first in \(ordered) of \(tries); the runner came back alone in \(alone) of \(tries)")
+    exit(0)
+}
+
 // simcheck range: a ranged spell ordered from far away should be cast from near its maximum range.
 if which == "range", let s = World.scenario("tusk1") {
     var dru = Character(name: "Fern", race: .woodElf, cls: .druid)

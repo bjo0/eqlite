@@ -127,15 +127,16 @@ Success is 92% for a monk and 82% for anyone else, plus skill. On a success ever
 the feigner is given a time to forget them, by distance from the body: the furthest forgets after
 3 s, each nearer one 3 s later, and the nearest of all 9 s after that (so four monsters forget at
 3, 6, 9 and 21 s). The time is multiplied by 1 + 0.08 per level the monster is above the feigner
-(between 0.6 and 2), and by 1.5 for a named one. Until its time comes a monster with nobody else to
+(between 1 and 2), and by 1.5 for a named one. Until its time comes a monster with nobody else to
 fight stands over the body; when it comes the monster shows "loses interest", drops the feigner
 from its list and walks home. Standing up before then brings back every monster still waiting, so
 getting up after the far ones have left and before the nearest does is the split. A scripted
 puller stands when at most the number in its rule would return and nothing that has forgotten is
 close enough to notice, or after 45 s whatever happens. Constants: `feignFirst`, `feignEach`,
 `feignNearest` in Sim.swift. Before to-do 37 each monster forgot on a coin flip (55%) at the moment
-of feigning, regardless of distance, and the rest walked home still remembering. Checked only
-through the monk trials (`simcheck trials`), which improved; there is no test of the order itself.
+of feigning, regardless of distance, and the rest walked home still remembering. `simcheck feign`
+plays the first fire of the monk's level 30 trial by hand: the warden forgets first and the runner
+comes back alone, 10 times in 10. The monk trials (`simcheck trials`) also improved.
 
 ## Out of your depth: the low-level aggro penalty
 
@@ -972,12 +973,10 @@ and are listed under them on the adventure screen.
 - **Class gear.** Winning a solo trial gives one piece of gear locked to that class
   (`World.trialRewards`, keyed by the trial's id). Nothing drops it. It is given once to each
   adventurer: not again while they wear it or one sits in the stash.
-- **Level 30** is the level 20 tier again (`proving(up:mobs:title:)`): the trial is 10 levels higher,
-  its monsters 8 levels higher, with new names and briefs pointing at what each class has learned
-  since. The layouts and monsters are the same. Under the test script it comes out about as hard as
-  the level 20 tier; nobody has played it.
-- **Trios** come at 10 and again at 20 (`trio(up:)`), the same three problems ten levels up.
-- **Companions.** The healers' trials (cleric at 3 and 10, druid and shaman at 10) supply a warrior
+- **Level 30** asks each class a question of its own (to-do 2), not the level 20 one again. The
+  rewards keep their ids (`war30` and so on) with names to match the new trials.
+- **Trios** come at 10 (`trio(up:)`) and at 20 (`trioTwenty`): the same seats, three new problems.
+- **Companions.** The healers' trials (cleric at 3, 10 and 30, druid and shaman at 10) supply a warrior
   (`Scenario.wards`) who fights in the group. If the companion dies the trial is lost.
 - **Duos and trios** have a seat for each adventurer and no helpers. `Scenario.classes` is the
   class each seat was built for and `Scenario.alts` the others that may take it;
@@ -1019,6 +1018,35 @@ Duos: Slow and Dread (ogres, then giants, that must be slowed); The Lamp and the
 Leash and the Lamp (undead in threes; at 20 a bound knight to charm while the cleric keeps it
 alive); Behind the Fire (very high hit points: the elemental holds, the rogue backstabs); Thorns
 on the Wall (swarms of weak, fast rats that die on a thorned warrior).
+
+Level 30 solos, each with the problem it sets:
+
+| Class | Trial | The problem |
+|---|---|---|
+| Warrior | The Champion's Round | Four bouts: a berserker to outlast, two chanters who mend each other, a man who mends himself (0.3), a Champion who summons back anyone resting |
+| Cleric | The Last Vigil | Keep Ser Anwen alive against heavy single blows (Complete Heal timing); shades that fear and burn |
+| Paladin | The Unhallowed Well | Living cultists heal the dead and are untouched by the ward; a boss who heals himself |
+| Ranger | The Wind Pasture | Nothing can be snared and everything is faster than you; all of it can be rooted |
+| Shadow Knight | The Sunken Chapel | Undead that cannot be feared, three to a room: split them by feigning; a living boss who heals |
+| Druid | What Grows Back | Trolls that mend and take 30% from weapons, so a charmed bear is no use: stack damage over time |
+| Monk | The Slow Wardens | A warden six levels up at every fire: feign so the warden leaves and the quick one stays |
+| Bard | The Drover's Hounds | Slow oxen to kite plus hounds faster than the march and immune to snare: lullaby or bind them |
+| Rogue | The Changing of the Guard | Outdoors with wardens that walk; a mender to knife first; a mark who mends (0.25) |
+| Shaman | The Rival Circle | Enemy witch-doctors who heal and rot: a long fight on your own mana |
+| Necromancer | The Unafraid | Living zealots immune to fear and charm: pet, mesmerize, snare and rot; feign off the boss |
+| Wizard | The Tide | One huge mending giant at a time (0.25, boss 0.3 and unrootable): burn without resting |
+| Magician | The Kiln-Born | Monsters that take 25% from spells: the elemental does the killing, you keep it going |
+| Enchanter | The Sleeping Room | Nothing can be charmed; five to a room; a boss who cannot be mesmerized with four who can |
+
+Level 20 trios: The Stamping Hall (a giant in each room that cannot be mesmerized and stomps; the
+boss room has two giants); Three Leashes, No Fire (brutes that take 30% from spells, so the pets
+kill and the masters support; a boss who mends); The Byre (the kiting trio's oxen indoors, immune to
+snare, where they must be slept, rooted or charmed instead).
+
+Under the test script the new trials come out much as the old ones did: it reaches the last camp
+for warrior and ranger, wins nothing, and dies at once in the trick trials, since it walks up and
+swings. Only the monk's has been checked the intended way (`simcheck feign`). None has been played
+by hand, and the numbers (mending rates above all) are first guesses.
 
 The level 30 duos each add a problem of their own: a healer behind the giants (Slowest and
 Dreadest); two knights to a room, one to charm and one to put to sleep, and ghouls that poison
