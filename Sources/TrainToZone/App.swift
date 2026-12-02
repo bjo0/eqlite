@@ -240,7 +240,9 @@ struct AdventureView: View {
             .padding(14)
         }
         .onAppear {
-            guard party.isEmpty else { return }
+            let dest = model.goTo.flatMap { World.scenario($0) }?.id
+            model.goTo = nil
+            guard party.isEmpty else { if let s = dest { scenarioID = s; fit(scenario) }; return }
             // Pick up the place and group from the last adventure, leaving out anyone no longer on the roster.
             let d = UserDefaults.standard
             func ids(_ key: String) -> [UUID] {
@@ -248,7 +250,7 @@ struct AdventureView: View {
             }
             let lastParty = ids("lastParty")
             if !lastParty.isEmpty {
-                if let s = d.string(forKey: "lastScenario"), World.scenario(s) != nil { scenarioID = s }
+                if let s = dest ?? d.string(forKey: "lastScenario"), World.scenario(s) != nil { scenarioID = s }
                 party = Array(lastParty.prefix(cap))
                 helpers = ids("lastHelpers").filter { !party.contains($0) }
                 fit(scenario)
@@ -257,6 +259,7 @@ struct AdventureView: View {
             // Otherwise start with whoever you were looking at in the guild hall, then the highest levels.
             var order = model.save.roster.sorted { $0.level > $1.level }.map { $0.id }
             if let sel = model.selected, let i = order.firstIndex(of: sel) { order.insert(order.remove(at: i), at: 0) }
+            if let s = dest { scenarioID = s }
             party = Array(order.prefix(cap))
         }
     }

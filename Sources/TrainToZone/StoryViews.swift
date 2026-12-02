@@ -199,7 +199,17 @@ struct JournalView: View {
                                 Image(systemName: have >= g.count ? "checkmark.circle.fill" : "circle").foregroundColor(have >= g.count ? .green : .secondary)
                                 Text(g.text + (g.count > 1 ? " (\(have)/\(g.count))" : "")).font(.callout)
                                 Spacer()
-                                if let sc = g.scenario, let w = World.scenario(sc) { Text(w.name).font(.caption2).foregroundColor(.secondary) }
+                                if let sc = g.scenario, let w = World.scenario(sc) {
+                                    if model.sim == nil && have < g.count {
+                                        // In town: straight to choosing a party for the place the quest wants.
+                                        Button { model.goTo = sc; model.talk = nil; model.note = nil; model.screen = .adventure } label: {
+                                            Text("Go to \(w.name) ▸").font(.caption2).bold()
+                                                .padding(.horizontal, 6).padding(.vertical, 2)
+                                                .background(Color.yellow.opacity(0.18)).cornerRadius(4).contentShape(Rectangle())
+                                        }
+                                        .buttonStyle(.plain).foregroundColor(.yellow).help("Choose a party and set out for \(w.name)")
+                                    } else { Text(w.name).font(.caption2).foregroundColor(.secondary) }
+                                }
                             }
                         }
                     }

@@ -14,9 +14,6 @@ takes the next number (20) and goes under the category it fits.
 **Combat rules**
 - 15. Aggro penalty for being far below your companions' level
 
-**Quests and travel**
-- 16. A shortcut from a Fordwatch quest to the zone it sends you to
-
 **Tutorial**
 - 18. Tutorial text and speech for the group controls (written; recordings left)
 
@@ -51,13 +48,6 @@ play-through of the caster trials at 3, which the test script cannot judge.
 Someone much lower in level than the rest of the group should draw monsters onto themselves: a
 level 1 brought along with level 50s gets picked off straight away. Settle how the penalty grows
 with the gap, and how it sits with helpers, who come along outside the group to power-level.
-
-## Quests and travel
-
-### 16. A shortcut from a Fordwatch quest to the zone it sends you to
-
-A quest in Fordwatch that asks for something in a particular zone should offer a way to go
-straight there, without backing out to the guild hall first.
 
 ## Tutorial
 
@@ -209,3 +199,11 @@ text and on entries in the journal.
 
 Done: "Hear it again" under a conversation, and a speaker button on a field-book note and on each
 field-book page in the journal. Quest entries in the journal have no single line to replay.
+
+### 16. A shortcut from a Fordwatch quest to the zone it sends you to
+
+A quest in Fordwatch that asks for something in a particular zone should offer a way to go
+straight there, without backing out to the guild hall first.
+
+Done: in Fordwatch, each unfinished goal in the journal that names a zone has a "Go to …" button
+that opens the party screen on that zone.

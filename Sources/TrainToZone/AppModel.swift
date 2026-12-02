@@ -35,6 +35,8 @@ final class AppModel: ObservableObject {
     private var quietTalk = false
     /// A conversation whose text has been folded away while its voice carries on: shown as one moving line.
     @Published var ticker: Conversation?
+    /// A zone picked from a quest in town: the adventure screen opens on it.
+    var goTo: String?
 
     /// Fold the text away and get on with the game; the voice finishes what it was saying.
     func collapseTalk() {
