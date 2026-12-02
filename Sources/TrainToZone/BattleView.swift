@@ -15,6 +15,9 @@ struct BattleView: View {
                 if let id = sim.hint, let h = Story.hint[id], model.hints, model.hintClosed != id {
                     FieldNote(hint: h).padding(.top, 86).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 }
+                VStack(spacing: 6) { ForEach(model.found.filter { $0.kind == .questItem }.suffix(3)) { FoundBanner(found: $0) } }
+                    .padding(.top, 120).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .animation(.easeOut(duration: 0.2), value: model.found.count)
                 if let t = model.ticker { SpeechTicker(talk: t).padding(.top, 58).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top) }
                 if model.storyOpen { Color.black.opacity(0.45).ignoresSafeArea() }
                 if let n = model.note { StoryCard { NoteView(note: n) } }
@@ -31,6 +34,31 @@ struct BattleView: View {
             if let s = model.summary { SummaryView(s: s) }
             else if model.victory, let sim = model.sim { VictoryView(sim: sim) }
         }
+    }
+}
+
+/// A quest item in hand: gold-edged, in the middle of the screen, gone by itself or at a click.
+struct FoundBanner: View {
+    @EnvironmentObject var model: AppModel
+    let found: Found
+    var body: some View {
+        Button { model.found.removeAll { $0.id == found.id } } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "shippingbox.fill").font(.title2).foregroundColor(.yellow)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("QUEST ITEM").font(.caption2).bold().foregroundColor(.yellow.opacity(0.8))
+                    Text(found.title).font(.headline)
+                    Text(found.detail).font(.caption).foregroundColor(.secondary)
+                }
+            }
+            .padding(.horizontal, 14).padding(.vertical, 8)
+            .background(Color(red: 0.16, green: 0.13, blue: 0.05).opacity(0.95))
+            .overlay(RoundedRectangle(cornerRadius: 8).stroke(Color.yellow.opacity(0.8), lineWidth: 1.5))
+            .cornerRadius(8).shadow(color: .yellow.opacity(0.35), radius: 10)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .transition(.scale(scale: 0.8).combined(with: .opacity))
     }
 }
 
@@ -632,6 +660,7 @@ struct HUD: View {
 
     func logColor(_ l: String) -> Color {
         if l.hasPrefix("DING") || l.hasPrefix("Victory") { return .yellow }
+        if l.hasPrefix("You find") || l.hasPrefix("You take") || l.hasPrefix("You receive") { return Color(red: 1, green: 0.82, blue: 0.3) }
         if l.hasPrefix("Loot") { return .orange }
         if l.hasPrefix("You gain") || l.hasPrefix("Experience:") { return Color(red: 0.8, green: 0.6, blue: 1) }
         if l.contains("slain") { return Color(red: 1, green: 0.6, blue: 0.6) }

@@ -207,6 +207,14 @@ public enum Story {
 
     /// A monster died. Counts it for any quest hunting its kind and rolls for anything a quest wants from it.
     public static func killed(_ key: String, in scenario: String, _ log: inout QuestLog, rng: inout RNG) -> [String] {
+        var found: [Found] = []
+        return killed(key, in: scenario, &log, rng: &rng, found: &found)
+    }
+
+    /// Something a quest asks for coming into the guild's hands: what, and how many of how many.
+    public struct Found { public let name: String, quest: String, have: Int, need: Int }
+
+    public static func killed(_ key: String, in scenario: String, _ log: inout QuestLog, rng: inout RNG, found: inout [Found]) -> [String] {
         var news: [String] = []
         for c in current(log) {
             if let where_ = c.goal.scenario, where_ != scenario { continue }
@@ -218,6 +226,7 @@ public enum Story {
                 guard let it = item[id], it.from.contains(key), (log.items[id] ?? 0) < c.goal.count, rng.chance(it.chance) else { continue }
                 log.items[id] = (log.items[id] ?? 0) + 1
                 news.append("You find \(it.name) (\(log.items[id]!)/\(c.goal.count)).")
+                found.append(Found(name: it.name, quest: c.quest.name, have: log.items[id]!, need: c.goal.count))
             default: break
             }
         }

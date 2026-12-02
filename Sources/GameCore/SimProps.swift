@@ -227,6 +227,8 @@ extension Simulation {
                 guard let it = Story.item[i], (quests.items[i] ?? 0) == 0 else { continue }
                 quests.items[i] = 1
                 say("You take \(it.name).")
+                let quest = Story.current(quests).first { c in if case .collect(i) = c.goal.kind { return true }; return false }?.quest.name
+                fx.append(.found(it.name, quest.map { "for \($0)" } ?? it.blurb))
             case .loot(let id):
                 guard let it = Loot.items[id], !quests.has("looted." + id) else { continue }
                 quests.set("looted." + id)

@@ -37,6 +37,7 @@ public enum FX {
     case beam(ActorID, ActorID, Bool)
     case swing(ActorID, ActorID, Bool)   // attacker, target, ranged: for the front end to animate
     case sound(String)      // named cue for the front end; the core never plays audio itself
+    case found(String, String)   // a quest item in hand: its name, and how it stands ("2 of 5 for …")
 }
 public enum MobAI { case idle, combat, returning, fleeing }
 public enum MoveGoal { case point(Vec2), actor(ActorID, Double) }
@@ -805,7 +806,12 @@ public final class Simulation {
         guard let t = m.tmpl else { return }
         kills += 1
         if t.key == scenario.objective { objectiveDead = true }
-        tell(Story.killed(t.key, in: scenario.id, &quests, rng: &rng))
+        var found: [Story.Found] = []
+        tell(Story.killed(t.key, in: scenario.id, &quests, rng: &rng, found: &found))
+        for f in found {
+            let left = f.need - f.have
+            fx.append(.found(f.name, f.need == 1 ? "for \(f.quest)" : left == 0 ? "\(f.have) of \(f.need): that is all of them, for \(f.quest)" : "\(f.have) of \(f.need) for \(f.quest): \(left) to go"))
+        }
         // Experience goes to whoever did most of the direct damage: the group as a whole, or a
         // helper outside it. Thorns count for nobody, so a recruit wearing a veteran's thorns
         // only has to land one blow of their own to claim the kill.

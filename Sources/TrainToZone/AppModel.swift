@@ -13,6 +13,15 @@ struct BattleSummary {
     let kills: Int
 }
 
+/// Something worth stopping the eye for: a quest item picked up, or a reward handed over.
+struct Found: Identifiable {
+    enum Kind { case questItem, reward }
+    let id = UUID()
+    let title: String, detail: String
+    let kind: Kind
+    var item: Item? = nil
+}
+
 final class AppModel: ObservableObject {
     @Published var save = SaveData()
     @Published var screen: Screen = .guild
@@ -21,6 +30,16 @@ final class AppModel: ObservableObject {
     @Published var paused = false
     @Published var speed = 1.0
     @Published var summary: BattleSummary?
+    /// Banners waiting to be seen, oldest first. A quest item's goes by itself after a few seconds.
+    @Published var found: [Found] = []
+
+    func announce(_ f: Found) {
+        found.append(f)
+        guard f.kind == .questItem else { return }
+        let id = f.id
+        DispatchQueue.main.asyncAfter(deadline: .now() + 5) { [weak self] in self?.found.removeAll { $0.id == id } }
+    }
+
     /// The zone's objective is dead and the fight is over: the choice to leave or stay is up.
     @Published var victory = false
     /// Ability waiting for the player to click a monster to use it on.
@@ -146,7 +165,7 @@ final class AppModel: ObservableObject {
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
         if let r = UserDefaults.standard.string(forKey: "engageRule").flatMap(EngageRule.init(rawValue:)) { sim.enqueue(.engage(r)) }
         scene = BattleScene(model: self, sim: sim)
-        paused = false; speed = 1; summary = nil; victory = false; armed = nil; arrows = []
+        paused = false; speed = 1; summary = nil; victory = false; found = []; armed = nil; arrows = []
         Audio.shared.muted = muted
         Simulation.fogOfWar = fog
         Simulation.hintsOn = hints

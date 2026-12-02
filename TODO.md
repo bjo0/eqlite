@@ -23,7 +23,6 @@ takes the next number (35) and goes under the category it fits.
 
 **Interface**
 - 29. Resize panes, and move the others
-- 30. Getting a quest item should be more noticeable
 - 31. A quest reward item should be called out, with what it does
 
 **Leftovers from finished items** (pick up only if wanted)
@@ -110,11 +109,6 @@ equipment, quest rewards.
 
 Only the control pane can be moved, and no pane can be resized. Let every pane in the battle
 view be moved and resized, and remember where each was left.
-
-### 30. Getting a quest item should be more noticeable
-
-When something a quest asks for comes into your hands, it is easy to miss. Make it stand out
-from ordinary loot: its own message, sound or mark on the screen, and how many are still needed.
 
 ### 31. A quest reward item should be called out, with what it does
 
@@ -349,3 +343,10 @@ there: it never seems to keep the place it was anchored to. Find out when it los
 (a new battle, a relaunch, a window resize) and make it keep it.
 
 Done: the pane was an offset from the top right corner, so it drifted whenever the window or the pane itself (folded, keys shown) changed size. It now hangs from whichever of nine anchor points of the window it was dropped nearest, and cannot leave the window (`Panes.swift`). The old saved position is not carried over. Not yet tried in the running game.
+
+### 30. Getting a quest item should be more noticeable
+
+When something a quest asks for comes into your hands, it is easy to miss. Make it stand out
+from ordinary loot: its own message, sound or mark on the screen, and how many are still needed.
+
+Done: a quest item coming into your hands now has its own chime, gold sparks and its name over whoever you are driving, a gold-edged banner at the top of the screen saying how many you have and how many are still to go (it leaves after five seconds or at a click), and a gold line in the log. The core reports it as its own event (`FX.found`). Not yet seen in the running game.

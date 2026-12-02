@@ -360,7 +360,7 @@ final class BattleScene: SKScene {
             case .number(let id, _, _), .heal(let id, _), .text(let id, _): if nodes[id]?.isHidden ?? false { continue }
             case .beam(let a, let b, _): if (nodes[a]?.isHidden ?? false) || (nodes[b]?.isHidden ?? false) { continue }
             case .swing(let id, _, _): if nodes[id]?.isHidden ?? false { continue }
-            case .sound: break
+            case .sound, .found: break
             }
             show(f)
         }
@@ -456,6 +456,14 @@ final class BattleScene: SKScene {
             }
         case .sound(let name):
             Audio.shared.play(name, gap: name == "aggro" ? 0.6 : 0.07)
+        case .found(let name, let detail):
+            // A quest item is not ordinary loot: its own chime, gold sparks over whoever leads, and a banner.
+            Audio.shared.play("questitem", gap: 0.3)
+            model.announce(Found(title: name, detail: detail, kind: .questItem))
+            if let n = (sim.controlled.flatMap { nodes[$0] } ?? sim.characters.first.flatMap { nodes[$0.id] }) {
+                burst(at: n.position, color: nsColor(0xFFD24A), count: 12, reach: 26, size: 3, life: 0.5)
+                float(name, at: CGPoint(x: n.position.x, y: n.position.y + 22), color: nsColor(0xFFD24A), size: 12)
+            }
         case .swing(let a, let b, let ranged):
             // A short lunge at whoever is being hit.
             guard let na = nodes[a], let nb = nodes[b] else { return }
