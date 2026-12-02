@@ -4,13 +4,14 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (26) and goes under the category it fits.
+takes the next number (27) and goes under the category it fits.
 
 ## Open, at a glance
 
 **Content**
 - 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
+- 26. The field book tip on splitting a pair does not work as written
 
 **Classes**
 - 23. More reasons to try other classes
@@ -52,6 +53,14 @@ above 30 until it rises.
 Some of the great set-piece fights, in the manner of EverQuest's: the level 50 dragon fights, all
 the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
 Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
+
+### 26. The field book tip on splitting a pair does not work as written
+
+In the first zone, Edda's note says of two at one fire: hit the near one from as far off as you
+can reach and back away round a corner, since they take a breath to notice you. Tried as written
+(Throw Stone on the nearer one, then run), the second, a level 2, still comes. Either the tip is
+wrong or the rule it describes is: find out which, then fix the note or the pull so that doing
+what it says works.
 
 ## Classes
 

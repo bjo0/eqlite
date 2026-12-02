@@ -140,7 +140,7 @@ final class BattleScene: SKScene {
 
     override func didMove(to view: SKView) {
         guard children.isEmpty else { return }
-        addChild(mapSprite())
+        addChild(Terrain.sprite(sim, tile: T))
         campMarker.strokeColor = NSColor(white: 1, alpha: 0.35); campMarker.fillColor = NSColor(white: 1, alpha: 0.04)
         campMarker.lineWidth = 1.5; campMarker.zPosition = 2; campMarker.isHidden = true
         addChild(campMarker)
@@ -179,50 +179,6 @@ final class BattleScene: SKScene {
         let tex = SKTexture(cgImage: cg)
         tex.filteringMode = .linear
         fog.texture = tex
-    }
-
-    func mapSprite() -> SKSpriteNode {
-        let m = sim.map, px = 16
-        let ctx = CGContext(data: nil, width: m.w * px, height: m.h * px, bitsPerComponent: 8, bytesPerRow: 0,
-                            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-        let floor = nsColor(sim.scenario.floor), wall = nsColor(sim.scenario.wall)
-        var rng = RNG(seed: 7)
-        for y in 0..<m.h {
-            for x in 0..<m.w {
-                let open = m.ok(x, y)
-                let shade = CGFloat(rng.range(-0.035, 0.035))
-                // Low obstacles (trees, boulders) are drawn lighter than walls: you can see and cast over them.
-                let lowTile = !open && m.low[y * m.w + x]
-                let base = open ? floor : lowTile ? (wall.blended(withFraction: 0.45, of: floor) ?? wall) : wall
-                let c = NSColor(srgbRed: max(0, base.redComponent + shade), green: max(0, base.greenComponent + shade), blue: max(0, base.blueComponent + shade), alpha: 1)
-                ctx.setFillColor(c.cgColor)
-                let r = CGRect(x: x * px, y: (m.h - 1 - y) * px, width: px, height: px)
-                ctx.fill(r)
-                if lowTile {
-                    // A tree: floor underneath, trunk, round canopy with a highlight.
-                    ctx.setFillColor(floor.cgColor); ctx.fill(r)
-                    let ox = CGFloat(x * px), oy = CGFloat((m.h - 1 - y) * px)
-                    ctx.setFillColor(NSColor(white: 0, alpha: 0.25).cgColor)
-                    ctx.fillEllipse(in: CGRect(x: ox + 2, y: oy, width: 12, height: 5))
-                    ctx.setFillColor(nsColor(0x5A3D22).cgColor)
-                    ctx.fill(CGRect(x: ox + 7, y: oy + 1, width: 2, height: 6))
-                    let leaf = wall.blended(withFraction: 0.25, of: nsColor(0x3FA040)) ?? wall
-                    ctx.setFillColor(leaf.cgColor)
-                    ctx.fillEllipse(in: CGRect(x: ox + 2, y: oy + 4, width: 12, height: 11))
-                    ctx.setFillColor((leaf.blended(withFraction: 0.3, of: .white) ?? leaf).cgColor)
-                    ctx.fillEllipse(in: CGRect(x: ox + 4, y: oy + 9, width: 5, height: 4))
-                } else if !open && m.ok(x, y + 1) {
-                    ctx.setFillColor(NSColor(white: 0, alpha: 0.35).cgColor)
-                    ctx.fill(CGRect(x: x * px, y: (m.h - 1 - y) * px, width: px, height: 4))
-                }
-            }
-        }
-        let tex = SKTexture(cgImage: ctx.makeImage()!)
-        tex.filteringMode = .nearest
-        let s = SKSpriteNode(texture: tex, size: CGSize(width: CGFloat(m.w) * T, height: CGFloat(m.h) * T))
-        s.anchorPoint = .zero
-        s.zPosition = 0
-        return s
     }
 
     // MARK: Frame
