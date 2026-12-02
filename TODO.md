@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (41) and goes under the category it fits.
+takes the next number (42) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -13,9 +13,7 @@ takes the next number (41) and goes under the category it fits.
 **Content**
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
-
-**Voice and speech**
-- 39. Notes read aloud in the writer's voice: built, but the 41 lines are not recorded yet (up to 5,352 credits)
+- 41. The whole game reads like a real novel: one woven, interconnected story whose outcome is never obvious
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -72,6 +70,20 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
+
+### 41. A story that reads like a real novel
+
+The full game should read like a legitimate novel: a story you are invested in for its own sake,
+woven through everything, all of it interconnected, and never too obvious about how it will come
+out.
+
+What that asks of the writing, as a starting list (Claude's reading of the wish, to be corrected):
+threads that cross between zones and people instead of one errand chain per quest-giver; things
+found early (a note, a name, a seal) that mean something else later; people who want things that
+conflict, so that helping one costs another; outcomes that turn on what the guild did, and at
+least one the player does not see coming but which was fairly set up. Start with a read of the
+whole script as it stands (dialogue, notes, field book, zone scenes) and an outline of the larger
+story, before rewriting anything. New or changed lines mean new recordings.
 
 ---
 
@@ -292,9 +304,8 @@ sooted wall; `regent` for the confession; `brann` for the shift-slate. Their voi
 `Assets/Voice/cast.json` and every line has a direction in `acting.txt`.
 `scripts/voices.py plan --only notes` lists what is left to record.
 
-Not done: **the recordings.** 41 lines, at most 5,352 credits (the last batch cost under half its
-estimate). Until they are made the notes open silently, as before. The voices for the seven new
-writers were picked from their descriptions and have not been heard.
+Recorded: 41 lines for 2,355 credits (19,608 in all). The voices for the seven new writers were
+picked from their descriptions and have not been listened to.
 
 ### 38. A spoken note cut off by the next one
 

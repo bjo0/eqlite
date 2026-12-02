@@ -1,5 +1,5 @@
 {
- "spent": 17253,
+ "spent": 19608,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -1379,6 +1379,293 @@
    "sig": "5a95511d9e8a",
    "cost": 165,
    "text": "One of you learned nothing from that, and won't from the next. They're too far under the rest: the others do the work and the lesson goes clean over their head. Half the group's level and five more is the least that keeps up. Take them somewhere gentler with company their own size. Or bring the strong ones as helpers, outside the group, and let the green one land the blows."
+  },
+  "narrator-81ec2bff32de003d": {
+   "speaker": "narrator",
+   "scene": "note/marker",
+   "sig": "3b70d83248b5",
+   "cost": 32,
+   "text": "[plain, reading what is in front of him] Cut deep, in a square old hand:"
+  },
+  "orlenne-dc2e70d65e0a716b": {
+   "speaker": "orlenne",
+   "scene": "note/marker",
+   "sig": "622f58e346c5",
+   "cost": 52,
+   "text": "[grave, formal, a proclamation read slowly] Here ends the Grant of Orlenne. ... Stone marked. Tithe weighed. Fire kept."
+  },
+  "narrator-d73a2f4f3a5ba6f7": {
+   "speaker": "narrator",
+   "scene": "note/marker",
+   "sig": "03fa0f3b1dd3",
+   "cost": 57,
+   "text": "[quiet, noticing] The stone has been dug around on three sides. Whoever was digging stopped when they found how far down it goes."
+  },
+  "narrator-5da44ff860a4fd2e": {
+   "speaker": "narrator",
+   "scene": "note/cairn",
+   "sig": "c5ececdc8a75",
+   "cost": 24,
+   "text": "[low, respectful] Three names, cut with a sword point:"
+  },
+  "narrator-5a2456f7a9ad6e7a": {
+   "speaker": "narrator",
+   "scene": "note/cairn",
+   "sig": "a20b0a7b78c7",
+   "cost": 35,
+   "text": "[slow, each name given its due] Bran Alder. ... Wenna Alder. ... Osric the Tall."
+  },
+  "narrator-d16805e059473ca2": {
+   "speaker": "narrator",
+   "scene": "note/cairn",
+   "sig": "9cd4d6605120",
+   "cost": 49,
+   "text": "[quieter, gently] And underneath, smaller, in a different hand, cut with something much less suited to the work:"
+  },
+  "edda-9c3af75554e3f7ab": {
+   "speaker": "edda",
+   "scene": "note/cairn",
+   "sig": "e93a14c3ab7d",
+   "cost": 49,
+   "text": "[barely above a whisper, twenty years old and still raw] I ran. ... They held. ... I led it to them. [pause] E."
+  },
+  "narrator-3c4be0f9256bb6e6": {
+   "speaker": "narrator",
+   "scene": "note/drill",
+   "sig": "856c50c3d78f",
+   "cost": 56,
+   "text": "[dry, faintly amused] Orc letters burned into the post, with a trade-tongue gloss scratched beside them by some bored prisoner:"
+  },
+  "orc-8c5e172145bcbf55": {
+   "speaker": "orc",
+   "scene": "note/drill",
+   "sig": "1427d40fb96c",
+   "cost": 99,
+   "text": "[gruff, guttural, a drill sergeant's sing-song, mocking] Shield first, the Taskmaster says. Then spear. Then run until you drop, and the horn says you may stop. [low, with relish] Get it wrong and the horn says something else."
+  },
+  "narrator-d115829a0f554610": {
+   "speaker": "narrator",
+   "scene": "note/boast1",
+   "sig": "afe3205d116f",
+   "cost": 28,
+   "text": "[flat, a little distaste] Daubed on the wall in something brown:"
+  },
+  "krag-3ed1329284a17e68": {
+   "speaker": "krag",
+   "scene": "note/boast1",
+   "sig": "d6e5de8c9069",
+   "cost": 76,
+   "text": "[deep growl, boasting, savouring each victory] First I broke the wolves of the slope, and they run with me now. Then the bear-clan bent the knee, ... and I took their hill."
+  },
+  "narrator-ae64c42d3615daaf": {
+   "speaker": "narrator",
+   "scene": "note/boast2",
+   "sig": "fbd687c468dd",
+   "cost": 16,
+   "text": "[flat] The same hand, the same brown:"
+  },
+  "krag-23f76a199b5e5c4e": {
+   "speaker": "krag",
+   "scene": "note/boast2",
+   "sig": "53f26d82c78c",
+   "cost": 89,
+   "text": "[deep growl, boasting, then a cold threat] Before the last, I burned the fields, and the sheaf is mine. Last of all the tower fell. [menacing, slow] Hang my banners in that order ... or hang beside them."
+  },
+  "narrator-745db8efbc170a48": {
+   "speaker": "narrator",
+   "scene": "note/paychit",
+   "sig": "c3e6fc7e7758",
+   "cost": 43,
+   "text": "[curious, quiet] Scratched on slate, in small neat goblin script with a trade-tongue line beneath:"
+  },
+  "skrit-f5026346356b38de": {
+   "speaker": "skrit",
+   "scene": "note/paychit",
+   "sig": "850e91eb7c93",
+   "cost": 123,
+   "text": "[thin, dry, precise, a clerk counting] For stones lifted, nine. For stones delivered whole, seven. Paid in steel, weighed and found true. [sly, pleased with himself] The old bargain is a wall. Take out the first course and the rest will follow. [crisp] By the King's hand, Skrit."
+  },
+  "narrator-91eaac7cde06aecb": {
+   "speaker": "narrator",
+   "scene": "note/ebb",
+   "sig": "34aee1186531",
+   "cost": 37,
+   "text": "[quiet] Worn letters, recut many times, most recently by a hand with three fingers:"
+  },
+  "orlenne-5caedd0dbd978be0": {
+   "speaker": "orlenne",
+   "scene": "note/ebb",
+   "sig": "94e93396aa5f",
+   "cost": 32,
+   "text": "[solemn, liturgical, unhurried] Begin as the sea begins: ... by leaving."
+  },
+  "orlenne-ab7223750ec74299": {
+   "speaker": "orlenne",
+   "scene": "note/flood",
+   "sig": "50860156ef38",
+   "cost": 68,
+   "text": "[solemn, liturgical] Flood never follows ebb without the stillness between. The low water waits. ... Then, and only then, the sea gives back what it took."
+  },
+  "orlenne-6ecabfbba17fd3f1": {
+   "speaker": "orlenne",
+   "scene": "note/slack",
+   "sig": "b7d37f6f2e7a",
+   "cost": 65,
+   "text": "[solemn, liturgical, a warning in it] There are two stillnesses, and they are not the same. End full and unmoving. ... What is held down stays down."
+  },
+  "narrator-d48e2a2dda920e76": {
+   "speaker": "narrator",
+   "scene": "note/petition",
+   "sig": "31bda92ba7d3",
+   "cost": 23,
+   "text": "[hushed] Bronze, green with three centuries of damp:"
+  },
+  "orlenne-4e8f423daee079d0": {
+   "speaker": "orlenne",
+   "scene": "note/petition",
+   "sig": "6422cca866e9",
+   "cost": 57,
+   "text": "[formal, a court usher announcing] Petitioners approach the Regent as the tide approaches the shore: all together, or not at all."
+  },
+  "narrator-a2f2399d38af7770": {
+   "speaker": "narrator",
+   "scene": "note/petition",
+   "sig": "07b55165755e",
+   "cost": 62,
+   "text": "[quiet, measuring it by eye] Below it, three worn places in the floor run the length of the hall, a long stride apart from pillar to pillar."
+  },
+  "narrator-4984fbf9eecea12f": {
+   "speaker": "narrator",
+   "scene": "note/compact",
+   "sig": "b6e4602cd1ca",
+   "cost": 32,
+   "text": "[hushed, careful] Vellum, sealed in wax and none the worse for the water:"
+  },
+  "orlenne-1d526dcb04216aea": {
+   "speaker": "orlenne",
+   "scene": "note/compact",
+   "sig": "f3e46f790ea0",
+   "cost": 66,
+   "text": "[grave, a treaty read aloud] Between the House of Marrane and the Wyrm beneath the Mountain, these five, in this order, each resting on the one before:"
+  },
+  "orlenne-d1dce28c3e1dc2cd": {
+   "speaker": "orlenne",
+   "scene": "note/compact",
+   "sig": "014d838d0c18",
+   "cost": 159,
+   "text": "[measured, each clause set down like a stone] First, the stone is marked, that the grant be known. Second, the tithe is weighed, that the grant be paid for. Third, the fire is kept, and the smiths of the mountain shall have the keeping. Fourth, the chain is drawn, and the Wyrm sleeps within it. Fifth, the bell may be rung, by which either party calls the debt."
+  },
+  "orlenne-6ddf656562d109a6": {
+   "speaker": "orlenne",
+   "scene": "note/compact",
+   "sig": "c008358a9423",
+   "cost": 31,
+   "text": "[grave, final] This to hold for as long as a Marrane reigns in Orlenne."
+  },
+  "narrator-b997a12fe8daccb": {
+   "speaker": "narrator",
+   "scene": "note/confession",
+   "sig": "75967a592968",
+   "cost": 43,
+   "text": "[low, with pity] Scratched into the altar top with a signet, the letters growing worse as they go:"
+  },
+  "regent-39a0740f16135be9": {
+   "speaker": "regent",
+   "scene": "note/confession",
+   "sig": "e49f99e8ca4d",
+   "cost": 102,
+   "text": "[proud, clipped, a ruler justifying himself] I have no heir. When I die the Compact dies and it wakes. So I will not die. The physicians say it can be done and the priests say it must not, ... and I have listened to the physicians."
+  },
+  "regent-6138d6cf1d08effb": {
+   "speaker": "regent",
+   "scene": "note/confession",
+   "sig": "cbafb3690cda",
+   "cost": 79,
+   "text": "[brittle, still haughty] I did not ask the court. A Regent does not reign over an empty hall. They will forgive me. [slower, hollow] They will have a very long time to forgive me."
+  },
+  "regent-3d99ed68f4c42034": {
+   "speaker": "regent",
+   "scene": "note/confession",
+   "sig": "5925895b5b43",
+   "cost": 40,
+   "text": "[defiant, thin] The priests are opening the sluices. Good. Let them. Water cannot unseat me."
+  },
+  "regent-d3bfcb21663804ca": {
+   "speaker": "regent",
+   "scene": "note/confession",
+   "sig": "fc5fac8448f7",
+   "cost": 64,
+   "text": "[weary, the pride wearing through] I paid in grain. Then I paid in gold. Now I pay in my own name, ... and it is still not the end of the paying."
+  },
+  "regent-18b87bb9c34f9a2d": {
+   "speaker": "regent",
+   "scene": "note/confession",
+   "sig": "4abe3b5bfd7a",
+   "cost": 52,
+   "text": "[broken, pleading, almost a whisper] Would someone come. ... Would someone of my blood come and tell me it was enough."
+  },
+  "narrator-747c57023ed21165": {
+   "speaker": "narrator",
+   "scene": "note/backwards",
+   "sig": "1380748a1b78",
+   "cost": 42,
+   "text": "[quiet, wary] Goblin script in soot, with a careful trade-tongue copy beneath, as if for pupils:"
+  },
+  "goblin-1eb74cddecd2e05f": {
+   "speaker": "goblin",
+   "scene": "note/backwards",
+   "sig": "6fcc98e04ea6",
+   "cost": 120,
+   "text": "[nasal, sing-song, a teacher drilling pupils] The Old Bargain was made forwards, one thing upon another. We sing it backwards, last thing first, that it may be unmade. Touch the idols as you sing. [hushed, uneasy] The King is listening. ... The Sleeper is listening harder."
+  },
+  "narrator-9e378cd78db55f6c": {
+   "speaker": "narrator",
+   "scene": "note/slate",
+   "sig": "efa60a13ce90",
+   "cost": 66,
+   "text": "[low, awed at the size of it] A slab of slate taller than a man, cut with tally marks in rows beyond counting. Across the top, in letters a hand high:"
+  },
+  "brann-5773bb02dcc52a3": {
+   "speaker": "brann",
+   "scene": "note/slate",
+   "sig": "56bc4a3f3067",
+   "cost": 65,
+   "text": "[very deep, slow, a rule cut in stone] Never the first fire. It takes its light from the others. Stoke one and its neighbour turns. ... Learn which."
+  },
+  "narrator-a426f34cbfdfae10": {
+   "speaker": "narrator",
+   "scene": "note/slate",
+   "sig": "3f3f30610934",
+   "cost": 25,
+   "text": "[softer] And at the bottom, small, where the tally stops:"
+  },
+  "brann-6cc9d3dbafdf512": {
+   "speaker": "brann",
+   "scene": "note/slate",
+   "sig": "d107ed3888fc",
+   "cost": 46,
+   "text": "[very deep, exhausted, quiet] No relief has come. I do not sleep, ... because it does not. [pause] Brann."
+  },
+  "narrator-c03b8051d75216e3": {
+   "speaker": "narrator",
+   "scene": "note/clause",
+   "sig": "a0220ac807a2",
+   "cost": 20,
+   "text": "[quiet] Cast into the bronze of the doorframe:"
+  },
+  "orlenne-37801695bcd4be9d": {
+   "speaker": "orlenne",
+   "scene": "note/clause",
+   "sig": "e919e2679d11",
+   "cost": 76,
+   "text": "[grave, formal, a clause of law] The bell may be rung. Let the debtor ring what was paid, in the order it was paid, and not linger between, ... for the Wyrm is not patient."
+  },
+  "narrator-c7ade76e5e2fb21": {
+   "speaker": "narrator",
+   "scene": "note/clause",
+   "sig": "e2a5b5ddf0d5",
+   "cost": 55,
+   "text": "[quiet, looking through the door] Three bells hang in the chamber beyond. Each has a device on it: a sheaf, a coin, a crown."
   }
  }
 }
