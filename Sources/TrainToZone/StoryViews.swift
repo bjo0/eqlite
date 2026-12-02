@@ -21,6 +21,7 @@ extension AppModel {
         var log = quests
         guard let t = Story.reply(who, key, log, level: topLevel) else { return }
         var news = Story.perform(t.deeds, &log)
+        if Story.npc[who]?.inTown != nil { log.set("met." + who) }      // no longer a new face in town
         quests = log
         if let s = sim { for n in news { s.log.append(n) } } else { news += payRewards(); persist() }
         var options = (talk?.npc == who ? talk?.options ?? [] : []).filter { $0 != key }
@@ -280,7 +281,13 @@ struct TownView: View {
                         HStack {
                             Circle().fill(color(n.color)).frame(width: 10, height: 10)
                             VStack(alignment: .leading) {
-                                Text(n.name).bold()
+                                HStack(spacing: 5) {
+                                    Text(n.name).bold()
+                                    if Story.isNew(n, model.quests) {
+                                        Text("NEW").font(.system(size: 9, weight: .bold)).foregroundColor(.black)
+                                            .padding(.horizontal, 4).padding(.vertical, 1).background(Capsule().fill(Color.green))
+                                    }
+                                }
                                 Text(n.title).font(.caption).foregroundColor(.secondary)
                             }
                             Spacer()
@@ -291,7 +298,7 @@ struct TownView: View {
                         .cornerRadius(5).contentShape(Rectangle())
                     }.buttonStyle(.plain)
                 }
-                Text("! has work for the guild.  ? is waiting to hear how it went.").font(.caption2).foregroundColor(.secondary)
+                Text("! has work for the guild.  ? is waiting to hear how it went. More people come to Fordwatch as the guild makes its name.").font(.caption2).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                 Spacer()
                 Button { model.talk = nil; model.screen = .guild } label: { Label("Guild Hall", systemImage: "chevron.left") }.buttonStyle(MajorButton())
             }

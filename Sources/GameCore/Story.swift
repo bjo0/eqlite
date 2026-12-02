@@ -243,15 +243,29 @@ public enum Story {
         return ""
     }
 
-    /// Who is in town right now.
+    /// Who is in town right now. People come to Fordwatch a few at a time, as the guild grows
+    /// into the work they have (each one's `inTown`). Nobody leaves: someone you have met, someone
+    /// whose work you have taken, and someone a quest sends you to speak to is always there.
     public static func inTown(_ log: QuestLog, level: Int) -> [NPC] {
-        people.filter { n in n.inTown.map { test($0, log, level: level) } ?? false }
+        let wanted = Set(current(log).compactMap { c -> String? in if case .talk(let n) = c.goal.kind { return n }; return nil })
+        return people.filter { n in
+            guard let when = n.inTown else { return false }
+            if test(when, log, level: level) || log.has("met." + n.id) || wanted.contains(n.id) { return true }
+            return quests.contains { $0.giver == n.id && (log.stage[$0.id] != nil || log.done.contains($0.id)) }
+        }
     }
 
-    /// Everyone in town with something for the guild, and which mark they carry.
+    /// In town and not yet spoken to: a new face.
+    public static func isNew(_ n: NPC, _ log: QuestLog) -> Bool { n.inTown != nil && !log.has("met." + n.id) }
+
+    /// Everyone in town with something for the guild, and which mark they carry: "?" waiting to
+    /// hear how it went, "!" has work, "+" newly arrived and not yet spoken to.
     public static func business(_ log: QuestLog, level: Int) -> [String: String] {
         var out: [String: String] = [:]
-        for n in inTown(log, level: level) { let m = mark(n, log, level: level); if !m.isEmpty { out[n.id] = m } }
+        for n in inTown(log, level: level) {
+            let m = mark(n, log, level: level)
+            if !m.isEmpty { out[n.id] = m } else if isNew(n, log) { out[n.id] = "+" }
+        }
         return out
     }
 

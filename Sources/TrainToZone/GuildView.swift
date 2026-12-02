@@ -44,12 +44,13 @@ struct GuildView: View {
                         // Someone in town has work, or is waiting to hear how it went.
                         if let m = townMark {
                             Text(m).font(.callout).bold().foregroundColor(.black)
-                                .frame(width: 20, height: 20).background(Circle().fill(Color.yellow))
+                                .frame(width: 20, height: 20).background(Circle().fill(m == "+" ? Color.green : Color.yellow))
                                 .padding(.trailing, 8).allowsHitTesting(false)
                         }
                     }
                     .help(townMark == "?" ? "Someone in Fordwatch is waiting to hear how it went."
                           : townMark == "!" ? "Someone in Fordwatch has work for the guild."
+                          : townMark == "+" ? "Someone new has come to Fordwatch."
                           : "The town: people to talk to, work for the guild, and the journal.")
                     .disabled(model.save.roster.isEmpty)
                 Button { recruiting = true } label: { Label("Recruit", systemImage: "person.badge.plus") }
@@ -94,7 +95,7 @@ struct GuildView: View {
     /// "?" when someone is waiting for a report, "!" when someone has new work, nil when the town is quiet.
     var townMark: String? {
         let marks = Story.business(model.quests, level: model.topLevel).values
-        return marks.contains("?") ? "?" : marks.contains("!") ? "!" : nil
+        return marks.contains("?") ? "?" : marks.contains("!") ? "!" : marks.contains("+") ? "+" : nil
     }
 
     /// The group you can take out now as filled figures out of six, and the level at which it next grows.

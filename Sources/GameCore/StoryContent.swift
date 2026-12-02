@@ -227,7 +227,7 @@ extension Story {
                 T("tally sticks", .always, ["I've heard there are some. I've not seen any."]),
             ]),
 
-        NPC(id: "tam", name: "Tam Berrow", title: "Grain Factor", color: 0xB5895A, inTown: .always,
+        NPC(id: "tam", name: "Tam Berrow", title: "Grain Factor", color: 0xB5895A, inTown: .level(3),
             look: "A big soft man with flour to the elbows who gives every child at the stall a heel of bread and then looks round to see who noticed.",
             voice: "Man, forties. Warm, hurried, a little out of breath, West-country burr. Laughs before he's finished the sentence. Under pressure the laugh goes and he speaks very carefully.",
             topics: [
@@ -270,7 +270,7 @@ extension Story {
                 T("give them", .always, ["Give me what, friend?"]),
             ]),
 
-        NPC(id: "pell", name: "Pell", title: "Ferryman", color: 0x6F8FA8, inTown: .always,
+        NPC(id: "pell", name: "Pell", title: "Ferryman", color: 0x6F8FA8, inTown: .level(4),
             look: "Old as the landing stage and the same colour. He talks to the river between passengers and seems to get answers.",
             voice: "Man, seventies. Slow, creaky, amused, a waterman's drawl. Never hurries a sentence. Dread delivered as gossip.",
             topics: [
@@ -309,7 +309,7 @@ extension Story {
                 T("bring some", .always, ["Rail's full."]),
             ]),
 
-        NPC(id: "ilse", name: "Sister Ilse Varn", title: "Keeper of the Ford Shrine", color: 0x8FC7C0, inTown: .always,
+        NPC(id: "ilse", name: "Sister Ilse Varn", title: "Keeper of the Ford Shrine", color: 0x8FC7C0, inTown: .level(7),
             look: "A thin grey woman in a tide-priest's blue gone nearly white with washing. She keeps the shrine swept and does not appear to pray in it.",
             voice: "Woman, sixties. Precise, soft, schoolroom diction, tired. Long pauses she doesn't apologise for. Doubt in every line, tenderness underneath it.",
             topics: [
@@ -337,7 +337,7 @@ extension Story {
                 T("go and read them", .always, ["You have read them. Better than I had."]),
             ]),
 
-        NPC(id: "maren", name: "Maren Quill", title: "Archivist of Fordwatch", color: 0xB48FD0, inTown: .always,
+        NPC(id: "maren", name: "Maren Quill", title: "Archivist of Fordwatch", color: 0xB48FD0, inTown: .any([.level(5), .done("strongbox")]),
             look: "Thirty, ink to the wrist, a river-and-flame signet on a cord round her neck that she tucks away when she sees you looking.",
             voice: "Woman, thirty. Fast, bright, exact, educated river-city accent. Enthusiasm that outruns her caution. When she lies it is by going suddenly formal.",
             topics: [

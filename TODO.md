@@ -11,7 +11,6 @@ takes the next number (35) and goes under the category it fits.
 **Content**
 - 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
-- 33. The people of Fordwatch should not all appear at once
 
 **Classes**
 - 23. More reasons to try other classes
@@ -50,12 +49,6 @@ above 30 until it rises.
 Some of the great set-piece fights, in the manner of EverQuest's: the level 50 dragon fights, all
 the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
 Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
-
-### 33. The people of Fordwatch should not all appear at once
-
-Everyone in Fordwatch is there from the start. They should come in a few at a time instead.
-How is to be decided: the likely reading is that each is introduced as the story or your level
-reaches them, so the town fills up as you go and each arrival is noticed.
 
 ## Classes
 
@@ -351,3 +344,11 @@ wrong or the rule it describes is: find out which, then fix the note or the pull
 what it says works.
 
 Done: the rule was at fault: a camp mate joined the instant its friend was hit, from anywhere inside its assist radius, so nothing you did could split them. A called monster now takes the same breath to look up as one that spots you (`answerCall` in `Sim.swift`), and joins only if its friend is still within 1.2 times its assist radius, or you are close and in sight. Hit the near one from full range and it is gone from the fire before the other looks up; hit it from close, or hit the far one, and both come. The note now says that, without the corner, which the open hillside does not have. `simcheck split` checks the three cases (10 of 10, 0 of 10, 0 of 10). The scripted runs get a little easier in the first zones (one seed each: the level 5 pair now wins Trainer's Hill) and are about the same above. The new wording of the note has no voice recording yet.
+
+### 33. The people of Fordwatch should not all appear at once
+
+Everyone in Fordwatch is there from the start. They should come in a few at a time instead.
+How is to be decided: the likely reading is that each is introduced as the story or your level
+reaches them, so the town fills up as you go and each arrival is noticed.
+
+Done: my reading of a note that was cut short, so say if you meant otherwise. Only Edda is there at the start. Tam comes at level 3, Pell at 4, Maren at 5 (or once the strongbox is done), Sister Ilse at 7, Hesk at 16 as before: each a little before or as their first work opens. Nobody leaves: anyone you have met, whose work you have taken, or whom a quest sends you to is always there. A new face carries a green NEW tag in town until spoken to, and puts a green + on the Fordwatch button. In a game already under way everyone not yet spoken to since this change shows as new once.
