@@ -3,6 +3,8 @@ import SwiftUI
 
 /// One exchange: what you said, what was said back, and what you can ask about next.
 struct Conversation {
+    /// New for every greeting, so the view starts over (scrolled to the top) even with the same person.
+    var id = UUID()
     let npc: String
     var said: String?
     var lines: [Spoken]
@@ -31,9 +33,12 @@ extension AppModel {
         if Story.npc[who]?.inTown != nil { log.set("met." + who) }      // no longer a new face in town
         quests = log
         if let s = sim { for n in news { s.log.append(n) } } else { news += payRewards(); persist() }
-        var options = (talk?.npc == who ? talk?.options ?? [] : []).filter { $0 != key }
+        // A greeting starts the conversation over, just as speaking to someone else and back would:
+        // only a question asked within it carries the lines not yet asked about.
+        var options = (talk?.npc == who && key != "hail" ? talk?.options ?? [] : []).filter { $0 != key }
+        let fresh = key == "hail" || talk?.npc != who
         for k in Story.keywords(in: t.say) where !options.contains(k) && k != key { options.append(k) }
-        talk = Conversation(npc: who, said: key == "hail" || who == "scene" ? nil : (t.ask ?? "What about \(key)?"),
+        talk = Conversation(id: fresh ? UUID() : talk?.id ?? UUID(), npc: who, said: key == "hail" || who == "scene" ? nil : (t.ask ?? "What about \(key)?"),
                             lines: intro + Story.lines(who, t), options: options.filter { Story.reply(who, $0, log, level: topLevel) != nil }, news: news)
     }
 
@@ -364,7 +369,7 @@ struct TownView: View {
                     if !t.lines.contains(where: { $0.speaker == "narrator" && $0.text == n.look }) {
                         Text(n.look).font(.callout).italic().foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
                     }
-                    DialogueView(talk: t, farewell: "Take your leave")
+                    DialogueView(talk: t, farewell: "Take your leave").id(t.id)
                 } else {
                     Spacer()
                     Text("Who do you want to speak to?").font(.title3).foregroundColor(.secondary).frame(maxWidth: .infinity)

@@ -84,7 +84,7 @@ struct GuildView: View {
         .overlay {
             // Narration in the hall: Edda's greeting at the start of a new game.
             if let t = model.talk, t.npc == "scene" {
-                ZStack { Color.black.opacity(0.45); StoryCard { DialogueView(talk: t) } }
+                ZStack { Color.black.opacity(0.45); StoryCard { DialogueView(talk: t).id(t.id) } }
             }
         }
         .sheet(isPresented: $recruiting) { RecruitSheet(open: $recruiting) }

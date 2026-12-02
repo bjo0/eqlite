@@ -28,7 +28,7 @@ struct BattleView: View {
                             Button("Close (J)") { model.journal = false }
                         }
                     }
-                } else if let t = model.talk { StoryCard { DialogueView(talk: t) } }
+                } else if let t = model.talk { StoryCard { DialogueView(talk: t).id(t.id) } }
             }
             if let s = model.summary { SummaryView(s: s) }
             else if model.victory, let sim = model.sim { VictoryView(sim: sim) }
