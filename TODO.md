@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (31) and goes under the category it fits.
+takes the next number (32) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -26,6 +26,7 @@ takes the next number (31) and goes under the category it fits.
 - 28. The control pane does not stay where it is put
 - 29. Resize panes, and move the others
 - 30. Getting a quest item should be more noticeable
+- 31. A quest reward item should be called out, with what it does
 
 **Leftovers from finished items** (pick up only if wanted)
 - 7. Loot: resists by element
@@ -128,6 +129,12 @@ view be moved and resized, and remember where each was left.
 
 When something a quest asks for comes into your hands, it is easy to miss. Make it stand out
 from ordinary loot: its own message, sound or mark on the screen, and how many are still needed.
+
+### 31. A quest reward item should be called out, with what it does
+
+When a quest pays out an item, make a moment of it: show the item plainly as the reward, with
+its properties laid out (slot, stats, who can use it), so you know what you were given and
+whether it is worth wearing. Not the same as 30, which is about picking up what a quest asks for.
 
 ---
 
