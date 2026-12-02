@@ -17,10 +17,6 @@ takes the next number (20) and goes under the category it fits.
 **Quests and travel**
 - 16. A shortcut from a Fordwatch quest to the zone it sends you to
 
-**Voice and speech**
-- 17. Collapse the speech text in a zone so play can start while the voice carries on
-- 19. Hear a spoken line again
-
 **Tutorial**
 - 18. Tutorial text and speech for the group controls (written; recordings left)
 
@@ -62,20 +58,6 @@ with the gap, and how it sits with helpers, who come along outside the group to 
 
 A quest in Fordwatch that asks for something in a particular zone should offer a way to go
 straight there, without backing out to the guild hall first.
-
-## Voice and speech
-
-### 17. Collapse the speech text in a zone so play can start while the voice carries on
-
-The text of a spoken line should be dismissible, or collapse, so you can start playing while the
-speech continues. One idea: it collapses to a single line near the top that scrolls right to left
-in time with the voice. That needs the timing of each word, which can be measured from the
-recordings with the speech models that ship with macOS.
-
-### 19. Hear a spoken line again
-
-A way to have a line spoken again after it has played: for example a replay button on the speech
-text and on entries in the journal.
 
 ## Tutorial
 
@@ -208,3 +190,22 @@ remake the affected lines.
 
 Done in the script: acting.txt takes {shown|said}, so the text keeps "Comma." and the voice is sent
 "The comma key." Six field-book notes use it (walk, sit, both crowd notes, camp, object), and all six have been recorded again.
+
+### 17. Collapse the speech text in a zone so play can start while the voice carries on
+
+The text of a spoken line should be dismissible, or collapse, so you can start playing while the
+speech continues. One idea: it collapses to a single line near the top that scrolls right to left
+in time with the voice. That needs the timing of each word, which can be measured from the
+recordings with the speech models that ship with macOS.
+
+Done: in a zone, "Play on while they talk" folds a conversation to one line at the top that slides
+right to left with the voice; click it for the full text, ✕ to stop the voice. The pace is even
+across each paragraph (each is its own recording), not measured word by word.
+
+### 19. Hear a spoken line again
+
+A way to have a line spoken again after it has played: for example a replay button on the speech
+text and on entries in the journal.
+
+Done: "Hear it again" under a conversation, and a speaker button on a field-book note and on each
+field-book page in the journal. Quest entries in the journal have no single line to replay.

@@ -7,7 +7,8 @@ final class Voice: NSObject, AVAudioPlayerDelegate {
     static let shared = Voice()
 
     var muted = false { didSet { if muted { stop() } } }
-    private var queue: [URL] = []
+    private var queue: [(id: String, url: URL)] = []
+    private var current: String?
     private var player: AVAudioPlayer?
 
     /// In the app bundle when built with scripts/make-app.sh; beside the sources when run with `swift run`.
@@ -27,21 +28,35 @@ final class Voice: NSObject, AVAudioPlayerDelegate {
     func speak(_ ids: [String]) {
         stop()
         guard !muted else { return }
-        queue = ids.compactMap(url)
+        queue = ids.compactMap { id in url(id).map { (id, $0) } }
         next()
+    }
+
+    /// Whether there is a recording of this line.
+    func has(_ id: String) -> Bool { url(id) != nil }
+
+    /// Something is being said, or about to be.
+    var speaking: Bool { player != nil || !queue.isEmpty }
+
+    /// The line being said and how far through it the voice is, from 0 to 1.
+    var progress: (id: String, part: Double)? {
+        guard let p = player, let id = current, p.duration > 0 else { return nil }
+        return (id, p.isPlaying ? min(1, p.currentTime / p.duration) : 1)
     }
 
     func stop() {
         queue = []
+        current = nil
         player?.stop()
         player = nil
         Music.shared.duck(false)
     }
 
     private func next() {
-        guard !queue.isEmpty else { player = nil; Music.shared.duck(false); return }
-        let u = queue.removeFirst()
+        guard !queue.isEmpty else { player = nil; current = nil; Music.shared.duck(false); return }
+        let (id, u) = queue.removeFirst()
         guard let p = try? AVAudioPlayer(contentsOf: u) else { next(); return }
+        current = id
         p.delegate = self
         player = p
         Music.shared.duck(true)

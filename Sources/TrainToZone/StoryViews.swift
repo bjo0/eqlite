@@ -134,6 +134,16 @@ struct DialogueView: View {
                 Button { model.talk = nil } label: {
                     Text(talk.npc == "scene" ? "Continue" : farewell).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                 }.buttonStyle(.plain).foregroundColor(.secondary).keyboardShortcut(.cancelAction)
+                HStack(spacing: 16) {
+                    if model.sim != nil && Voice.shared.speaking && !model.muted {
+                        Button { model.collapseTalk() } label: { Label("Play on while they talk", systemImage: "arrow.up.right.and.arrow.down.left") }
+                            .help("Folds the text away to one moving line at the top. The voice carries on.")
+                    }
+                    if !model.muted && talk.lines.contains(where: { Voice.shared.has($0.id) }) {
+                        Button { Voice.shared.speak(talk.lines.map { $0.id }) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }
+                    }
+                }
+                .buttonStyle(.plain).font(.caption).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4))
             }
         }
     }
@@ -216,7 +226,15 @@ struct JournalView: View {
                     Panel(title: "Field book") {
                         ForEach(pages) { h in
                             Text(h.text).font(.caption).fixedSize(horizontal: false, vertical: true)
-                            Text("— \(Story.npc[h.who]?.name ?? "")").font(.caption2).foregroundColor(.secondary).frame(maxWidth: .infinity, alignment: .trailing)
+                            HStack {
+                                Spacer()
+                                let line = Story.lineID(h.who, h.text)
+                                if !model.muted && Voice.shared.has(line) {
+                                    Button { Voice.shared.speak([line]) } label: { Image(systemName: "speaker.wave.2") }
+                                        .buttonStyle(.plain).font(.caption2).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4)).help("Hear it again")
+                                }
+                                Text("— \(Story.npc[h.who]?.name ?? "")").font(.caption2).foregroundColor(.secondary)
+                            }
                         }
                     }
                 }
@@ -331,6 +349,7 @@ struct FieldNote: View {
     let hint: Hint
     var body: some View {
         let who = Story.npc[hint.who]
+        let line = Story.lineID(hint.who, hint.text)
         Button { model.hintClosed = hint.id } label: {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
@@ -347,5 +366,58 @@ struct FieldNote: View {
             .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color(red: 0.85, green: 0.7, blue: 0.4).opacity(0.5)))
             .cornerRadius(7).contentShape(Rectangle())
         }.buttonStyle(.plain)
+        .overlay(alignment: .bottomTrailing) {
+            if !model.muted && Voice.shared.has(line) {
+                Button { Voice.shared.speak([line]) } label: { Image(systemName: "speaker.wave.2").padding(7).contentShape(Rectangle()) }
+                    .buttonStyle(.plain).font(.caption).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4)).help("Hear it again")
+            }
+        }
+    }
+}
+
+/// A conversation folded away: the line being spoken moves right to left along one row, keeping
+/// pace with the voice, so the game can be played while it finishes. Click it for the full text.
+struct SpeechTicker: View {
+    @EnvironmentObject var model: AppModel
+    let talk: Conversation
+    static let font = NSFont.systemFont(ofSize: 14)
+    static let width: CGFloat = 620
+
+    /// The words as they are said: no [keyword] brackets and no *stage directions*.
+    static func plain(_ l: Spoken) -> String {
+        // *He laughs.* is a stage direction and is not said; *was* is stress and is.
+        var out = ""
+        let parts = l.text.replacingOccurrences(of: "[", with: "").replacingOccurrences(of: "]", with: "").components(separatedBy: "*")
+        for (i, part) in parts.enumerated() {
+            let direction = i % 2 == 1 && part.contains(" ") && (part.first?.isUppercase ?? false)
+            if !direction { out += part }
+        }
+        let text = out.split(separator: " ").joined(separator: " ")
+        return l.speaker == "narrator" || l.name.isEmpty ? text : "\(l.name): \(text)"
+    }
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "speaker.wave.2.fill").foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4))
+            TimelineView(.animation) { _ in
+                let now = Voice.shared.progress
+                let text = talk.lines.first { $0.id == now?.id }.map(Self.plain) ?? ""
+                let w = (text as NSString).size(withAttributes: [.font: Self.font]).width
+                // The word being said sits a third of the way along; the line slides under it.
+                Text(text).font(.system(size: 14)).lineLimit(1).fixedSize()
+                    .offset(x: Self.width * 0.33 - w * CGFloat(now?.part ?? 0))
+                    .frame(width: Self.width, alignment: .leading)
+                    .clipped()
+            }
+            .contentShape(Rectangle())
+            .onTapGesture { model.expandTalk() }
+            .help("Click for the full text")
+            Button { model.ticker = nil; Voice.shared.stop() } label: { Text("✕").bold().padding(.horizontal, 4).contentShape(Rectangle()) }
+                .buttonStyle(.plain).foregroundColor(.secondary).help("Stop the voice")
+        }
+        .padding(.horizontal, 10).frame(height: 30)
+        .background(Color(red: 0.11, green: 0.10, blue: 0.09).opacity(0.93))
+        .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color(red: 0.85, green: 0.7, blue: 0.4).opacity(0.5)))
+        .cornerRadius(7)
     }
 }

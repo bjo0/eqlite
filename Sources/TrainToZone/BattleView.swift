@@ -15,6 +15,7 @@ struct BattleView: View {
                 if let id = sim.hint, let h = Story.hint[id], model.hints, model.hintClosed != id {
                     FieldNote(hint: h).padding(.top, 86).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 }
+                if let t = model.ticker { SpeechTicker(talk: t).padding(.top, 58).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top) }
                 if model.storyOpen { Color.black.opacity(0.45).ignoresSafeArea() }
                 if let n = model.note { StoryCard { NoteView(note: n) } }
                 else if model.journal {

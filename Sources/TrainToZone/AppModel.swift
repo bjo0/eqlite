@@ -25,7 +25,26 @@ final class AppModel: ObservableObject {
     @Published var armed: String?
     /// Someone being spoken to, something being read, and the journal: each pauses a battle while it is up.
     @Published var talk: Conversation? {
-        didSet { if let t = talk { Voice.shared.speak(t.lines.map { $0.id }) } else { Voice.shared.stop() } }
+        didSet {
+            if quietTalk { return }
+            ticker = nil
+            if let t = talk { Voice.shared.speak(t.lines.map { $0.id }) } else { Voice.shared.stop() }
+        }
+    }
+    /// Set while the text of a conversation is folded away or brought back, so the voice is left alone.
+    private var quietTalk = false
+    /// A conversation whose text has been folded away while its voice carries on: shown as one moving line.
+    @Published var ticker: Conversation?
+
+    /// Fold the text away and get on with the game; the voice finishes what it was saying.
+    func collapseTalk() {
+        guard let t = talk, sim != nil, Voice.shared.speaking else { return }
+        quietTalk = true; talk = nil; ticker = t; quietTalk = false
+    }
+
+    func expandTalk() {
+        guard let t = ticker else { return }
+        quietTalk = true; ticker = nil; talk = t; quietTalk = false
     }
     /// The last field-book note read aloud.
     var hintSpoken: String?

@@ -232,7 +232,8 @@ final class BattleScene: SKScene {
         last = now
         if let r = sim.reading { sim.reading = nil; model.note = Story.note[r] }
         if let t = sim.talkTo { sim.talkTo = nil; model.say(t) }
-        if let id = sim.hint, id != model.hintSpoken, model.hints, model.talk == nil, let h = Story.hint[id] {
+        if model.ticker != nil && !Voice.shared.speaking { model.ticker = nil }
+        if let id = sim.hint, id != model.hintSpoken, model.hints, model.talk == nil, model.ticker == nil, let h = Story.hint[id] {
             model.hintSpoken = id
             Voice.shared.speak([Story.lineID(h.who, h.text)])
         }
