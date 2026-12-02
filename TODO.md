@@ -4,13 +4,14 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (36) and goes under the category it fits.
+takes the next number (37) and goes under the category it fits.
 
 ## Open, at a glance
 
 **Content**
 - 2. Challenges: new problems for the level 30 solos and level 20 trios (now the earlier tier scaled), a play-through
 - 20. Epic dungeon and dragon fights
+- 36. Goofy things players really did: research the lore, plan how our game could allow them
 
 **Experience**
 - 35. The "French dating rule" for experience in a group
@@ -48,6 +49,17 @@ above 30 until it rises.
 Some of the great set-piece fights, in the manner of EverQuest's: the level 50 dragon fights, all
 the Kunark dragon fights, and the Velious dungeons. Under our own names, as with everything else.
 Needs the level cap raised well past 35 first, and raid-sized groups (the Roost already takes 12).
+
+### 36. Goofy things players really did
+
+EverQuest allowed some wild things. One remembered example: a raid of level one characters on the
+dragon Lord Nagafen ("Naggy"), who bound themselves inside his zone, died, ran straight back and
+threw themselves at him again and again until, as remembered, he died, though it is not clear how.
+
+Look up what players have written about that raid and about similar goofy feats (zerging a boss
+with a crowd of the newly made, and whatever else turns up), work out which rules made each one
+possible, and write a plan for what our game would need so that players could do the same sort of
+thing here. Research and a plan first; building follows from the plan.
 
 ## Experience
 
