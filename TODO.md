@@ -68,9 +68,11 @@ Debuffing one is allowed. When it is time to wake it, a warrior, if one is prese
 normally taunt it first and be the one to break it.
 
 Done: members acting by themselves (scripts, auto-repeats, a melody) no longer use anything that
-would damage a mesmerized monster, area spells that would reach one included. When only mesmerized
-monsters are left, a scripted warrior taunts the next one and then wakes it; the rest wait until it
-is awake. With no scripted warrior, anyone may wake it. Your own key presses are never blocked.
+would damage a mesmerized monster, area spells that would reach one included. While you are driving
+someone, a group with only mesmerized monsters left waits: debuffing one changes nothing, and it
+is woken when you attack it or call it (G), or when the spell runs out. Once called, a scripted
+warrior taunts it and then wakes it, and the rest wait until it is awake; with no scripted warrior,
+anyone may. With nobody driving, the group wakes the next one by itself. Your own key presses are never blocked.
 `simcheck mezwake` checks it.
 
 ## 11. Voices read key names and punctuation aloud

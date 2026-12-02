@@ -24,7 +24,7 @@ manifest = json.load(open(MANIFEST_PATH)) if os.path.exists(MANIFEST_PATH) else 
 
 # Story order, so a limited budget is spent from the beginning of the game forwards.
 # The numbers are positions in each person's list of replies (see `simcheck story export`); they only decide the order here.
-ACT1 = ["scene/tusk", "edda/", "tam/", "jory/", "pell/hail/0", "pell/hail/2", "pell/orlenne/4", "pell/errands/5", "pell/errands/7", "pell/look for him",
+ACT1 = ["scene/intro", "scene/tusk", "edda/", "tam/", "jory/", "pell/hail/0", "pell/hail/2", "pell/orlenne/4", "pell/errands/5", "pell/errands/7", "pell/look for him",
         "maren/hail/0", "maren/hail/1", "maren/hail/7", "maren/the drowned city/9", "maren/work/10", "maren/work/15", "maren/take it/16", "maren/take it/20",
         "hint/tusk", "hint//"]
 ACT2 = ["scene/mire", "pell/hail/1", "pell/errands/6", "pell/bring some", "ilse/", "oolu/", "maren/hail/2", "maren/work/11", "maren/work/12",

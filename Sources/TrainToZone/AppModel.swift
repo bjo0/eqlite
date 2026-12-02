@@ -72,6 +72,7 @@ final class AppModel: ObservableObject {
         Voice.shared.muted = muted
         Music.shared.muted = muted
         tune()
+        say("scene", "intro")       // Edda's greeting, once, to a guild that has not started yet
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] e in
             guard let self = self, self.screen == .battle, self.summary == nil else { return e }
             if e.type == .keyUp {
@@ -93,6 +94,7 @@ final class AppModel: ObservableObject {
         save = SaveData()
         selected = nil
         persist()
+        say("scene", "intro")
     }
 
     func index(of id: UUID?) -> Int? { save.roster.firstIndex { $0.id == id } }

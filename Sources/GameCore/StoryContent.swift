@@ -486,6 +486,12 @@ extension Story {
 
         // Narration on the way in. Keyed by scenario; each plays once.
         NPC(id: "scene", name: "", title: "", color: 0xFFFFFF, inTown: nil, look: "", voice: "Narrator. Unhurried, close, a little rueful. Never portentous.", topics: [
+            // The very start of a new game, in the guild hall, before there is anyone on the roster.
+            T("intro", .all([.not(.flag("seen.intro")), .fresh("first_pull")]), [
+                "*Fordwatch, the last toll town on the Orl. Across the square a door stands open, with a lamp burning over it in broad daylight.*",
+                "@edda You'll be the new one. Edda Rourke. I keep the Lamplighters, such as we are.",
+                "@edda Put your name on the roster, then come and find me in the hall, here in Fordwatch. There's work, and I'd sooner explain it to your face.",
+            ], [.flag("seen.intro")]),
             T("tusk1", .not(.flag("seen.tusk1")), [
                 "*The Lower Slope. Sheep used to graze here. You can still see the folds, and what was done to them.*",
                 "*Somewhere above, an orc is hitting something metal in a slow, bored rhythm. Nearer, to the north of the track, a squared stone stands in a ring of fresh-turned earth.*",

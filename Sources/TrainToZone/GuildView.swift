@@ -69,6 +69,12 @@ struct GuildView: View {
                 .frame(width: 270)
                 .background(Color.black.opacity(0.25))
         }
+        .overlay {
+            // Narration in the hall: Edda's greeting at the start of a new game.
+            if let t = model.talk, t.npc == "scene" {
+                ZStack { Color.black.opacity(0.45); StoryCard { DialogueView(talk: t) } }
+            }
+        }
         .sheet(isPresented: $recruiting) { RecruitSheet(open: $recruiting) }
         .confirmationDialog("Start a new game? Every character and item will be deleted.", isPresented: $confirmNew) {
             Button("Delete everything and start over", role: .destructive) { model.newGame() }

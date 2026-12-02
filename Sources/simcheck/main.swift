@@ -1407,6 +1407,11 @@ if which == "mezwake" {
         guard landed else { continue }
         tried += 1
         let hp = mob.hp
+        // With a player driving, nobody wakes it by themselves: it sleeps until it is called.
+        var waited = true
+        for _ in 0..<150 { sim.step(0.1); waited = waited && mob.has(.mez) }
+        guard waited, mob.has(.mez) else { continue }
+        sim.enqueue(.assist(mob.id))
         // The taunt has to go out while the monster is still mesmerized: nobody hits it before then.
         var taunted = false
         for _ in 0..<300 where mob.has(.mez) {
@@ -1415,7 +1420,7 @@ if which == "mezwake" {
         }
         if !mob.has(.mez) && taunted && mob.hp < hp { good += 1 }
     }
-    print("mezwake: the monster stayed mesmerized until the warrior had taunted it, then was woken, in \(good) of \(tried) tries")
+    print("mezwake: the monster was left asleep for 15 seconds, then when called the warrior taunted it and woke it, in \(good) of \(tried) tries")
     var c = Character(name: "Solo", race: .human, cls: .wizard, level: 8)
     c.xp = (c.xpToNext * 0.5).rounded()
     let before = c.xp

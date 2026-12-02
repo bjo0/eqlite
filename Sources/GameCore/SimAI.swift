@@ -42,7 +42,11 @@ extension Simulation {
         }
         // Loose monsters before parked ones: a rooted add is left standing until the rest are dead.
         let loose = awake.filter { !$0.has(.root) }
-        assist = (loose.isEmpty ? (awake.isEmpty ? cands : awake) : loose).min(by: order)
+        // Only mesmerized monsters left: with a player driving, the group waits. It is the player's
+        // call to wake one (attack it, or call it with G), or it wakes when the spell runs out.
+        // With nobody driving, the group gets on with it.
+        let asleep = me == nil ? cands : []
+        assist = (loose.isEmpty ? (awake.isEmpty ? asleep : awake) : loose).min(by: order)
     }
 
     // MARK: Monsters
