@@ -75,7 +75,7 @@ warrior taunts it and then wakes it, and the rest wait until it is awake; with n
 anyone may. With nobody driving, the group wakes the next one by itself. Your own key presses are never blocked.
 `simcheck mezwake` checks it.
 
-## 11. Voices read key names and punctuation aloud
+## 11. Voices read key names and punctuation aloud (done, not yet re-recorded)
 
 Some spoken lines contain the name of a key as if it were dialogue. Edda on the Lower Slope says
 "Now sit down. Comma." because the field-book note names the sit key. Other field-book notes name
@@ -83,12 +83,19 @@ keys the same way (T, A, G, H, E, J). Decide how a key should sound when spoken 
 sit"), or keep key names out of what is sent to the voice and show them only in the text, then
 remake the affected lines.
 
-## 12. "Quests here" tracker does not update
+Done in the script: acting.txt takes {shown|said}, so the text keeps "Comma." and the voice is sent
+"The comma key." Six field-book notes use it (walk, sit, both crowd notes, camp, object). They keep
+their old recordings until `scripts/voices.py make --only act1` is run again.
+
+## 12. "Quests here" tracker does not update (done)
 
 On the Lower Slope the tracker in the corner stayed at "Orc Pawns slain on the Lower Slope 0/5"
 after five pawns were dead, while the journal (J) showed 5/5 and the step ticked. The tracker
 should follow the same counts as the journal, and move on to the next step ("Report to Edda
 Rourke") when one is finished.
+
+Done: the tracker was never redrawn during a fight. It now follows the fight, and lists every goal
+of a step that has something to do in the zone, so "Report to Edda Rourke" is there to see.
 
 ## 13. First death: a voice explains dying, and dying costs experience above level 5 (done)
 

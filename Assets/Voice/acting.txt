@@ -48,16 +48,16 @@
 [slow, remembering] Two winters back. I remember that winter. We ate, here. [pause, low] I never asked how.
 [firm, fair, then rueful] He'll answer for it. To me, not to a mob, and he'll keep his stall. He fed this town with one hand and those animals with the other, and I'm not certain I'd have had the nerve for either. [brisk] Take this. The guild pays for hard news.
 [flat, giving nothing away] I've heard there are some. I've not seen any.
-[dry, patient, teaching] Right-click the ground to walk. T picks the nearest thing that wants you dead, A starts you swinging. Pick the one standing alone. [knowing] There is always one standing alone, if you wait.
-[brisk, no nonsense] Now sit down. Comma. You mend five times faster sitting than standing about looking pleased. [warning, lower] But never sit with something awake nearby: they go for whoever is sitting first.
+[dry, patient, teaching] Right-click the ground to walk. {T|The T key} picks the nearest thing that wants you dead, {A|the A key} starts you swinging. Pick the one standing alone. [knowing] There is always one standing alone, if you wait.
+[brisk, no nonsense] Now sit down. {Comma.|The comma key.} You mend five times faster sitting than standing about looking pleased. [warning, lower] But never sit with something awake nearby: they go for whoever is sitting first.
 [level, instructing] Two at one fire come as two. Lull the one you don't want: its world shrinks to arm's length and it won't follow its friend. Then pull the other. [dry] Cast it from as far back as you can, in case it doesn't take.
 [level, instructing] Two at one fire come as two, and you've nobody who can lull. So hit the near one from as far off as you can reach and back away round a corner. They take a breath to notice you. [quietly certain] A breath is enough to be out of sight of the second.
 [sharp, practical] That one in the bone necklace is a shaman, and it will heal everything you do. Kill it first, or stagger it when its hands come up: a bash, a kick, a stun, anything that rattles it breaks the spell.
 [urgent, low] They run when they're nearly done, and they run to their friends and bring them back. Snare it, root it, or drop it before it gets there. Don't chase it into a camp. [quiet, flat] That's how I did it.
-[sharp, urgent] Too many. Don't fight four. Put the spares to sleep or root them where they stand, and kill ONE. Nobody hits a sleeper: the first scratch wakes it. G calls everyone onto your target.
+[sharp, urgent] Too many. Don't fight four. Put the spares to sleep or root them where they stand, and kill ONE. Nobody hits a sleeper: the first scratch wakes it. {G|The G key} calls everyone onto your target.
 [quiet, plain, not unkind] So that's dying. [steadier] It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. [flat] But it costs. Past your fifth level every death takes back a little of what you've learned. [dry] And if all of you fall, whatever you were carrying stays where you dropped it.
-[sharp, urgent] Too many, and nobody here can hold one still. Everyone on the same target, G calls it, and the weakest first: every one that drops is one fewer hitting your healer.
-[low, careful, teaching] Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press H to camp there, and bring them to you one room at a time. [firm] Never fight in a doorway you haven't cleared both sides of.
+[sharp, urgent] Too many, and nobody here can hold one still. Everyone on the same target, {G|the G key} calls it, and the weakest first: every one that drops is one fewer hitting your healer.
+[low, careful, teaching] Indoors. You can't see round a corner and neither can they, so use it. Find a dead end, press {H|the H key} to camp there, and bring them to you one room at a time. [firm] Never fight in a doorway you haven't cleared both sides of.
 
 ## tam
 [breathless, overcome with relief] All four. Oh, you good— give them here. Give them here, please.
@@ -179,7 +179,7 @@
 [small, quick, grateful] Thank you. [tight] Don't tell me what he looks like.
 [low, intent, steady] Grain, then gold, then the name. Don't linger between. I'll be listening.
 [flustered, quick] Take what? Ask about work, I've lost my place.
-[bright, earnest, a little bossy] If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down.
+[bright, earnest, a little bossy] If it has a name over it, it can be used: click it, or press {E|the E key} beside it. And read everything, please. Whatever you read goes in the journal, {J,|the J key,} and half of what's locked out there is locked with something somebody wrote down.
 
 ## narrator
 [close, quiet, unhurried] She counts on her fingers as you talk: one, two, three, four, five. She stops at five and looks at the hand.

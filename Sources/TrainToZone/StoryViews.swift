@@ -300,8 +300,13 @@ struct TownView: View {
 /// What the guild is after in the zone it is standing in, kept in the corner of the battle screen.
 struct QuestTracker: View {
     let sim: Simulation
+    /// Changes as the fight goes on, so the counts are read again.
+    let tick: Int
     var body: some View {
-        let goals = Story.current(sim.quests, in: sim.scenario.id)
+        // Every goal of a step that has something to do here, so "Report to…" shows once the rest is done.
+        let all = Story.current(sim.quests)
+        let here = Set(all.filter { $0.goal.scenario == sim.scenario.id }.map { $0.quest.id })
+        let goals = all.filter { here.contains($0.quest.id) }
         if !goals.isEmpty {
             VStack(alignment: .leading, spacing: 2) {
                 Text("QUESTS HERE  (J: journal)").font(.caption2).bold().foregroundColor(.secondary)

@@ -9,7 +9,8 @@ file is named by a hash of its speaker and words (the same id the game computes)
 Assets/Voice/manifest.json records what each file was made from. A line is only generated when it
 has no file, or when its words, its direction or its speaker's cast entry have changed.
 
-Acting: Assets/Voice/acting.txt holds a directed version of each line (audio tags, pauses, stress). Nothing is ever paid for twice.
+Acting: Assets/Voice/acting.txt holds a directed version of each line (audio tags, pauses, stress;
+{shown|said} where the voice should say something other than the text, such as a key's name). Nothing is ever paid for twice.
 
 The API key is read from the login keychain (service traintozone-elevenlabs); it is never printed.
 Only the line being spoken and its neighbouring lines are sent.
@@ -50,6 +51,8 @@ def words(text):
     """A line reduced to its letters, so a script line and its directed version can be matched."""
     return re.sub(r"[^a-z]", "", re.sub(r"\[[^\]]*\]", "", text).lower())
 
+SAID = re.compile(r"\{([^|{}]*)\|([^|{}]*)\}")
+
 def acting():
     """Assets/Voice/acting.txt: the directed version of each line, keyed by speaker and words."""
     out, who = {}, None
@@ -58,7 +61,9 @@ def acting():
     for l in open(path, encoding="utf-8"):
         l = l.strip()
         if l.startswith("## "): who = l[3:].strip()
-        elif l and not l.startswith("#") and who: out[(who, words(l))] = l
+        elif l and not l.startswith("#") and who:
+            # {shown|said}: the script has the first, the voice is sent the second (a key's name, say).
+            out[(who, words(SAID.sub(r"\1", l)))] = SAID.sub(r"\2", l)
     return out
 
 ACTING = acting()

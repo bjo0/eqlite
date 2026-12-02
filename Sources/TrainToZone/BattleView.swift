@@ -11,7 +11,7 @@ struct BattleView: View {
                 HUD(sim: sim, tick: model.battleTick)
             }
             if let sim = model.sim, model.summary == nil {
-                QuestTracker(sim: sim).padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
+                QuestTracker(sim: sim, tick: model.battleTick).padding(10).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomLeading)
                 if let id = sim.hint, let h = Story.hint[id], model.hints, model.hintClosed != id {
                     FieldNote(hint: h).padding(.top, 86).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 }
