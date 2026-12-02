@@ -468,7 +468,7 @@ public final class Simulation {
     func tickSecond(_ a: Actor) {
         a.hurt *= 0.75
         for e in a.effects where e.kind == .dot || e.kind == .leech {
-            let d = damage(index[e.src], a, e.mag, .dot)
+            let d = damage(index[e.src], a, e.mag, .dot, element: Abilities.elements[e.ability])
             if e.kind == .leech, let s = index[e.src], s.alive { heal(s, s, d) }
             if !a.alive { return }
         }
@@ -665,12 +665,13 @@ public final class Simulation {
     // MARK: Damage, healing, hate
 
     @discardableResult
-    func damage(_ src: Actor?, _ t: Actor, _ raw: Double, _ kind: DmgKind, credit: Bool = true) -> Double {
+    func damage(_ src: Actor?, _ t: Actor, _ raw: Double, _ kind: DmgKind, credit: Bool = true, element: Element? = nil) -> Double {
         guard t.alive else { return 0 }
         if let s = src, kind != .dot { autoTarget(victim: t, attacker: s) }
         var amt = t.has(.invuln) ? 0 : raw * (1 - t.mag(.mitigate))
         // Some monsters are made of the wrong stuff for a blade, or for a spell.
         if let m = t.tmpl, src !== t { amt *= kind == .melee ? m.weapon : m.magic }
+        if let e = element, src !== t { amt *= 1 - resistShare(t, e) }
         if amt > 0, let i = t.effects.firstIndex(where: { $0.kind == .rune }) {
             let ab = min(amt, t.effects[i].mag)
             t.effects[i].mag -= ab; amt -= ab
@@ -1091,10 +1092,22 @@ public final class Simulation {
         let charmLike = kinds.contains(.mez) || kinds.contains(.lull) || ab.effects.contains { if case .charm = $0 { return true }; return false }
         if charmLike, let c = a.character { p -= Double(c.stats[.cha] - 75) / 800 }
         if t.named { p += 0.08 }
+        // What the target is made of, or is wearing, turns some spells aside altogether.
+        if let e = ab.element { p += resistShare(t, e) * Simulation.resistChance }
         return rng.chance(clamp(p, 0.01, 0.9))
     }
 
-    func resolve(_ a: Actor, _ ab: Ability, _ tgt: Actor) {
+    /// Half of a target's share against an element is also its extra chance to resist the spell outright.
+    public static var resistChance = 0.5
+
+    /// The share of a spell of this element the target turns aside: a monster's by what it is, a
+    /// character's by the resist points on their gear. Below zero for a monster weak to it.
+    func resistShare(_ t: Actor, _ e: Element) -> Double {
+        if let c = t.character { return Character.resistShare(c.resist(e)) }
+        return t.tmpl?.resist[e] ?? 0
+    }
+
+    public func resolve(_ a: Actor, _ ab: Ability, _ tgt: Actor) {
         let targets: [Actor]
         switch ab.target {
         case .enemy, .ally, .corpse: targets = [tgt]
@@ -1126,9 +1139,9 @@ public final class Simulation {
         let knack = Skills.abilitySkills.contains(ab.id) ? 1 + skillMod(a, ab.id, 0.5) : 1
         switch e {
         case .dmg(let b, let pl):
-            damage(a, t, (b + pl * L) * rng.range(0.85, 1.15) * knack, ab.spell ? .spell : .melee)
+            damage(a, t, (b + pl * L) * rng.range(0.85, 1.15) * knack, ab.spell ? .spell : .melee, element: ab.element)
         case .dmgVs(let k, let b, let pl):
-            if t.kind == k { damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), .spell) }
+            if t.kind == k { damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), .spell, element: ab.element) }
         case .shot(let m):
             // A bow needs room: no shooting something that is already in your face.
             let close = a.pos.dist(t.pos) <= meleeRange(a, t) + 1
@@ -1152,7 +1165,7 @@ public final class Simulation {
         case .healPct(let p):
             heal(a, t, t.effMaxHP * p * knack)
         case .lifetap(let b, let pl):
-            let d = damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), .spell)
+            let d = damage(a, t, (b + pl * L) * rng.range(0.85, 1.15), .spell, element: ab.element)
             if a.alive { heal(a, a, d) }
         case .status(let k, let dur, let m, let pl):
             guard t.alive else { return }

@@ -69,6 +69,13 @@ public struct Item: Codable, Identifiable, Equatable {
 
     public func canEquip(_ c: Character) -> Bool { usable(by: c.cls) && c.level >= requiredLevel }
 
+    /// Resist points against an element. Only gear from the loot tables carries any: a piece
+    /// resists the element of the place it drops in, more if it is rare. See `Loot.dropElement`.
+    public func resist(_ e: Element) -> Int {
+        guard slot != .weapon, slot != .ranged, let s = source, Loot.dropElement[s.id] == e else { return 0 }
+        return s.rare ? 6 + level / 3 : 3 + level / 5
+    }
+
     public var summary: String { properties.joined(separator: ", ") }
 
     /// What the item does, one property to an entry.
@@ -80,6 +87,7 @@ public struct Item: Codable, Identifiable, Equatable {
         if mana > 0 { p.append("+\(Int(mana)) mana") }
         if let h = haste, h > 0 { p.append("\(Int((h * 100).rounded()))% haste") }
         for s in Stat.allCases where stats[s] != 0 { p.append("\(stats[s] > 0 ? "+" : "")\(stats[s]) \(s.label)") }
+        for e in Element.allCases where resist(e) > 0 { p.append("+\(resist(e)) \(e.label) resist") }
         if let pr = proc { p.append("procs \(pr.name)" + (procLevel > 1 ? " (level \(procLevel))" : "")) }
         if let cl = click { p.append("click: \(cl.name)") }
         if let f = focus { p.append(f.label) }
@@ -99,6 +107,7 @@ public struct Item: Codable, Identifiable, Equatable {
         if proc != nil { s += 4 + Double(level) * 0.3 }
         if click != nil { s += 2 + Double(level) * 0.15 }
         if focus != nil && i.mpl > 0 { s += 6 }
+        for e in Element.allCases { s += Double(resist(e)) * 0.3 }
         for st in Stat.allCases {
             let w: Double
             if st == i.castStat { w = 1.3 }

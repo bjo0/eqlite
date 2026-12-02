@@ -22,6 +22,9 @@ public struct MobTemplate {
     public var weapon = 1.0, magic = 1.0
     /// Health it gets back every second, fighting or not, for each of its levels.
     public var mend = 0.0
+    /// The share of a spell's damage it shrugs off, by element. Below zero it is hurt more. A
+    /// status spell of that element is also resisted more (or less) often: see `Simulation.resisted`.
+    public var resist: [Element: Double] = [:]
 
     /// What the one looking at it should know before choosing who to bring, in plain words.
     public var traits: [String] {
@@ -29,6 +32,10 @@ public struct MobTemplate {
         if weapon < 0.75 { t.append("weapons barely mark it") }
         if magic < 0.75 { t.append("spells slide off it") }
         if mend > 0 { t.append("closes its own wounds") }
+        let shrugs = Element.allCases.filter { (resist[$0] ?? 0) >= 0.2 }.map { $0.label }
+        if !shrugs.isEmpty { t.append("shrugs off " + shrugs.joined(separator: " and ")) }
+        let weak = Element.allCases.filter { (resist[$0] ?? 0) < 0 }.map { $0.label }
+        if !weak.isEmpty { t.append("weak to " + weak.joined(separator: " and ")) }
         let names: [(StatusKind, String)] = [(.mez, "mesmerized"), (.slow, "slowed"), (.root, "rooted"), (.snare, "snared"), (.stun, "stunned"), (.fear, "frightened"), (.charm, "charmed")]
         let no = names.filter { immune.contains($0.0) }.map { $0.1 }
         if !no.isEmpty { t.append("cannot be " + no.joined(separator: ", ")) }
@@ -102,6 +109,10 @@ func M(_ key: String, _ name: String, _ lv: Int, _ kind: MobKind = .humanoid, f:
                 flees: flees && kind != .undead, immune: immune, named: named, summons: summons, color: color,
                 size: named ? max(size, 0.48) : size, aggro: aggro, assist: assist, speed: speed, xp: named ? 4 : 1)
     t.weapon = weapon; t.magic = magic; t.mend = mend
+    // Things born in the fire, the drowned dead, and the frogs of the mire each have an element of their own.
+    if (kind == .giant && f == "forge") || kind == .dragon || kind == .summoned || f == "hound" { t.resist = [.fire: 0.5, .cold: -0.3] }
+    else if f == "dead" { t.resist = [.cold: 0.4, .fire: -0.25] }
+    else if f == "frog" { t.resist = [.poison: 0.4, .disease: 0.4] }
     return t
 }
 

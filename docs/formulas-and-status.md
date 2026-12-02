@@ -121,6 +121,36 @@ you are driving (the main assist when you drive nobody). The target frame says t
 The colour is information only: what makes a red monster deadly is the existing level gap in the
 hit, damage and resist formulas. Green used to be worth 3% of the experience and is now worth none.
 
+## Resists by element
+
+Every hostile spell is made of one of five elements, or of none (`Abilities.elements`): fire
+(the flame lines, a monster's Fire Bolt, a drake's and the wyrm's breath), cold (a shaman's frost
+and a wizard's shock line), poison, disease (plague, rot, a monster's Rotting Touch) and magic
+(holy damage, lightning, life taps, and every spell that only stills, slows, frightens or charms).
+Melee skills, blows and a giant's stomp have no element.
+
+- **Monsters** (`MobTemplate.resist`, a share by element). Things born in the fire (forge giants,
+  dragons, summoned things, lava hounds) turn aside 50% of fire and take 30% more from cold. The
+  Mirefang dead turn aside 40% of cold and take 25% more from fire. Mirefang's frogs turn aside
+  40% of poison and of disease. Nothing else resists anything. The target pane says so
+  ("shrugs off fire", "weak to cold").
+- **Characters** resist by points on their gear. Only gear from the loot tables carries any, and
+  each piece resists the element of the place it drops: Tuskhold magic, Mirefang disease,
+  Emberdeep fire (`Loot.dropElement`). A rare piece gives 6 + level / 3 points, another 3 + level / 5;
+  weapons and bows give none. Points turn into a share of points / (points + 150), at most 75%.
+  The numbers are worked out from the item, so gear in older saves has them too.
+- **What a share does.** Damage of that element, direct or over time, is multiplied by
+  1 − share. Half the share is also added to the chance of resisting the spell outright
+  (`Simulation.resistChance`), which is how gear helps against fear.
+- `simcheck resist` prints what each line is made of, how many table items resist what, and a
+  level 30 Fire Bolt on a warrior: 93 a cast in plain gear, 32 in a full set from Emberdeep (169 points).
+
+Not done: no resist spells or songs; the points on table items are ours, not the source items'
+(those were not looked up); the scripts pick spells without regard to element; one element for a
+whole spell line, though the source's ranks vary. The Ember Wyrm raid under the test script won 1
+seed in 4 before this and 0 in 4 after, since the wyrm now turns aside half the fire thrown at it.
+Not played by hand.
+
 ## Feign death
 
 Success is 92% for a monk and 82% for anyone else, plus skill. On a success every monster that hates

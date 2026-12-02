@@ -104,6 +104,20 @@ public enum Loot {
     public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: (list + World.trialRewards).map { ($0.id, $0) })
     public static let byName: [String: LootItem] = Dictionary((list + World.trialRewards).map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
 
+    /// The element each table item resists: that of the first place whose monsters drop it. The
+    /// hill's orcs curse and frighten (magic), the mire rots (disease), the deep burns (fire).
+    /// These are ours: the source items' own resist numbers were not looked up.
+    public static let dropElement: [String: Element] = {
+        var d: [String: Element] = [:]
+        for (zone, el) in [("tuskhold", Element.magic), ("mirefang", .disease), ("emberdeep", .fire)] {
+            guard let z = World.zones.first(where: { $0.id == zone }) else { continue }
+            for key in Set(z.scenarios.flatMap { $0.templates.keys }).sorted() {
+                for r in tables[key] ?? [] { for (id, _) in r.picks where id != plain && d[id] == nil { d[id] = el } }
+            }
+        }
+        return d
+    }()
+
     /// The spells items cast: weapon procs and click effects. Ids start "i." (see Ability.isItem).
     /// Numbers are the source spell's; damage over time is per second, as everywhere here.
     public static let effects: [Ability] = {

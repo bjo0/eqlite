@@ -196,6 +196,11 @@ struct CharacterDetail: View {
                         Divider()
                         Text("HP \(Int(c.maxHP))   Mana \(Int(c.maxMana))   AC \(Int(c.ac))   Weapon \(Int(c.weapon.dmg)) / \(String(format: "%.1f", c.weapon.delay))s")
                             .font(.callout).monospacedDigit()
+                        let worn = Element.allCases.filter { c.resist($0) > 0 }
+                        if !worn.isEmpty {
+                            Text("Resists: " + worn.map { "\($0.label) \(c.resist($0)) (\(Int((Character.resistShare(c.resist($0)) * 100).rounded()))% turned aside)" }.joined(separator: "   "))
+                                .font(.caption).monospacedDigit().foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     Panel(title: "Equipment") {
                         ForEach(Slot.allCases) { s in

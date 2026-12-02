@@ -8,6 +8,8 @@ takes the next number (38) and goes under the category it fits.
 
 ## Open, at a glance
 
+**Waiting on a play-test** (see the section below): 23, 35, 37, 2, 7, 21
+
 **Content**
 - 20. Epic dungeon and dragon fights
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
@@ -17,7 +19,30 @@ takes the next number (38) and goes under the category it fits.
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
-- 7. Loot: resists by element
+
+---
+
+# Waiting on a play-test
+
+Built and checked only by the test script, which cannot tell whether something is fun or fair.
+Each of these needs to be played and reported on before more is built on top of it. When one has
+been played, write what was found beside it (or say it to Claude) and it comes off this list.
+
+- **The Sundered Reach (23).** Are the three places hard enough with the usual group and fair
+  with the right one? Do the "Bring:" line, the yellow traits under a target and the field-book
+  notes make it clear why? Listen to the nine new recordings.
+- **Half plus five (35).** Is the level it asks for right (23 in a group whose middle is 35, 9 at
+  12)? Is the warning on the adventure screen clear, and does it send you somewhere sensible?
+  Edda's note for it has no recording yet: say if it should be made.
+- **Feign death (37).** Does lying down and watching them leave furthest-first feel right? Are 3
+  seconds between leavers, and 9 more for the nearest, enough time to stand up in?
+- **The level 30 solo trials and level 20 trios (2).** Seventeen new problems, none played. For
+  each: can it be won the intended way, and is it too easy any other way? The mending rates are
+  first guesses. The monk's (The Slow Wardens) is the only one checked as intended.
+- **Resists by element (7).** Does fire gear from Emberdeep make the wyrm's breath bearable
+  without making it trivial? Is the wyrm too hard now that it turns aside half of all fire?
+- **Graphics (21).** The effects in motion, which a screenshot cannot show.
+- **Older, still unplayed:** the level 3, 10 and 20 trials and the duos (2).
 
 ---
 
@@ -229,8 +254,9 @@ still more than a few steps out of reach.
 
 Ammunition is in as well: 60 arrows or stones a visit, used up by each shot from range.
 
-Still out: resists by element (spells have no element, and neither monsters nor items carry resist
-numbers, so it is a system of its own).
+Since added: resists by element. Spells have one of five elements, some monsters resist or are weak
+to one, and table gear carries resist points for the place it drops in; see "Resists by element" in
+docs/formulas-and-status.md. Still out: resist spells, and the source items' own resist numbers.
 
 ### 8. Discard trash gear in bulk
 

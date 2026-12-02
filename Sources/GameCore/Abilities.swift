@@ -7,6 +7,12 @@ public enum TargetKind {
 
 public enum MobKind: String { case humanoid, animal, undead, giant, dragon, summoned }
 
+/// What a spell is made of. Monsters and gear can resist one more than another.
+public enum Element: String, CaseIterable {
+    case fire, cold, magic, poison, disease
+    public var label: String { rawValue }
+}
+
 public enum StatusKind: String, Codable {
     case mez, stun, root, snare, fear, lull, slow, haste, speed, hpBuff, acBuff, atk, regen, manaRegen
     case ds, dot, rune, vuln, mitigate, invuln, charm
@@ -173,10 +179,24 @@ public struct Ability {
     }
     /// Granted by a piece of gear rather than learned: a click effect or a weapon's proc.
     public var isItem: Bool { id.hasPrefix("i.") }
+    /// The element of a hostile spell, if it has one. Skills, blows and beneficial spells have none.
+    public var element: Element? { spell ? Abilities.elements[id] : nil }
     public func cost(level: Int) -> Double { (mana + mpl * Double(level)).rounded() }
 }
 
 public enum Abilities {
+    /// Hostile spells by element. Anything not listed (melee skills, a giant's stomp) is plain force and resisted by nothing.
+    public static let elements: [String: Element] = {
+        var d: [String: Element] = [:]
+        for id in ["burn", "conflag", "lavabolt", "pillar", "firearrow", "immolate", "chant", "mobnuke", "drakefire", "breath"] { d[id] = .fire }
+        for id in ["frost", "shock"] { d[id] = .cold }
+        for id in ["poison", "venom", "swarm"] { d[id] = .poison }
+        for id in ["plague", "affliction", "boil", "leech", "blight", "darksnare", "mobdot"] { d[id] = .disease }
+        for id in ["smite", "holymight", "word", "wardundead", "storm", "thunderclap", "bladerain", "concuss", "whirl", "choke", "lifetap", "mobtap",
+                   "lull", "snare", "root", "fear", "mez", "aemez", "dazzle", "tash", "malaise", "languor", "slow", "blur", "charm", "charmanimal",
+                   "charmundead", "lullaby", "largo", "binding", "mobfear", "dragonfear"] { d[id] = .magic }
+        return d
+    }()
     static let stackGroup = ["fortitude": "skin", "skin": "skin", "groupskin": "skin"]
 
     public static let all: [String: Ability] = {
@@ -209,7 +229,7 @@ public enum Abilities {
         A("bash", "Bash", cd: 10, range: 2, spell: false, [.dmg(2, 0.8), st(.stun, 1.5)], "Brief stun that interrupts spellcasting.")
         A("bulwark", "Bulwark", cd: 180, tgt: .me, spell: false, [st(.mitigate, 15, 0.5)], "Take half damage for 15 seconds.")
         A("feign", "Feign Death", cd: 8, tgt: .me, spell: false, [.feign],
-          "Drop to the ground. Monsters stop attacking you; each has a chance to forget you at once, the rest remember until they have walked home. Stand up too soon, or beside something that still remembers, and it comes back. Alone.")
+          "Drop to the ground. Monsters stop attacking and stand over you. The one furthest away loses interest first and walks home, then the next; the nearest stays longest. Stand up while some still remember you and those come straight back.")
         A("flyingkick", "Flying Kick", cd: 6, range: 2, spell: false, [.dmg(5, 2)], "Heavy kick.")
         A("mend", "Mend", cd: 120, tgt: .me, spell: false, [.healPct(0.3)], "Heal 30% of your own hit points.")
         A("stunfist", "Stunning Fist", cd: 14, range: 2, spell: false, [.dmg(3, 1), st(.stun, 2.5)], "Stun that interrupts spellcasting.")

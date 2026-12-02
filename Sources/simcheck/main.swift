@@ -240,6 +240,43 @@ if which == "feign", let s = World.scenario("mnk30") {
     exit(0)
 }
 
+// simcheck resist: what each spell is made of at a few levels, which table items resist what, and
+// what a monster's fire bolt does to someone dressed out of Emberdeep's tables against someone who is not.
+if which == "resist" {
+    for (id, cls) in [("shock", ClassKind.wizard), ("frost", .shaman), ("burn", .druid), ("conflag", .wizard), ("plague", .necromancer), ("poison", .shaman)] {
+        let names = [1, 10, 20, 30].map { lv -> String in
+            let a = Abilities.all[id]!.resolved(level: lv, cls: cls)
+            return "\(lv): \(a.name) (\(a.element?.label ?? "none"))"
+        }
+        print("resist: \(id) " + names.joined(separator: ", "))
+    }
+    for e in Element.allCases { print("resist: \(Loot.dropElement.values.filter { $0 == e }.count) table items resist \(e.label)") }
+    for key in ["giant", "vaskyr", "lord", "fwar", "gob"] {
+        if let t = World.zones.flatMap({ $0.scenarios }).compactMap({ $0.templates[key] }).first { print("resist: \(t.name): \(t.traits.joined(separator: "; "))") }
+    }
+    var rng = RNG(seed: 5)
+    var bare = makeParty(level: 30, size: 1)[0]
+    var clad = bare
+    for it in Loot.items.values.sorted(by: { $0.id < $1.id }) where Loot.dropElement[it.id] == .fire && it.slot != .weapon && it.slot != .ranged {
+        let made = it.make(level: 28, rng: &rng)
+        if made.usable(by: clad.cls) { clad.equip(made) }
+    }
+    bare.rules = []; clad.rules = []
+    print("resist: dressed from Emberdeep's tables: \(clad.resist(.fire)) fire resist, \(Int(Character.resistShare(clad.resist(.fire)) * 100))% turned aside")
+    for (label, c) in [("plain gear", bare), ("Emberdeep gear", clad)] {
+        var total = 0.0, casts = 0
+        for sd in 1...20 {
+            let sim = Simulation(scenario: World.duel(level: 30), party: [c], seed: UInt64(sd))
+            let me = sim.characters[0], mob = sim.actors.first { sim.isEnemyMob($0) }!
+            let hp0 = me.hp
+            for _ in 0..<12 { sim.resolve(mob, Abilities.all["mobnuke"]!, me); casts += 1 }
+            total += hp0 - me.hp
+        }
+        print(String(format: "resist: a level 30 fire bolt on a warrior in %@: %.0f a cast", label, total / Double(casts)))
+    }
+    exit(0)
+}
+
 // simcheck range: a ranged spell ordered from far away should be cast from near its maximum range.
 if which == "range", let s = World.scenario("tusk1") {
     var dru = Character(name: "Fern", race: .woodElf, cls: .druid)

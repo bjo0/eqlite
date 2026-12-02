@@ -243,6 +243,10 @@ public struct Character: Codable, Identifiable {
     /// One even-level solo kill is worth 15 x level squared (see Simulation.reward).
     public var xpToNext: Double { (15 * Double(level * level) * Character.killsPerLevel(level)).rounded() }
 
+    /// Resist points from everything worn, and the share of a spell of that element they turn aside.
+    public func resist(_ e: Element) -> Int { gear.values.reduce(0) { $0 + $1.resist(e) } }
+    public static func resistShare(_ points: Int) -> Double { min(0.75, Double(points) / Double(points + 150)) }
+
     public var maxHP: Double {
         let i = cls.info
         let g = gear.values.reduce(0) { $0 + $1.hp }
