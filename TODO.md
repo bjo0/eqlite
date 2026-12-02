@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (32) and goes under the category it fits.
+takes the next number (33) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -18,6 +18,7 @@ takes the next number (32) and goes under the category it fits.
 
 **Graphics**
 - 21. A graphics upgrade: first pass done; higher-resolution sprites, panels and light left
+- 32. Icons for items
 
 **Interface**
 - 24. The party-size line on the guild screen should be glanceable
@@ -93,6 +94,12 @@ Left: a play-through to judge the effects in motion (the screenshot shows them f
 the sprite grids at a higher resolution; a softer edge to the fog and flicker of light near
 braziers; restyling the panels (party frames, ability bar, guild screens); bolts coloured by the
 kind of spell, which needs the core to say what was cast.
+
+### 32. Icons for items
+
+Items are shown by name only. Give each an icon, drawn in code like the sprites and objects
+(a text grid per kind of item, tinted), and show it wherever an item appears: loot, inventory,
+equipment, quest rewards.
 
 ## Interface
 
