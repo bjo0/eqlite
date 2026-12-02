@@ -4,14 +4,13 @@ import SwiftUI
 struct GuildView: View {
     @EnvironmentObject var model: AppModel
     @State var recruiting = false
-    @State var confirmNew = false
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
             // Roster
             VStack(alignment: .leading, spacing: 8) {
                 Text("Train to Zone").font(.title2).bold()
-                Text("Guild Hall").foregroundColor(.secondary)
+                Text(model.slotName).foregroundColor(.secondary).lineLimit(1)
                 ScrollView {
                     VStack(spacing: 2) {
                         ForEach(model.save.roster) { c in
@@ -55,7 +54,9 @@ struct GuildView: View {
                     .disabled(model.save.roster.isEmpty)
                 Button { recruiting = true } label: { Label("Recruit", systemImage: "person.badge.plus") }
                     .buttonStyle(MajorButton())
-                Button("New game…") { confirmNew = true }.buttonStyle(.borderless).font(.caption)
+                Button { model.screen = .saves } label: { Label("Saves", systemImage: "tray.full.fill") }
+                    .buttonStyle(MajorButton())
+                    .help("Switch to another save, start a new one, or copy this one.")
             }
             .padding(14)
             .frame(width: 210)
@@ -87,9 +88,6 @@ struct GuildView: View {
             }
         }
         .sheet(isPresented: $recruiting) { RecruitSheet(open: $recruiting) }
-        .confirmationDialog("Start a new game? Every character and item will be deleted.", isPresented: $confirmNew) {
-            Button("Delete everything and start over", role: .destructive) { model.newGame() }
-        }
     }
 
     /// "?" when someone is waiting for a report, "!" when someone has new work, nil when the town is quiet.

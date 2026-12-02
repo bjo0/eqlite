@@ -3,7 +3,7 @@ import Combine
 import GameCore
 import SwiftUI
 
-enum Screen { case guild, town, adventure, battle }
+enum Screen { case guild, town, adventure, battle, saves }
 
 struct BattleSummary {
     let outcome: Outcome?
@@ -101,28 +101,25 @@ final class AppModel: ObservableObject {
     private var keyMonitor: Any?
     private var before: [UUID: Int] = [:]
 
-    private var saveURL: URL {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("TrainToZone")
-        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("save.json")
-    }
+    /// Every save on disk, most recently played first. The one being played is `slotID`; its
+    /// roster and story live in `save`, and its entry here is brought up to date on every write.
+    @Published var slots: [SaveSlot] = []
+    @Published var slotID = UUID()
+    var slotName: String { slots.first { $0.id == slotID }?.name ?? "" }
 
     init() {
-        if let d = try? Data(contentsOf: saveURL), let s = try? JSONDecoder().decode(SaveData.self, from: d) {
-            save = s
-            // Saves from when levels granted stat points: keep what was placed, drop any unplaced excess.
-            for i in save.roster.indices {
-                save.roster[i].rebase()
-                save.roster[i].unspent = max(0, min(save.roster[i].unspent, Character.creationPoints - save.roster[i].placedPoints))
-                save.roster[i].upgradeHealScript(); save.roster[i].upgradeTapScript(); save.roster[i].upgradeDotScript(); save.roster[i].upgradeRootScript()
-            }
-        }
-        // No save: the roster starts empty and the player builds their own first adventurer.
+        slots = SaveSlot.readAll()
+        if slots.isEmpty { let s = SaveSlot(name: "First guild"); s.write(); slots = [s] }
+        let last = UserDefaults.standard.string(forKey: "currentSave")
+        let cur = slots.first { $0.id.uuidString == last } ?? slots[0]
+        slotID = cur.id
+        save = SaveSlot.upgraded(cur.data)
         selected = save.roster.first?.id
         Voice.shared.muted = muted
         Music.shared.muted = muted
         tune()
-        say("scene", "intro")       // Edda's greeting, once, to a guild that has not started yet
+        // With several saves the game opens on the list of them, the last one played on top.
+        if slots.count > 1 { screen = .saves } else { say("scene", "intro") }
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] e in
             guard let self = self, self.screen == .battle, self.summary == nil, !self.victory else { return e }
             if e.type == .keyUp {
@@ -134,18 +131,14 @@ final class AppModel: ObservableObject {
     }
 
     func persist() {
-        if let d = try? JSONEncoder().encode(save) { try? d.write(to: saveURL) }
+        guard let i = slots.firstIndex(where: { $0.id == slotID }) else { return }
+        slots[i].data = save
+        slots[i].saved = Date()
+        slots[i].write()
     }
 
     var topLevel: Int { save.roster.map { $0.level }.max() ?? 1 }
     func partyCap(_ s: Scenario) -> Int { GroupRules.cap(for: s, topLevel: topLevel) }
-
-    func newGame() {
-        save = SaveData()
-        selected = nil
-        persist()
-        say("scene", "intro")
-    }
 
     func index(of id: UUID?) -> Int? { save.roster.firstIndex { $0.id == id } }
 

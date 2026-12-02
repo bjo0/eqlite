@@ -15,7 +15,6 @@ takes the next number (44) and goes under the category it fits.
 - 36. Goofy things players really did: research the lore, plan how our game could allow them
 
 **Saves**
-- 43. Several save files, so different eras of the game can be play-tested
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -28,6 +27,9 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Several saves (43).** Does your old guild appear as "First guild" with everything in it? Copy
+  it, play the copy, and check the original is untouched. Make a new save, rename one, delete
+  one (it should be in the Trash). Is opening on the Saves screen each time welcome or a nuisance?
 - **No more races (42).** Load your existing save: does every character still have sensible
   stats and the points you placed? Recruit a new warrior and a new caster: do the first Tusk
   camps feel fair, and are the warrior trials now too easy?
@@ -83,16 +85,6 @@ Look up what players have written about that raid and about similar goofy feats 
 with a crowd of the newly made, and whatever else turns up), work out which rules made each one
 possible, and write a plan for what our game would need so that players could do the same sort of
 thing here. Research and a plan first; building follows from the plan.
-
-## Saves
-
-### 43. Several save files
-
-There is one save (`save.json`), so play-testing an early zone means giving up a late-game guild.
-Allow several saves side by side: pick one when the game starts, start a new one, copy one, name
-them, and switch without quitting. The point is play-testing different eras of the game (a fresh
-recruit, a level 12 party, a guild at the end), so a copy of a save at a chosen moment matters as
-much as an empty new one.
 
 ---
 
@@ -603,3 +595,16 @@ Items are shown by name only. Give each an icon, drawn in code like the sprites 
 equipment, quest rewards.
 
 Done: every piece of equipment has an icon (`ItemArt.swift`): one for each kind of weapon, shield, orb, bow, each armour slot, mask, earring, necklace and ring. Armour takes the colour of its material (cloth, leather, chain, plate); weapons and jewellery take their rarity on the hilt or stone; the tile is edged in the rarity colour. Shown in the stash, on worn equipment, in the loot summary, on a trial's reward and large on the reward card. `--sheet` draws them all. Quest items (the things quests ask for) have no icons yet, and battle-log loot lines stay text.
+
+## Saves
+
+### 43. Several save files
+
+Built. Each save is a file of its own in `Application Support/TrainToZone/saves`, holding its name,
+when it was last played and the guild. The old single `save.json` is copied in as "First guild" the
+first time and left where it was. A Saves screen lists them as cards (name, adventurers and their
+levels, camps cleared, last played) with Play, Rename, Copy and Delete on each and New save under
+the list; Delete asks first and moves the file to the Trash. The guild hall has a Saves button in
+place of the old "New game…" link and shows the save's name; the game opens on the Saves screen
+when there is more than one. `TrainToZone --saves out.png` writes a picture of the screen.
+

@@ -21,6 +21,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             HUD.writeShot(CommandLine.arguments[i + 1], to: CommandLine.arguments[i + 2])
             exit(0)
         }
+        if let i = CommandLine.arguments.firstIndex(of: "--saves"), i + 1 < CommandLine.arguments.count {
+            SavesView.writeShot(to: CommandLine.arguments[i + 1])
+            exit(0)
+        }
         // Needed when launched as a bare executable (swift run) rather than from an app bundle.
         NSApp.setActivationPolicy(.regular)
         NSApp.activate(ignoringOtherApps: true)
@@ -53,6 +57,7 @@ struct RootView: View {
             case .town: TownView()
             case .adventure: AdventureView()
             case .battle: BattleView()
+            case .saves: SavesView()
             }
             // An item handed over as a reward stops everything until it has been looked at.
             if let f = model.found.first(where: { $0.kind == .reward }), let it = f.item {
