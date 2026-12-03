@@ -113,10 +113,10 @@ extension World {
             X("legion", "Footpad", 3, color: 0x6A6A5A),
             X("boss", "Chief Marrow", 4, hp: 1.8, dmg: 1.2, flees: false, named: true, color: 0x8A3030),
           ], camps: [["legion"], ["legion"], ["boss"]]),
-        T("dru3", "The Briar Patch", "Mud-lumps hit like a falling tree and move like one once snared. Snare, burn, step back, and whirl the one that reaches you.",
+        T("dru3", "The Briar Patch", "Mud-lumps hit like a falling tree and move like one once snared. Snare, burn, step back. One that reaches you holds you in the mud until it is stunned: the Dizzying Blast, then step away.",
           lv: 3, [.druid], open: true, floor: 0x4E7040, wall: wood, [
-            X("brute", "Mud-Lump", 2, hp: 0.9, dmg: 1.5, flees: false, color: 0x504840, size: 0.44, speed: 3.2),
-            X("boss", "The Big Lump", 3, hp: 1.0, dmg: 1.5, flees: false, named: true, color: 0x303030, speed: 3.2),
+            X("brute", "Mud-Lump", 2, hp: 0.9, dmg: 2.3, ab: ["mudgrip"], flees: false, color: 0x504840, size: 0.44, speed: 3.2),
+            X("boss", "The Big Lump", 3, hp: 1.1, dmg: 2.3, ab: ["mudgrip"], flees: false, named: true, color: 0x303030, speed: 3.2),
           ], camps: [["brute"], ["brute"], ["boss"]]),
         T("mnk3", "Play Dead", "Two at every fire and you want one. Walk in, fall down, and get up when one of them has gone home.",
           lv: 3, [.monk], open: true, floor: grass, wall: wood, [

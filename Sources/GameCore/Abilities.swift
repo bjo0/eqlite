@@ -380,6 +380,9 @@ public enum Abilities {
         A("stormbreath", "Storm Breath", cast: 2.5, cd: 20, tgt: .pbae, radius: 10, [.dmg(14, 7.5)], "")
         A("buffet", "Wing Buffet", cast: 1.5, cd: 26, tgt: .pbae, radius: 7, spell: false, [.dmg(5, 2.5), st(.stun, 2.5)], "")
         A("dragonfear", "Dragon Roar", cast: 1.5, cd: 32, tgt: .pbae, radius: 10, [st(.fear, 6)], "")
+        // The mud-lumps of the druid's first trial: whoever one reaches is held fast for as long as it is free to keep hold.
+        // A stun breaks the hold (see .stun in Sim.swift), which is what the Dizzying Blast is for.
+        A("mudgrip", "Sucking Mud", cd: 2, range: 2.2, spell: false, [st(.root, 4)], "")
         // The Choirmaster (Trials.swift): a song that hurts the whole hall.
         A("dirge", "The Lightless Dirge", cast: 2, cd: 12, tgt: .pbae, radius: 14, [.dmg(8, 4)], "")
         return l

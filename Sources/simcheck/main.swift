@@ -375,6 +375,70 @@ if which == "queue", let s = World.scenario("tusk1") {
                  firedAt.map { String(format: "thrown at t=%.1fs from %.1f away (range 11), queued now %@", $0, firedDist, monk.queued == nil ? "clear" : "STILL SET") } ?? "NEVER FIRED"))
 }
 
+// simcheck briar: the druid's level 3 trial played by hand three ways, over ten seeds each. "kite" is
+// what the briefing teaches (Barkskin, Ensnare, burn, step back, the Dizzying Blast on one that
+// arrives). "nostun" is the same without the blast: once a lump has hold of it, it can only burn. "walk" never snares: it burns and backs off, which wins only if a lump is slower than a
+// druid. "stand" snares and burns and never moves. The trial is right when only "kite" wins.
+if which == "briar", let s = World.scenario("dru3") {
+    for way in ["kite", "nostun", "walk", "stand"] {
+        var wins = 0, low = 0.0, secs = 0.0, told = 0
+        for sd in 1...10 {
+            var d = Character(name: "Fern", cls: .druid, level: 3)
+            var gearRng = RNG(seed: 99)
+            d.outfit(level: 3, rng: &gearRng); d.autoSpend(); d.ensureSkills()
+            d.skills = (d.skills ?? [:]).mapValues { _ in (d.skillCap * 0.85).rounded() }
+            d.rules = []
+            let sim = Simulation(scenario: s, party: [d], seed: UInt64(sd))
+            let me = sim.characters[0]
+            sim.enqueue(.control(me.id))
+            sim.enqueue(.cast(me.id, "skin", me.id))
+            var worst = 100.0, tick = 0, blasted = false
+            while sim.outcome == nil && !sim.won && sim.time < 900 {
+                sim.step(0.1); tick += 1
+                worst = min(worst, me.hpPct)
+                guard me.alive, tick % 3 == 0 else { continue }
+                if args.contains("-t"), sd == 1, tick % 15 == 0, let n = sim.actors.filter({ sim.isEnemyMob($0) && $0.alive }).min(by: { $0.pos.dist(me.pos) < $1.pos.dist(me.pos) }) {
+                    print(String(format: "  %@ t=%3.0f hp%3.0f mana%3.0f dist %4.1f %@ hp%3.0f snare=%d cast=%@ sit=%d", way, sim.time, me.hpPct, me.manaPct, n.pos.dist(me.pos), n.name, n.hpPct, n.has(.snare) ? 1 : 0, me.cast?.ability.name ?? "-", me.sitting ? 1 : 0))
+                }
+                let lumps = sim.actors.filter { sim.isEnemyMob($0) && $0.alive }
+                guard let near = lumps.min(by: { $0.pos.dist(me.pos) < $1.pos.dist(me.pos) }) else { break }
+                let onMe = lumps.contains { $0.hate[me.id] != nil }
+                let dist = near.pos.dist(me.pos)
+                if !onMe {
+                    // Between lumps: rest to nearly full, then open on the nearest from as far off as the spell reaches.
+                    if me.manaPct < 95 || me.hpPct < 80 { if !me.sitting { sim.enqueue(.sit(me.id)) }; continue }
+                    if me.cast == nil { sim.enqueue(.cast(me.id, way == "walk" ? "burn" : "snare", near.id)) }
+                    continue
+                }
+                if me.cast != nil { continue }
+                // Step back seven paces: straight away from it if there is room, else round to one side.
+                let away = (me.pos - near.pos).norm
+                let turns = [0.0, 1.05, -1.05, 1.6, -1.6, 2.2, -2.2].map { t in Vec2(away.x * cos(t) - away.y * sin(t), away.x * sin(t) + away.y * cos(t)) }
+                let spots = turns.map { Vec2(me.pos.x + $0.x * 7, me.pos.y + $0.y * 7) }
+                let room = spots.first { $0.x > 2.5 && $0.x < 51 && $0.y > 2.5 && $0.y < 27.5 } ?? spots[0]
+                let back = Command.move(me.id, room)
+                if way != "stand" && (dist < 3.5 || me.has(.root)) {
+                    // One has arrived. Held in the mud: the blast, if there is one to give, and failing that burn it
+                    // where it stands. Free: step away.
+                    if me.has(.root) { sim.enqueue(.cast(me.id, way == "kite" && !blasted ? "whirl" : "burn", near.id)); blasted = !blasted }
+                    else { sim.enqueue(back); blasted = false }
+                } else if way != "stand" && me.manaPct < 12 {
+                    if dist < 7 { sim.enqueue(back) }       // nothing left to cast: keep away from it
+                } else if way == "stand" || dist > 6 || me.moveGoal == nil {
+                    if me.moveGoal != nil { sim.enqueue(.stop(me.id)) }
+                    sim.enqueue(.cast(me.id, way != "walk" && !near.has(.snare) ? "snare" : "burn", near.id))
+                }
+            }
+            if args.contains("-v") && sd == 1 { for l in sim.log where !l.contains("not ready") { print("   ", l) } }
+            if sim.outcome == .victory || sim.won { wins += 1 }
+            if sim.quests.has("hint.mudgrip") { told += 1 }
+            low += worst; secs += sim.time
+        }
+        print(String(format: "briar %@: won %d of 10, lowest health %.0f%% on average, %.0fs; told about the mud in %d", way.padding(toLength: 6, withPad: " ", startingAt: 0), wins, low / 10, secs / 10, told))
+    }
+    exit(0)
+}
+
 // simcheck feign: the monk's level 30 trial by hand. Throw at the runner beside a warden, lie down when
 // the runner arrives, and get up once the warden has lost interest and walked off. The warden should
 // forget first (it is further away), and the runner should come back alone.

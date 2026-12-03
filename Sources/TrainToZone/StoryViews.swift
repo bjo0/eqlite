@@ -299,7 +299,7 @@ struct JournalView: View {
                                     Button { Voice.shared.speak([line]) } label: { Image(systemName: "speaker.wave.2") }
                                         .buttonStyle(.plain).font(.caption2).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4)).help("Hear it again")
                                 }
-                                Text("— \(Story.npc[h.who]?.name ?? "")").font(.caption2).foregroundColor(.secondary)
+                                Text("— \(h.who == "narrator" ? "the narrator" : Story.npc[h.who]?.name ?? "")").font(.caption2).foregroundColor(.secondary)
                             }
                         }
                     }
@@ -446,7 +446,7 @@ struct FieldNote: View {
             VStack(alignment: .leading, spacing: 4) {
                 HStack(spacing: 6) {
                     Image(systemName: "book.closed.fill").foregroundColor(color(who?.color ?? 0xFFFFFF))
-                    Text("FIELD BOOK — in \(who?.name ?? "someone")'s hand").font(.caption2).bold().foregroundColor(.secondary)
+                    Text(hint.who == "narrator" ? "A WORD IN YOUR EAR" : "FIELD BOOK — in \(who?.name ?? "someone")'s hand").font(.caption2).bold().foregroundColor(.secondary)
                     Spacer()
                     Text("click to put away").font(.caption2).foregroundColor(.secondary)
                 }

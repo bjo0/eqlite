@@ -269,6 +269,9 @@ recordings, so nothing is silent in the meantime. The credits reset on 2 January
   first run that is about 9,900 credits.
 - Then `python3 scripts/voices.py make --budget 23000 --only all`, commit the new recordings and
   `manifest.json`, and rebuild the app.
+- One line more than the 87 has been written since and has never been recorded: the narrator's
+  word the first time a mud-lump takes hold in the druid's first trial (`hint/dru3/mudgrip`, directed
+  in `acting.txt`). The same run makes it; until then it is shown and not spoken.
 - Listen to a handful of the directed lines against their old versions before moving this to Done;
   if a direction made a line worse, change it in `acting.txt` and the line is made again.
 
@@ -411,6 +414,15 @@ Where to start, from the reading in `docs/humor-and-music.md`:
 - **What it should teach:** all four. Losing well; needing each other; patience and a plan; and
   the story's point (a name in a ledger is a person, the enemy was someone nobody understood,
   counting is not caring).
+- **A fifth lesson: putting in the work** (Barry, later the same day). Getting good at something
+  takes practice, and the practice is worth doing. He wondered whether the solo trials carry it
+  and thought they come late. They do not: each class has one at levels 3, 10, 20 and 30; what
+  comes late (48 to 50) is the Third Proving, the duos, the trios and the commissions. But since
+  to-do 49 no trial holds anyone back, so a child can walk past all of them. To work out: how the
+  early trials are offered to a child so that trying one again and again until it is solved is
+  the thing praised (to-do 70), and how to keep this apart from the grind the worry below is
+  about. The test from the reading: work that makes the player better is practice; work that
+  only makes a number bigger is not.
 - **The worry** is the pull of the numbers, not darkness, difficulty or the fighting. Three
   answers, all wanted:
   - *A place to stop.* The game offers an end to the sitting: after a story beat or a few

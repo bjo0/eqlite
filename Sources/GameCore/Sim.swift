@@ -1225,6 +1225,8 @@ public final class Simulation {
             t.effects.append(Status(kind: k, mag: mag, until: time + dur, src: a.id, ability: ab.id))
             switch k {
             case .stun, .mez: interrupt(t); t.moveGoal = nil; if k == .mez && fresh { fx.append(.sound("mez")) }
+                // A monster that is stunned or asleep loses its grip: anyone it was holding fast is free to move.
+                if isEnemyMob(t) { for o in actors where o.effects.contains(where: { $0.kind == .root && $0.src == t.id }) { o.effects.removeAll { $0.kind == .root && $0.src == t.id } } }
             case .hpBuff: if fresh { t.hp += mag }
             case .fear: t.fearAt = 0; interrupt(t)
             default: break

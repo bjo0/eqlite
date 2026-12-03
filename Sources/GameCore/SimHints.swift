@@ -18,6 +18,7 @@ public struct Hint: Identifiable {
         case group(Int)            // this many kills, out of combat, with more than one of you along
         case leftBehind            // someone in the group got no experience for being too far below it
         case mending               // you have dealt something its whole health in damage and it is still nearly whole
+        case held                  // a monster has hold of one of you: rooted where you stand by something that is on you
     }
     public let id: String
     public let who: String         // npc id of the writer
@@ -60,6 +61,9 @@ extension Story {
              "If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down."),
         Hint("death", "edda", "", .death,
              "So that's dying. It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. But it costs. Past your fifth level every death takes back a little of what you've learned. And if all of you fall, whatever you were carrying stays where you dropped it."),
+        // The druid's first trial: the narrator who briefed it, the first time a mud-lump has hold of you.
+        Hint("mudgrip", "narrator", "dru3", .held, has: ["whirl"],
+             "It has you. The mud will not let go while the lump is free to hold on, so walking is no use. Dizzying Blast: stun it, and the moment it lets go, step away."),
         Hint("leftbehind", "edda", "", .leftBehind,
              "One of you learned nothing from that, and won't from the next. They're too far under the rest: the others do the work and the lesson goes clean over their head. Two thirds of the group's level is the least that keeps up. Take them somewhere gentler with company their own size. Or bring the strong ones as helpers, outside the group, and let the green one land the blows."),
         // Leading more than one: the controls that are easy to miss.
@@ -115,9 +119,11 @@ extension Simulation {
 
     /// Once a second: the first note whose moment has come, with a pause between notes so they do not pile up.
     func checkHints() {
-        guard Simulation.hintsOn, time >= hintAt else { return }
+        guard Simulation.hintsOn else { return }
         let seen = actors.filter { m in m.alive && isEnemyMob(m) && characters.contains { $0.alive && $0.pos.dist(m.pos) < 22 && map.sees($0.pos, m.pos) } }
         for h in Story.hints where !quests.has("hint." + h.id) && scenario.id.hasPrefix(h.place) {
+            // The pause between notes holds back everything but a note about being held, which is no use late.
+            if time < hintAt { guard case .held = h.when else { continue } }
             if !h.has.isEmpty && !partyHas(h.has) { continue }
             if !h.lacks.isEmpty && partyHas(h.lacks) { continue }
             let along = Set(characters.compactMap { $0.character?.cls })
@@ -137,6 +143,7 @@ extension Simulation {
             case .death: now = deaths > 0
             case .group(let n): now = kills >= n && !partyInCombat && characters.count > 1
             case .leftBehind: now = !leftBehind.isEmpty && !partyInCombat
+            case .held: now = characters.contains { c in c.alive && c.effects.contains { e in e.kind == .root && (actor(e.src).map { isEnemyMob($0) && $0.alive } ?? false) } }
             case .mending: now = engaged.contains { ($0.tmpl?.mend ?? 0) > 0 && $0.hurt >= $0.maxHP && $0.hpPct > 60 }
             case .object: now = props.contains { p in p.kind != .door && characters.contains { $0.alive && $0.pos.dist(p.pos) < 7 && map.sees($0.pos, p.pos) } }
             }
@@ -144,7 +151,7 @@ extension Simulation {
             quests.set("hint." + h.id)
             hint = h.id
             hintAt = time + 25
-            say("Field book, \(Story.npc[h.who]?.name ?? ""): \(h.text)")
+            say(h.who == "narrator" ? h.text : "Field book, \(Story.npc[h.who]?.name ?? ""): \(h.text)")
             return
         }
     }

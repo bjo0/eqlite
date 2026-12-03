@@ -1280,3 +1280,7 @@
 ## orlenne
 [grave, formal, read slowly from stone] HERE THE COMPACT ENDS. BEYOND THIS STONE NO FIRE IS OWED AND NONE IS KEPT. WHAT SLEEPS ABOVE SLEEPS OF ITS OWN WILL.
 [grave, formal, read slowly from iron] Cast into it: FOR THE ELDER, WHEN SHE CONSENTS.
+
+# The druid's first trial (the Briar Patch): said the first time a mud-lump has hold of you.
+## narrator
+[quick, low, close at your shoulder] It has you. [urgent, plain] The mud will not let go while the lump is free to hold on, so walking is no use. [firm, instructing] Dizzying Blast: stun it, [quicker] and the moment it lets go, step away.

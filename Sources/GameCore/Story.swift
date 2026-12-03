@@ -427,10 +427,10 @@ public enum Story {
             } }
         }
         for h in hints {
-            if npc[h.who] == nil { bad.append("hint \(h.id): nobody called \(h.who)") }
+            if npc[h.who] == nil && h.who != "narrator" { bad.append("hint \(h.id): nobody called \(h.who)") }
             for a in h.has + h.lacks where Abilities.all[a] == nil { bad.append("hint \(h.id): no ability \(a)") }
             if case .sees(let keys) = h.when { for k in keys where !mobs.contains(k) { bad.append("hint \(h.id): no monster \(k)") } }
-            if !World.zones.contains(where: { $0.scenarios.contains { $0.id.hasPrefix(h.place) } }) { bad.append("hint \(h.id): no place \(h.place)") }
+            if !(World.zones + World.trials).contains(where: { $0.scenarios.contains { $0.id.hasPrefix(h.place) } }) { bad.append("hint \(h.id): no place \(h.place)") }
         }
         for it in questItems { for k in it.from where !mobs.contains(k) { bad.append("\(it.id): no monster \(k)") } }
         for p in people {
