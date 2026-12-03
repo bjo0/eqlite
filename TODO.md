@@ -49,8 +49,8 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   by the test script, which sees that the note is raised, not that it is shown or heard.
 - **A new target stops the attack (71).** With attack on, any target you pick yourself (Y, Tab, T,
   F8, a click, Escape) now turns attack off, and A starts it again. Is that right for every way of
-  picking, or should a click on a monster already in reach carry the attack over? And should Y
-  prefer what is near or already in the fight?
+  picking, or should a click on a monster already in reach carry the attack over? Y now
+  steps through the monsters already in the fight before any that are not (Barry, 3 December 2026).
 - **Waypoints (60).** The Guild Hall's "Keep a waypoint" button and the Saves screen's "Play from
   here". Checked only as a picture of the Saves screen. Is the hall the right place for the button,
   and is a fresh save each time you play from a waypoint what you wanted?
@@ -445,7 +445,9 @@ Built as suggested, for every target the player picks: a `.target` command that 
 player and names a different target turns attack off and stops the walk towards the old one
 (`Sim.swift`). Picking the same target again changes nothing, and A starts the attack on the new
 one. A script's `/target` and `/assist` are left as they were and keep attacking. `simcheck fixes`
-checks it. The two questions left open when it was written are now play-test questions.
+checks it. Settled afterwards (Barry): Y prefers what is already in the fight, so `nextTarget()`
+ranks the monsters fighting the party ahead of the rest, then by sight and distance. Whether a
+click on a monster in reach should carry the attack over is a play-test question.
 
 ## Design
 

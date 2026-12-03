@@ -388,7 +388,7 @@ final class AppModel: ObservableObject {
     private var cycledLast: ActorID?
     private var cycledAt = Date.distantPast
 
-    /// Steps through nearby monsters closest first. A fresh run of presses (after a pause, or after
+    /// Steps through nearby monsters, those in the fight first and then closest first. A fresh run of presses (after a pause, or after
     /// the target changed some other way) starts from the closest monster that is not already the
     /// target, and each press then takes the closest one not yet visited, so monsters moving about
     /// cannot make it skip one or bounce between two.
@@ -405,8 +405,10 @@ final class AppModel: ObservableObject {
             left = foes.filter { !cycled.contains($0.id) }
             if left.isEmpty { left = foes }
         }
-        // Monsters in sight come before ones behind a wall, then by distance.
-        func rank(_ m: Actor) -> Double { m.pos.dist(a.pos) + (sim.map.sees(a.pos, m.pos) ? 0 : 100) }
+        // Monsters already fighting the party come first, so in a fight Y stays in the fight until
+        // it has been through all of them. Then ones in sight before ones behind a wall, then by distance.
+        let fighting = Set(sim.engaged.map { $0.id })
+        func rank(_ m: Actor) -> Double { m.pos.dist(a.pos) + (sim.map.sees(a.pos, m.pos) ? 0 : 100) + (fighting.contains(m.id) ? 0 : 1000) }
         guard let pick = left.min(by: { rank($0) < rank($1) }) else { return }
         cycled.insert(pick.id)
         cycledLast = pick.id
