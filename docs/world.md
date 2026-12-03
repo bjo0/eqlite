@@ -516,6 +516,71 @@ ending is whether a mother can be *asked* to go on sleeping by voices that are n
 children's, and told the truth about why they are fewer. Every earlier choice changes who is
 there to sing. No ending is written yet, on purpose.
 
+### The bones of the story past 50 (not built; waiting on a play-test to 50)
+
+Nothing past level 50 is to be built until the game has been played through to 50. This is the
+skeleton to build on when that is done: for each land, the spine of quests, the climax, and what
+it hands to the next. The play-test may change any of it except the rule below.
+
+**The rule both lands keep.** Every quest is a fact carried to the one person whose own life lets
+them read it, and every climax puts the question the story has asked since level 1, *asked or
+taken*, to the player at a larger size and at a cost to the player's own loot.
+
+**What the player brings in from level 50.** Two flags decide the tone of everything after:
+`end4.asked` (Lit) or `end4.struck` (Fewer), and under them the Act III ending (Paid, Kept, Given
+or Cold). Sathrene and the Hush never ask the player to choose these again. They count them.
+
+#### Sathrene, 51 to 55
+
+| Level | Beat | Who can read it | What arrives |
+|---|---|---|---|
+| 51 | **A voice that never says anything new** | Nix, who once made a town follow a copied hand | Across the southern water the choir is loud and exact. Nix hears what a forger hears: the same breath in the same place, every time. These are copies. |
+| 52 | **The mother house** | Ilse, whose order cut a verse | The Tenders of Sallowmere are a lost mission of Sathrene's priesthood. Their rests are the voices whose glass has already cracked. The empire is not dead; it is a staff of caretakers who no longer know what they are tending. |
+| 53 | **The bench the physicians copied** | Maren, with Ysolde's glass | The art in whole: how a likeness is taken, and that it can be given back. Giving one back lets the body finish. That is true of Ysolde, and of every dragon in the glass whose body is still somewhere, not finishing. |
+| 54 | **Not consulted** | The Regent's court, or what walks in the Mirror Halls | The court knows what it is to be a likeness kept for a use. They are the only witnesses who can say what the glass dragons would answer if anyone asked them. |
+| 55 | **The hall of the first glass** | The guild, and Ysolde | The climax, below |
+
+**The level 55 climax.** The guild can mend the choir. It needs one thing the caretakers have
+lost: a fresh likeness to tune the old ones against, and the only one in reach that has sung in
+the true count is Ysolde's. Mended, the forgery holds for another age and nobody north of here
+ever need learn there was a question. The trap for the player is that mending is the generous,
+competent, guild-like thing to do, and it is *taking* again: the empire's answer, at the empire's
+price. The other way is to let the glass go quiet, one voice at a time, each given back to a body
+that can at last finish, and to carry north what is left. Ysolde's glass is hers; whichever way
+it goes she has to be asked, and she may not give the answer the player wants.
+
+| | How | What follows |
+|---|---|---|
+| **Mended** (`end5.mended`) | Tune the choir, with Ysolde's likeness if she gives it, or by force of arms against the caretakers if she will not | The world sleeps on a lie the guild now owns. Ysolde cannot finish. The Hush opens as a question nobody is asking yet, and the listener is the one who asks it. |
+| **Quiet** (`end5.quiet`) | Give the likenesses back | The dragons of the glass die properly, a thousand years late. The count drops to almost nothing, and the truth of level 50 is reframed: the Elder was keeping a count that was already mostly glass. The Hush opens because it must. |
+
+Raids here are the glass dragons themselves, which is why they can be fought every week: a
+likeness comes back. That is the fiction for repeatable raid content, and under *Quiet* the last
+fight with each is the one that lets it stop.
+
+#### The Hush, 56 to 60
+
+| Level | Beat | Who can read it | What arrives |
+|---|---|---|---|
+| 56 | **She** | Hesk, with two words of old goblin | The goblins' Sleeper was never Vaskyr. Their oldest stories are a child's account of a mother, and the goblins were the first people she was ever told about. |
+| 57 | **The wage** | Pell | "It isn't a thing people do" was not a taboo. It was a contract: Pell's line was paid by a dragon to carry lamp oil up the river, so the valley could answer in light. The lamps were the first time anything that was not her child said *I am here* and was counted. It has been done before. |
+| 58 | **No relief has come** | Whoever stood Brann down | The giants of the ice are warders, as Brann was, as the Regent was, as Sevrane was. The guild knows by now what such a watch costs and how one is relieved. |
+| 59 | **Carried** | Edda | The dead-share, the third article, at last: a share of the take carried to the kin of the dead, the name not struck until it is. The kin of every dragon the Hall ever killed is one person, under the ice. Edda, who never had the face, goes to the door. |
+| 60 | **I am here** | Everyone | The fixed scene above |
+
+**What any ending at 60 must do**, though none is written: it counts who is there, so every flag
+since level 1 is heard in it (a guild that struck the Elder and mended the glass arrives with
+almost nothing true to say, and a guild that lit the lamps arrives with a road of them); it is an
+asking, so it can be refused; it cannot be won by the best fight in the game, though the best
+fight in the game is there for a guild that insists; and its last line belongs to a townsperson,
+as each climax's has, not to the narrator.
+
+**What this needs from the game before 50, if the play-test allows.** Nothing new has to be
+planted: every thread above starts from something already in the table of plants. Two would be
+stronger for one more passing mention early on, and both are single lines: Nix remarking that a
+copied hand always breathes in the same place, and Pell's family being paid for something
+upriver that nobody will name.
+
 ### Sources for the craft notes
 
 - [BSFA interviews Adrian Tchaikovsky](https://bsfa.co.uk/BSFA-Interviews-Adrian-Tchaikovsky)

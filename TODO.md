@@ -16,7 +16,7 @@ takes the next number (55) and goes under the category it fits.
 
 **Content**
 - 52. Commissions: the other twelve classes' chains and their gear checks (after the first slice is played)
-- 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder
+- 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
@@ -151,6 +151,11 @@ The same over the internet, for people who are not on the same network.
 ## Content
 
 ### 54. Sathrene and the Hush: soft caps and the endgame again
+
+**Postponed.** Barry's decision, 3 December 2026: no work on the game past level 50 until he has
+play-tested through to 50. The one exception was the bones of the story, which are written in
+`docs/world.md` ("The bones of the story past 50"): a spine of five beats for each land, the level 55
+climax with its two endings (`end5.mended`, `end5.quiet`), and what any ending at 60 has to do.
 
 Level 50 becomes a soft cap. Once the guild has beaten the old world's level 50 content (the last
 Wyrmspine raids, the Sleepless King), Sathrene opens and the cap rises to 55. There the endgame
