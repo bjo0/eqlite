@@ -405,7 +405,11 @@ struct AdventureView: View {
             return "A solo trial: one \(who(scenario)), nobody else, no helpers.\(ward) Nothing in it comes back once it is dead."
         }
         if isTrial { return "A \(scenario.classes.count == 2 ? "duo: two" : "trio: three") adventurers and no helpers. One seat each: \(who(scenario))." }
-        if scenario.maxParty > 6 && cap == scenario.maxParty { return "Raid: up to \(cap) adventurers." }
+        if scenario.maxParty > 6 && cap == scenario.maxParty { return "Raid: up to \(cap) adventurers, one of each class. This one asks for \(World.rungAsks[scenario.id] ?? "everything")." }
+        if scenario.maxParty > 6 {
+            let why = model.raidLock(scenario) ?? "The raid is fought at level \(scenario.levels.lowerBound)."
+            return "A raid for \(scenario.maxParty). \(why) Until then you can walk in with your group and read what is at the door; the dragon is not for a group."
+        }
         let next = GroupRules.nextTier(after: top).map { " The next slot opens at level \($0.level)." } ?? ""
         return "Your highest character is level \(top), so you can take \(cap == 1 ? "one adventurer" : "up to \(cap)").\(next)"
     }

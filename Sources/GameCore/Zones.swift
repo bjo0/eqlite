@@ -344,7 +344,7 @@ public enum World {
         M("drake", "Emberscale Drake", 29, .dragon, f: "wyrm", hp: 2, dmg: 1.3, ab: ["drakefire"], flees: false, immune: [.charm, .fear], color: 0xC03030, size: 0.5),
         M("zealot", "Emberscale Zealot", 29, f: "wyrm", hp: 0.9, ab: ["mobheal", "mobnuke"], color: 0xE08060),
         M("wguard", "Wyrmguard", 30, f: "wyrm", hp: 1.8, dmg: 1.4, flees: false, color: 0x903030, size: 0.46),
-        M("vaskyr", "Vaskyr the Ember Wyrm", 34, .dragon, f: "wyrm", hp: 42, dmg: 2.6, ab: ["breath", "dragonfear"], flees: false,
+        M("vaskyr", "Vaskyr the Ember Wyrm", 32, .dragon, f: "wyrm", hp: 6.5, dmg: 1.2, ab: ["breath", "dragonfear"], flees: false,
           immune: [.mez, .charm, .fear, .root, .stun, .snare], named: true, summons: true, color: 0xFF2010, size: 1.15, aggro: 9, assist: 4),
     ])
 
@@ -398,8 +398,8 @@ public enum World {
                      solve: [.loot("q.chainlink"), .weaken("brann", 0.1), .say("All four crucibles roar. The forge is drawing again, and something far below is the cooler for it. A link of the old chain glows in the nearest coals.")])
             return b.finish(start: Vec2(5.5, 18.5))
         },
-        Scenario(id: "ember3", name: "RAID: The Wyrm's Roost", blurb: "Fourteen adventurers, one of each calling. Vaskyr breathes fire on everyone, roars the raid into a panicked run, and cannot be controlled. Chain the big heals.",
-                 levels: 28...35, maxParty: 14, objective: "vaskyr", templates: ember, floor: 0x503030, wall: 0x200C0C) {
+        Scenario(id: "ember3", name: "The Wyrm's Roost", blurb: "Your own group and nobody else: there is no raid to hide in. Vaskyr breathes fire on everyone, roars you into a panicked run, and cannot be controlled. Ring the bells, light the crucibles below first, and chain the big heals.",
+                 levels: 28...35, maxParty: 6, objective: "vaskyr", templates: ember, floor: 0x503030, wall: 0x200C0C) {
             var b = MapBuilder(62, 40)
             b.room(2, 17, 7, 7); b.room(14, 12, 14, 16); b.room(34, 6, 25, 28)
             b.hall(8, 20, 14, 20); b.hall(27, 19, 34, 19, w: 3)

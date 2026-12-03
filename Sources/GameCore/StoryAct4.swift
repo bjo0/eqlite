@@ -243,7 +243,7 @@ extension Story {
                     "Three hundred years I have sat here as surety for a thing I could not do myself. I had thought that when it was done I should feel discharged. I find I only feel that I may stop counting. Now hear [what she asks].",
                 ]),
                 T("the child", .flag("end.kept"), ask: "Tell her, Maren.", [
-                    "@maren No. *You can hear her deciding not to be formal.* The mother's dead. We rang the bells and fourteen of them killed her. The child is in the forge where it always was, kept warm, and my town is rich on it. Six of these people stand at the door in shifts.",
+                    "@maren No. *You can hear her deciding not to be formal.* The mother's dead. We rang the bells and a handful of them killed her. The child is in the forge where it always was, kept warm, and my town is rich on it. Six of these people stand at the door in shifts.",
                     "*Ysolde closes her eyes. It is the only thing about her face you will remember.*",
                     "So there are Marranes in Orlenne again, with better bread. I drowned a city to stop that. You'll forgive me. I am told it is a fault in me that I mind.",
                     "She heard Vaskyr stop. She did not know why until now. She is not angry. I want you to understand how much worse that is. She is doing a sum. There is a voice in your crucible that has not yet said its first word. Hear [what she asks].",

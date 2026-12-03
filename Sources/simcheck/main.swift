@@ -101,6 +101,85 @@ if which == "gearcheck", let s = World.scenario("sleepless") {
 }
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 
+// simcheck ladder [id]: each rung of the raid ladder, the dragon alone against the fourteen at 50, dressed
+// three ways: harness gear, with what the trials give, and with that and everything the rungs below drop.
+// A rung should be out of reach in the first, hard in the second and there to be won in the third.
+if which == "ladder" {
+    let only = args.count > 2 && !args[2].isEmpty ? args[2] : nil
+    let trialGear = World.raidTrials.compactMap { World.scenario($0) }.flatMap { $0.prizes }
+    func drops(_ sid: String) -> [String] {
+        guard let s = World.scenario(sid) else { return [] }
+        return s.templates.values.filter { $0.named }.flatMap { m in (Loot.tables[m.key] ?? []).flatMap { $0.picks.map { $0.0 } } }
+    }
+    func dress(_ party: inout [Character], _ kit: [String]) {
+        var r = RNG(seed: 7)
+        for id in kit {
+            guard let li = Loot.items[id] else { continue }
+            let it = li.make(level: 50, rng: &r)
+            for i in party.indices where it.usable(by: party[i].cls) {
+                let old = party[i].gear[it.slot.rawValue]
+                if old.map({ it.score(for: party[i].cls) > $0.score(for: party[i].cls) }) ?? true { party[i].equip(it) }
+            }
+        }
+    }
+    for (n, sid) in World.ladder.enumerated() where only == nil || only == sid {
+        guard let s = World.scenario(sid) else { continue }
+        let below = World.ladder.prefix(n).flatMap(drops)
+        for (label, kit) in [("harness", [String]()), ("trials", trialGear), ("ladder", trialGear + below)] {
+            var wins = 0, left = 0.0, mins = 0.0, dead = 0, health = 0.0
+            for sd in 1...4 {
+                var party = makeParty(level: 50, size: 14)
+                dress(&party, kit)
+                // --hp, --dmg, --mend, --weapon, --magic: try a different dragon without rebuilding the game.
+                var lair = World.lair(s)
+                if var m = lair.templates[s.objective] {
+                    func num(_ f: String) -> Double? { args.firstIndex(of: f).flatMap { $0 + 1 < args.count ? Double(args[$0 + 1]) : nil } }
+                    m.hp = num("--hp") ?? m.hp; m.dmg = num("--dmg") ?? m.dmg; m.mend = num("--mend") ?? m.mend
+                    m.weapon = num("--weapon") ?? m.weapon; m.magic = num("--magic") ?? m.magic
+                    lair.templates[s.objective] = m
+                }
+                let sim = Simulation(scenario: lair, party: party, seed: UInt64(sd))
+                let boss = sim.actors.first { $0.tmpl?.key == s.objective }!
+                sim.enqueue(.assist(boss.id))
+                var steps = 0
+                while sim.outcome == nil && steps < 18000 { sim.step(0.1); steps += 1 }
+                if boss.alive { left += boss.hp / boss.maxHP } else { wins += 1 }
+                mins += sim.time / 60; dead += sim.deaths; health = boss.maxHP
+            }
+            print(String(format: "ladder: %-8@ %-8@ won %d of 4, %4.1f min, %4.1f deaths a try, dragon (%.0f hp) left with %.0f%% when lost", sid, label, wins, mins / 4, Double(dead) / 4, health, wins == 4 ? 0 : 100 * left / Double(4 - wins)))
+        }
+    }
+    exit(0)
+}
+
+// simcheck roost [level]: Vaskyr alone against the group of five the guild has at 28, bells unrung and
+// crucibles cold, then with her roar stripped and a tenth off her as the puzzles leave her.
+if which == "roost", let s = World.scenario("ember3") {
+    for lvl in [levelArg ?? 30, (levelArg ?? 30) + 3] {
+        for eased in [false, true] {
+            var wins = 0, left = 0.0, mins = 0.0
+            for sd in 1...4 {
+                var lair = World.lair(s)
+                if var m = lair.templates[s.objective] {
+                    func num(_ f: String) -> Double? { args.firstIndex(of: f).flatMap { $0 + 1 < args.count ? Double(args[$0 + 1]) : nil } }
+                    m.hp = num("--hp") ?? m.hp; m.dmg = num("--dmg") ?? m.dmg
+                    lair.templates[s.objective] = m
+                }
+                let sim = Simulation(scenario: lair, party: makeParty(level: lvl, size: 5), seed: UInt64(sd))
+                let boss = sim.actors.first { $0.tmpl?.key == s.objective }!
+                if eased { boss.hp *= 0.9; boss.abilities.removeAll { $0 == "dragonfear" } }
+                sim.enqueue(.assist(boss.id))
+                var steps = 0
+                while sim.outcome == nil && steps < 18000 { sim.step(0.1); steps += 1 }
+                if boss.alive { left += boss.hp / boss.maxHP } else { wins += 1 }
+                mins += sim.time / 60
+            }
+            print(String(format: "roost: L%d %@ won %d of 4, %4.1f min, left with %.0f%% when lost", lvl, eased ? "eased" : "cold ", wins, mins / 4, wins == 4 ? 0 : 100 * left / Double(4 - wins)))
+        }
+    }
+    exit(0)
+}
+
 // simcheck lair [id] [level]: fourteen in harness gear straight at each raid's dragon, with nothing
 // in the way. A floor on difficulty: no resist gear from the tables, nothing weakened first.
 if which == "lair" {

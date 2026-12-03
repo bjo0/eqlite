@@ -193,7 +193,9 @@ final class AppModel: ObservableObject {
             return
         }
     }
-    func partyCap(_ s: Scenario) -> Int { GroupRules.cap(for: s, topLevel: topLevel) }
+    /// What still stands between the guild and this raid's fourteen seats, if anything.
+    func raidLock(_ s: Scenario) -> String? { World.raidLock(s, cleared: Set(save.cleared)) }
+    func partyCap(_ s: Scenario) -> Int { GroupRules.cap(for: s, topLevel: topLevel, raidOpen: raidLock(s) == nil) }
 
     func index(of id: UUID?) -> Int? { save.roster.firstIndex { $0.id == id } }
 

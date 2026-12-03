@@ -1,7 +1,8 @@
 import Foundation
 
 // To-do 20: what lies past the Wyrm's Roost. Three places for levels 35 to 50: leveling dungeons
-// that dress a guild for the dragon at the end of each, and six raids for fourteen. The fights are
+// that dress a guild for the dragon at the end of each, and five raids for fourteen at level 50
+// (to-do 58): a ladder, each rung a different question and each dropping what helps with the next. The fights are
 // in the manner of the great set pieces of the game this imitates (the two old dragons, the
 // dragons of the jungle continent, the temple of dragons on the ice), under our own names.
 
@@ -10,6 +11,8 @@ extension World {
     static let rotOnes: [Element: Double] = [.poison: 0.5, .disease: 0.4, .cold: -0.25]
     static let graveOnes: [Element: Double] = [.cold: 0.4, .magic: 0.3, .fire: -0.3]
     static let wyrmImmune: Set<StatusKind> = [.mez, .charm, .fear, .root, .stun, .snare]
+    /// The dragons no slow will take on: their rungs have to be out-healed or out-lasted as they come.
+    static let wyrmUnslowed = wyrmImmune.union([.slow])
 
     // MARK: Rimefall — the cold side of the Wyrmspine, levels 35-45
 
@@ -30,7 +33,7 @@ extension World {
         M("rdrake", "Rime Drake", 41, .dragon, f: "rime", hp: 2, dmg: 1.3, ab: ["drakefrost"], flees: false, immune: [.charm, .fear], color: 0x70A8E0, size: 0.5, resist: frostOnes),
         M("acolyte", "Rimesworn Acolyte", 41, f: "rime", hp: 0.9, ab: ["mobheal", "icebolt"], color: 0xA8C8E8, resist: frostOnes),
         M("rguard", "Rimesworn Guard", 42, f: "rime", hp: 1.8, dmg: 1.4, flees: false, color: 0x486890, size: 0.46, resist: frostOnes),
-        M("ysmere", "Ysmere the Rime Wyrm", 45, .dragon, f: "rime", hp: 34, dmg: 2.5, ab: ["rimebreath", "dragonfear"], flees: false,
+        M("ysmere", "Ysmere the Rime Wyrm", 45, .dragon, f: "rime", hp: 50, dmg: 7, ab: ["rimebreath", "dragonfear"], flees: false,
           immune: wyrmImmune, named: true, summons: true, color: 0x40B0FF, size: 1.15, aggro: 9, assist: 4, resist: frostOnes),
     ])
 
@@ -67,7 +70,7 @@ extension World {
             b.prop("rime2.wall", .sign, "Scratched Ice", 17, 4, note: "threewinds")
             return b.finish(start: Vec2(5.5, 6.5))
         },
-        Scenario(id: "rime3", name: "RAID: Ysmere's Hollow", blurb: "Fourteen adventurers, one of each calling. Her breath is cold, and slows every arm it touches; her roar scatters the raid. Dress from the Road and the Maze first. Kill Ysmere the Rime Wyrm.",
+        rung(up: 8, Scenario(id: "rime3", name: "RAID: Ysmere's Hollow", blurb: "The first rung, at level 50: tanking and healing. Fourteen adventurers, one of each calling. She hits harder than anything you have met, and no one tank stands under it for long unless her arm is slowed, and kept slowed. Her breath is cold and slows yours; her roar scatters the raid unless the horns are sounded. What she drops holds more mana and swings faster. Kill Ysmere the Rime Wyrm.",
                  levels: 40...45, maxParty: 14, objective: "ysmere", templates: rime, floor: 0x6880A0, wall: 0x182838) {
             var b = MapBuilder(62, 40)
             b.room(2, 17, 7, 7); b.room(14, 12, 14, 16); b.room(34, 6, 25, 28)
@@ -82,7 +85,7 @@ extension World {
                      solve: [.strip("ysmere", "dragonfear"), .say("The third horn dies away and the hollow is very still. Whatever she roars now, you have already heard the worst of the wind.")],
                      fail: [.say("The horns bray against each other. Something uncoils in the dark."), .spawn("rdrake", 27, 19)])
             return b.finish(start: Vec2(5.5, 20.5))
-        },
+        }),
     ])
 
     // MARK: Sallowmere — the fen on the far side, levels 41-48
@@ -98,8 +101,8 @@ extension World {
         M("vine", "Strangler Vine", 44, .summoned, f: "rot", hp: 1.5, dmg: 1.2, flees: false, immune: [.mez, .charm, .fear], color: 0x3A7A2A, size: 0.44, speed: 3.4, resist: rotOnes),
         M("mdrake", "Mire Drake", 45, .dragon, f: "rot", hp: 2, dmg: 1.3, ab: ["drakerot"], flees: false, immune: [.charm, .fear], color: 0x6A9A3A, size: 0.5, resist: rotOnes),
         M("tender", "Garden Tender", 45, f: "rot", hp: 0.9, ab: ["mobheal", "venomspit"], color: 0xB0D070, resist: rotOnes),
-        M("morkaleth", "Morkaleth the Rot Wyrm", 48, .dragon, f: "rot", hp: 32, dmg: 2.4, ab: ["rotbreath", "buffet"], flees: false,
-          immune: wyrmImmune, named: true, summons: true, color: 0x80D020, size: 1.15, aggro: 9, assist: 4, resist: rotOnes),
+        M("morkaleth", "Morkaleth the Rot Wyrm", 48, .dragon, f: "rot", hp: 150, dmg: 4.8, ab: ["rotbreath", "buffet"], flees: false,
+          immune: wyrmUnslowed, named: true, summons: true, color: 0x80D020, size: 1.15, aggro: 9, assist: 4, resist: rotOnes),
     ])
 
     static let sallowmere = Zone(id: "sallowmere", name: "Sallowmere", blurb: "The fen on the far side of the Wyrmspine. A scaled people keep a drowned temple there, and tend the garden of the thing they pray to.", scenarios: [
@@ -118,7 +121,7 @@ extension World {
             b.prop("sallow1.litany", .sign, "The Tenders' Litany", 27, 13, note: "litany")
             return b.finish(start: Vec2(4.5, 17.5))
         },
-        Scenario(id: "sallow2", name: "RAID: The Rot Garden", blurb: "Fourteen adventurers, one of each calling, in the open. His breath is poison and goes on working after it lands; his wings stun everyone near him. Cure it, out-heal it, or wear the Fane's gear. Kill Morkaleth the Rot Wyrm.",
+        rung(up: 5, Scenario(id: "sallow2", name: "RAID: The Rot Garden", blurb: "The second rung: mana that lasts. Fourteen, in the open. No slow will take on him, his poison goes on working after it lands, and he is a very long time dying. Whoever heals must still be healing at the end. What he drops hits harder. Kill Morkaleth the Rot Wyrm.",
                  levels: 44...48, maxParty: 14, objective: "morkaleth", templates: sallow, floor: 0x4E6A3A, wall: 0x22341A) {
             var b = MapBuilder(62, 40, open: true, seed: 73)
             b.scatter(60)
@@ -133,7 +136,7 @@ extension World {
                      solve: [.weaken("morkaleth", 0.12), .say("Smoke the colour of old hay rolls across the garden. Far off something vast coughs, and coughs again.")],
                      fail: [.say("The censers gutter. The garden leans toward you."), .spawn("vine", 28, 18), .spawn("vine", 28, 22)])
             return b.finish(start: Vec2(4.5, 20.5))
-        },
+        }),
     ])
 
     // MARK: The Wyrmspine — the high places where the rest of the brood lies, levels 45-50
@@ -142,25 +145,25 @@ extension World {
         M("risen", "Aerie Risen", 45, .undead, f: "aerie", hp: 0.9, color: 0xD0D0B8, resist: graveOnes),
         M("bdrake", "Bone Drake", 46, .undead, f: "aerie", hp: 1.9, dmg: 1.35, ab: ["drakefrost"], immune: [.charm, .fear], color: 0xE8E0C8, size: 0.5, resist: graveOnes),
         M("lich", "Aerie Chanter", 46, .undead, f: "aerie", hp: 0.8, ab: ["mobtap", "mobfear"], color: 0x9080C0, resist: graveOnes),
-        M("sevrane", "Sevrane the Unburied", 49, .undead, f: "aerie", hp: 30, dmg: 2.4, ab: ["gravebreath", "dragonfear"], immune: wyrmImmune,
-          named: true, summons: true, color: 0xE0E0A0, size: 1.15, aggro: 9, assist: 4, resist: graveOnes, calls: ("risen", 3)),
+        M("sevrane", "Sevrane the Unburied", 49, .undead, f: "aerie", hp: 34, dmg: 2.6, ab: ["gravebreath", "dragonfear"], immune: wyrmImmune,
+          named: true, summons: true, color: 0xE0E0A0, size: 1.15, aggro: 9, assist: 4, weapon: 0.6, mend: 10, resist: graveOnes, calls: ("risen", 3)),
 
         M("bguard", "Broodsworn", 47, f: "brood", hp: 1.8, dmg: 1.4, flees: false, color: 0x806040, size: 0.46),
         M("bpriest", "Broodsworn Singer", 47, f: "brood", hp: 0.9, ab: ["mobheal", "mobnuke"], color: 0xC0A070),
-        M("cindrel", "Cindrel", 47, .dragon, f: "c1", hp: 7, dmg: 1.9, ab: ["breath"], flees: false, immune: wyrmImmune, named: true, color: 0xFF5020, size: 0.85, aggro: 7, assist: 0),
-        M("hoarfel", "Hoarfel", 48, .dragon, f: "c2", hp: 7, dmg: 1.9, ab: ["rimebreath"], flees: false, immune: wyrmImmune, named: true, color: 0x50B8FF, size: 0.85, aggro: 7, assist: 0, resist: frostOnes),
-        M("vennath", "Vennath", 49, .dragon, f: "c3", hp: 7, dmg: 1.9, ab: ["rotbreath"], flees: false, immune: wyrmImmune, named: true, color: 0x80D830, size: 0.85, aggro: 7, assist: 0, resist: rotOnes),
-        M("orrowyn", "Orrowyn the Eldest", 50, .dragon, f: "c4", hp: 16, dmg: 2.3, ab: ["stormbreath", "buffet", "dragonfear"], flees: false, immune: wyrmImmune,
-          named: true, summons: true, color: 0xD0B0FF, size: 1.1, aggro: 8, assist: 0, resist: [.magic: 0.4]),
+        M("cindrel", "Cindrel", 47, .dragon, f: "c1", hp: 14, dmg: 1.9, ab: ["breath"], flees: false, immune: wyrmImmune, named: true, color: 0xFF5020, size: 0.85, aggro: 7, assist: 0),
+        M("hoarfel", "Hoarfel", 48, .dragon, f: "c2", hp: 14, dmg: 1.9, ab: ["rimebreath"], flees: false, immune: wyrmUnslowed, named: true, color: 0x50B8FF, size: 0.85, aggro: 7, assist: 0, resist: frostOnes),
+        M("vennath", "Vennath", 49, .dragon, f: "c3", hp: 14, dmg: 1.9, ab: ["rotbreath"], flees: false, immune: wyrmImmune, named: true, color: 0x80D830, size: 0.85, aggro: 7, assist: 0, resist: rotOnes),
+        M("orrowyn", "Orrowyn the Eldest", 50, .dragon, f: "c4", hp: 60, dmg: 7, ab: ["stormbreath", "buffet", "dragonfear"], flees: false, immune: wyrmUnslowed,
+          named: true, summons: true, color: 0xD0B0FF, size: 1.1, aggro: 8, assist: 0, mend: 6, resist: [.magic: 0.4]),
 
         M("skywarder", "Sky Warder", 49, .dragon, f: "sky", hp: 3, dmg: 1.5, ab: ["drakefire"], flees: false, immune: [.charm, .fear, .mez], color: 0xB08040, size: 0.6),
         M("wyrmling", "Stormling", 48, .dragon, f: "sky", hp: 1.2, dmg: 1.2, flees: false, immune: [.charm, .fear], color: 0xC0C0FF, size: 0.4, resist: [.magic: 0.3]),
-        M("athravane", "Athravane the Unchained", 52, .dragon, f: "sky", hp: 34, dmg: 2.45, ab: ["stormbreath", "buffet", "dragonfear"], flees: false, immune: wyrmImmune,
-          named: true, summons: true, color: 0xF0F0FF, size: 1.3, aggro: 10, assist: 4, resist: [.magic: 0.4, .fire: 0.3, .cold: 0.3], calls: ("wyrmling", 2)),
+        M("athravane", "Athravane the Unchained", 52, .dragon, f: "sky", hp: 100, dmg: 6, ab: ["stormbreath", "buffet", "dragonfear"], flees: false, immune: wyrmImmune,
+          named: true, summons: true, color: 0xF0F0FF, size: 1.3, aggro: 10, assist: 4, mend: 6, resist: [.magic: 0.4, .fire: 0.3, .cold: 0.3], calls: ("wyrmling", 2)),
     ])
 
     static let wyrmspine = Zone(id: "wyrmspine", name: "The Wyrmspine", blurb: "The high places. A dragon that died and did not stop, the hall where the brood sleeps, and above them all the one the Compact never reached.", scenarios: [
-        Scenario(id: "spine1", name: "RAID: The Bone Aerie", blurb: "Fourteen adventurers, one of each calling. Sevrane is dead, which clerics and paladins may be glad of. Her breath drinks the raid to mend her, and each quarter of her health she calls three of the risen. Kill Sevrane the Unburied.",
+        rung(up: 4, Scenario(id: "spine1", name: "RAID: The Bone Aerie", blurb: "The third rung: damage, and fast. Fourteen. Sevrane is dead, which clerics and paladins may be glad of. She closes her own wounds, her breath drinks the raid to mend her, and blades barely mark her: what cannot out-pace her mending cannot kill her. Each quarter of her health she calls three of the risen. Kill Sevrane the Unburied.",
                  levels: 45...49, maxParty: 14, objective: "sevrane", templates: spine, floor: 0x6A6658, wall: 0x24221C,
                  suits: [.cleric, .paladin]) {
             var b = MapBuilder(62, 40)
@@ -172,8 +175,8 @@ extension World {
             b.mob("sevrane", 51, 20, respawn: nil)
             b.prop("spine1.cairn", .sign, "The Climbers' Cairn", 3, 18, note: "cairnspine")
             return b.finish(start: Vec2(5.5, 20.5))
-        },
-        Scenario(id: "spine2", name: "RAID: The Hall of the Brood", blurb: "Fourteen adventurers, one of each calling, four dragons, one after another: fire, then cold, then rot, and each chamber wants different gear. They do not help each other. Kill Orrowyn the Eldest.",
+        }),
+        rung(up: 3, Scenario(id: "spine2", name: "RAID: The Hall of the Brood", blurb: "The fourth rung: the right answer four times running. Fourteen, four dragons, one after another with no rest between: fire, then cold, then rot, and each is weak to something and shrugs off something else. Two of them cannot be slowed. The Eldest mends as she fights. Kill Orrowyn the Eldest.",
                  levels: 46...50, maxParty: 14, objective: "orrowyn", templates: spine, floor: 0x5A4A50, wall: 0x1E161A) {
             var b = MapBuilder(66, 40)
             b.room(2, 16, 5, 8); b.room(10, 10, 10, 20); b.room(23, 10, 10, 20); b.room(36, 10, 10, 20); b.room(49, 8, 14, 24)
@@ -187,19 +190,19 @@ extension World {
             b.mob("orrowyn", 57, 20, respawn: nil)
             b.prop("spine2.lintel", .sign, "The Lintel", 8, 19, note: "broodhall")
             return b.finish(start: Vec2(4.5, 20.5))
-        },
-        Scenario(id: "spine3", name: "RAID: The Open Sky", blurb: "Fourteen adventurers, one of each calling, at the cap, in the best you own. Storm breath, wings, a roar, and stormlings called down at each quarter of her health. Nothing here weakens her first. Kill Athravane the Unchained.",
+        }),
+        rung(up: 2, Scenario(id: "spine3", name: "RAID: The Open Sky", blurb: "The last rung: all of it. Fourteen, in everything the ladder gave you. She hits like the first, lasts like the second and mends like the third. Storm breath, wings, a roar, and stormlings called down at each quarter of her health. Nothing here weakens her first. Kill Athravane the Unchained.",
                  levels: 48...50, maxParty: 14, objective: "athravane", templates: spine, floor: 0x70788A, wall: 0x2A3040) {
             var b = MapBuilder(62, 40)
             b.room(2, 17, 7, 7); b.room(14, 11, 12, 18); b.room(32, 4, 28, 32)
             b.hall(8, 20, 14, 20); b.hall(25, 19, 32, 19, w: 3)
-            b.camp(["skywarder", "skywarder"], 19, 14); b.camp(["skywarder", "skywarder"], 19, 26)
+            b.camp(["skywarder", "skywarder"], 22, 13); b.camp(["skywarder", "skywarder"], 22, 27)
             b.mob("athravane", 50, 20, respawn: nil)
             b.prop("spine3.link", .sign, "A Link Never Closed", 15, 20, note: "openlink")
             b.prop("spine3.ysolde", .person, "A Woman in the Link", 15, 21, talk: "ysolde", needs: .any([.active("opensky"), .done("opensky")]),
                    refusal: "A woman is sitting in the gap of the great link, as if she were the piece that is missing from it. Your eyes will not settle on her face. She looks past you, down the path, for someone who has not come.")
             return b.finish(start: Vec2(5.5, 20.5))
-        },
+        }),
     ])
 }
 
@@ -326,6 +329,30 @@ extension Loot {
 }
 
 extension World {
+    /// The raids in the order they are climbed. Each wants the one before it won.
+    public static let ladder = ["rime3", "sallow2", "spine1", "spine2", "spine3"]
+    /// What each rung asks of a raid, in a few words, for the adventure screen.
+    public static let rungAsks: [String: String] = [
+        "rime3": "tanking and healing", "sallow2": "mana that lasts", "spine1": "damage, fast",
+        "spine2": "the right element four times running", "spine3": "all of it"]
+    /// The trials that open the ladder: every class's Third Proving, every duo and every trio.
+    public static var raidTrials: [String] { (soloThirty.scenarios + duos.scenarios + trios.scenarios).map { $0.id } }
+    /// What still stands between the guild and a raid's fourteen seats, or nil if they are open.
+    public static func raidLock(_ s: Scenario, cleared: Set<String>) -> String? {
+        guard let i = ladder.firstIndex(of: s.id) else { return nil }
+        let left = raidTrials.filter { !cleared.contains($0) }.count
+        if left > 0 { return "The ladder opens when the guild has won every Third Proving, duo and trio: \(left) still to win." }
+        if i > 0, !cleared.contains(ladder[i - 1]), let before = scenario(ladder[i - 1]) { return "Kill \(before.objectiveName) first." }
+        return nil
+    }
+    /// A raid as a rung of the level-50 ladder: everything in it raised to stand at the cap.
+    static func rung(up: Int, _ s: Scenario) -> Scenario {
+        var r = Scenario(id: s.id, name: s.name, blurb: s.blurb, levels: 50...50, maxParty: s.maxParty, objective: s.objective,
+                         templates: s.templates.mapValues { var m = $0; m.level += up; return m }, floor: s.floor, wall: s.wall, build: s.build)
+        r.suits = s.suits
+        return r
+    }
+
     /// For the test harness: a raid's last room alone, with the one that must die and nothing else.
     public static func lair(_ s: Scenario) -> Scenario {
         Scenario(id: s.id, name: s.name, blurb: s.blurb, levels: s.levels, maxParty: s.maxParty, objective: s.objective, templates: s.templates,

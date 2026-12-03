@@ -444,10 +444,11 @@ public enum GroupRules {
     public static func maxGroup(level: Int) -> Int { tiers.last { level >= $0.level }?.size ?? 1 }
     public static func nextTier(after level: Int) -> (level: Int, size: Int)? { tiers.first { $0.level > level } }
 
-    /// Party limit for a scenario. Raids open their full size once you are high enough to enter them.
-    public static func cap(for s: Scenario, topLevel: Int) -> Int {
+    /// Party limit for a scenario. A raid seats its fourteen once you are at its level and the guild has
+    /// earned it (`World.raidLock`); until then you may walk in with your group, to read what is at the door.
+    public static func cap(for s: Scenario, topLevel: Int, raidOpen: Bool = true) -> Int {
         let g = maxGroup(level: topLevel)
-        if s.maxParty > 6 { return topLevel >= s.levels.lowerBound ? s.maxParty : g }
+        if s.maxParty > 6 { return raidOpen && topLevel >= s.levels.lowerBound ? s.maxParty : g }
         return min(s.maxParty, g)
     }
 }

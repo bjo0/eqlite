@@ -86,7 +86,7 @@ extension Story {
         Hint("giant", "hesk", "ember2", .sees(["giant", "smelter"]), 
              "When a giant stamps, everyone near it falls over, healer included. So the healer stands well back. And slow it, if you've anyone who can: a slowed giant swings near half as often, and each swing it doesn't take is a week of your life."),
         Hint("wyrm", "maren", "ember3", .enter,
-             "Ring the bells before anything else: without them its roar will scatter all fourteen of you. Its breath falls on everyone at once, so the healers must take turns, one great heal landing after another. And nobody stands in front of it who is not meant to."),
+             "Ring the bells before anything else: without them its roar will scatter the lot of you. Its breath falls on everyone at once, so whoever heals must keep the great heals coming, one landing after another. And nobody stands in front of it who is not meant to."),
         // The Sundered Reach: three places the usual group is wrong for. Each writer says who to bring, and where to go if you have not.
         Hint("pack", "pell", "reach1", .enter, without: [.druid, .ranger],
              "You've no druid and no ranger, and this is the wrong wood to be without one. Touch one wolf and the whole pack is on you in the same breath, and there's no singing a beast to sleep or slowing its jaws. Go back and fetch a woodsman, or go and hunt frogs instead."),

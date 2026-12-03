@@ -60,7 +60,7 @@ Orlenne. Killing him is a mercy and it ends the Compact. Maren knew the clause a
 
 **Act III, Emberdeep.** The wyrm is waking. A goblin exile explains the singing and the forge. The
 guild relights the forge to weaken the wyrm, rings the tithe bells to call the debt (which strips
-the wyrm's terror), and kills it with a raid.
+the wyrm's terror), and kills it with its own group of five or six (to-do 58: no raid below level 50).
 
 ## The weave (to-do 41): one story, and what it is really about
 
@@ -433,6 +433,14 @@ and their litany has rests in it for the voices they have forgotten.
 **The raids are the debt.** The guild goes up the mountains for gear, and every dragon it kills
 is a voice out of the count. This is "every debt the guild settles is called somewhere else" at
 its largest, and the bill is for the player's own loot.
+
+**The raids are a ladder at 50 (to-do 58).** Vaskyr at 28 is fought by the guild's own group, with
+the bells and the crucibles; there is no raid below the cap. The five dragons past the Roost are
+fought by fourteen at level 50, after the trials, in order: Ysmere, Morkaleth, Sevrane, the brood
+under Orrowyn, and last the Elder. Act IV still walks a group through their places between 35 and
+48 to read the stone, the litany, the cairn, the lintel and the link, so the guild learns at 48
+what each dragon is, and only then is offered the ladder that kills them for gear. Under *Fewer*
+the Elder is the fifth voice the guild has taken out of the count, not the first.
 
 **Ysolde is alive.** The bench-book said it at level 25: "the body, having no likeness to grow
 old in, cannot finish". Her likeness was taken before she left. She put her son in a margin of

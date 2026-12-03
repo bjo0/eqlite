@@ -20,7 +20,7 @@ takes the next number (55) and goes under the category it fits.
 
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
-- 58. Raids move to level 50, open after the trials, and become a ladder of checks (proposal first)
+- 60. Clone a save so play can restart from a waypoint
 - 59. One voice, name and persona per class; recruits explain themselves in the first person
 
 **Leftovers from finished items** (pick up only if wanted)
@@ -202,28 +202,16 @@ Proposals from the first pass, none built, for Barry to pick from:
   right sign. The play-test question for each is whether there is one clean solution a player
   can find and feel clever for.
 
-### 58. Raids at level 50: a ladder of checks, opened by the trials
+### 60. Clone a save, to restart play from a waypoint
 
-Asked for (3 December 2026): move the raids to level 50. They unlock after you complete the solo,
-duo and trio challenges, so that you arrive with levelled and geared characters. The raids are
-then a ladder: each improves key gear that helps you pass the next, and each is a different check
-(damage, tanking and healing, mana regeneration and so on). Some should be immune to slows and
-some should depend on them. It should exercise every class's area of excellence as far as is
-practical.
+Asked for (3 December 2026): the ability to clone a save file so you can restart play from a
+specific waypoint.
 
-Not built. A proposal comes first, because of these:
-
-- **The level 28 climax is a raid.** Vaskyr in the Wyrm's Roost (levels 28 to 35) is the end of
-  Act III, and the story's first climax hangs on killing or sparing her at about 28. If every
-  raid is at 50, either that fight becomes a six-seat fight at 28 with the raid version at 50, or
-  the Act III ending moves to 50, which would undo "ascending climaxes at 28 and 50".
-- **Act IV's quests walk through the raid places** between 35 and 48 (the Rime, Sallowmere, the
-  Wyrmspine), and its ending is the Open Sky raid. The six-seat places can stay where they are;
-  only the dragons' fights would move.
-- **Which trials open which raid:** all of a class's trials, or the guild's, and whether one rung
-  opens the next or the trials open them all.
-- **The ladder itself:** seven dragons today. One check each, the gear each drops, and which
-  class each one leans on, with fourteen seats and one of each class (to-do 57).
+Partly there already: the Saves screen has a Copy button on each save (to-do 43), which makes
+"<name> copy" and opens it. To work out what is missing for this use: copying from inside play
+without going back to the Saves screen, naming the copy as you make it ("before the Roost"), a
+date or note on each save, and whether a waypoint copy should be marked so it is not played by
+mistake.
 
 ### 59. One voice, name and persona per class
 
@@ -244,6 +232,43 @@ might speak (trial briefings, a death, a level).
 
 ## Groups
 
+### 58. Raids at level 50: a ladder of checks, opened by the trials
+
+Asked for: move the raids to level 50, unlocked after the solo, duo and trio challenges, as a
+ladder in which each raid improves key gear for the next and each is a different check, some
+immune to slows and some depending on them, exercising each class's strength where practical.
+And: do not break the story, and nothing tedious or discordant at 28.
+
+Built:
+- **Vaskyr at 28 is a group fight.** The Wyrm's Roost seats your own group (five at that level).
+  She is level 32 and far smaller. On stock scripts in plain gear five at 29 lose with her at
+  about a fifth; five at 32 win three or four in four (`simcheck roost`). The lines that had a
+  raid kill her now say a handful did.
+- **Five raids at 50**, everything in them raised to the cap. Their fourteen seats open when the
+  guild has won every Third Proving, duo and trio, and each rung wants the one below it won
+  (`World.ladder`, `World.raidLock`). Before that a group can still walk in, so Act IV's quests
+  (the cairn, the lintel, the link, Ysolde) are done as before, between 45 and 48.
+- **The rungs:** Ysmere, tanking and healing, and it depends on slows (a raid with nobody who
+  slows lost every time). Morkaleth, mana: immune to slow and very long. Sevrane, damage: she
+  mends, and blades do six tenths. The brood, four in a row, two immune to slow, the Eldest
+  mending. Athravane, all of it.
+- **Checked with `simcheck ladder`** (the dragon alone, stock scripts, four tries): in harness
+  gear every rung is lost. In trial gear Ysmere is won 4 of 4, Morkaleth 2, the other three 0.
+  With the drops of the rungs below, every rung is won 4 of 4.
+
+Not done, or to watch:
+- The gear was not redesigned piece by piece to answer the next check. The ladder works because
+  each rung's drops are simply stronger; only loosely do they match (Ysmere's mana pieces before
+  the mana fight, Morkaleth's weapons before the damage race).
+- Sevrane in too little gear is a stalemate, not a wipe: thirty minutes with nobody dead and her
+  at half. A raid would have to walk out. An enrage or a clock would be kinder.
+- The ladder gates by wins, so gear is not strictly required; a well-played raid may skip ahead of
+  what the harness needs.
+- Only the dragons were tuned. The rooms before them were raised to level 50 and not looked at.
+- Under *Lit* the Elder still returns to be fought as the fifth rung; under either ending the
+  first four dragons are killed for gear after the player has been told what they are. That is
+  meant, and is written into `docs/world.md`.
+
 ### 57. Group size opens later, one of each class, raids of fourteen
 
 Asked for: the group cap should open later, so that you have to go back and level the next
@@ -260,7 +285,7 @@ Eight spoken lines that said "twelve" now say fourteen, and were re-recorded.
 What the test harness shows (stock scripts, plain gear, so a floor):
 - **Raids are easier with fourteen**, not harder: two more bodies outweigh the lost second cleric.
   The dragon-only test wins all seven four times in four, including the Open Sky, which the old
-  twelve lost every time. They have not been retuned, because to-do 58 rebuilds them at level 50.
+  twelve lost every time. To-do 58 then rebuilt them at level 50.
 - **Places are tighter with fewer seats** but passable from the upper half of their level range:
   three at 16 hold the middle Mire, five at 29 hold the last of the Reach, and both lose at the
   middle of the range where six or five used to manage.

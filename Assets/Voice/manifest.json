@@ -1,5 +1,5 @@
 {
- "spent": 83241,
+ "spent": 83860,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -7518,6 +7518,41 @@
    "sig": "699e9a3398a4",
    "cost": 131,
    "text": "They killed her on the open sky, fourteen of them, at the top of everything, and it was the greatest feat of arms that has been or will be, and this time they let it be called that. Fordwatch rang every bell it had. The grain factor wept. Children were named for the ones who struck the last blows."
+  },
+  "maren-fc868b40d0475de5": {
+   "speaker": "maren",
+   "scene": "ysolde/the child/6",
+   "sig": "287c03844d08",
+   "cost": 92,
+   "text": "No. The mother's dead. We rang the bells and a handful of them killed her. The child is in the forge where it always was, kept warm, and my town is rich on it. Six of these people stand at the door in shifts."
+  },
+  "maren-83364e2d02ad5e7a": {
+   "speaker": "maren",
+   "scene": "hint/ember3/wyrm",
+   "sig": "7730e2c3ab2c",
+   "cost": 123,
+   "text": "[fast, exact, urgent] Ring the bells before anything else: without them its roar will scatter the lot of you. Its breath falls on everyone at once, so whoever heals must keep the great heals coming, one landing after another. And nobody stands in front of it who is not meant to."
+  },
+  "narrator-de1cb1fe68365f90": {
+   "speaker": "narrator",
+   "scene": "note/ch.kept",
+   "sig": "02704bad1ded",
+   "cost": 131,
+   "text": "[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and a handful of them killed her under her own mountain. It was the greatest feat of arms the valley has seen and they have never liked to hear it called that."
+  },
+  "narrator-5beb8b78dddd25bf": {
+   "speaker": "narrator",
+   "scene": "note/ch.given",
+   "sig": "d496029df0e9",
+   "cost": 127,
+   "text": "[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and a handful of them killed her under her own mountain. Then they stood in a town full of people with good reasons and gave her child to the goblins."
+  },
+  "narrator-52b2cc05c055994": {
+   "speaker": "narrator",
+   "scene": "note/ch.cold",
+   "sig": "44be660fde8b",
+   "cost": 146,
+   "text": "[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and a handful of them killed her under her own mountain. Then Edda Rourke wrote one line in the ledger under her own name and nobody else's, and the coals were raked out of the first crucible."
   }
  }
 }
