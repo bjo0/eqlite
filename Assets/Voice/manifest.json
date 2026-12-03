@@ -1,5 +1,5 @@
 {
- "spent": 83860,
+ "spent": 85815,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -4509,104 +4509,6 @@
    "cost": 188,
    "text": "[plain, a little regretful] One of you learned nothing from that, and won't from the next. They're too far under the rest: the others do the work and the lesson goes clean over their head. [level, instructing] Two THIRDS of the group's level is the least that keeps up. Take them somewhere gentler with company their own size. [drier] Or bring the strong ones as helpers, outside the group, and let the green one land the blows."
   },
-  "narrator-1c6b3c3b860e2b0d": {
-   "speaker": "narrator",
-   "scene": "class/warrior",
-   "sig": "5833860b7b51",
-   "cost": 75,
-   "text": "The warrior is the wall the rest of the group stands behind. More hit points and better armor than anyone, and a taunt that drags a monster's eyes back where they belong."
-  },
-  "narrator-9fa37dcb24b10173": {
-   "speaker": "narrator",
-   "scene": "class/cleric",
-   "sig": "679a3ecffe1e",
-   "cost": 77,
-   "text": "The cleric is the best healer there is. From a quick mend to Complete Restoration, which refills anyone after ten seconds of prayer, a cleric decides whether the group lives."
-  },
-  "narrator-a395b37527491a40": {
-   "speaker": "narrator",
-   "scene": "class/paladin",
-   "sig": "d9e8c955dd59",
-   "cost": 75,
-   "text": "The paladin is a holy knight: a tank who can heal. Plate armor, stuns to hold a monster's attention, a few cleric spells, and Lay on Hands to save a life when it matters."
-  },
-  "narrator-3ea7b2340ccc6b82": {
-   "speaker": "narrator",
-   "scene": "class/ranger",
-   "sig": "9a1c70b33f3f",
-   "cost": 68,
-   "text": "The ranger is a woodland fighter with a bow, a blade and a little druid magic: snare, root, a small heal. Animals leave rangers alone unless they start it."
-  },
-  "narrator-b160830935664a5c": {
-   "speaker": "narrator",
-   "scene": "class/shadowKnight",
-   "sig": "92f2bfca9ada",
-   "cost": 77,
-   "text": "The shadow knight is a tank with a necromancer's tricks. Life taps that heal as they hurt, fear, a skeleton at its side, and Harm Touch: one enormous blow on a very long timer."
-  },
-  "narrator-d0533bc10b812f3b": {
-   "speaker": "narrator",
-   "scene": "class/druid",
-   "sig": "bd64d342081c",
-   "cost": 80,
-   "text": "The druid is nature's priest. Snares, roots and burning swarms wear a monster down from a distance, decent heals keep the group going, and run speed and evacuation get everyone home."
-  },
-  "narrator-508b03aeafb5e403": {
-   "speaker": "narrator",
-   "scene": "class/monk",
-   "sig": "58abd1696979",
-   "cost": 69,
-   "text": "The monk fights with bare fists and hits harder than anyone up close. Feign Death lets a monk drop to the floor and split a camp of monsters, one at a time."
-  },
-  "narrator-7d7180d1416e1f65": {
-   "speaker": "narrator",
-   "scene": "class/bard",
-   "sig": "9e2608d26c60",
-   "cost": 77,
-   "text": "The bard is a jack of all trades. Songs cost no mana but fade in seconds, so a bard is always weaving several at once: haste, regeneration, mana, speed, lullabies and snares."
-  },
-  "narrator-bdd211db47a0f8b": {
-   "speaker": "narrator",
-   "scene": "class/rogue",
-   "sig": "d6b2015e122a",
-   "cost": 64,
-   "text": "The rogue strikes from behind. A piercing weapon in a monster's back does enormous damage, and Hide with Sneak takes a rogue past anything unseen."
-  },
-  "narrator-b0d0b3a1d40cf9b1": {
-   "speaker": "narrator",
-   "scene": "class/shaman",
-   "sig": "e10f83b89df8",
-   "cost": 71,
-   "text": "The shaman is the tribal priest whose slow is worth more than any heal. A slowed monster hits half as often, and a shaman's poisons, buffs and heals do the rest."
-  },
-  "narrator-5efc6b47332b81ff": {
-   "speaker": "narrator",
-   "scene": "class/necromancer",
-   "sig": "ea652591bad2",
-   "cost": 70,
-   "text": "The necromancer is the master of slow death. Stacked damage over time, drained life, fear, snares, a skeleton servant, and feign death when it all goes wrong."
-  },
-  "narrator-ee4af27553c0239b": {
-   "speaker": "narrator",
-   "scene": "class/wizard",
-   "sig": "7f3f64c64008",
-   "cost": 65,
-   "text": "The wizard is pure burst damage. The biggest nukes in the game, spells that hit a whole crowd, a stun, root, and evacuation when it all goes wrong."
-  },
-  "narrator-61739db9833249c6": {
-   "speaker": "narrator",
-   "scene": "class/magician",
-   "sig": "fea412e121f5",
-   "cost": 52,
-   "text": "The magician summons a sturdy elemental that does half the work. Fire bolts, damage shields and pet haste do the rest."
-  },
-  "narrator-7093b445734b35ae": {
-   "speaker": "narrator",
-   "scene": "class/enchanter",
-   "sig": "c5e7b4b93245",
-   "cost": 70,
-   "text": "The enchanter is crowd control. Mesmerize takes extra monsters out of the fight until someone hits them, and charm makes any monster your pet, until it isn't."
-  },
   "edda-130bd7f914ac6323": {
    "speaker": "edda",
    "scene": "scene/trials10/12",
@@ -7553,6 +7455,104 @@
    "sig": "44be660fde8b",
    "cost": 146,
    "text": "[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and a handful of them killed her under her own mountain. Then Edda Rourke wrote one line in the ledger under her own name and nobody else's, and the coals were raked out of the first crucible."
+  },
+  "garrick-f71f1b33a0af9c9a": {
+   "speaker": "garrick",
+   "scene": "class/warrior",
+   "sig": "489061b90150",
+   "cost": 141,
+   "text": "[gruff, plain, unhurried] I'm the wall. Everything on that hill hits me first, and that's how I like it: more hit points and heavier armor than anyone you'll hire. [matter of fact] If something looks at your healer, I taunt it and it looks at me again. [a rough half-laugh, reassuring] Stand behind me and you'll be fine."
+  },
+  "wynne-dc02b83fc7c45f31": {
+   "speaker": "wynne",
+   "scene": "class/cleric",
+   "sig": "8cb026c9ccb5",
+   "cost": 140,
+   "text": "[brisk, warm, sure of herself] I'm the reason everyone walks home. Nobody heals better. [practical] A quick mend when it's small, and when it's bad, Complete Restoration: ten seconds of prayer and whoever I'm praying over is whole again. [pointed] Keep the monsters off me for those ten seconds. [dry] That's all I ask."
+  },
+  "thea-58fd7741fe122eac": {
+   "speaker": "thea",
+   "scene": "class/paladin",
+   "sig": "71abee7ebf26",
+   "cost": 139,
+   "text": "[calm, earnest, steady] I took an oath to stand in front, and I keep it. Plate armor, and stuns that hold a monster's eyes on me. [lighter] I carry a few of the cleric's prayers as well, and once in a long while I can Lay on Hands and pull someone back from the edge. [quietly, firm] I save that for when it matters."
+  },
+  "bryn-80a5583068e6574c": {
+   "speaker": "bryn",
+   "scene": "class/ranger",
+   "sig": "77fd8132bb4d",
+   "cost": 136,
+   "text": "[modest, clear, outdoorsy] I grew up in the woods, so I do a little of everything out there. A bow, a blade, and a bit of druid magic: a snare, a root, a small heal. [fondly] The animals leave me alone unless I start it. [plainly, without apology] I'm not the best at any one thing. I'm useful at all of them."
+  },
+  "corvane-841e77cee860af05": {
+   "speaker": "corvane",
+   "scene": "class/shadowKnight",
+   "sig": "858d7e5748c1",
+   "cost": 151,
+   "text": "[low, dry, unapologetic] I hold the line the same as any knight. [a touch of dark amusement] I just learned it from the wrong books. My spells heal me as they hurt you. I can send a monster running in fear, a skeleton walks at my side, and I have Harm Touch: one enormous blow, on a very long timer. [flat, a warning] Don't ask me to waste it."
+  },
+  "rowan-345b30beb8e6ca41": {
+   "speaker": "rowan",
+   "scene": "class/druid",
+   "sig": "d5a5ee5425bc",
+   "cost": 147,
+   "text": "[easy, friendly, relaxed] I do a bit of everything, and mostly from a distance. Snares and roots to hold a thing still, a swarm of stinging insects to wear it down, and a decent heal when somebody needs one. [cheerful] And when it's time to leave, I can make us all run faster, or just get us out. [a soft chuckle] No shame in leaving."
+  },
+  "sable-a6edbbc5a2a60658": {
+   "speaker": "sable",
+   "scene": "class/monk",
+   "sig": "0c519b857cc3",
+   "cost": 124,
+   "text": "[calm, spare, even] No sword. No armor worth the name. Fists, and up close nobody hits harder. [a little wry] And one other thing: I can Feign Death. I drop, the camp loses interest and wanders home, and the one I wanted stays. [slowly] One at a time. That's how a camp gets split."
+  },
+  "lark-fb88362ed7b5dc70": {
+   "speaker": "lark",
+   "scene": "class/bard",
+   "sig": "71c9eeee2cbd",
+   "cost": 148,
+   "text": "[bright, delighted, quick] I sing, and it costs me nothing! No mana at all. [mock rueful] The trouble is a song fades in seconds, so I'm always weaving three or four at once. Haste, healing, mana, speed, a lullaby to put something to sleep, a snare to slow it. [cheerful] Jack of all trades. [teasing] You'll miss me when I'm not there."
+  },
+  "fitch-5f27fb651fe08256": {
+   "speaker": "fitch",
+   "scene": "class/rogue",
+   "sig": "a61b9a8a787e",
+   "cost": 139,
+   "text": "[husky, grinning, confiding] Never fight fair, friend. Put me behind a monster with something sharp, and what I do to its back is frankly rude. [relishing it] Enormous damage. And with Hide and Sneak, I walk past anything, unseen. [lower, quick] Just keep it facing somebody else. [amused] Ideally somebody in plate."
+  },
+  "uthek-38813d5e89e2231a": {
+   "speaker": "uthek",
+   "scene": "class/shaman",
+   "sig": "5579eda367a5",
+   "cost": 131,
+   "text": "[deep, slow, patient] My people say a slow monster is a small monster. I slow them, and they hit you half as often. [certain] That is worth more than any heal, though I have heals too. Poisons for them, the spirits' strength for you. [quietly, a pause before it] Be patient. The fight comes to us."
+  },
+  "silas-93f7c06e3ae02aca": {
+   "speaker": "silas",
+   "scene": "class/necromancer",
+   "sig": "dee1317304be",
+   "cost": 158,
+   "text": "[soft, gentle, perfectly polite] I'm in no hurry. A disease, a poison, a little fire in the blood, all at once, and I take some of its life for myself while we wait. Fear and snares keep it away from me. [mildly] A skeleton does the fetching. And if it all goes wrong, I simply feign death. [a small, pleased smile in the voice] Nothing dies quite like I do."
+  },
+  "aldous-6c9b050372741e25": {
+   "speaker": "aldous",
+   "scene": "class/wizard",
+   "sig": "562e4be4846a",
+   "cost": 138,
+   "text": "[grand, precise, very sure of himself] I do one thing, and I do it better than anyone alive. [with relish] I make things explode. The largest spells there are, on one monster or on a whole crowd of them. I have a stun, a root, and, for when your plan fails, an evacuation. [dry, withering] It is usually your plan."
+  },
+  "emmet-5c07c353b67c337": {
+   "speaker": "emmet",
+   "scene": "class/magician",
+   "sig": "0cfa757f39be",
+   "cost": 116,
+   "text": "[eager, fast, proud] Have you met my elemental? I summon it, it's sturdy, and honestly it does half the work. [breezy] I do the rest: bolts of fire, a shield that burns whatever hits it, and haste to make the pet faster. [delighted] Two of us for the price of one!"
+  },
+  "lucan-a1370c3fc2efe60f": {
+   "speaker": "lucan",
+   "scene": "class/enchanter",
+   "sig": "bc145873c871",
+   "cost": 147,
+   "text": "[smooth, unhurried, courteous] Nobody needs to fight five at once. I mesmerize the extras, and they simply stand there, until somebody hits them. [pointed, pleasant] So don't hit them. I can also charm a monster and have it fight for us as my pet. [dry] Right up until it stops being my pet. [quietly delighted] That part is exciting."
   }
  }
 }

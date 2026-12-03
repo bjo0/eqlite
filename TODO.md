@@ -8,7 +8,7 @@ takes the next number (55) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 60, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -20,7 +20,6 @@ takes the next number (55) and goes under the category it fits.
 
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
-- 59. One voice, name and persona per class; recruits explain themselves in the first person
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -36,6 +35,9 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 - **Waypoints (60).** The Guild Hall's "Keep a waypoint" button and the Saves screen's "Play from
   here". Checked only as a picture of the Saves screen. Is the hall the right place for the button,
   and is a fresh save each time you play from a waypoint what you wanted?
+- **The fourteen adventurers (59).** Open Recruit and listen to each class explain itself. Are the
+  people right, and the voices? Nine of the fourteen share a voice with someone in the story
+  (see the item under Done); say which clash and they can be recast.
 - **Trial nudges and briefings (50).** The Guild Hall shows a "Duo ready" / "Trio ready" / "Trial
   ready" button above Adventure whenever the roster can fill a trial's seats at its level and
   someone going has not won it; clicking it opens the adventure screen with that party chosen. The
@@ -204,22 +206,40 @@ Proposals from the first pass, none built, for Barry to pick from:
   right sign. The play-test question for each is whether there is one clean solution a player
   can find and feel clever for.
 
+---
+
+---
+
+# Done
+
+## Characters
+
 ### 59. One voice, name and persona per class
 
 Asked for (3 December 2026): now that a guild holds one of each class (to-do 57), give each class
 its own voice, a default name and a persona, and have the recruit screen let each character
 explain themselves in the first person.
 
-Not built. To work out: fourteen people (names, a line or two of character each, how they speak),
-fourteen voices cast in `Assets/Voice/cast.json`, the first-person pitch for each in place of the
-narrator's (`guide.pitchLine`), whether the default name can still be changed, and where else they
-might speak (trial briefings, a death, a level).
+Built. Each class has one person who stands for it (`ClassGuide.name`, `about`, `pitch`): Garrick
+the warrior, Thea the paladin, Corvane the shadow knight, Wynne the cleric, Rowan the druid, Uthek
+the shaman, Sable the monk, Fitch the rogue, Bryn the ranger, Lark the bard, Lucan the enchanter,
+Aldous the wizard, Emmet the magician, Silas the necromancer. The recruit page opens with their
+name, a line about who they are, and the class explained in their own words in place of the
+narrator's; autoplay and the speaker button play their recording. The name field offers their name
+and follows the class as you browse until you type one of your own, so it can still be changed.
+Fourteen lines recorded (1,955 credits) with direction in `Assets/Voice/acting.txt`; the narrator's
+fourteen old class recordings were removed.
 
----
+The voices: the account has 21 stock voices and the story already uses 18, so only three of the
+fourteen are new to the game (Wynne, Rowan, Lark). The rest reuse a voice with settings of their
+own, chosen away from the people heard most (Edda, Tam, Pell, Maren and the narrator are not
+reused): Garrick shares Krag's, Thea Sela's, Corvane Brann's, Uthek Oolu's, Sable Nix's, Fitch
+Hesk's, Bryn Ilse's, Lucan the Regent's, Aldous the old court's, Emmet Jory's, Silas Skrit's. To
+give all fourteen a voice nobody else has, more voices would have to be added to the ElevenLabs
+account; then change the `voice` in `cast.json` and `scripts/voices.py make --only classes`.
 
----
-
-# Done
+Not built: the adventurers speaking anywhere else (a trial briefing, a death, a level), and a
+portrait.
 
 ## Saves
 

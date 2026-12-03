@@ -677,3 +677,47 @@
 ## narrator
 [flat, a herald reading a roll] Ysolde Marrane, Consort of Orlenne, [a beat, lower] not present.
 [hushed, unhurried] A woman sitting in the gap of a chain-link as long as she is, her back against one end of it and her feet against the other. [dry] Court dress three centuries out of fashion, mended with sinew. [slower, uneasy] The eye slides off her face; afterwards you could not say what it looked like.
+
+# The fourteen adventurers of the recruit screen, each explaining their own class.
+
+## garrick
+[gruff, plain, unhurried] I'm the wall. Everything on that hill hits me first, and that's how I like it: more hit points and heavier armor than anyone you'll hire. [matter of fact] If something looks at your healer, I taunt it and it looks at me again. [a rough half-laugh, reassuring] Stand behind me and you'll be fine.
+
+## thea
+[calm, earnest, steady] I took an oath to stand in front, and I keep it. Plate armor, and stuns that hold a monster's eyes on me. [lighter] I carry a few of the cleric's prayers as well, and once in a long while I can Lay on Hands and pull someone back from the edge. [quietly, firm] I save that for when it matters.
+
+## corvane
+[low, dry, unapologetic] I hold the line the same as any knight. [a touch of dark amusement] I just learned it from the wrong books. My spells heal me as they hurt you. I can send a monster running in fear, a skeleton walks at my side, and I have Harm Touch: one enormous blow, on a very long timer. [flat, a warning] Don't ask me to waste it.
+
+## wynne
+[brisk, warm, sure of herself] I'm the reason everyone walks home. Nobody heals better. [practical] A quick mend when it's small, and when it's bad, Complete Restoration: ten seconds of prayer and whoever I'm praying over is whole again. [pointed] Keep the monsters off me for those ten seconds. [dry] That's all I ask.
+
+## rowan
+[easy, friendly, relaxed] I do a bit of everything, and mostly from a distance. Snares and roots to hold a thing still, a swarm of stinging insects to wear it down, and a decent heal when somebody needs one. [cheerful] And when it's time to leave, I can make us all run faster, or just get us out. [a soft chuckle] No shame in leaving.
+
+## uthek
+[deep, slow, patient] My people say a slow monster is a small monster. I slow them, and they hit you half as often. [certain] That is worth more than any heal, though I have heals too. Poisons for them, the spirits' strength for you. [quietly, a pause before it] Be patient. The fight comes to us.
+
+## sable
+[calm, spare, even] No sword. No armor worth the name. Fists, and up close nobody hits harder. [a little wry] And one other thing: I can Feign Death. I drop, the camp loses interest and wanders home, and the one I wanted stays. [slowly] One at a time. That's how a camp gets split.
+
+## fitch
+[husky, grinning, confiding] Never fight fair, friend. Put me behind a monster with something sharp, and what I do to its back is frankly rude. [relishing it] Enormous damage. And with Hide and Sneak, I walk past anything, unseen. [lower, quick] Just keep it facing somebody else. [amused] Ideally somebody in plate.
+
+## bryn
+[modest, clear, outdoorsy] I grew up in the woods, so I do a little of everything out there. A bow, a blade, and a bit of druid magic: a snare, a root, a small heal. [fondly] The animals leave me alone unless I start it. [plainly, without apology] I'm not the best at any one thing. I'm useful at all of them.
+
+## lark
+[bright, delighted, quick] I sing, and it costs me nothing! No mana at all. [mock rueful] The trouble is a song fades in seconds, so I'm always weaving three or four at once. Haste, healing, mana, speed, a lullaby to put something to sleep, a snare to slow it. [cheerful] Jack of all trades. [teasing] You'll miss me when I'm not there.
+
+## lucan
+[smooth, unhurried, courteous] Nobody needs to fight five at once. I mesmerize the extras, and they simply stand there, until somebody hits them. [pointed, pleasant] So don't hit them. I can also charm a monster and have it fight for us as my pet. [dry] Right up until it stops being my pet. [quietly delighted] That part is exciting.
+
+## aldous
+[grand, precise, very sure of himself] I do one thing, and I do it better than anyone alive. [with relish] I make things explode. The largest spells there are, on one monster or on a whole crowd of them. I have a stun, a root, and, for when your plan fails, an evacuation. [dry, withering] It is usually your plan.
+
+## emmet
+[eager, fast, proud] Have you met my elemental? I summon it, it's sturdy, and honestly it does half the work. [breezy] I do the rest: bolts of fire, a shield that burns whatever hits it, and haste to make the pet faster. [delighted] Two of us for the price of one!
+
+## silas
+[soft, gentle, perfectly polite] I'm in no hurry. A disease, a poison, a little fire in the blood, all at once, and I take some of its life for myself while we wait. Fear and snares keep it away from me. [mildly] A skeleton does the fetching. And if it all goes wrong, I simply feign death. [a small, pleased smile in the voice] Nothing dies quite like I do.

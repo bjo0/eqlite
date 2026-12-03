@@ -4,15 +4,16 @@ import SwiftUI
 
 /// Choosing a class for a new adventurer. The list on the left is grouped by role; the page on the
 /// right explains the class: its job, where it excels, why you might want one and what it costs.
-/// With autoplay on, the narrator reads each class's pitch aloud as you open it; it never moves on by itself.
+/// Each class has one person who speaks for it: with autoplay on they explain themselves aloud as you
+/// open their page, and theirs is the name offered for the recruit. It never moves on by itself.
 struct RecruitSheet: View {
     @EnvironmentObject var model: AppModel
     @Binding var open: Bool
-    @State var name = ""
+    @State var name = ClassKind.warrior.guide.name
     @State var cls: ClassKind = .warrior
     /// Read each class's pitch aloud when it is opened. Remembered between visits.
     @AppStorage("recruitAutoplay.v2") var autoplay = true
-    /// How far through the pitch the narrator is, while it is being read.
+    /// How far through their pitch the speaker is, while it is being read.
     @State var heard: Double?
 
     private let tick = Timer.publish(every: 0.1, on: .main, in: .common).autoconnect()
@@ -33,7 +34,12 @@ struct RecruitSheet: View {
         .frame(width: 960, height: 680)
         .onReceive(tick) { _ in heard = Voice.shared.progress.flatMap { $0.id == cls.guide.pitchLine.id ? $0.part : nil } }
         .onAppear { if autoplay { say() } }
-        .onChange(of: cls) { _ in if autoplay { say() } else { Voice.shared.stop() } }
+        .onChange(of: cls) { [cls] k in
+            // The name follows the class until the player has typed one of their own.
+            if trimmed.isEmpty || trimmed == cls.guide.name { name = k.guide.name }
+            if autoplay { say() } else { Voice.shared.stop() }
+        }
+        .onAppear { if trimmed.isEmpty || ClassKind.allCases.contains(where: { $0.guide.name == trimmed }) { name = cls.guide.name } }
         .onChange(of: autoplay) { on in if on { say() } else { Voice.shared.stop() } }
         .onDisappear { Voice.shared.stop() }
     }
@@ -52,11 +58,11 @@ struct RecruitSheet: View {
                 Button { go(-1) } label: { Image(systemName: "chevron.left") }.help("Previous class")
                 Button { go(1) } label: { Image(systemName: "chevron.right") }.help("Next class")
                 Button { say() } label: { Image(systemName: "speaker.wave.2.fill") }
-                    .help("Hear the narrator explain this class")
+                    .help("Hear \(cls.guide.name) explain the \(cls.info.name.lowercased())")
                     .disabled(!Voice.shared.has(cls.guide.pitchLine.id))
                 Toggle(isOn: $autoplay) { Label("Autoplay", systemImage: autoplay ? "play.circle.fill" : "play.circle") }
                     .toggleStyle(.switch)
-                    .help("Have the narrator explain each class as you open it.")
+                    .help("Have each class's adventurer explain themselves as you open their page.")
             }
         }
         .padding(.horizontal, 18).padding(.vertical, 12)
@@ -105,7 +111,8 @@ struct RecruitSheet: View {
 
     var footer: some View {
         HStack(spacing: 12) {
-            TextField("Name your \(cls.info.name.lowercased())", text: $name).textFieldStyle(.roundedBorder).frame(width: 260)
+            TextField("Name your \(cls.info.name.lowercased())", text: $name).textFieldStyle(.roundedBorder).frame(width: 200)
+                .help("\(cls.guide.name) is the name they come with. Type another if you like.")
             Text(held ? "You already have a \(cls.info.name.lowercased()). The guild takes one of each class." :
                  model.save.roster.isEmpty ? "Starts at level 1, alone. A second companion joins at level 6." :
                  "Joins at level 1. Take a veteran along as a helper to buff and heal them while they catch up.")
@@ -163,7 +170,7 @@ struct RecruitSheet: View {
 /// One class explained.
 struct ClassPage: View {
     let cls: ClassKind
-    /// How far the narrator is through this class's pitch, while it is being read.
+    /// How far the speaker is through this class's pitch, while it is being read.
     let progress: Double?
 
     var info: ClassInfo { cls.info }
@@ -178,7 +185,15 @@ struct ClassPage: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     title
-                    Text(guide.pitch).font(.title3).italic().fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 6) {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(guide.name).font(.headline).foregroundColor(tint)
+                            Text(guide.about).font(.callout).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        Text("\u{201C}\(guide.pitch)\u{201D}").font(.title3).italic().fixedSize(horizontal: false, vertical: true)
+                    }
+                    .padding(.leading, 12)
+                    .overlay(alignment: .leading) { Rectangle().fill(tint.opacity(0.7)).frame(width: 3) }
                     HStack(alignment: .top, spacing: 20) {
                         VStack(alignment: .leading, spacing: 14) {
                             section("Where they excel") {

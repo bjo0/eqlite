@@ -21,6 +21,20 @@
     "brann":    {"voice": "pNInz6obpgDQGcFmaJgB", "name": "Adam",    "stability": 0.6,  "similarity": 0.8, "style": 0.2,  "speed": 0.85},
     "sela":     {"voice": "EXAVITQu4vr4xnSDxMaL", "name": "Sarah",   "stability": 0.6,  "similarity": 0.8, "style": 0.15, "speed": 0.95},
     "nix":      {"voice": "SAz9YHcvj6GT2YYXdXww", "name": "River",   "stability": 0.65, "similarity": 0.8, "style": 0.15, "speed": 0.9},
-    "ysolde":   {"voice": "XrExE9yKIg1WjnnlVkGX", "name": "Matilda", "stability": 0.5,  "similarity": 0.8, "style": 0.3,  "speed": 0.95}
+    "ysolde":   {"voice": "XrExE9yKIg1WjnnlVkGX", "name": "Matilda", "stability": 0.5,  "similarity": 0.8, "style": 0.3,  "speed": 0.95},
+    "garrick":  {"voice": "SOYHLrjzK2X1ezoPC6cr", "name": "Harry",  "stability": 0.5, "similarity": 0.8, "style": 0.25, "speed": 0.95},
+    "thea":     {"voice": "EXAVITQu4vr4xnSDxMaL", "name": "Sarah",  "stability": 0.55, "similarity": 0.8, "style": 0.2, "speed": 0.97},
+    "corvane":  {"voice": "pNInz6obpgDQGcFmaJgB", "name": "Adam",   "stability": 0.55, "similarity": 0.8, "style": 0.25, "speed": 0.92},
+    "wynne":    {"voice": "hpp4J3VqNfWAUOO0d1Us", "name": "Bella",  "stability": 0.5, "similarity": 0.8, "style": 0.25, "speed": 1.02},
+    "rowan":    {"voice": "bIHbv24MWmeRgasZH58o", "name": "Will",   "stability": 0.45, "similarity": 0.8, "style": 0.3, "speed": 1.0},
+    "uthek":    {"voice": "nPczCjzI2devNBz1zQrb", "name": "Brian",  "stability": 0.65, "similarity": 0.8, "style": 0.15, "speed": 0.88},
+    "sable":      {"voice": "SAz9YHcvj6GT2YYXdXww", "name": "River",  "stability": 0.65, "similarity": 0.8, "style": 0.15, "speed": 0.92},
+    "fitch":    {"voice": "N2lVS1w4EtoT3dr4eOWO", "name": "Callum", "stability": 0.4, "similarity": 0.8, "style": 0.35, "speed": 1.05},
+    "bryn":     {"voice": "Xb7hH8MSUJpSbSDYk0k2", "name": "Alice",  "stability": 0.5, "similarity": 0.8, "style": 0.2, "speed": 1.0},
+    "lark":     {"voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica","stability": 0.35, "similarity": 0.8, "style": 0.4, "speed": 1.08},
+    "lucan":    {"voice": "CwhRBWXzGAHq8TQ4Fs17", "name": "Roger",  "stability": 0.45, "similarity": 0.8, "style": 0.3, "speed": 0.95},
+    "aldous":   {"voice": "onwK4e9ZLuTAKqWW03F9", "name": "Daniel", "stability": 0.55, "similarity": 0.8, "style": 0.25, "speed": 0.95},
+    "emmet":    {"voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam",   "stability": 0.35, "similarity": 0.8, "style": 0.35, "speed": 1.08},
+    "silas":    {"voice": "cjVigY5qzO86Huf0OWal", "name": "Eric",   "stability": 0.6, "similarity": 0.8, "style": 0.2, "speed": 0.9}
   }
 }
