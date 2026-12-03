@@ -74,6 +74,8 @@ extension Story {
              "There's more than one of you now, and you can only be one at a time. Click a face at the top left and you are that one; the rest get on with what they know. R lets go of everyone, and then they all do."),
         Hint("engage", "edda", "", .group(2),
              "The others pile in the moment you start swinging. If you'd rather choose the moment, find Group attacks in the Controls corner and set it to only on your call. Then nobody moves until you pick a target and press G. F has them follow you again after a camp."),
+        Hint("whole", "edda", "", .group(3), with: [.cleric, .druid, .shaman],
+             "Look at what just happened. The one in front could stand there because somebody behind was mending them. The one behind had the breath to mend because the blows were landing on somebody else. Neither of them is the hero. It's one job with two people in it."),
         Hint("tactics", "edda", "", .group(4),
              "Right-click a face and you can say how much that one does unasked: everything they know, healing and helping only, or nothing but what you've told them. A healer who only heals has the breath for it when it counts."),
         Hint("auto", "edda", "", .group(6),

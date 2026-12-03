@@ -26,6 +26,8 @@ extension Remarks {
         r(.win, .warrior, "[level] Quiet enough, once it stopped."),
         r(.win, .warrior, "[plain] Nothing got past. That's the whole job."),
         r(.win, .warrior, "[dry] On the gate we'd have called that a Tuesday."),
+        r(.win, .warrior, "[plain] I can stand there as long as someone keeps me standing. Someone did."),
+        r(.narrow, .warrior, "[low] I held the front. Somebody behind held me. Take either away and that's a different day."),
         r(.narrow, .warrior, "[a long breath] I've had closer. I can't think when."),
         r(.wipe, .warrior, "[low, rueful] Eleven years, and I never once lost the gate."),
         r(.trialLost, .warrior, "[gruff] Good. I'd rather get it wrong here."),
@@ -77,6 +79,7 @@ extension Remarks {
         r(.win, .cleric, "[brisk] Everyone home. That's all I ever asked."),
         r(.win, .cleric, "[dry] Ten seconds, I said. I got about six."),
         r(.win, .cleric, "[brisk] Nobody's bleeding on anything. A good day."),
+        r(.win, .cleric, "[dry] I had time to pray because something was hitting somebody else. I do notice."),
         r(.narrow, .cleric, "[sharp, then tired] I was out of prayers and down to opinions."),
         r(.wipe, .cleric, "[low, rueful] I couldn't get to everyone. I never can, and I still count."),
         r(.trialLost, .cleric, "[brisk] Lost, and nobody needs mending. My favorite kind."),
@@ -330,6 +333,20 @@ extension Remarks {
     // Written from the two cells where a pair meets in the guide's table. Nobody is named: they
     // call one another by trade.
     static let exchanges: [Remark] = [
+        // Parts of a whole (to-do 72): the one in front and the one behind owe each other, said both ways.
+        x(.win, [(.cleric, "[brisk] You took the lot again."), (.warrior, "[plain] You put it back again."),
+                 (.cleric, "[dry] Then we're square. We're always square.")]),
+        x(.narrow, [(.warrior, "[a breath] I'd have gone down twice."),
+                    (.cleric, "[sharp] Three times. And I'd have gone down once, which is all it takes."),
+                    (.warrior, "[level] Not while I'm in front.")]),
+        x(.fell, [(.cleric, "[sharp, then plain] Something got round you."), (.warrior, "[low] It did. That one's mine."),
+                  (.cleric, "[grudging] And the forty before it weren't. I know.")]),
+        x(.win, [(.druid, "[cheerful] I only had to mend one of us. You do make it simple."),
+                 (.warrior, "[dry] I get hit so you can count to one.")]),
+        x(.win, [(.paladin, "[earnest] I could not have stood without your mending."),
+                 (.shaman, "[slow] I could not have mended without your standing. ... It is one job. Two people.")]),
+        x(.win, [(.shadowKnight, "[dry] You kept me alive, sister. The books advise against owing."),
+                 (.cleric, "[brisk] Then don't owe. Stand in front tomorrow. That's the whole of the bill.")]),
         x(.win, [(.rogue, "[grinning] I counted four ways out of there. [quieter] Didn't need one. You're good at that."),
                  (.warrior, "[dry] Thanks. I'll still count my buckles.")]),
         x(.flawless, [(.cleric, "[brisk] A short list today."), (.warrior, "[plain] I stood where I was put."),

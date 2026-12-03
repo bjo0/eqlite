@@ -390,8 +390,15 @@ says today, each with where it is said and how loudly, and a last part of eight 
 meant (killing is how things get done, the numbers are the point, losing does cost outside a
 trial, and others). It also notes what is missing.
 
+**Parts of a whole, written** (3 December 2026, Barry asked for it): the healer and the one in
+front owe each other, said both ways. Edda's field-book note `whole` (`SimHints.swift`), shown
+once after a group with a cleric, druid or shaman makes its third kill; three remarks for the
+warrior and the cleric; and six exchanges (cleric and warrior three times, druid and warrior,
+paladin and shaman, shadow knight and cleric) at the head of `exchanges` in `RemarkLines.swift`.
+The wording is Claude's. None is recorded; they go with to-do 74.
+
 **Still open:** Barry marking that list (meant, not meant, change), and whatever the marks ask
-for, starting with a line or two that says the healer and the one in front owe each other; the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
+for; the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
 know a young player is along); the story gone through for what is too heavy at seven to nine;
 everything a child needs in a fight being spoken or shown; and whether three, six and nine are the
 right numbers, which is for play with a child to say.

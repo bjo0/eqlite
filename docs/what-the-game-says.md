@@ -41,6 +41,10 @@ deciding; parts 1 to 4 are mostly a check that nothing is there by accident.
    ("every one that drops is one fewer hitting your healer", "keep the bone knights off your
    healer") and none is about what the healer owes the one in front. Garrick's "Nothing got past.
    That's the whole job" is the nearest. If the two-way version is meant, it wants a line or two.
+   **Written the same day:** a field-book note from Edda the third kill a group with a healer
+   makes ("Neither of them is the hero. It's one job with two people in it"), three remarks, and
+   six exchanges that say it both ways (the cleric and the warrior: "You took the lot again."
+   "You put it back again." "Then we're square. We're always square."). None is recorded.
 9. **Every class is needed by some other class.** *Rule and said.* Commissions; Edda's "needing
    each other" afterwords ("Nobody's work in this hall is only their own").
 10. **There are fourteen good ways to be useful, and they are different.** *Said.* The ways named
@@ -133,7 +137,7 @@ These are the ones to look at hardest. Each is something a child could fairly ta
 
 Things to-do 72 wants taught that the game does not yet say anywhere a child would hear it:
 
-- That the one in front and the one behind owe each other (item 8).
+- That the one in front and the one behind owe each other (item 8). Lines for it are now in.
 - Patience and a plan, said as praise in an ordinary fight. It is in the rules and in the trial
   afterwords only.
 - Anything at all, in parts 1 to 3, about the story's point. A child who skips the reading gets
