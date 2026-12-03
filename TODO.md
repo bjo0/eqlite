@@ -18,7 +18,7 @@ takes the next number (80) and goes under the category it fits.
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
-- 75. The game's name: it is Counted now, and renamed throughout; Barry still to choose between three icons, and say whether the old name lives on anywhere
+- 75. The game's name: it is Counted now, renamed throughout, with the road icon; Barry still to say whether the old name lives on anywhere
 - 76. Something to watch while Lark's songs play
 - 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn
 
@@ -526,8 +526,8 @@ settings over from `local.traintozone`. Left as they were: the keychain entry fo
 The icon: `scripts/icon.py` now holds three pictures and `scripts/icon.py --options out.png` draws
 them side by side (`docs/icon-options.png`). `road`: dusk on the ford road, five lamps from the
 ford to the stone and the fourth one dark. `noon`: the lamp over the Hall door burning in full sun.
-`tally`: four lamps standing and a stroke of light across them, a tally of five. `road` is
-installed for now (`PICK` in the script). **Still Barry's to say:** which icon, and whether "Train
+`tally`: four lamps standing and a stroke of light across them, a tally of five. Barry chose
+`road` (3 December 2026); it is the icon (`PICK` in the script). **Still Barry's to say:** whether "Train
 to Zone" survives anywhere (asked, not answered: as the Hall's shout at the zone line and the name
 of that page in the field book, as a subtitle, or not at all). Nothing in the game says it today.
 
