@@ -243,9 +243,6 @@ struct AdventureView: View {
                     if levelCapped { capFigures } else {
                         Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
                     }
-                    if scenario.classes.count > 1 {
-                        Text("First win: half a level of experience for each who goes.").font(.caption).foregroundColor(.green)
-                    }
                     let won = prizes(scenario)
                     ForEach(Array(won.enumerated()), id: \.offset) { i, it in
                         HStack(alignment: .top, spacing: 6) {

@@ -169,7 +169,7 @@ final class AppModel: ObservableObject {
         return all.filter { !$0.trial.solo } + all.filter { $0.trial.solo }
     }
 
-    /// Edda's word, once at each of 10 and 20 (the trios) and 25, 35 and 45 (the duos), the first time the guild can field one.
+    /// Edda's word, once, the first time the guild can field a duo or trio (all at the top, 48).
     func nudgeTrials() {
         guard sim == nil, talk == nil, note == nil else { return }
         let levels = Set(readyTrials.filter { !$0.trial.solo }.map { $0.trial.levels.lowerBound })
@@ -244,13 +244,9 @@ final class AppModel: ObservableObject {
             for c in sim.resultCharacters() {
                 guard let i = index(of: c.id) else { continue }
                 var p = save.roster[i].passed ?? []
-                // A duo or trio won for the first time is worth half a level to each who went: the
-                // nudge toward them, since nothing makes anyone take one.
-                let firstGroupWin = !sim.scenario.solo && !p.contains(sim.scenario.id)
                 if !p.contains(sim.scenario.id) { p.append(sim.scenario.id) }
                 save.roster[i].passed = p
-                if firstGroupWin { levels.append("\(c.name): half a level for a first win of \(sim.scenario.name)") }
-                if save.roster[i].addXP(firstGroupWin ? save.roster[i].xpToNext / 2 : 0) { levels.append("\(c.name) passed the trial and reached level \(save.roster[i].level)") }
+                if save.roster[i].addXP(0) { levels.append("\(c.name) passed the trial and reached level \(save.roster[i].level)") }
             }
         }
         // A trial's gear is given once to each adventurer: not again while they wear it or it sits in the stash.

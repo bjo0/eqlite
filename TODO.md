@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (51) and goes under the category it fits.
+takes the next number (52) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -29,24 +29,26 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   ready" button above Adventure whenever the roster can fill a trial's seats at its level and
   someone going has not won it; clicking it opens the adventure screen with that party chosen. The
   adventure list marks such trials "ready: A + B", and picking one fills the seats. Edda says a word
-  in the hall, once each, the first time a trio (10, 20) or duo (25, 35, 45) is ready. Every trial has a
+  in the hall the first time a duo or trio is ready. Every trial has a
   three-paragraph narrator briefing when you walk in (the place, the task, how it is done, naming
-  the abilities). Recorded: 229 lines, narrator and Edda (the duo and Edda lines since rewritten). Listen to a few.
+  the abilities). Recorded: 229 lines, narrator and Edda (the duo, trio-id and Edda lines since rewritten). Listen to a few.
   Do the briefings say the right thing for how each trial really plays?
-- **The Third Proving at the top (49).** No trial holds anyone back any more: the level gates
-  are gone (first at 5 and 12, then spread 21 to 32 by class; both felt wrong). Each class's Third
-  Proving is now played at 48 to 50, with everything the class will ever learn, its monsters at 44
-  and up (at 48 they outgrew the classes). Its gear grew to match (about 1.7 times). On stock
-  scripts it plays as it did at 30. Is it a good capstone, and is the gear worth the trip at 48?
-- **Duos for the classes left at home (49).** The duos moved to 25, 35 and 45 (ids dread25,
-  leash35, ...), and each pair has at least one seat a full group leaves at home: Shadow Knight +
-  Shaman; Paladin or Cleric + Enchanter or Bard; Rogue + Magician or Necromancer; Warrior, Paladin
-  or Shadow Knight + Druid or Ranger. Each seat wins a piece of gear found nowhere else, with a proc,
-  a click, or a spellcasting focus (24 pieces; `World.seatRewards`). Never required; nothing is. The nudges:
-  Edda's word at 10 and 20 (trios) and 25, 35 and 45 (duos), the Guild Hall's "Duo ready" button,
-  the "ready" tags, and half a level of experience for each adventurer's first win of each duo or
-  trio. Briefings rewritten to name the prizes; 28 lines not yet recorded. thorn45 is still hard on
-  stock scripts (one in three wins); the trios are unchanged at 10 and 20 with no gear.
+- **Trials at the top (49).** No trial holds anyone back (the level gates, first at 5 and 12, then
+  spread 21 to 32 by class, both felt wrong). Instead the Third Proving, the duos and the trios are
+  all played at 48 to 50, and their gear is what carries a guild into the endgame. Monsters stand
+  four levels under the trial (at the cap, monster health outgrows the classes). The Third Proving's
+  gear grew 1.3 times. Duos: three to each pair (dread1-3, leash1-3, fire1-3, thorn1-3), each pair
+  with at least one seat a full group leaves at home: Shadow Knight + Shaman; Paladin or Cleric +
+  Enchanter or Bard; Rogue + Magician or Necromancer; Warrior, Paladin or Shadow Knight + Druid or
+  Ranger. Trios: hold1-2, pets1-2, walk1-2. Every duo and trio seat wins its own piece (42 pieces,
+  `World.seatRewards`), near what the last raids drop, with a proc, a click or a spellcasting
+  focus; the hardest of each pair gives the best. The nudges: Edda's word once when the first
+  becomes ready, the Guild Hall's "Duo ready" button, the "ready" tags, and the gear named in each
+  briefing. On stock scripts the duos and trios play about as before or a little easier (thorn,
+  hold and walk now win; fire and pets2 still lose). Do the prizes pull you into them, and is the
+  gear right beside the raids'?
+- **Party cards (51).** Health and mana bars show the raw numbers; each pet has its own health bar
+  under its owner. Not yet looked at in the app.
 - **Choosing a class (48).** Recruit opens a full class guide: the classes grouped by role, and
   for each one a pitch, where it excels, why play one, its catch, three ratings (alone early on,
   in a full group, easy to play), its kit and its abilities by level. With the Autoplay switch on

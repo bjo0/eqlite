@@ -53,13 +53,13 @@ func makeParty(level: Int, size: Int) -> [Character] {
 }
 
 if which == "prizes" {
-    // Nothing holds anyone back: a warrior floods straight to the cap. Every duo has a reward for each
+    // Nothing holds anyone back: a warrior floods straight to the cap. Every duo and trio has a reward for each
     // seat, and every trial a briefing.
     var w = Character(name: "Brakka", cls: .warrior, level: 1)
     _ = w.addXP(100_000_000)
     print("warrior after a flood of xp:", w.level)
     var bad: [String] = []
-    for s in World.duos.scenarios {
+    for s in World.duos.scenarios + World.trios.scenarios {
         let items = s.seatRewards.compactMap { Loot.items[$0] }
         if items.count != s.seats.count { bad.append("\(s.id): \(items.count) rewards for \(s.seats.count) seats") }
         for (seat, it) in zip(s.seats, items) where Set(seat) != Set(it.classes ?? []) { bad.append("\(s.id): \(it.name) is for \(it.classes ?? []), seat takes \(seat)") }
