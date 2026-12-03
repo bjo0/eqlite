@@ -388,13 +388,16 @@ final class AppModel: ObservableObject {
     private var cycledLast: ActorID?
     private var cycledAt = Date.distantPast
 
-    /// Steps through nearby monsters, those in the fight first and then closest first. A fresh run of presses (after a pause, or after
+    /// Steps through the monsters in the fight, or with no fight on through nearby ones, closest first. A fresh run of presses (after a pause, or after
     /// the target changed some other way) starts from the closest monster that is not already the
     /// target, and each press then takes the closest one not yet visited, so monsters moving about
     /// cannot make it skip one or bounce between two.
     func nextTarget() {
         guard let sim = sim, let a = controlled else { return }
-        let foes = sim.actors.filter { $0.alive && sim.hostile(a, $0) && $0.pos.dist(a.pos) < 18 && sim.inSight($0) }
+        // While anything is fighting the party, Y steps only through those and never out of the
+        // fight. With nothing fighting, it steps through whatever is near.
+        let fighting = sim.engaged.filter { $0.alive && sim.hostile(a, $0) && sim.inSight($0) }
+        let foes = sim.partyInCombat ? fighting : sim.actors.filter { $0.alive && sim.hostile(a, $0) && $0.pos.dist(a.pos) < 18 && sim.inSight($0) }
         guard !foes.isEmpty else { return }
         let now = Date()
         if a.target != cycledLast || now.timeIntervalSince(cycledAt) > 4 { cycled = [] }
@@ -405,10 +408,8 @@ final class AppModel: ObservableObject {
             left = foes.filter { !cycled.contains($0.id) }
             if left.isEmpty { left = foes }
         }
-        // Monsters already fighting the party come first, so in a fight Y stays in the fight until
-        // it has been through all of them. Then ones in sight before ones behind a wall, then by distance.
-        let fighting = Set(sim.engaged.map { $0.id })
-        func rank(_ m: Actor) -> Double { m.pos.dist(a.pos) + (sim.map.sees(a.pos, m.pos) ? 0 : 100) + (fighting.contains(m.id) ? 0 : 1000) }
+        // Monsters in sight come before ones behind a wall, then by distance.
+        func rank(_ m: Actor) -> Double { m.pos.dist(a.pos) + (sim.map.sees(a.pos, m.pos) ? 0 : 100) }
         guard let pick = left.min(by: { rank($0) < rank($1) }) else { return }
         cycled.insert(pick.id)
         cycledLast = pick.id
