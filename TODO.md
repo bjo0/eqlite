@@ -198,6 +198,10 @@ To work out:
 - How the two meet: a bard who writes a rude, catchy song about something that just happened is
   both at once.
 
+The aim for the humor (Barry, 3 December 2026) is what Bluey often manages: varied, with some of it
+landing for a ten-year-old and some for a forty-year-old, often in the same scene. So more than one
+kind of joke, and none that needs the other audience to leave the room.
+
 ### 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game
 
 One investigation, because they turn out to be about the same thing. Tchaikovsky is how to tell
