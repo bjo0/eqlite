@@ -425,10 +425,11 @@ seen in the app. Five lines that were recorded have new words and are silent unt
 (Edda on dying, Edda on paying a thing on a hill, Krag's reckoning, the last paragraphs of
 chapters VII and XII); the new lines have never been recorded. They go with to-do 62.
 
-**Still open:** two things the marks leave. For 33, whether the story's own turns (the fold dog,
-the frogs' singers, the Regent, the wyrm: people killed who turn out to have been misunderstood)
-should be softened, since they are the story's point for an adult and are exactly "we killed
-innocents". For 36, whether the cost to Maren and Nix should reach the rules (her work coming
+For 33 Barry also settled (3 December 2026) that the story keeps its own turns: the fold dog, the
+frogs' singers, the Regent and the wyrm are still killed and still turn out to have been
+misunderstood. Edda's line sets the standard and the story shows the Hall failing it.
+
+**Still open:** one thing the marks leave. For 36, whether the cost to Maren and Nix should reach the rules (her work coming
 through Edda) or a song. Then: the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
 know a young player is along); the story gone through for what is too heavy at seven to nine;
 everything a child needs in a fight being spoken or shown; and whether three, six and nine are the

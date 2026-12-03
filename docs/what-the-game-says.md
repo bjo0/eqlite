@@ -123,11 +123,10 @@ it the same day. The wording is Claude's and none of it is recorded.
     - *Written.* Edda says why before the first quest ("We're not hunters and it isn't sport.
       We're the ones who stand up when the valley is pushed"). Two remarks (Garrick: "You don't go
       looking. You stand where they come"; Thea: "I stand in front of people who cannot").
-    - *Not settled.* The story is built on the Lamplighters killing people who turn out to have
-      been misunderstood: the fold dog, the frogs' singers, the Regent, the wyrm. That is its
-      point for an adult, and it is exactly "we killed innocents". Edda's line now sets the Hall's
-      own standard, so the story reads as the Hall failing it. Whether those turns should be
-      softened is Barry's to say.
+    - *Settled: keep the story* (Barry, 3 December 2026). The story is built on the Lamplighters
+      killing people who turn out to have been misunderstood: the fold dog, the frogs' singers,
+      the Regent, the wyrm. Those turns stay as they are. Edda's line sets the Hall's own
+      standard, and the story reads as the Hall failing it.
 34. **The numbers are the point.** *Rule.* Levels, gear and ranks still do most of the pulling.
     To-do 72's three answers lean against it; they do not remove it.
     - *Barry: not sure what we can do.* Nothing changed. The three answers stay as they are.
