@@ -16,7 +16,10 @@ takes the next number (55) and goes under the category it fits.
 
 **Content**
 - 52. Commissions: the other twelve classes' chains and their gear checks (after the first slice is played)
-- 54. Canark (cap 55) and Valius (cap 60): the endgame again, harder
+- 54. Kunark (cap 55) and Velious (cap 60): the endgame again, harder
+
+**Design**
+- 55. Investigate: what C. Thi Nguyen's philosophy of games can teach this one
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -146,17 +149,36 @@ The same over the internet, for people who are not on the same network.
 
 ## Content
 
-### 54. Canark and Valius: soft caps and the endgame again
+### 54. Kunark and Velious: soft caps and the endgame again
 
 Level 50 becomes a soft cap. Once the guild has beaten the old world's level 50 content (the last
-Wyrmspine raids, the Sleepless King), Canark opens and the cap rises to 55. There the endgame
+Wyrmspine raids, the Sleepless King), Kunark opens and the cap rises to 55. There the endgame
 repeats at higher difficulty: a Third Proving, duos, trios and commissions again, each harder and
-stranger than before, with gear a step above. Beating Canark's top opens Valius, with a cap of 60,
+stranger than before, with gear a step above. Beating Kunark's top opens Velious, with a cap of 60,
 and the same again, crazier still. To work out when we build it: what exactly unlocks each (which
 fights, and does the whole guild or one character need to have won them), new zones and raids for
 50 to 55 and 55 to 60, spell lists past 50 (they stop at 50 now), how experience and the
 seventh-per-capped-adventurer boost count against a cap that moves, and whether a commission's
 rank carries over or starts again.
+
+---
+
+## Design
+
+### 55. Investigate: what C. Thi Nguyen's philosophy of games can teach this one
+
+Read C. Thi Nguyen (*Games: Agency as Art*, and the essays on gamification and value capture) and
+work out what would make this game better. Questions to bring to it: games as the art of agency
+(the designer sculpts what the player wants and what they can do; which agencies do our fourteen
+classes, the trials and the commissions each let a player try on, and are any of them the same
+one twice?); striving play against achievement play (is the fun in the pull, or only in the
+prize, and does the endgame gear chase tip it the wrong way?); the aesthetics of one's own
+action (harmony between the obstacle and the ability, the elegant solution; do our fights leave
+room for one?); value capture and the seduction of clear, simple scores (levels, ranks, the
+experience boost: where does a number replace the thing it was counting, and can the story's own
+theme of counting and debts be made to answer it?); and disposable ends (the player takes up a
+goal for the sake of the struggle and puts it down again). Come back with concrete changes, not
+a book report.
 
 ---
 
