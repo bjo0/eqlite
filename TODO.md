@@ -20,6 +20,7 @@ takes the next number (55) and goes under the category it fits.
 
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
+- 57. Group size: raise the levels it opens at, so there is more backtracking
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -194,6 +195,26 @@ Proposals from the first pass, none built, for Barry to pick from:
 - **An elegant answer for every fight.** The stock scripts lose most solo trials, which is the
   right sign. The play-test question for each is whether there is one clean solution a player
   can find and feel clever for.
+
+### 57. Group size: raise the levels it opens at, so there is more backtracking
+
+Asked for: the group cap should open later than it does, so that you have to go back and level
+the next adventurer a little more. The cap should rise to two right after the first character
+outruns the group experience limit, and go on rising in that fashion up to six.
+
+Now: the cap is by the highest level in the guild alone: 2 at level 3, then 3, 4, 5 and 6 at
+levels 6, 9, 12 and 15 (`GroupRules.tiers`). The experience limit is "two thirds" (to-do 35): to
+learn from a group's kills you need two thirds of its median level, never more than 4 under.
+
+How I read it, to confirm before building: the second seat opens at the moment your first
+adventurer is too high for a new level 1 to learn beside them, so the newcomer has to be brought
+up alone first. The third seat opens when the group of two has outrun a new level 1 in the same
+way, and so on to six. To work out: the exact levels that gives under the two-thirds rule (the
+4-under limit means it is always about level 5 or 6 for the first seat), whether later seats
+should key on the lowest member, the median or the top, what happens to guilds already past the
+new tiers, and what the trials at level 3 with two seats do if the cap is still one.
+
+---
 
 ---
 
