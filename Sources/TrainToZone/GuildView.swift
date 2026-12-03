@@ -45,6 +45,17 @@ struct GuildView: View {
                     Text("Experience ×\(String(format: "%.2f", model.xpBoost)): \(model.capped) adventurer\(model.capped == 1 ? "" : "s") at level \(Character.levelCap)" + (model.capped < 7 ? ", and each one more makes everyone learn faster, up to double at seven." : ", the most there is."))
                         .font(.caption).foregroundColor(Color(red: 0.8, green: 0.6, blue: 1)).fixedSize(horizontal: false, vertical: true)
                 }
+                if let s = model.dueSong, model.note == nil {
+                    Button { model.open(song: s) } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label("Lark has a song", systemImage: "music.note")
+                            Text(s.title).font(.caption).bold().lineLimit(2)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(MajorButton(primary: true))
+                    .help("Lark has something ready to sing. Until it is recorded, the words are put up to read, and kept in the journal.")
+                }
                 if let r = model.readyTrials.first {
                     Button {
                         model.goTo = r.trial.id; model.goParty = r.party.map { $0.id }; model.screen = .adventure
@@ -139,6 +150,8 @@ struct GuildView: View {
             if let t = model.talk, t.npc == "scene" {
                 ZStack { Color.black.opacity(0.45); StoryCard { DialogueView(talk: t).id(t.id) } }
             }
+            // A song sheet, or anything else being read in the hall.
+            else if let n = model.note { ZStack { Color.black.opacity(0.5); StoryCard { NoteView(note: n) } } }
         }
         .sheet(isPresented: $recruiting) { RecruitSheet(open: $recruiting) }
         .onAppear { model.nudgeTrials() }

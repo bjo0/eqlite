@@ -91,6 +91,30 @@ extension AppModel {
         open(chapter: n)
     }
 
+    // MARK: Lark's songbook (to-do 66)
+
+    /// The song Lark has ready, if there is a bard in the guild and nothing grave has just happened.
+    var dueSong: Song? {
+        guard !hush, save.roster.contains(where: { $0.cls == .bard }) else { return nil }
+        return Songbook.due(quests, level: topLevel)
+    }
+
+    /// Lark sings what she has ready: the sheet is put up to read, and the song is kept in the journal.
+    func open(song s: Song) {
+        var log = quests
+        let sheet = Songbook.sing(s, &log, level: topLevel)
+        quests = log
+        if sim == nil { persist() }
+        note = sheet
+        hush = true     // one song an evening: the next waits until the guild has been out again
+    }
+
+    /// Home from a zone with a song ready: it is sung, once. Any others wait for the next evening.
+    func openNewSong() {
+        guard sim == nil, note == nil, talk == nil, let s = dueSong else { return }
+        open(song: s)
+    }
+
     func known(_ p: Prop) -> Bool {
         guard let sim = sim, Simulation.fogOfWar, !sim.explored.isEmpty else { return true }
         let x = Int(p.pos.x), y = Int(p.pos.y)
@@ -188,9 +212,12 @@ struct NoteView: View {
     let note: Note
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
+            let song = note.id.hasPrefix("song.") ? Songbook.song[String(note.id.dropFirst(5))] : nil
             Text(note.title).font(.title3).bold()
+            if let s = song { Text(s.setting).font(.callout).italic().foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
             ScrollView { Text(note.text).font(.system(size: 15, design: .serif)).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading) }
-            Text(note.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : "Kept in the journal.").font(.caption).foregroundColor(.secondary)
+            Text(song.map { "From Lark's songbook, to the tune of \"\($0.theTune.name)\". Kept in the journal." }
+                 ?? (note.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : "Kept in the journal.")).font(.caption).foregroundColor(.secondary)
             HStack {
                 Button("Close") { model.note = nil }.keyboardShortcut(.cancelAction)
                 let ids = Story.lines(note).map { $0.id }
@@ -267,6 +294,15 @@ struct JournalView: View {
                                     }
                                 }.contentShape(Rectangle())
                             }.buttonStyle(.plain)
+                        }
+                    }
+                }
+                let sung = Songbook.known(log)
+                if !sung.isEmpty {
+                    Panel(title: "Lark's songbook") {
+                        ForEach(sung) { s in
+                            Button { model.note = Songbook.sheet(s, log) } label: { Label(s.title, systemImage: "music.note").frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle()) }
+                                .buttonStyle(.plain)
                         }
                     }
                 }

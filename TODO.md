@@ -21,15 +21,12 @@ takes the next number (75) and goes under the category it fits.
 - 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
 - 72. What the game teaches a child who plays it (aims settled; nothing built)
 
-**Humor and music**
-- 66. Lark's songbook: the words (64 is done; free to start)
-
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
 - 74. Record the remarks (about 20,400 credits)
 - 67. The singing test (about 3,000 credits)
 - 69. A lute figure for each bard song in a fight (a few hundred credits)
-- 68. Record the songbook and play it in the game (after 66 and 67; 50,000 to 60,000 credits)
+- 68. Record the songbook and play it in the game (66 is done; after 67; 50,000 to 60,000 credits)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -195,25 +192,6 @@ rank carries over or starts again. The story for both is designed in `docs/world
 55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
 
 ---
-
-## Humor and music
-
-### 66. Lark's songbook: the words
-
-From to-do 61. No credits needed; this is the writing, so that recording (to-do 68) is only
-recording.
-
-- Two or three stanza shapes, fixed, and one tune for each mood (a win, a disaster, a lament),
-  each tune described in words the way `scripts/music.py` describes the theme. Every verse fits
-  one of the shapes, so a new verse goes to an old tune.
-- The songs: one for the guild itself (the one worth humming), songs for the story's big wins,
-  verses for a trial lost badly and for a commission won, and one straight song, kept for the
-  moment that earns it. Every song is Lark wanting something, and retells what happened with spin.
-- For each song, the event that calls it and where it is heard (the guild hall after coming home
-  is the first place; a camp between fights if it fits).
-- Until there are recordings the words can be read in the game as a song sheet, the way notes are.
-
-Needs to-do 64, which is done. Original in words and tune; nothing borrowed.
 
 ## Waiting on ElevenLabs credits
 
@@ -417,6 +395,56 @@ through whatever is near, as before. Whether a
 click on a monster in reach should carry the attack over is a play-test question.
 
 ## Design
+
+### 66. Lark's songbook: the words
+
+From to-do 61. No credits needed; this is the writing, so that recording (to-do 68) is only
+recording.
+
+- Two or three stanza shapes, fixed, and one tune for each mood (a win, a disaster, a lament),
+  each tune described in words the way `scripts/music.py` describes the theme. Every verse fits
+  one of the shapes, so a new verse goes to an old tune.
+- The songs: one for the guild itself (the one worth humming), songs for the story's big wins,
+  verses for a trial lost badly and for a commission won, and one straight song, kept for the
+  moment that earns it. Every song is Lark wanting something, and retells what happened with spin.
+- For each song, the event that calls it and where it is heard (the guild hall after coming home
+  is the first place; a camp between fights if it fits).
+- Until there are recordings the words can be read in the game as a song sheet, the way notes are.
+
+Needs to-do 64, which is done. Original in words and tune; nothing borrowed.
+
+Done on 3 December 2026. The book is `Sources/GameCore/Songbook.swift`: three stanza shapes, one
+tune to each, and nine songs (38 stanzas, 178 sung lines, 6,955 characters).
+
+- **The tunes**, each described as `scripts/music.py` describes the theme (a list of styles and a
+  sentence of what happens): "The Ford Road" for a win (four lilting lines, then the refrain, which
+  rises on the main theme's four notes), "Down the Stair" for a disaster (four quick lines in
+  couplets, then the refrain half spoken) and "The Lamp" for a lament (three slow lines, and the
+  refrain is the fourth).
+- **The guild's song** is "Light the Lamps", sung the first evening there is a bard in the guild.
+- **The story's songs**, each called when its quest is finished in town: "The Lad Who Would Not
+  Stay" (The Missing Hand), "The Height of Krag" (Break the Hold), "A Fair Hearing" (What the Frogs
+  Keep), "We Were Prompt" (The Regent's Seal) and "Sung Backwards" (The Singing). Nothing is sung
+  for the story after The Singing: what follows is the forge, the glass and the endings.
+- **The straight song** is "The Turning of the Tide", called by Fewer Voices (Ilse going down to
+  the water). It is on the lament's tune, which until then has only been used in fun, and it takes
+  back what "A Fair Hearing" said about the frogs. Claude chose this moment; Barry has not yet
+  said whether it is the right one.
+- **Loose verses**, one new one each time: six of "It Went Well, Considering" for a trial lost
+  without a single kill, and four of "Nothing for the One Who Sang" for a commission won (not for
+  the bard's own pieces).
+- **In the game.** With a bard in the guild, the next song is put up as a sheet on coming home to
+  the hall, one an evening, in the order of the book (so a bard who joins late catches up over
+  several evenings); a "Lark has a song" button in the hall does the same; none comes after a run
+  that touched a grave part of the story. Songs heard are kept in the journal under "Lark's
+  songbook". Seen in the app on a throwaway save: the sheet in the hall and the entry in the journal.
+- `simcheck songs` checks each stanza against its shape by a rough count of syllables, that nobody
+  in the guild is named, that each mood has one tune and there is one straight song, and that the
+  songs come due once and in order; `simcheck songs book` prints the whole book. `simcheck story`
+  runs the same checks. Rhyme and stress are checked only by ear.
+
+Not done: nothing is sung (to-dos 67 and 68). The sheet opening by itself on coming home from a
+real fight, and the hush after a grave run, are covered by the code path but were not played.
 
 ### 65. Remarks: the adventurers say something after a fight
 

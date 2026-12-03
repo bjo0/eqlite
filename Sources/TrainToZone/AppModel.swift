@@ -86,6 +86,9 @@ final class AppModel: ObservableObject {
         }
     }
     @Published var journal = false
+    /// The run just ended touched something grave, or she has sung once already this evening: Lark has
+    /// no song ready until the guild has been out again.
+    var hush = false
     /// The field-book note the player has dismissed, so it does not come back.
     @Published var hintClosed: String?
     var storyOpen: Bool { talk != nil || note != nil || journal }
@@ -222,6 +225,7 @@ final class AppModel: ObservableObject {
         d.set(party.map { $0.uuidString }, forKey: "lastParty")
         d.set(helpers.map { $0.uuidString }, forKey: "lastHelpers")
         before = Dictionary(uniqueKeysWithValues: chars.map { ($0.id, $0.level) })
+        hush = false
         let sim = Simulation(scenario: s, party: chars, outside: Set(helpers), seed: UInt64(Date().timeIntervalSince1970), quests: save.story ?? QuestLog())
         sim.xpBoost = xpBoost
         self.sim = sim
@@ -308,6 +312,13 @@ final class AppModel: ObservableObject {
         if facts.first { save.visited = (save.visited ?? []) + [sim.scenario.id] }
         summary?.remarks = said.flatMap { r in r.said.map { s in s.spoken(name: went.first { $0.cls == s.who }?.name) } }
         if !said.isEmpty { Voice.shared.speak(summary?.remarks.map { $0.id } ?? []) }
+        // What Lark will sing about it, once home (to-do 66). After something grave she keeps quiet.
+        hush = facts.grave
+        if save.roster.contains(where: { $0.cls == .bard }), var log = save.story {
+            if facts.trial, facts.end == .lost, sim.kills == 0 { Songbook.owe(.trialLost, &log) }
+            if won, isCommission(sim.scenario), !sim.scenario.id.hasPrefix("cbrd") { Songbook.owe(.commission, &log) }
+            save.story = log
+        }
         persist()
     }
 
@@ -323,6 +334,7 @@ final class AppModel: ObservableObject {
         Voice.shared.stop()     // what was being said in the zone stays there
         screen = .guild
         nudgeTrials()
+        openNewSong()
         tune()
     }
 
