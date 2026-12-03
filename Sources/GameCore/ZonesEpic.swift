@@ -196,6 +196,8 @@ extension World {
             b.camp(["skywarder", "skywarder"], 19, 14); b.camp(["skywarder", "skywarder"], 19, 26)
             b.mob("athravane", 50, 20, respawn: nil)
             b.prop("spine3.link", .sign, "A Link Never Closed", 15, 20, note: "openlink")
+            b.prop("spine3.ysolde", .person, "A Woman in the Link", 15, 21, talk: "ysolde", needs: .any([.active("opensky"), .done("opensky")]),
+                   refusal: "A woman is sitting in the gap of the great link, as if she were the piece that is missing from it. Your eyes will not settle on her face. She looks past you, down the path, for someone who has not come.")
             return b.finish(start: Vec2(5.5, 20.5))
         },
     ])

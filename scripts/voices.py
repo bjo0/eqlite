@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the game's spoken lines with ElevenLabs.
 
-  scripts/voices.py plan  [--only act1|pre20|reach|notes|classes|trials|all]             what would be made, and roughly what it costs
+  scripts/voices.py plan  [--only act1|pre20|reach|notes|classes|trials|act4|all]             what would be made, and roughly what it costs
   scripts/voices.py make  --budget N [--only ...] [--who id]   make lines, stopping before N credits are spent
 
 Continuity: Assets/Voice/cast.json fixes each character's voice, model, settings and seed. A line's
@@ -34,7 +34,8 @@ TRIALS = ["scene/trials"] + [f"scene/{c}{n}" for n in (3, 10, 20, 30) for c in (
          [f"scene/{t}{n}" for n in (1, 2) for t in ("hold", "walk", "pets")] + \
          [f"scene/{t}{n}" for n in (1, 2, 3) for t in ("dread", "leash", "fire", "thorn")] + \
          ["scene/watch", "scene/sleepless"] + [f"scene/c{c}{n}" for c in ("war", "enc") for n in (1, 2, 3)]
-GROUPS = {"trials": TRIALS, "act1": ACT1, "pre20": ACT1 + ACT2, "reach": ["hint/reach", "hint//"], "notes": ["note/"], "classes": ["class/"], "all": ACT1 + ACT2 + [""]}
+ACT4 = ["edda/", "pell/", "ilse/", "maren/", "ysolde/", "hesk/", "tam/", "sela/", "note/ch."]
+GROUPS = {"act4": ACT4, "trials": TRIALS, "act1": ACT1, "pre20": ACT1 + ACT2, "reach": ["hint/reach", "hint//"], "notes": ["note/"], "classes": ["class/"], "all": ACT1 + ACT2 + [""]}
 
 def script():
     tsv = os.path.join(OUT, ".script.tsv")

@@ -27,7 +27,9 @@ clear orcs off a hill, pulls the thread.
 | **Emberdeep** (18–35) | Cinder Tunnels, Giants' Forge, Wyrm's Roost | Goblins who hear the wyrm dreaming, giants who are its jailers, and the wyrm. |
 | **Rimefall** (35–45) | Giants' Road, Rimeglass Maze, Ysmere's Hollow | Past the toll stone where the Compact ends. Frost giants hold the road; under it lies a dragon nobody chained. |
 | **Sallowmere** (41–48) | Sunken Fane, Rot Garden | A scaled people tend the garden of the wyrm they pray to. |
-| **The Wyrmspine** (45–50) | Bone Aerie, Hall of the Brood, Open Sky | Vaskyr's kin. They heard her sing for three hundred years; now the song has stopped. Athravane is the elder the Compact meant to chain next, and could not. |
+| **The Wyrmspine** (45–50) | Bone Aerie, Hall of the Brood, Open Sky | Vaskyr's kin, who are a choir (see Act IV). Athravane is the elder the Compact meant to chain next, and could not. Ysolde Marrane has sat in the open link for three hundred years. |
+| **Sathrene** (50–55, not built) | to-do 54 | The southern land over the water, where all of this was done once before, with glass, and done wrong. |
+| **The Hush** (55–60, not built) | to-do 54 | The northern ice. Something under it is listening for every dragon there is. |
 
 ## The Ember Compact
 
@@ -365,3 +367,159 @@ in volume while a voice is speaking.
 The descriptions each track was made from are in `scripts/music.py`. `scripts/music.py plan` shows
 what would be made and what it costs (about 14 credits a second); a track is only made again when
 its description changes. A new zone needs an entry in `ZONES` under its zone id.
+
+
+## Act IV and after (to-do 56): one story from level 1 to 60
+
+The old world is **the Orlmark**. The two lands that open after it are **Sathrene** (cap 55) and
+**the Hush** (cap 60). They sit where the game this imitates had a jungle continent and an ice
+continent, and keep the bones of those (old empire and its dragons; ice, giants and a sleeper),
+under our own names and our own story. Act IV is written in `Sources/GameCore/StoryAct4.swift`.
+Sathrene and the Hush are designed here and not built.
+
+### What we took from Adrian Tchaikovsky, and from C. Thi Nguyen
+
+From interviews with Tchaikovsky and from how the books are built (sources at the end):
+
+- **World first, plot as "therefore".** He builds the world until it is robust, then lets plot
+  fall out of it like ripples from one "what if". Ours: *what if dragons cannot conceive of
+  taking?* Everything in Act IV follows from that one fact about them.
+- **Plot is information reaching the right person at the right time.** He says most of planning
+  is exactly this. So each Act IV quest is a fact carried to the one townsperson whose own life
+  lets them read it: the ferryman's memory, the priest's ear for an Office, the guildmistress's
+  ledger, the archivist's blood.
+- **Threads that looked like side plots funnel into the centre.** The frogs' Office of Slack, the
+  dead-share, Brann's unrelieved watch, the blazed oak's count, the lamp that burns at noon and
+  Pell's inherited memory were six separate things. At the Open Sky they are one thing.
+- **Name it early, paint it in late.** A detail is mentioned in passing and explained books
+  later, often inside the run-up to a climax. See the table of plants below; each has a payoff
+  assigned, and nothing is planted that is not in the table.
+- **Each climax reframes the one before and widens the frame.** Valley, then range, then a dead
+  empire, then the world. The level 28 secret (the fire is an egg) becomes at 50 a detail of a
+  larger one (her song was one voice in a choir), and so on up.
+- **The other mind is a person with a logic of its own.** The Dog chapter did this; chapter XVI
+  does it for the Elder. The conflict is a misunderstanding between kinds, and the best ending is
+  one side learning to say what the other can hear, not a kill.
+- **He fixes the scene before the ending and lets the ending find itself.** For Sathrene and the
+  Hush the penultimate scenes below are fixed. The endings are left to the writing.
+
+From Nguyen (*Games: Agency as Art*; this is from a first pass, and to-do 55 is the proper read):
+games are the art of agency, and a player takes up a goal for the sake of the struggle and puts
+it down again (striving play, disposable ends); the danger is value capture, where a clear simple
+score replaces the rich thing it was counting. That is already this story's subject. Edda was
+"proud of the column". The Hall "goes up there for scales". So the level 50 climax asks the player
+the same question the fiction asks the guild: the best fight in the game is one arch away, with
+the best loot, and the better ending is to let an archivist go first. And if they do, the fight
+comes back as striving play in the plainest sense: the Elder returns each season to try them, and
+"nobody dies of it who doesn't insist".
+
+### The truth under Act IV
+
+**Dragons cannot take.** It is not forbidden; they have no word for it. Whatever a dragon wants,
+it asks for, and waits. That is why the first Marrane could lift an egg from under a sleeper, why
+the kin never came for Vaskyr, and why the link cast "FOR THE ELDER, WHEN SHE CONSENTS" was
+carried up the mountain open. The axis of the whole story turns out to be *asked* against
+*taken*: the frogs were asked, Ilse was asked; the egg, the court's likenesses, Greymane and the
+dead-share were taken, each for a good reason.
+
+**The brood is a choir.** Every dragon sings one line north through the rock, all its life: *I am
+here*. Something under the ice of the Hush listens for all of them, and while it hears them all it
+sleeps. Vaskyr's song to her egg was the same sentence turned to one listener, so for three
+hundred years her part went unsung and the Elder, Athravane, sang two. Sevrane on the Bone Aerie
+died and did not stop because she could not be spared (as Brann could not, nor the Regent). The
+Tenders of Sallowmere keep Morkaleth drowsy with smoke so that he sings his part in his sleep,
+and their litany has rests in it for the voices they have forgotten.
+
+**The raids are the debt.** The guild goes up the mountains for gear, and every dragon it kills
+is a voice out of the count. This is "every debt the guild settles is called somewhere else" at
+its largest, and the bill is for the player's own loot.
+
+**Ysolde is alive.** The bench-book said it at level 25: "the body, having no likeness to grow
+old in, cannot finish". Her likeness was taken before she left. She put her son in a margin of
+the family, climbed, and gave the Elder the one thing a Marrane understood: a hostage, but given,
+and with the truth. She sat down in the gap of the open link. She learned to sing Vaskyr's part.
+
+**The lamps.** The first article of the Hall, older than the Hall: the lamps to be lit at dusk,
+ford to stone, *that we be counted*. Before Orlenne had a wall the valley was a voice in the
+count, in light, and the Elder counted it kindly. The city stopped lighting them when it owned a
+dragon. The Hall kept one over its door, lit at noon, for three hundred years without knowing
+why. It is in the first paragraph of the first chapter of the account.
+
+### The quests
+
+| Level | Quest | Who can read it | What arrives |
+|---|---|---|---|
+| 4 (news) | Edda reads out the articles | | Plants the lamps ("that we be counted") and explains the dead-share before her confession needs it |
+| 35 | **Past the Stone** (Pell, then Maren) | The ferryman's handed-down memory | Ysolde left the Compact past the stone that says where it ends. Nix scratched under it. |
+| 41 | **A Part for Many Voices** (Ilse) | A priest whose order cut a verse | The Tenders' litany is one part of an Office, with rests. Killing the hierophant ends the censers. |
+| 45 | **The Climbers' Book** (Edda) | A woman who keeps a ledger of the dead | The lintel is a roll. Somebody up there is short-handed, and the Hall has been striking names. |
+| 48 | **Called Three Times** (Maren, at the summit; closes with Edda) | A Marrane who has stopped going formal | Ysolde, the choir, the count, and the asking |
+
+**The level 50 climax.** Maren must tell the Elder the truth about the child, so the Act III
+ending decides what there is to say: *Paid* (it is free, and there is a new small flat voice in
+the north), *Kept* (a voice sits in a crucible that has not said its first word), *Given* (it
+will be asked, which is more than was done for any of them), *Cold* ("She says: two"). Then the
+Elder asks whether the Lamplighters will answer for the names they have struck. This is the
+dead-share, at the size of dragons, put to the guild in its own articles.
+
+| | How | What follows |
+|---|---|---|
+| **Lit** (`end4.asked`) | Say yes before drawing steel | The way-lamps are lit, ford to stone, for the first time in three hundred years. The Elder goes north and returns each season to try the guild (the raid stays, as a trial). Ysolde comes down as far as the Toll Stone. |
+| **Fewer** (`end4.struck`) | Go through the arch and kill her | The greatest feat of arms there has been. One human voice now holds the whole count, and what listens under the ice is listening harder. |
+
+### Plants, and where each is paid
+
+| Planted | Where | Paid |
+|---|---|---|
+| The lamp that burns at noon | Chapter I, the Hall's door | 50: the first article. 60: what the lamps were an answer to |
+| "That we be counted" | Edda's articles, level 4 | 50 (Edda's closing) |
+| The dead-share, "not struck till it is carried" | Edda, level 4; the lamp silver | 50: owed to dragons. 60: how it is carried |
+| "The body, having no likeness, cannot finish" | Physicians' bench, level 25 | 50: Ysolde. 55: how a likeness is given back |
+| Sevrane, who died and did not stop | The Climbers' Cairn | 50 (Edda, Ysolde) |
+| Rests in the litany; "done once before, with glass, and done wrong" | Ilse 41; Ysolde 48; Maren | 55: Sathrene |
+| Pell's handed-down memory: "it isn't a thing people do" | Pell 35, and after the lamps | 60: it was a dragon's wage for carrying the first lamp oil |
+| Two goblin words, *the Sleeper* and *she* | Hesk, after the summit | 60: the Sleeper was never Vaskyr |
+| "The word was the one Vaskyr used to the egg" | Ysolde 48 | 60: the listener under the ice is a mother |
+| The voice in the crucible (Kept), the child who will be asked (Given), the new flat voice (Paid), "two" (Cold) | The summit | 60: who is there to sing |
+| Ysolde's glass, with her handwriting on it, in Maren's archive | Level 25; Maren after the summit | 55 |
+
+### Sathrene, level 55: the answer that was a lie
+
+The scaled people of Sallowmere are the poor cousins of an empire over the southern water that
+faced the same short count a thousand years ago and solved it. They had the art the Regent's
+physicians later bought: a thing is its life and its likeness, and the two can be parted. They
+took the likenesses of their dragons into glass, where nothing ages, and the glass sings. A
+continent of mirrors has been answering *I am here* in the voices of the dead ever since. That is
+why the listener has slept through centuries of dragon-slaying. It is Orlenne's mirror halls at
+the size of a country, and it is failing: a likeness says only what it said on the day it was
+taken, and the listener has begun to notice that her children never say anything new.
+
+Threads that funnel here: Ysolde's face (the art that can give it back is the art that built the
+lie); the Tenders' rests; Nix, who knows what it is to make people follow handwriting; the
+Regent's court, who "were not consulted". **Fixed penultimate scene:** the guild stands in the
+hall of the first glass with the means to mend the choir of likenesses, which would keep the
+world asleep for another age on a forgery, and with Ysolde's own likeness in their hands. The
+climax reframes level 50: the count the Elder kept was already mostly glass, and she did not know.
+
+### The Hush, level 60: who is listening
+
+Under the northern ice is the mother of dragons. The goblins' old word for her is the Sleeper.
+The line every dragon sings is what a child calls back to a mother who would otherwise get up
+and look for it, and her getting up is the end of the cold world. Vaskyr under the mountain was
+the same story turned over: a mother saying *I am here* to a child she could not reach. The
+giants of the ice are her warders as Brann was Vaskyr's, and for the same reason no relief has
+come. **Fixed penultimate scene:** the guild at the ice with everything it has gathered since
+level 1 that can say *I am here* and mean it: the Elder if she lives, Vaskyr and the hatchling or
+the voice in the crucible or the child the goblins raised, Ysolde, Ilse and the frogs with their
+verse of doubt, the hollowed singers of Emberdeep, and a road of lamps. The question of the
+ending is whether a mother can be *asked* to go on sleeping by voices that are not her
+children's, and told the truth about why they are fewer. Every earlier choice changes who is
+there to sing. No ending is written yet, on purpose.
+
+### Sources for the craft notes
+
+- [BSFA interviews Adrian Tchaikovsky](https://bsfa.co.uk/BSFA-Interviews-Adrian-Tchaikovsky)
+- [How to Write Absurdly Well, Adrian Tchaikovsky (transcript)](https://sozai.app/transcript/write-absurdly-well-adrian-tchaikovsky/)
+- [Reimagining What It Means to Be Human: Adrian Tchaikovsky, Alien Ecologist (Reactor)](https://reactormag.com/reimagining-what-it-means-to-be-human-adrian-tchaikovsky-alien-ecologist/)
+- [Goodreads interview with Adrian Tchaikovsky](https://www.goodreads.com/author_blog_posts/7018346-interview-with-adrian-tchaikovsky)
+- [C. Thi Nguyen, Games: Agency as Art (PhilArchive)](https://philarchive.org/archive/NGUGAA)

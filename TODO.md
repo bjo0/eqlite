@@ -8,7 +8,7 @@ takes the next number (55) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -16,10 +16,10 @@ takes the next number (55) and goes under the category it fits.
 
 **Content**
 - 52. Commissions: the other twelve classes' chains and their gear checks (after the first slice is played)
-- 54. Kunark (cap 55) and Velious (cap 60): the endgame again, harder
+- 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder
 
 **Design**
-- 55. Investigate: what C. Thi Nguyen's philosophy of games can teach this one
+- 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -149,42 +149,80 @@ The same over the internet, for people who are not on the same network.
 
 ## Content
 
-### 54. Kunark and Velious: soft caps and the endgame again
+### 54. Sathrene and the Hush: soft caps and the endgame again
 
 Level 50 becomes a soft cap. Once the guild has beaten the old world's level 50 content (the last
-Wyrmspine raids, the Sleepless King), Kunark opens and the cap rises to 55. There the endgame
+Wyrmspine raids, the Sleepless King), Sathrene opens and the cap rises to 55. There the endgame
 repeats at higher difficulty: a Third Proving, duos, trios and commissions again, each harder and
-stranger than before, with gear a step above. Beating Kunark's top opens Velious, with a cap of 60,
+stranger than before, with gear a step above. Beating Sathrene's top opens the Hush, with a cap of 60,
 and the same again, crazier still. To work out when we build it: what exactly unlocks each (which
 fights, and does the whole guild or one character need to have won them), new zones and raids for
 50 to 55 and 55 to 60, spell lists past 50 (they stop at 50 now), how experience and the
 seventh-per-capped-adventurer boost count against a cap that moves, and whether a commission's
-rank carries over or starts again.
+rank carries over or starts again. The story for both is designed in `docs/world.md` ("Sathrene, level
+55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
 
 ---
 
 ## Design
 
-### 55. Investigate: what C. Thi Nguyen's philosophy of games can teach this one
+### 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game
 
-Read C. Thi Nguyen (*Games: Agency as Art*, and the essays on gamification and value capture) and
-work out what would make this game better. Questions to bring to it: games as the art of agency
-(the designer sculpts what the player wants and what they can do; which agencies do our fourteen
-classes, the trials and the commissions each let a player try on, and are any of them the same
-one twice?); striving play against achievement play (is the fun in the pull, or only in the
-prize, and does the endgame gear chase tip it the wrong way?); the aesthetics of one's own
-action (harmony between the obstacle and the ability, the elegant solution; do our fights leave
-room for one?); value capture and the seduction of clear, simple scores (levels, ranks, the
-experience boost: where does a number replace the thing it was counting, and can the story's own
-theme of counting and debts be made to answer it?); and disposable ends (the player takes up a
-goal for the sake of the struggle and puts it down again). Come back with concrete changes, not
-a book report.
+One investigation, because they turn out to be about the same thing. Tchaikovsky is how to tell
+it (world first, plot as information reaching the right person, side threads that funnel, things
+named early and painted in late, climaxes that each reframe the last, the other mind as a
+person). Nguyen is what a game is for (the art of agency; striving play, where the goal is taken
+up for the sake of the struggle; value capture, where a clear score replaces the thing it
+counted). The first pass is written up in `docs/world.md` under "Act IV and after" and was used
+to write Act IV (to-do 56). Tchaikovsky was read from interviews; Nguyen only from summaries of
+*Games: Agency as Art*, so the proper read is still owed: the book, "Value Capture", and the
+essays on gamification.
+
+Proposals from the first pass, none built, for Barry to pick from:
+- **Name the agency.** Each class trial teaches one way of being an agent (the puller's
+  patience, the enchanter's control). Say so in a line when it is won, beside the prize, and
+  check that no two of the fourteen teach the same one.
+- **Reward the manner, not only the win.** A repeated commission gives more gear at each rank.
+  Record instead, or as well, how it was won (nobody fell, no helper, the fastest) so that a
+  better fight is the thing sought. This is Nguyen's "aesthetics of one's own action".
+- **Watch the scores that could capture.** Levels, ranks and the experience boost are clear and
+  simple and pull hard. The story now has an answer in its own terms (the count, the roll, the
+  column Edda was proud of). After the lamps are lit, the guild hall could show the roll of
+  names struck beside the takings: a number that is deliberately not a score.
+- **Make losing worth having.** If the goal is disposable, a defeat in a trial should cost
+  nothing and teach something: one line on what went wrong.
+- **An elegant answer for every fight.** The stock scripts lose most solo trials, which is the
+  right sign. The play-test question for each is whether there is one clean solution a player
+  can find and feel clever for.
 
 ---
 
 # Done
 
 ## Content
+
+### 56. Act IV: the story carried from level 28 to the Open Sky
+
+Asked for: the dead-share explained properly, and the story, with its interiority and its
+non-obvious outcome, carried through to the end; then, learning from Adrian Tchaikovsky, one
+continuous story with rising climaxes at 28, 50, 55 and 60.
+
+Built (`Sources/GameCore/StoryAct4.swift`, design in `docs/world.md`):
+- The dead-share: after the cairn Edda reads out the Hall's articles once (the lamps, one at a
+  time, the dead-share and that a name is not struck until it is carried), and her confession
+  now says what it is.
+- Four quests: Past the Stone (Pell, 35), A Part for Many Voices (Ilse, 41), The Climbers' Book
+  (Edda, 45), Called Three Times (Maren, 48). A new person, Ysolde Marrane, at the top of the
+  Open Sky. Two ways to end it, Lit and Fewer, with the Act III ending deciding what Maren has
+  to tell. Chapters XIV to XVII of the account, XVI from the Elder's side.
+- The Open Sky raid stays after the peaceful ending, as the Elder trying the guild.
+- Sathrene (55) and the Hush (60) are designed, not built: see to-do 54.
+- `simcheck story` now hails people as often as they have news, at level 50, and plays the
+  peaceful ending.
+
+Not done: none of it is recorded (see the plan from `scripts/voices.py plan --only act4`), the
+"Fewer" ending is checked only by the build, and nobody has played it. Ysolde stands a step
+from the link at the mouth of the second cave; if the sky warders reach that far she needs moving.
 
 ### 36. Goofy things players really did
 

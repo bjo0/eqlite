@@ -69,10 +69,12 @@ func storyCheck(_ args: [String], party: [Character]) {
     // Play each quest: talk to the giver until it starts, do each step's deeds, talk to whoever wants the report.
     var log = QuestLog()
     func converse(_ who: String, until done: () -> Bool) {
-        var asked = Set<String>(), queue = ["hail"]
+        // Hailed again for as long as there is something new to hear: news is said once and then gives way.
+        var asked = Set<String>(), queue = ["hail"], hails = 0, last: [String] = []
         while let k = queue.first, !done() {
             queue.removeFirst()
-            guard asked.insert(k).inserted, let t = Story.reply(who, k, log, level: 35) else { continue }
+            guard k == "hail" || asked.insert(k).inserted, let t = Story.reply(who, k, log, level: 50) else { continue }
+            if k == "hail" { hails += 1; if t.say == last || hails > 8 { continue }; last = t.say; queue.append("hail") }
             _ = Story.perform(t.deeds, &log)
             queue.append(contentsOf: Story.keywords(in: t.say))
         }
@@ -88,8 +90,11 @@ func storyCheck(_ args: [String], party: [Character]) {
                 case .kill: log.counts["\(q.id)/\(s)/\(i)"] = g.count
                 case .collect(let it): log.items[it] = g.count
                 case .flag(let f):
-                    if f.hasPrefix("met.") { converse(String(f.dropFirst(4))) { log.has(f) } } else { log.set(f) }
+                    if f.hasPrefix("met.") { converse(String(f.dropFirst(4))) { log.has(f) } }
+                    else if f == "sky.settled" { converse("ysolde") { log.has(f) } }
+                    else { log.set(f) }
                     if f == "debt.settled" { log.set("end.returned") }      // this run gives the First Fire back; the other endings are played below
+                    if f == "sky.settled", !log.has("sky.asked") { failures.append("opensky: the Elder cannot be answered") }
                 case .talk: break
                 }
             }
@@ -108,7 +113,7 @@ func storyCheck(_ args: [String], party: [Character]) {
         for p in Story.people where p.inTown != nil { converse(p.id) { false } }      // everyone's last word can be said
         log = kept
     }
-    for c in Story.chapters where !Story.test(c.when, log, level: 35) && !c.note.id.hasPrefix("ch.kept") && !c.note.id.hasPrefix("ch.given") && !c.note.id.hasPrefix("ch.cold") {
+    for c in Story.chapters where !Story.test(c.when, log, level: 50) && c.note.id != "ch.fewer" && !c.note.id.hasPrefix("ch.kept") && !c.note.id.hasPrefix("ch.given") && !c.note.id.hasPrefix("ch.cold") {
         failures.append("chapter \(c.note.id): never opened")
     }
     // Giving the First Fire back: it can be lifted from the forge, and laying it on the chain ends the Roost without a fight.

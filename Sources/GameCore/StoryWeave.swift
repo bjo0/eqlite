@@ -23,37 +23,40 @@ private func news(_ id: String, _ when: Cond, _ say: [String], _ more: [Deed] = 
 extension Story {
     /// In the order they are met; the last of the old quests comes after everything that leads to it.
     public static let quests: [Quest] = coreQuests.filter { $0.id != "lastclause" } + weaveQuests.filter { $0.id != "firstfire" }
-        + coreQuests.filter { $0.id == "lastclause" } + weaveQuests.filter { $0.id == "firstfire" }
+        + coreQuests.filter { $0.id == "lastclause" } + weaveQuests.filter { $0.id == "firstfire" } + act4Quests
     public static let questItems: [QuestItem] = coreItems + [
         QuestItem(id: "firstfire", name: "the First Fire", blurb: "The size of a wine cask and the weight of a sleeping child. Warm as bread. It turns, slowly, toward whoever is speaking.", from: [], chance: 0),
     ]
     public static let notes: [Note] = coreNotes + weaveNotes + epicNotes
     static let boons: [(String, String, [Act])] = coreBoons + [
         ("end.returned", "ember3", [.depart("vaskyr"), .say("The Roost is empty. The chain lies where it fell, and the rock is already cooler underfoot.")]),
+        ("sky.asked", "spine3", [.say("The link on the cave floor is empty. Beyond the arch she is waiting with her wings folded, as she said she would be: to hear what you have learned to carry.")]),
     ]
 
     /// Flags raised when one of these dies, whoever asked for it and whether or not anyone did.
     static let killFlags: [String: [String]] = [
         "krag": ["slain.krag"], "uggul": ["slain.uggul"], "lord": ["slain.lord"], "skrit": ["slain.skrit"],
-        "brann": ["slain.brann"], "greymane": ["slain.greymane"], "vaskyr": ["slain.vaskyr", "debt.settled"],
+        "brann": ["slain.brann"], "greymane": ["slain.greymane"], "vaskyr": ["slain.vaskyr", "debt.settled"], "athravane": ["slain.athravane", "sky.settled"],
     ]
     /// (flag, quest): once the flag is up the quest can no longer be done, and is closed without its reward.
     static let voids: [(String, String)] = [("end.returned", "lastclause")]
     /// The level a gift handed over in talk is made at (5 where not listed).
-    public static let giftLevel: [String: Int] = ["q.lamppin": 10, "q.factorchain": 30, "q.hitch": 30, "q.lamp": 30]
+    public static let giftLevel: [String: Int] = ["q.lamppin": 10, "q.factorchain": 30, "q.hitch": 30, "q.lamp": 30, "q.openlink": 50]
     /// Writers of notes who are nobody you can talk to. Their voices are cast in Assets/Voice/cast.json.
     static let writers: Set<String> = ["orlenne", "krag", "orc", "skrit", "goblin", "regent", "brann", "ysolde"]
 
     /// Everyone, with what the weave gives them to say laid over what they said already.
-    public static let people: [NPC] = corePeople.map { p in
-        guard let x = more[p.id] else { return p }
+    public static let people: [NPC] = (corePeople.map { lay(more, over: $0) } + newPeople).map { lay(act4, over: $0) } + act4People
+
+    private static func lay(_ layer: [String: (front: [Topic], late: [Topic])], over p: NPC) -> NPC {
+        guard let x = layer[p.id] else { return p }
         var topics = x.front, late = x.late
         for t in p.topics {
             if case .always = t.when { topics += late.filter { $0.key == t.key }; late.removeAll { $0.key == t.key } }
             topics.append(t)
         }
         return NPC(id: p.id, name: p.name, title: p.title, color: p.color, inTown: p.inTown, look: p.look, voice: p.voice, topics: topics + late)
-    } + newPeople
+    }
 
     // MARK: Quests
 
@@ -123,7 +126,8 @@ extension Story {
 
     /// The story so far, as it will one day be written down: a chapter is added to the journal
     /// when its condition first holds. Where two chapters share a place, only one can ever hold.
-    public static let chapters: [(when: Cond, note: Note)] = [
+    public static let chapters: [(when: Cond, note: Note)] = weaveChapters + act4Chapters
+    static let weaveChapters: [(when: Cond, note: Note)] = [
         (.done("first_pull"), Note(id: "ch.lamp", title: "I. A Lamp in Daylight", text: "Fordwatch was a toll town with nothing left to charge a toll on. The river brought it barges, and the barges brought it grain, and above it on the hill the orcs of Tuskhold did what orcs do, which for twenty winters had been remarkably little. Nobody in the town remarked on it. A quiet you have not paid for is not a thing people look at closely.\n\nThe Lamplighters kept a hall on the square with a lamp over the door that burned at noon. The guildmistress was a woman called Edda Rourke, who had one hand on a ledger and one rule, and the rule was: one at a time. She had the newcomers prove they could count that far. They could. She wrote them into the book in pencil.\n\nIt is as well to say at the start that they were good people, the ones she wrote down that season. It matters later. They were about to become the strongest thing in the valley, and a great many persons were going to bring them a great many reasons.",
               by: ["narrator", "narrator", "narrator"])),
         (.done("strongbox"), Note(id: "ch.hands", title: "II. A Small Neat Hand", text: "The first odd thing was that an orc scout had begun to write things down. The second was that the writing in his strongbox was not his. It was small, patient and trained, and beneath every line of goblin script ran a line of trade-tongue, as if the writer had wanted to be quite sure of being understood by someone.\n\nThe archivist read it in a breath. Somebody was paying orcs to lift the old boundary stones of Orlenne out of the ground, whole, and paying more for the ones that arrived unchipped. She found this funny for as long as it took her to look at the seal.\n\nNobody asked, then, why a goblin would trouble to translate. It is the kind of question that only looks like a question afterwards.",
@@ -183,7 +187,7 @@ extension Story {
             T("what you read", .stage("silver", 1), ask: "Forty silver at first snow. Twenty winters. From the lamp woman.", [
                 "Yes.",
                 "*She opens the ledger at the back. There is a column there in a smaller hand than the rest.*",
-                "Gorth came down to the second stone the winter after the cairn. He'd lost orcs that day too. He said: forty, and we stay up. I had forty. It was Bran's and Wenna's and Osric's dead-share, sat in the strongbox waiting for me to have the face to carry it to their kin. I never had the face. So I gave it to him instead, and nobody died that year. And then it was the next year.",
+                "Gorth came down to the second stone the winter after the cairn. He'd lost orcs that day too. He said: forty, and we stay up. I had forty. It was Bran's and Wenna's and Osric's dead-share: the third of a year's take that the Hall owes the kin of its dead, sat in the strongbox waiting for me to have the face to carry it to their doors. I never had the face. So I gave it to him instead, and nobody died that year. And then it was the next year.",
                 "Twenty winters. I can show you every farm that's standing. I can't show you what I'd say to Sela Alder. I've tried it in this chair every night since she was eight.",
                 "You were asked to tell her first. I'm asking you to [let me tell her]. Not to spare me. So she hears it from the one who did it. But it's yours to carry now, and I'll not make you.",
             ]),

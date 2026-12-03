@@ -302,6 +302,7 @@ public enum Loot {
         I("q.factorchain", "First Factor's Chain", "quest", .neck, ac: 6, hp: 50, mana: 50, [.cha: 8], rare: true),
         I("q.hitch", "The Left-Hand Hitch", "quest", .ear, hp: 40, mana: 60, [.int: 6, .wis: 6], rare: true),
         I("q.lamp", "The Lamp over the Door", "quest", .offhand, hp: 50, mana: 50, [.wis: 5, .int: 5, .sta: 5], rare: true),
+        I("q.openlink", "A Filing from the Open Link", "quest", .ring, ac: 8, hp: 90, mana: 90, [.sta: 9, .wis: 7, .int: 7], rare: true),
     ]
 
     static func R(_ chance: Double, _ picks: [(String, Double)], count: Int = 1) -> LootRoll { LootRoll(chance: chance, picks: picks, count: count) }
