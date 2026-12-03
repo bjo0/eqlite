@@ -262,7 +262,8 @@ and you have split the camp. See "Feign death" in docs/formulas-and-status.md. T
 Whether you gain experience in a group depends on how your level compares with the group's.
 
 Done: "half plus five". You need half the group's median level plus 5 (never more than 3 under the
-median) to learn from its kills; see "Keeping up" in docs/formulas-and-status.md. The log says so
+median) to learn from its kills; see "Keeping up" in docs/formulas-and-status.md. Later loosened
+to never more than 4 under the median, so a 9 keeps up with a group of 12s or 13s. The log says so
 the first time it happens to someone, Edda has a field-book note for it (`leftbehind`, recorded
 in her voice), and the adventure screen warns before you enter, names a lower place, and
 suggests bringing the higher characters as helpers. Seven proved too tight for a level cap of 35.

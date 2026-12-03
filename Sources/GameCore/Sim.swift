@@ -952,7 +952,7 @@ public final class Simulation {
     static let runtGap = 4
     /// The "French dating rule". A member of a group learns from its kills only at or above half
     /// the group's median level plus `keepUpAdd`; anyone within `keepUpNear` of the median always does.
-    public static var keepUpAdd = 5, keepUpNear = 3
+    public static var keepUpAdd = 5, keepUpNear = 4
     public static func keepUpLevel(_ levels: [Int]) -> Int {
         guard levels.count > 1 else { return 0 }
         let s = levels.sorted()
