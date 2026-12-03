@@ -155,6 +155,37 @@ The same over the internet, for people who are not on the same network.
 
 ## Content
 
+### 52. Commissions: the other twelve classes
+
+What a commission is: gear made for one class and won by others. At 48 to 50 a class's three best
+pieces come from a chain of three short trials that the class itself cannot do alone: one of its
+feeder classes wins the first piece solo, the other two win the second as a pair, and the class
+claims the third beside a feeder. Each piece is locked to the class it is for. The point is to
+give every class a reason to be levelled for somebody else's sake, and a guild a reason to hold
+all fourteen. The Long Watch opens the chains; the Sleepless King is the fight that cannot be won
+without the gear. Since to-do 53 a chain can be won again at a higher rank for a stronger piece.
+
+Built (the first slice, waiting on a play-test): the Long Watch, the Warrior's chain, the
+Enchanter's chain, and the Sleepless King as their gear check.
+
+Left to build, and all this number now means: the same for the other twelve classes.
+- Twelve chains of three trials each (36 trials, 36 pieces of gear, a briefing for each), using the
+  feeders already agreed: Cleric from Paladin, Druid, Necromancer; Shaman from Necromancer, Ranger,
+  Rogue; Bard from Ranger, Rogue, Wizard; Monk from Shadow Knight, Rogue, Paladin; Paladin from
+  Cleric, Warrior, Bard; Shadow Knight from Warrior, Shaman, Enchanter; Ranger from Druid, Bard,
+  Monk; Druid from Shaman, Cleric, Magician; Necromancer from Shadow Knight, Enchanter, Cleric;
+  Magician from Wizard, Shaman, Enchanter; Wizard from Magician, Cleric, Bard; Rogue from Monk,
+  Warrior, Bard.
+- Something that checks for the new gear, as the Sleepless King checks for the first two classes'.
+
+Not to start until the first slice has been played, because the answers change what gets built
+twelve more times: is the shape right (solo, pair, claim), is the Watch a good first lesson, and
+does the Sleepless King really need the gear?
+
+To settle first: to-do 58 has since made the five raids at 50 a ladder of checks. The "gear checks"
+here were written before that. Either the raids become the checks for commission gear (each raid
+wanting certain classes' pieces), or commissions keep fights of their own like the Sleepless King.
+
 ### 54. Sathrene and the Hush: soft caps and the endgame again
 
 **Postponed.** Barry's decision, 3 December 2026: no work on the game past level 50 until he has
