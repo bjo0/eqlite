@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (64) and goes under the category it fits.
+takes the next number (72) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -17,15 +17,24 @@ takes the next number (64) and goes under the category it fits.
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
 **Design**
-- 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
-- 61. Humor and music: Lark the bard really sings, and the game is funnier
 - 63. "Run for the zone line": there is no zone line to run for
+- 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
+- 71. Changing target with attack on sends you running across the zone
+
+**Humor and music**
+- 64. A writers' guide for the humor, and what the fourteen think of each other
+- 65. Remarks: the adventurers say something after a fight (after 64)
+- 66. Lark's songbook: the words (after 64)
+- 67. The singing test, on or after 2 January 2027 (about 3,000 credits)
+- 68. Record the songbook and play it in the game (after 66 and 67; 50,000 to 60,000 credits)
+- 69. A lute figure for each bard song in a fight (a few hundred credits)
 
 **Voice**
 - 62. Re-record the last 87 directed lines, on or after 3 January 2027 (ElevenLabs credits ran out)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
+- 55. Craft: the rest of Nguyen's writing, a stopping point for commission ranks, the roll of names
 
 ---
 
@@ -198,9 +207,153 @@ recordings, so nothing is silent in the meantime. The credits reset on 2 January
 - Listen to a handful of the directed lines against their old versions before moving this to Done;
   if a direction made a line worse, change it in `acting.txt` and the line is made again.
 
+## Humor and music
+
+### 64. A writers' guide for the humor, and what the fourteen think of each other
+
+From to-do 61. No credits needed. Everything funny written after this is written against it.
+
+- The guide: the ten rules and the seven kinds of two-height joke from `docs/humor-and-music.md`,
+  made into a short working document with two or three examples of each kind in this game's own
+  voices, and the places humor may not go (a death in the story, a loss that matters, a
+  revelation).
+- A table of the fourteen adventurers against each other: what each thinks of every other one and
+  what the two of them would talk about (Aldous and anyone whose plan it was; Emmet's elemental;
+  Wynne, who has buried enough of them). Banter is written from the table, not invented line by
+  line.
+- The townspeople and the narrator: a line each on how far their register bends toward a joke.
+
+Done when the guide and the table are in `docs/` and Barry has read them.
+
+### 65. Remarks: the adventurers say something after a fight
+
+From to-do 61. Today each of the fourteen speaks once, in the class guide, and never again. Give
+them somewhere to be heard. Text first; recording is a later run of `scripts/voices.py`.
+
+- When a fight ends, one or two of those who were in it may say a line, shown where the summary is.
+  What can call a line: a win, a wipe, a trial lost, who fell and who did not, a level gained, a
+  drop for somebody else's class, who was left at home, a narrow win, a first time in a zone.
+- Each line is tied to a particular event and to who is present, and is retired once heard. When
+  nothing unheard fits, nobody speaks. No line twice, per save.
+- Lines between two adventurers come from the table in to-do 64.
+- A first set large enough that a play-through to level 20 does not run dry; count them and say so.
+- `simcheck` checks that every line names speakers that exist and that every event has lines.
+
+Needs to-do 64 first.
+
+### 66. Lark's songbook: the words
+
+From to-do 61. No credits needed; this is the writing, so that recording (to-do 68) is only
+recording.
+
+- Two or three stanza shapes, fixed, and one tune for each mood (a win, a disaster, a lament),
+  each tune described in words the way `scripts/music.py` describes the theme. Every verse fits
+  one of the shapes, so a new verse goes to an old tune.
+- The songs: one for the guild itself (the one worth humming), songs for the story's big wins,
+  verses for a trial lost badly and for a commission won, and one straight song, kept for the
+  moment that earns it. Every song is Lark wanting something, and retells what happened with spin.
+- For each song, the event that calls it and where it is heard (the guild hall after coming home
+  is the first place; a camp between fights if it fits).
+- Until there are recordings the words can be read in the game as a song sheet, the way notes are.
+
+Needs to-do 64 first. Original in words and tune; nothing borrowed.
+
+### 67. The singing test (on or after 2 January 2027)
+
+From to-do 61. About 3,000 credits. Decides how to-do 68 is done, or whether it can be.
+
+Take one short song from to-do 66 and make it three ways, as set out in
+`docs/humor-and-music.md`:
+- A. Eleven Music with the lyrics and a description of the singer.
+- B. The same, with the vocal split off and converted to Lark's voice by Voice Changer, then laid
+  back over the accompaniment.
+- C. A rough sung guide recorded at a microphone (Barry, or anyone) converted to Lark's voice,
+  over a lute bed.
+
+Listen for: whether Voice Changer keeps the tune, whether it still sounds like Lark, what
+stem separation costs, and whether the singer in A holds from one song to the next. Also try a
+single spoken line with `[sings]` for a hummed aside. Write down what was found and what each
+cost, and choose.
+
+Competes with to-do 62 for January's credits (62 needs about 9,900).
+
+### 68. Record the songbook and play it in the game
+
+From to-do 61. Roughly 50,000 to 60,000 credits for ten songs of 45 seconds with retakes, by
+route B; more than a month's credits may hold, so it can be done a few songs at a time.
+
+- `scripts/songs.py`, in the manner of `music.py` and `voices.py`: a plan and a budget, a manifest
+  of what each recording was made from, nothing paid for twice.
+- Playback: a song is heard where to-do 66 says, with the zone or theme music faded out, not just
+  lowered, and the words shown as it is sung. Mute and skip work as for speech.
+
+Needs to-dos 66 and 67.
+
+### 69. A lute figure for each bard song in a fight
+
+From to-do 61. A few hundred credits (Sound Effects, 40 a second).
+
+A bard's song is a 3-second cast repeated all fight, so it cannot be sung each time. Give each
+kind of song (march, hymn, anthem, lullaby, chant, chain, binding, psalm, discord) a short lute
+phrase of its own, played quietly when Lark begins it, so a player can hear what she is weaving
+without looking. Decide by ear whether every cast plays it or only a change of song.
+
 ## Design
 
-### 61. Humor and music woven into the game
+### 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
+
+From to-do 55, as changed by the proper read of Nguyen (`docs/humor-and-music.md`, part 3). All of
+it is said in words after the fight, by somebody in the guild; none of it is a number, a total or
+a meter, and none of it is paid in gear.
+
+- **On a win, the agency.** One line naming the way of acting the trial taught (the puller's
+  patience, the enchanter's control). First write the fourteen down side by side and check that no
+  two teach the same one.
+- **On a win, the manner.** Several kinds of praise that cannot be ranked against one another:
+  nobody fell; done with the fewest spells; won by the one who usually stays home; won the way the
+  briefing never mentioned. The sim reports which were true; one is said. Never "the fastest".
+- **On a loss.** One plain line on why it was lost (`SimHints.swift` may already know), and
+  nothing taken away. A trial lost in a ridiculous way is where a joke belongs, and where one of
+  Lark's verses (to-do 66) can be called.
+
+The remarks of to-do 65 are the place these are shown, so build that first or with it.
+
+### 63. "Run for the zone line": there is no zone line to run for
+
+Asked for (Barry, 3 December 2026). When Edda gives the first pull she says "If it goes wrong, run
+for the zone line, and run *away* from your friends, not to them" (`StoryContent.swift`, the
+`first_pull` quest). Nothing in a zone is a zone line. The only ways out today are the Leave button
+(`leaveBattle()` in `AppModel.swift`) and an evacuation spell, which says it takes the party "to
+the zone entrance"; no map marks an entrance, and a monster has no leash, so running does not shake
+it either.
+
+Either make it true or change the line. To make it true: a marked way out on every zone's map
+(drawn so it reads at a glance, and named in the field book), and a rule for what reaching it
+does: whether the party leaves with what it has, whether monsters following stop there, and what
+one adventurer crossing alone means for the rest. Edda's line and its recording follow whichever is
+chosen.
+
+### 71. Changing target with attack on sends you running across the zone
+
+Asked for (Barry, 3 December 2026). With auto-attack on, pressing Y (or Tab) to cycle targets can
+land on a monster a long way off, and the adventurer runs to it: a new target while attack is on
+sets the chase (`Sim.swift`, "attack is on: go after the new target"; `nextTarget()` in
+`AppModel.swift`).
+
+Barry's suggestion: changing target turns auto-attack off. To settle when it is built: whether
+that holds for every change of target or only one made by cycling (a click on a monster in reach
+may still want to carry the attack over), and whether cycling should also prefer what is near or
+already in the fight.
+
+---
+
+---
+
+# Done
+
+## Design
+
+### 61. Humor and music woven into the game (researched and split)
 
 Asked for (Barry, 3 December 2026). What he loved in The Witcher television series was the humor,
 and the songs sung by its bard. Do the same here: use Lark's own voice (the bard of to-do 59) to
@@ -224,24 +377,9 @@ landing for a ten-year-old and some for a forty-year-old, often in the same scen
 kind of joke, and none that needs the other audience to leave the room.
 
 Researched on 3 December 2026: `docs/humor-and-music.md` (what ElevenLabs can do for singing, how
-the songs and jokes should be written, where the game stands). Not yet split into tasks.
+the songs and jokes should be written, where the game stands). Split into to-dos 64 to 69.
 
-### 63. "Run for the zone line": there is no zone line to run for
-
-Asked for (Barry, 3 December 2026). When Edda gives the first pull she says "If it goes wrong, run
-for the zone line, and run *away* from your friends, not to them" (`StoryContent.swift`, the
-`first_pull` quest). Nothing in a zone is a zone line. The only ways out today are the Leave button
-(`leaveBattle()` in `AppModel.swift`) and an evacuation spell, which says it takes the party "to
-the zone entrance"; no map marks an entrance, and a monster has no leash, so running does not shake
-it either.
-
-Either make it true or change the line. To make it true: a marked way out on every zone's map
-(drawn so it reads at a glance, and named in the field book), and a rule for what reaching it
-does: whether the party leaves with what it has, whether monsters following stop there, and what
-one adventurer crossing alone means for the rest. Edda's line and its recording follow whichever is
-chosen.
-
-### 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game
+### 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (read and split)
 
 One investigation, because they turn out to be about the same thing. Tchaikovsky is how to tell
 it (world first, plot as information reaching the right person, side threads that funnel, things
@@ -254,8 +392,8 @@ to write Act IV (to-do 56). Tchaikovsky was read from interviews; Nguyen only fr
 essays on gamification.
 
 The proper read and the research for to-do 61 were done together on 3 December 2026 and are
-written up in `docs/humor-and-music.md`, with a verdict on each proposal below. Not yet split into
-tasks.
+written up in `docs/humor-and-music.md`, with a verdict on each proposal below. Split: to-do 70
+takes the first, second and fourth proposals as changed by the read.
 
 Proposals from the first pass, none built, for Barry to pick from:
 - **Name the agency.** Each class trial teaches one way of being an agent (the puller's
@@ -274,11 +412,14 @@ Proposals from the first pass, none built, for Barry to pick from:
   right sign. The play-test question for each is whether there is one clean solution a player
   can find and feel clever for.
 
----
-
----
-
-# Done
+Left over, to pick up only if wanted:
+- The rest of the reading: the book *Games: Agency as Art* itself, *The Score* (2026), "How Twitter
+  Gamifies Communication", "The Right Way to Play a Game", "The Seductions of Clarity".
+- Commission ranks climb without end for stronger gear, the structure here most likely to capture
+  a player. Give them a point at which somebody in the guild says "enough". Belongs with the
+  play-test of to-do 53.
+- The roll of names struck, shown beside the takings after the lamps are lit.
+- "An elegant answer for every fight" stays a play-test question (to-do 2).
 
 ## Content
 
