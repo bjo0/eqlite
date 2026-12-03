@@ -4,14 +4,14 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (48) and goes under the category it fits.
+takes the next number (49) and goes under the category it fits.
 
 ## Open, at a glance
 
 **Waiting on a play-test** (see the section below): 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Content**
-- 36. Goofy things players really did: research the lore, plan how our game could allow them
+- 48. Bind and run back: the conveyor belt of level 1s (phase 1 of the plan from 36)
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -81,16 +81,14 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 
 ## Content
 
-### 36. Goofy things players really did
+### 48. Bind and run back
 
-EverQuest allowed some wild things. One remembered example: a raid of level one characters on the
-dragon Lord Nagafen ("Naggy"), who bound themselves inside his zone, died, ran straight back and
-threw themselves at him again and again until, as remembered, he died, though it is not clear how.
-
-Look up what players have written about that raid and about similar goofy feats (zerging a boss
-with a crowd of the newly made, and whatever else turns up), work out which rules made each one
-possible, and write a plan for what our game would need so that players could do the same sort of
-thing here. Research and a plan first; building follows from the plan.
+Phase 1 of the plan in `docs/goofy-feats.md`: a bind stone at each zone's entrance, the bound dead
+rise there after a short wait (weakened for a minute), a wipe ends the run only when the party
+gives up or nobody can rise, monsters with nobody left go home and heal, and a `@rush` rule walks
+a risen character back to the fight. The dragon keeps a tally of who it has eaten. Test with
+`simcheck zerg` (level 1 warriors against Krag). Phases 2 to 4 (a rabble past the group cap,
+corpses and naked runs, checking the other feats) follow once this has been played.
 
 ## Multiplayer
 
@@ -108,6 +106,24 @@ The same over the internet, for people who are not on the same network.
 # Done
 
 ## Content
+
+### 36. Goofy things players really did
+
+EverQuest allowed some wild things. One remembered example: a raid of level one characters on the
+dragon Lord Nagafen ("Naggy"), who bound themselves inside his zone, died, ran straight back and
+threw themselves at him again and again until, as remembered, he died, though it is not clear how.
+
+Look up what players have written about that raid and about similar goofy feats (zerging a boss
+with a crowd of the newly made, and whatever else turns up), work out which rules made each one
+possible, and write a plan for what our game would need so that players could do the same sort of
+thing here. Research and a plan first; building follows from the plan.
+
+Done on 2 December 2026: research and a plan, in `docs/goofy-feats.md`. No written account of a
+level 1 kill of Nagafen turned up; the nearest are guilds who would "bind and naked rush", a
+fifty-person pickup raid, Fansy's charmed giants, trains, feign-death raids, the High Pass ledge
+and Kerafyrm. As remembered by someone there, Nagafen's area attacks meant no level 1 ever got a
+swing in: it was a conveyor belt into the fire, so the plan makes the belt possible and leaves
+the arithmetic honest (a crowd of level 1s can kill Krag, not a dragon). Phase 1 is to-do 48.
 
 ### 20. Epic dungeon and dragon fights
 
