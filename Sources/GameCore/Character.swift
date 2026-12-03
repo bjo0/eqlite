@@ -387,22 +387,12 @@ public struct Character: Codable, Identifiable {
     /// Whether an ability sits on the numbered bar or in the spell menu. Lasting buffs start in the menu.
     public func onBar(_ id: String) -> Bool { barPins?[id] ?? (Abilities.all[id]?.barByDefault ?? true) }
 
-    /// The trial that must be won before this character can rise past its level, if one is in the way.
-    public var held: TrialGate? { World.gate(cls, level: level, passed: passed ?? []) }
-    /// The next trial on the way up that this character has not won yet.
-    public var nextTrial: TrialGate? {
-        World.gates(cls).first { $0.top >= level && !$0.trials.contains { (passed ?? []).contains($0.id) } }
-    }
-    /// Held by a trial with the bar already full: anything more is wasted until it is won.
-    public var waiting: Bool { xp >= xpToNext && held != nil }
-
-    /// Returns true if at least one level was gained. A trial in the way stops the bar at full.
+    /// Returns true if at least one level was gained.
     public mutating func addXP(_ x: Double) -> Bool {
         guard level < Character.levelCap else { return false }
         xp += x
         var dinged = false
         while xp >= xpToNext && level < Character.levelCap {
-            if held != nil { xp = xpToNext; break }
             xp -= xpToNext; level += 1; dinged = true
         }
         if dinged { ensureSkills() }      // newly learned abilities get a starting skill

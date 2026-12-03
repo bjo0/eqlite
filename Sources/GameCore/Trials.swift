@@ -55,7 +55,9 @@ private func T(_ id: String, _ name: String, _ blurb: String, lv: Int, at: Int? 
                _ mobs: [MobTemplate], camps: [[String]], loners: [String] = [], alts: [[ClassKind]] = [], wards: [Ward] = []) -> Scenario {
     let seed = id.unicodeScalars.reduce(UInt64(7)) { $0 &* 31 &+ UInt64($1.value) }
     let key: (String) -> String = { "x." + $0 }
-    let play = at ?? lv, shift = play - lv
+    // At the level cap a monster's health has outgrown what an adventurer gains, so the Third Proving's
+    // monsters stand four levels under the trial: on stock scripts it then plays as it did at 30.
+    let play = at ?? lv, shift = play - lv - (at == World.provingLevel ? 4 : 0)
     let moved = mobs.map { m -> MobTemplate in var m = m; m.level += shift; return m }
     var s = Scenario(id: id, name: name, blurb: blurb, levels: play...(play + 2), maxParty: classes.count, objective: key(camps.last![0]),
                      templates: table(moved), floor: floor, wall: wall) {
@@ -330,110 +332,94 @@ extension World {
 
     // MARK: The Third Proving
 
-    /// Where each class meets its Third Proving: once the spells it asks about are in hand, and spread
-    /// out so that a guild is never held all at once. Written for 30; played here. Winning it is the one
-    /// trial an adventurer must have behind them to rise past the top of its range.
-    public static let proving: [ClassKind: Int] = [
-        .wizard: 21,        // harvest (20), whirl (17)
-        .magician: 22,      // the kit is whole by 16; the elemental carries it
-        .warrior: 23,       // bulwark (15) and bash: a test of habits, not spells
-        .rogue: 24,         // evade, and the stealth to use it
-        .enchanter: 24,     // the whole-room sleep (22)
-        .cleric: 25,        // complete heal (20), group heal (24)
-        .druid: 25,         // immolate (25), evacuation (22)
-        .necromancer: 26,   // sleep (22), and the dead to borrow
-        .bard: 27,          // binding (20), psalm (25)
-        .paladin: 27,       // symbol (24), greater heal (22)
-        .ranger: 28,        // the second strength (26), root and the bow
-        .shaman: 29,        // the spirit (24), cannibalize (23), charm animal (25)
-        .monk: 30,          // feign death, played the slow way
-        .shadowKnight: 32,  // feign (24), boil (28), the skeleton's haste (29), the rune (31)
-    ]
+    /// Where every class meets its Third Proving: at the top, with everything it will ever learn in
+    /// hand. Written for 30; played at 48 to 50, its monsters at 44 and up. Nothing holds anyone back on the way.
+    static let provingLevel = 48
 
-    static let soloThirty = Zone(id: "solo30", name: "Solo Trials: the Third Proving", blurb: "Each class's own question, asked when its answer is in hand: somewhere between 21 and 32. Win it to rise past the top of its range.", scenarios: [
+    static let soloThirty = Zone(id: "solo30", name: "Solo Trials: the Third Proving", blurb: "Each class's own question, asked at the top with everything it will ever learn: level 48 to 50.", scenarios: [
         T("war30", "The Champion's Round", "Four bouts, four habits to break. The berserker must fall before you do: Bulwark early. Two chanters mend each other: bash one, then the other. The third man closes his own wounds, so never stop swinging. And the Champion drags back anyone who walks off to rest.",
-          lv: 30, at: proving[.warrior], [.warrior], open: false, floor: stone, wall: dark, [
+          lv: 30, at: provingLevel, [.warrior], open: false, floor: stone, wall: dark, [
             X("legion", "Round Berserker", 23, hp: 0.75, dmg: 1.8, flees: false, color: 0xB05030),
             X("oshm", "Round Chanter", 23, hp: 0.8, ab: ["mobheal"], color: 0x7FB0A0),
             X("oleg", "Round Mender", 24, hp: 1.1, flees: false, color: 0x4F9D6C, mend: 0.3),
             X("boss", "The Standing Champion", 25, hp: 2.2, dmg: 1.3, flees: false, named: true, summons: true, color: 0xB03030, size: 0.5),
           ], camps: [["legion"], ["oshm", "oshm"], ["oleg"], ["boss", "oshm"]]),
         T("clr30", "The Last Vigil", "Ser Anwen holds the line, and each blow from a Vigil-Breaker is a quarter of her. Complete Heal is slow and total: start it before she needs it. The shades throw fire and fear from the back: banish them first. If Anwen falls, the trial is lost.",
-          lv: 30, at: proving[.cleric], [.cleric], open: false, floor: crypt, wall: night, [
+          lv: 30, at: provingLevel, [.cleric], open: false, floor: crypt, wall: night, [
             X("skel", "Vigil Bones", 23, .undead, hp: 0.85, color: 0xD8D8C8),
             X("bknight", "Vigil-Breaker", 25, .undead, hp: 1.2, dmg: 1.7, color: 0xB0B0A0, size: 0.44),
             X("shade", "Vigil Shade", 24, .undead, hp: 0.7, ab: ["mobnuke", "mobfear"], color: 0x9090C0),
             X("boss", "The Unshriven", 27, .undead, hp: 2.6, dmg: 1.5, ab: ["mobtap"], named: true, color: 0x50C050, size: 0.5),
           ], camps: [["skel", "skel"], ["bknight", "shade"], ["bknight", "skel", "skel"], ["boss", "shade"]], wards: [Ward("Ser Anwen", .warrior, 28)]),
         T("pal30", "The Unhallowed Well", "The dead here have the living behind them. Your ward does nothing to a cultist, and a cultist's chant puts a thrall back on its feet: stun the chant, then cut down the one chanting. The Well-Keeper mends himself too. Keep a stun for him and Lay on Hands for yourself.",
-          lv: 30, at: proving[.paladin], [.paladin], open: false, floor: crypt, wall: night, [
+          lv: 30, at: provingLevel, [.paladin], open: false, floor: crypt, wall: night, [
             X("skel", "Well Thrall", 23, .undead, color: 0xD8D8C8),
             X("bknight", "Drowned Knight", 24, .undead, hp: 1.15, dmg: 1.1, color: 0xB0B0A0, size: 0.42),
             X("witch", "Well Cultist", 24, hp: 0.8, ab: ["mobheal", "mobdot"], color: 0xA0D060),
             X("boss", "The Well-Keeper", 26, hp: 2.4, dmg: 1.2, ab: ["mobheal", "mobtap"], flees: false, named: true, color: 0xC0A020, size: 0.52),
           ], camps: [["skel", "witch"], ["bknight", "witch"], ["bknight", "skel", "witch"], ["boss", "bknight"]]),
         T("rng30", "The Wind Pasture", "Nothing here can be snared, and all of it outruns you. But it can be rooted. Root, walk out of reach, shoot until the roots give, and root again. The menders stand still at the back: shoot them first.",
-          lv: 30, at: proving[.ranger], [.ranger], open: true, floor: 0x6A7A4A, wall: 0x3A3A2A, [
+          lv: 30, at: provingLevel, [.ranger], open: true, floor: 0x6A7A4A, wall: 0x3A3A2A, [
             X("legion", "Plains Runner", 25, hp: 1.2, dmg: 1.7, flees: false, immune: [.snare], color: 0xC0A060, speed: 5.6),
             X("witch", "Runners' Mender", 24, hp: 0.8, ab: ["mobheal"], color: 0xA0D060),
             X("boss", "Swift Hroth", 27, hp: 2.2, dmg: 1.7, flees: false, immune: [.snare], named: true, color: 0x807050, size: 0.5, speed: 5.4),
           ], camps: [["legion"], ["legion", "witch"], ["boss", "witch"]]),
         T("shd30", "The Sunken Chapel", "The dead do not frighten, so the old trick is no use. Three to a room is two too many: lie down, let the far ones lose interest, and stand up to the one at your feet. Ward them and drink them. The Gravecaller is alive and frightens very well, but he mends himself: bash the chant.",
-          lv: 30, at: proving[.shadowKnight], [.shadowKnight], open: false, floor: crypt, wall: night, [
+          lv: 30, at: provingLevel, [.shadowKnight], open: false, floor: crypt, wall: night, [
             X("skel", "Chapel Dead", 25, .undead, dmg: 1.2, immune: [.fear], color: 0xD8D8C8),
             X("ghoul", "Chapel Rotter", 25, .undead, hp: 1.1, ab: ["mobdot"], immune: [.fear], color: 0x7A9A7A),
             X("boss", "The Gravecaller", 27, hp: 2.3, dmg: 1.2, ab: ["mobheal", "mobnuke"], flees: false, named: true, color: 0x8A3030, size: 0.5),
           ], camps: [["skel", "skel"], ["skel", "skel", "ghoul"], ["boss", "skel", "skel"]]),
         T("dru30", "What Grows Back", "Moss trolls close their own wounds, and claws barely mark them, so a borrowed bear is no answer here. Fire is. Snare one, root its friend, and lay every burning thing you know on the same troll at once: it must lose blood faster than it grows it. You can leave in a hurry if it goes wrong.",
-          lv: 30, at: proving[.druid], [.druid], open: true, floor: 0x4E7040, wall: wood, [
+          lv: 30, at: provingLevel, [.druid], open: true, floor: 0x4E7040, wall: wood, [
             X("bear", "Marsh Bear", 29, .animal, f: "", hp: 1.5, dmg: 1.3, color: 0x8B5A2B, size: 0.48),
             X("brute", "Moss Troll", 24, hp: 1.2, dmg: 1.5, flees: false, immune: [.charm], color: 0x507040, size: 0.46, speed: 3.3, weapon: 0.3, mend: 0.3),
             X("witch", "Bog Witch", 24, hp: 0.8, ab: ["mobheal"], color: 0xA0D060),
             X("boss", "Old Regrowth", 27, hp: 2.2, dmg: 1.5, flees: false, immune: [.charm], named: true, color: 0x304820, size: 0.56, speed: 3.4, weapon: 0.3, mend: 0.35),
           ], camps: [["brute"], ["brute", "brute"], ["boss", "witch"]], loners: ["bear", "bear", "bear"]),
         T("mnk30", "The Slow Wardens", "A warden at every fire, slow and far beyond you, and nothing you were sent for stands apart from one. Throw from as far off as you can and let the quick ones outrun their warden to you. Lie down. The furthest loses interest first: get up when the warden has gone home and the one at your feet has not.",
-          lv: 30, at: proving[.monk], [.monk], open: true, floor: 0x6A5A4A, wall: soot, [
+          lv: 30, at: provingLevel, [.monk], open: true, floor: 0x6A5A4A, wall: soot, [
             X("oguard", "Fire Warden", 33, hp: 1.5, dmg: 1.6, flees: false, color: 0x2F5F7F, size: 0.48, speed: 3.3),
             X("gob", "Fire Runner", 23, f: "t", color: 0xC07040, speed: 4.9),
             X("boss", "The Quick Singer", 26, hp: 2.0, dmg: 1.0, ab: ["mobheal", "mobnuke"], flees: false, named: true, color: 0xFFD040, speed: 4.9),
           ], camps: [["gob", "oguard"], ["gob", "gob", "oguard"], ["boss", "oguard", "oguard"]]),
         T("brd30", "The Drover's Hounds", "The oxen are slow enough to walk away from, as before. The hounds are not: no march outpaces them. So a hound sleeps to the lullaby, or stands bound by the chant, while the oxen follow you round the field. Kill the hounds one at a time, face to face, behind the psalm.",
-          lv: 30, at: proving[.bard], [.bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
+          lv: 30, at: provingLevel, [.bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
             X("crawler", "Drove Ox", 23, .animal, hp: 1.2, dmg: 1.5, flees: false, color: 0x6A6040, size: 0.44, speed: 3.2),
             X("wolf", "Ox-Hound", 23, .animal, hp: 0.8, dmg: 1.2, flees: false, immune: [.snare], color: 0x808088, size: 0.34, speed: 5.6),
             X("boss", "The Drover", 25, hp: 2.2, dmg: 1.5, flees: false, named: true, color: 0x405030, size: 0.5, speed: 3.3),
           ], camps: [["crawler", "wolf"], ["crawler", "crawler", "wolf"], ["boss", "wolf", "wolf"]]),
         T("rog30", "The Changing of the Guard", "Out of doors this time, and the wardens walk. Watch a round before you move. The Bursar keeps a mender at his shoulder and closes his own cuts besides: knife the mender first, then open on him from behind, and evade to get behind him again before he heals over.",
-          lv: 30, at: proving[.rogue], [.rogue], open: true, floor: 0x5A5A48, wall: dark, [
+          lv: 30, at: provingLevel, [.rogue], open: true, floor: 0x5A5A48, wall: dark, [
             X("oguard", "Walking Warden", 36, hp: 1.3, dmg: 1.1, flees: false, color: 0x2F5F7F),
             X("witch", "Bursar's Mender", 24, hp: 0.7, ab: ["mobheal"], color: 0xA0D060),
             X("boss", "Bursar Quill", 26, hp: 1.8, dmg: 0.95, named: true, color: 0xC0A020, mend: 0.25),
           ], camps: [["oguard", "oguard"], ["oguard", "witch"], ["boss", "witch"]], loners: ["oguard", "oguard", "oguard"]),
         T("shm30", "The Rival Circle", "Their witch-doctors do what you do: mend the thrall and rot you. Slow the thrall and give it to your spirit. Root one witch-doctor, poison the other past what she can mend, and feed on yourself for the mana, because this is a long night.",
-          lv: 30, at: proving[.shaman], [.shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
+          lv: 30, at: provingLevel, [.shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
             X("brute", "Circle Thrall", 24, hp: 1.4, dmg: 1.6, flees: false, color: 0x907050, size: 0.46, speed: 3.8),
             X("oshm", "Circle Witch-Doctor", 24, hp: 0.9, ab: ["mobheal", "mobdot"], color: 0x7FB0A0),
             X("boss", "Grandmother Ash", 27, hp: 2.2, dmg: 1.0, ab: ["mobheal", "mobnuke", "mobdot"], flees: false, named: true, color: 0x905040, size: 0.5),
           ], camps: [["brute", "oshm"], ["brute", "oshm", "oshm"], ["boss", "brute", "oshm"]]),
         T("nec30", "The Unafraid", "Zealots: nothing dead to borrow, and nothing here that will run from you. So the skeleton holds one, sleep holds another, and darkness and rot do the rest. The Inquisitor cannot be stilled or frightened. When he turns to you, die convincingly.",
-          lv: 30, at: proving[.necromancer], [.necromancer], open: false, floor: stone, wall: night, [
+          lv: 30, at: provingLevel, [.necromancer], open: false, floor: stone, wall: night, [
             X("legion", "Zealot", 24, hp: 1.1, flees: false, immune: [.fear, .charm], color: 0xC0C0D0),
             X("witch", "Zealot Chaplain", 24, hp: 0.8, ab: ["mobheal"], flees: false, immune: [.fear, .charm], color: 0xE0E0A0),
             X("boss", "The Inquisitor", 28, hp: 2.6, dmg: 1.3, ab: ["mobnuke"], flees: false, immune: [.fear, .charm, .mez], named: true, color: 0xD0D0E0, size: 0.5),
           ], camps: [["legion", "legion"], ["legion", "legion", "witch"], ["boss", "witch"]]),
         T("wiz30", "The Tide", "One at a time, each of them enormous, and each closing its wounds while you catch your breath. So you may not catch it. Root, burn without pause, harvest the moment it is ready, and start the next spell before the roots give. The Herald cannot be rooted. It can be snared, and you can whirl it.",
-          lv: 30, at: proving[.wizard], [.wizard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
+          lv: 30, at: provingLevel, [.wizard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
             X("giant", "Tide Giant", 25, .giant, hp: 1.3, dmg: 2.0, flees: false, immune: [.charm], color: 0x6090B0, size: 0.6, speed: 3.4, mend: 0.25),
             X("boss", "The Tide's Herald", 27, .giant, hp: 1.8, dmg: 2.2, flees: false, immune: [.root, .charm], named: true, color: 0x4070A0, size: 0.7, speed: 3.5, mend: 0.3),
           ], camps: [["giant"], ["giant"], ["boss"]]),
         T("mag30", "The Kiln-Born", "Your bolts slide off the kiln-born, and only the elemental's fists leave a mark. So it is the sword now and you are its squire: burnout, mend it, and keep it standing. The kiln-witches at the back are flesh. Those are yours.",
-          lv: 30, at: proving[.magician], [.magician], open: false, floor: cave, wall: soot, [
+          lv: 30, at: provingLevel, [.magician], open: false, floor: cave, wall: soot, [
             X("brute", "Kiln-Born", 24, f: "gob", hp: 1.1, flees: false, color: 0xD06030, size: 0.44, magic: 0.25),
             X("witch", "Kiln-Witch", 24, f: "gob", hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0xA0D060),
             X("boss", "The Kiln-Heart", 27, f: "gob", hp: 2.2, dmg: 1.25, flees: false, named: true, color: 0xFF7020, size: 0.52, magic: 0.25),
           ], camps: [["brute"], ["brute", "witch"], ["brute", "brute", "witch"], ["boss", "witch"]]),
         T("enc30", "The Sleeping Room", "Nobody here will be led: no champion to borrow. Five to a room. Put the whole room to sleep in one breath, wake one, and let your animation and the choke have it. The Dream-Warden will not sleep, and four of his will, for as long as you keep count. Wear the rune.",
-          lv: 30, at: proving[.enchanter], [.enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
+          lv: 30, at: provingLevel, [.enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
             X("fwar", "Dream-Bound", 23, f: "frog", hp: 0.8, immune: [.charm], color: 0x3F8F6A),
             X("mystic", "Dream-Mender", 24, f: "frog", hp: 0.7, ab: ["mobheal"], immune: [.charm], color: 0x8FD0C0),
             X("boss", "The Dream-Warden", 27, f: "frog", hp: 2.2, dmg: 1.2, ab: ["mobnuke"], flees: false, immune: [.charm, .mez], named: true, color: 0xC0A020, size: 0.52),
@@ -577,9 +563,18 @@ extension World {
     private static func G(_ id: String, _ name: String, _ slot: Slot, _ cls: ClassKind, ac: Double = 0, hp: Double = 0, mana: Double = 0, haste: Double = 0,
                           _ st: [Stat: Int], w: (WeaponKind, Double, Double)? = nil, caster: Bool = false, focus: Focus? = nil) -> LootItem {
         var it = LootItem(id: id, name: name, from: "trial", slot: slot)
-        it.ac = ac; it.hp = hp; it.mana = mana; it.haste = haste; it.classes = [cls]; it.caster = caster; it.rare = true; it.focus = focus
-        for (k, v) in st { it.stats[k] = v }
-        if let w = w { it.weapon = w.0; it.dmg = w.1; it.delay = w.2 }
+        // The Third Proving's gear was written for 30 and is won at 48: everything grows to match.
+        let k = id.hasSuffix("30") ? 1.7 : 1.0, f = id.hasSuffix("30") ? 1.4 : 1.0
+        it.ac = (ac * k).rounded(); it.hp = (hp * k).rounded(); it.mana = (mana * k).rounded(); it.haste = haste * (id.hasSuffix("30") ? 1.3 : 1)
+        it.classes = [cls]; it.caster = caster; it.rare = true
+        switch focus {
+        case .castHaste(let v): it.focus = .castHaste((v * f * 100).rounded() / 100)
+        case .buffHaste(let v): it.focus = .buffHaste((v * f * 100).rounded() / 100)
+        case .buffExtend(let v): it.focus = .buffExtend((v * f * 100).rounded() / 100)
+        case nil: break
+        }
+        for (s, v) in st { it.stats[s] = Int((Double(v) * k).rounded()) }
+        if let w = w { it.weapon = w.0; it.dmg = (w.1 * (id.hasSuffix("30") ? 1.25 : 1)).rounded(); it.delay = w.2 }
         return it
     }
 
@@ -693,40 +688,5 @@ extension World {
     public static func duel(level: Int, hp: Double = 1, dmg: Double = 1, count: Int = 1) -> Scenario {
         T("duel", "Duel", "", lv: level, [.warrior], open: true, floor: grass, wall: wood,
           [X("boss", "Sparring Partner", level, hp: hp, dmg: dmg, flees: false, color: 0x808080)], camps: [Array(repeating: "boss", count: count)])
-    }
-}
-
-// MARK: Proving before rising
-
-/// The one trial an adventurer must win before rising past a level: its class's Third Proving, met
-/// somewhere between 21 and 32 depending on the class (`World.proving`). It must be won by the top of
-/// that trial's level range; until then the adventurer can fill the experience bar but not pass it.
-/// Classes meet theirs at different levels, so a guild is never held all at once. Nothing else holds
-/// anyone back: the earlier solo trials and the duos and trios are there to be wanted, not needed.
-public struct TrialGate {
-    /// The highest level reachable without it.
-    public let top: Int
-    /// Winning any one of these passes it.
-    public let trials: [Scenario]
-    /// "The Champion's Round".
-    public var what: String { trials.map { $0.name }.joined(separator: " or ") }
-}
-
-extension World {
-    static let gatesByClass: [ClassKind: [TrialGate]] = {
-        var out: [ClassKind: [TrialGate]] = [:]
-        for cls in ClassKind.allCases {
-            out[cls] = soloThirty.scenarios.filter { $0.classes == [cls] }.map { TrialGate(top: $0.levels.upperBound, trials: [$0]) }
-        }
-        return out
-    }()
-
-    /// Every trial a class must win on the way up, lowest first.
-    public static func gates(_ cls: ClassKind) -> [TrialGate] { gatesByClass[cls] ?? [] }
-
-    /// What holds an adventurer of this class at this level, if anything: a gate whose top it has reached
-    /// without winning any of its trials. One already slipped past (a save from before gates) holds nobody.
-    public static func gate(_ cls: ClassKind, level: Int, passed: [String]) -> TrialGate? {
-        gates(cls).first { $0.top == level && !$0.trials.contains { passed.contains($0.id) } }
     }
 }

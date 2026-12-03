@@ -145,12 +145,12 @@ final class AppModel: ObservableObject {
 
     /// A party that can sit in every seat of this trial now: each at the trial's level (for a duo or trio,
     /// up to six past its lowest, since two classes seldom rise together), and at least one who has not
-    /// won it. Those it holds back go first, then those who have not won it, then the highest.
+    /// won it. Those who have not won it go first, then the highest.
     func readyParty(_ s: Scenario) -> [Character]? {
         let fits = s.solo ? s.levels : s.levels.lowerBound...(s.levels.lowerBound + 6)
         let pool = save.roster.filter { fits.contains($0.level) }
             .sorted { a, b in
-                let k = { (c: Character) in (c.held?.trials.contains { $0.id == s.id } ?? false ? 0 : 1, (c.passed ?? []).contains(s.id) ? 1 : 0, -c.level) }
+                let k = { (c: Character) in ((c.passed ?? []).contains(s.id) ? 1 : 0, -c.level) }
                 return k(a) < k(b)
             }
         func fill(_ i: Int, _ took: [Character]) -> [Character]? {
@@ -239,7 +239,7 @@ final class AppModel: ObservableObject {
                 save.roster[i].unspent += c.unspent - save.roster[i].unspent
             }
         }
-        // Winning a trial marks each who went as having passed it, and lets anyone it held rise.
+        // Winning a trial marks each who went as having passed it.
         if won && !sim.scenario.classes.isEmpty {
             for c in sim.resultCharacters() {
                 guard let i = index(of: c.id) else { continue }

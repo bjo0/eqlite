@@ -33,19 +33,16 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   three-paragraph narrator briefing when you walk in (the place, the task, how it is done, naming
   the abilities). Recorded: 229 lines, narrator and Edda (the duo and Edda lines since rewritten). Listen to a few.
   Do the briefings say the right thing for how each trial really plays?
-- **Trials before rising (49).** Reworked after the first play-test (gates at 5 and 12 came too
-  fast, and a duo or trio gate held the whole group). Now each class has one gate: its Third
-  Proving, played at a level of the class's own, chosen for when the spells it asks about arrive
-  (`World.proving`): wizard 21, magician 22, warrior 23, rogue and enchanter 24, cleric and druid
-  25, necromancer 26, bard and paladin 27, ranger 28, shaman 29, monk 30, shadow knight 32. You
-  must win it by the top of its range (lowest +2) to rise further. Monsters and companions move with
-  the trial's level; on stock scripts the results match what they were at 30. No other trial holds
-  anyone. Does the spread feel right, and does any class's gate come at a bad moment?
+- **The Third Proving at the top (49).** No trial holds anyone back any more: the level gates
+  are gone (first at 5 and 12, then spread 21 to 32 by class; both felt wrong). Each class's Third
+  Proving is now played at 48 to 50, with everything the class will ever learn, its monsters at 44
+  and up (at 48 they outgrew the classes). Its gear grew to match (about 1.7 times). On stock
+  scripts it plays as it did at 30. Is it a good capstone, and is the gear worth the trip at 48?
 - **Duos for the classes left at home (49).** The duos moved to 25, 35 and 45 (ids dread25,
   leash35, ...), and each pair has at least one seat a full group leaves at home: Shadow Knight +
   Shaman; Paladin or Cleric + Enchanter or Bard; Rogue + Magician or Necromancer; Warrior, Paladin
   or Shadow Knight + Druid or Ranger. Each seat wins a piece of gear found nowhere else, with a proc,
-  a click, or a spellcasting focus (24 pieces; `World.seatRewards`). Never required. The nudges:
+  a click, or a spellcasting focus (24 pieces; `World.seatRewards`). Never required; nothing is. The nudges:
   Edda's word at 10 and 20 (trios) and 25, 35 and 45 (duos), the Guild Hall's "Duo ready" button,
   the "ready" tags, and half a level of experience for each adventurer's first win of each duo or
   trio. Briefings rewritten to name the prizes; 28 lines not yet recorded. thorn45 is still hard on

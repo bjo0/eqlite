@@ -226,8 +226,6 @@ struct AdventureView: View {
                                             if !s.classes.isEmpty, let r = model.readyParty(s) {
                                                 Text("ready: " + r.map { $0.name }.joined(separator: " + ")).font(.caption2).bold().foregroundColor(.yellow)
                                             }
-                                            let due = model.save.roster.filter { c in c.level >= s.levels.lowerBound && (c.nextTrial?.trials.contains { $0.id == s.id } ?? false) }
-                                            if !due.isEmpty { Text("needed: " + due.map { $0.name }.joined(separator: ", ")).font(.caption2).foregroundColor(.orange) }
                                         }
                                     }
                                     .padding(8)
