@@ -20,9 +20,6 @@ takes the next number (80) and goes under the category it fits.
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
 - 76. Something to watch while Lark's songs play
 
-**Interface**
-- 78. Group items of the same name even when they are of different levels, and show the best one
-
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
 
@@ -230,20 +227,6 @@ rank carries over or starts again. The story for both is designed in `docs/world
 55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
 
 ---
-
-## Interface
-
-### 78. Group items of the same name, and show the best one
-
-Asked for (Barry, 3 December 2026): group identically named items even when the guild holds
-several levels of them, and show the best one.
-
-Today `stacked()` (the loot on the card that ends a fight, `BattleView.swift`) and the stacks in
-the guild's store (`GuildView.swift`) group by the item's id, so the same name at two levels
-shows as two rows. To do: group by name instead; the row shows the best of the group, with a
-count; and decide what a click on the row does when the copies differ (equip the best, and a way
-to reach the others). To settle when building: what "best" means where levels tie or the item is
-for different classes.
 
 ## Platforms
 
@@ -523,6 +506,32 @@ whether it can be built and judged before anything is sung.
 ---
 
 # Done
+
+## Interface
+
+### 78. Group items of the same name, and show the best one
+
+Asked for (Barry, 3 December 2026): group identically named items even when the guild holds
+several levels of them, and show the best one.
+
+Built: `grouped()` in `Items.swift` gathers items by name, best copy first, and the stash
+(`GuildView.swift`) and the loot on the card that ends a fight (`BattleView.swift`) show one line
+to a name with a count. Settled while building:
+
+- **Best** is for the adventurer selected in the guild: a copy they can wear now beats one they
+  cannot, and of those they can wear the one that scores highest for their class wins (the score
+  "Equip best from stash" uses). Where nobody is selected, nobody can wear any of them, or it is
+  the card after a fight, the highest level wins, then the rarer, then the one with more on it.
+- **Equip** on the line equips the best copy. When the copies are not all alike the count becomes
+  a button (×4 ▸) that lists each kind below the line, with its own Equip and × buttons; that is
+  the way to the others.
+- **Throwing away**: a line whose copies differ has no × of its own, since which copy would go is
+  not plain; "all" throws away every copy shown, and single copies go from the opened list.
+- The filters and the sort act on the copies before they are grouped, so with "Upgrades only" on
+  the count is of the upgrades.
+
+`simcheck groups` checks the grouping and what counts as best. Not yet looked at in the app with a
+stash that holds one name at several levels.
 
 ## Design
 

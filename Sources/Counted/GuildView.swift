@@ -512,6 +512,8 @@ struct StashView: View {
     @AppStorage("stashSort") var sort = "level"
     @State var onlyTrash = false
     @State var confirmDiscard = false
+    /// The names whose copies are listed out below their line.
+    @State var open: Set<String> = []
 
     var who: Character? { model.index(of: model.selected).map { model.save.roster[$0] } }
 
@@ -543,7 +545,7 @@ struct StashView: View {
 
     var body: some View {
         let all = shown
-        let stacks = stacked(all)
+        let groups = grouped(all, for: who)
         VStack(alignment: .leading, spacing: 6) {
             Text("STASH — \(all.count) of \(model.save.stash.count) items").font(.caption).bold().foregroundColor(.secondary)
             TextField("Search name or stat (e.g. WIS, plate, CLR)", text: $search).textFieldStyle(.roundedBorder)
@@ -567,45 +569,11 @@ struct StashView: View {
             }.pickerStyle(.segmented).labelsHidden()
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 5) {
-                    ForEach(stacks, id: \.item.id) { stack in
-                        let it = stack.item
-                        let c = who
-                        let ok = c.map { it.canEquip($0) } ?? false
-                        let tooLow = c.map { it.usable(by: $0.cls) && $0.level < it.requiredLevel } ?? false
-                        let g = c.map { gain(it, $0) } ?? 0
-                        HStack(alignment: .top) {
-                            ItemIcon(item: it, size: 28)
-                            VStack(alignment: .leading, spacing: 0) {
-                                HStack(spacing: 4) {
-                                    Text(it.name).foregroundColor(rarityColor(it.rarity))
-                                    if stack.count > 1 { Text("×\(stack.count)").font(.caption).bold().foregroundColor(.secondary) }
-                                    if ok && g > 0.5 { Text("▲").font(.caption2).foregroundColor(.green) }
-                                    if ok && g < -0.5 { Text("▼").font(.caption2).foregroundColor(.red) }
-                                }
-                                Text("\(it.slot.label) · lv \(it.level) · \(it.summary)").font(.caption2).foregroundColor(.secondary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                if tooLow { Text("needs level \(it.requiredLevel)").font(.caption2).foregroundColor(.orange) }
-                            }
-                            Spacer()
-                            Button("Equip") {
-                                guard let i = model.index(of: model.selected) else { return }
-                                model.save.stash.removeAll { $0.id == it.id }
-                                if let old = model.save.roster[i].equip(it) { model.save.stash.append(old) }
-                                model.persist()
-                            }.disabled(!ok)
-                            Button("×") { model.save.stash.removeAll { $0.id == it.id }; model.persist() }
-                                .help(stack.count > 1 ? "Throw one away" : "Throw away")
-                            if stack.count > 1 {
-                                Button("all") {
-                                    var plain = it
-                                    plain.id = 0
-                                    model.save.stash.removeAll { var o = $0; o.id = 0; return o == plain }
-                                    model.persist()
-                                }.font(.caption2).help("Throw away all \(stack.count)")
-                            }
+                    ForEach(groups) { g in
+                        row(g.best, count: g.count, group: g)
+                        if g.mixed && open.contains(g.name) {
+                            ForEach(g.kinds, id: \.item.id) { k in row(k.item, count: k.count, group: nil).padding(.leading, 18) }
                         }
-                        .buttonStyle(.borderless)
-                        .opacity(ok || c == nil ? 1 : 0.5)
                     }
                 }
             }
@@ -624,6 +592,67 @@ struct StashView: View {
                 }
         }
         .padding(12)
+    }
+
+    func discard(_ ids: [UInt64]) {
+        let gone = Set(ids)
+        model.save.stash.removeAll { gone.contains($0.id) }
+        model.persist()
+    }
+
+    /// One line of the list. With a group it stands for every copy of the name and shows the best
+    /// of them; when the copies differ, the count opens the list of them, one line to a kind, and
+    /// those lines (no group) are where a single copy is equipped or thrown away.
+    @ViewBuilder func row(_ it: Item, count: Int, group: ItemGroup?) -> some View {
+        let c = who
+        let ok = c.map { it.canEquip($0) } ?? false
+        let tooLow = c.map { it.usable(by: $0.cls) && $0.level < it.requiredLevel } ?? false
+        let g = c.map { gain(it, $0) } ?? 0
+        let mixed = group?.mixed ?? false
+        HStack(alignment: .top) {
+            ItemIcon(item: it, size: group == nil ? 20 : 28)
+            VStack(alignment: .leading, spacing: 0) {
+                HStack(spacing: 4) {
+                    if group != nil { Text(it.name).foregroundColor(rarityColor(it.rarity)) }
+                    if mixed, let grp = group {
+                        Button {
+                            if open.contains(grp.name) { open.remove(grp.name) } else { open.insert(grp.name) }
+                        } label: {
+                            Text("×\(count) \(open.contains(grp.name) ? "▾" : "▸")").font(.caption).bold().foregroundColor(.secondary)
+                        }.help("\(count) of these, not all alike. This is the best\(c.map { " for " + $0.name } ?? ""). Click to see the others.")
+                    } else if count > 1 {
+                        Text("×\(count)").font(.caption).bold().foregroundColor(.secondary)
+                    }
+                    if ok && g > 0.5 { Text("▲").font(.caption2).foregroundColor(.green) }
+                    if ok && g < -0.5 { Text("▼").font(.caption2).foregroundColor(.red) }
+                }
+                Text("\(it.slot.label) · lv \(it.level) · \(it.summary)").font(.caption2).foregroundColor(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                if tooLow { Text("needs level \(it.requiredLevel)").font(.caption2).foregroundColor(.orange) }
+            }
+            Spacer()
+            Button("Equip") {
+                guard let i = model.index(of: model.selected) else { return }
+                model.save.stash.removeAll { $0.id == it.id }
+                if let old = model.save.roster[i].equip(it) { model.save.stash.append(old) }
+                model.persist()
+            }.disabled(!ok).help(mixed ? "Equip this one, the best of the \(count)" : "")
+            // A line that stands for copies that differ has no button to throw one away: which one would go is not plain.
+            if !mixed {
+                Button("×") { discard([it.id]) }.help(count > 1 ? "Throw one away" : "Throw away")
+            }
+            if count > 1 {
+                Button("all") {
+                    if let grp = group { discard(grp.items.map { $0.id }) } else {
+                        var plain = it
+                        plain.id = 0
+                        discard(shown.filter { var o = $0; o.id = 0; return o == plain }.map { $0.id })
+                    }
+                }.font(.caption2).help("Throw away all \(count)")
+            }
+        }
+        .buttonStyle(.borderless)
+        .opacity(ok || c == nil ? 1 : 0.5)
     }
 
     /// Nobody on the roster whose class can use it would gain from wearing it, now or at a higher level.

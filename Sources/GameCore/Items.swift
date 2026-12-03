@@ -247,3 +247,52 @@ public func stacked(_ items: [Item]) -> [(item: Item, count: Int)] {
     }
     return out
 }
+
+/// Every copy of one name, whatever its level or its roll, with the best of them first.
+public struct ItemGroup: Identifiable {
+    public var name: String
+    /// Best first.
+    public var items: [Item]
+    public var id: String { name }
+    public var best: Item { items[0] }
+    public var count: Int { items.count }
+    /// The copies that differ from one another, best first, each with how many there are of it.
+    public var kinds: [(item: Item, count: Int)] { stacked(items) }
+    /// False when every copy is the same but for its id.
+    public var mixed: Bool { kinds.count > 1 }
+}
+
+extension Item {
+    /// What an item is worth with nobody in mind, to break a tie between two of a level and a rarity.
+    var worth: Double { ac + hp / 6 + mana / 5 + (dmg > 0 ? dmg / max(0.5, delay) * 12 : 0) + (haste ?? 0) * 40 + Double(stats.total) }
+
+    /// Whether this is the better of two items. For an adventurer, one they can wear now beats one
+    /// they cannot, and of two they can wear the one that scores higher for their class wins. With
+    /// nobody in mind, or where that does not settle it, the higher level wins, then the rarer,
+    /// then the one with more on it.
+    public func better(than o: Item, for c: Character? = nil) -> Bool {
+        if let c = c {
+            let a = canEquip(c), b = o.canEquip(c)
+            if a != b { return a }
+            if a {
+                let x = score(for: c.cls), y = o.score(for: c.cls)
+                if x != y { return x > y }
+            }
+        }
+        if level != o.level { return level > o.level }
+        if rarity != o.rarity { return rarity > o.rarity }
+        if worth != o.worth { return worth > o.worth }
+        return id < o.id
+    }
+}
+
+/// Items gathered by name, in the order each name is first seen, the best copy of each first.
+public func grouped(_ items: [Item], for c: Character? = nil) -> [ItemGroup] {
+    var out: [ItemGroup] = []
+    var at: [String: Int] = [:]
+    for it in items {
+        if let i = at[it.name] { out[i].items.append(it) } else { at[it.name] = out.count; out.append(ItemGroup(name: it.name, items: [it])) }
+    }
+    for i in out.indices { out[i].items.sort { $0.better(than: $1, for: c) } }
+    return out
+}

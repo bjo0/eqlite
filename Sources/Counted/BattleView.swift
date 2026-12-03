@@ -790,8 +790,8 @@ struct SummaryView: View {
             Text("\(s.kills) monsters slain").font(.caption).foregroundColor(.secondary)
             if !s.loot.isEmpty {
                 Text("Loot sent to the stash").font(.caption).foregroundColor(.secondary)
-                ForEach(stacked(s.loot), id: \.item.id) { stack in
-                    let it = stack.item
+                ForEach(grouped(s.loot)) { stack in
+                    let it = stack.best
                     HStack(spacing: 8) {
                         ItemIcon(item: it, size: 26)
                         Text("\(it.name)\(stack.count > 1 ? " ×\(stack.count)" : "") — \(it.summary)").font(.callout).foregroundColor(rarityColor(it.rarity))
