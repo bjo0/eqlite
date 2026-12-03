@@ -31,7 +31,7 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   adventure list marks such trials "ready: A + B", and picking one fills the seats. Edda says a word
   in the hall, once each, the first time a duo or trio is ready at 10, 20 and 30. Every trial has a
   three-paragraph narrator briefing when you walk in (the place, the task, how it is done, naming
-  the abilities). Not yet recorded: `scripts/voices.py plan --only trials` (about 27,000 credits).
+  the abilities). Recorded: 229 lines, narrator and Edda. Listen to a few.
   Do the briefings say the right thing for how each trial really plays?
 - **Trials before rising (49).** Each adventurer must win its class's solo trial before passing
   the top of that trial's range (5, 12, 22, 32), and at 12, 22 and 32 also a duo or trio with a

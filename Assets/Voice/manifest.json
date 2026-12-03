@@ -1,5 +1,5 @@
 {
- "spent": 54185,
+ "spent": 66059,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -4606,6 +4606,1609 @@
    "sig": "c5e7b4b93245",
    "cost": 70,
    "text": "The enchanter is crowd control. Mesmerize takes extra monsters out of the fight until someone hits them, and charm makes any monster your pet, until it isn't."
+  },
+  "edda-130bd7f914ac6323": {
+   "speaker": "edda",
+   "scene": "scene/trials10/12",
+   "sig": "3fe47ea1ec6a",
+   "cost": 78,
+   "text": "A word before you go out again. You've people on the roster now who could take one of the duos or trios. Two or three of you, the right two or three, and nobody else in the room."
+  },
+  "edda-5edf8625ef32d612": {
+   "speaker": "edda",
+   "scene": "scene/trials10/12",
+   "sig": "e82fcfd4e6db",
+   "cost": 86,
+   "text": "They're short and they're hard, and they teach what a full group never will: what your partner is for, and what you are for. A group of six can carry someone who doesn't know their job. Two can't."
+  },
+  "edda-8cbf1c72fa3a0377": {
+   "speaker": "edda",
+   "scene": "scene/trials10/12",
+   "sig": "2550f4131901",
+   "cost": 55,
+   "text": "Go while they're your size. Nobody here rises past twelve without one behind them anyway. I've marked the ones you can field."
+  },
+  "edda-d7f4e937d19be8ea": {
+   "speaker": "edda",
+   "scene": "scene/trials20/13",
+   "sig": "aaeedfbc606e",
+   "cost": 47,
+   "text": "The duos and trios at twenty are on the board. The same seats as before, and nastier problems behind them."
+  },
+  "edda-1c7892c14dec8efe": {
+   "speaker": "edda",
+   "scene": "scene/trials20/13",
+   "sig": "ee5fc321d691",
+   "cost": 34,
+   "text": "Take them while they still fit you. Past twenty-two, nobody rises without one."
+  },
+  "edda-895f0d477d2d856c": {
+   "speaker": "edda",
+   "scene": "scene/trials30/14",
+   "sig": "2233a5d9a004",
+   "cost": 42,
+   "text": "Thirty, and the last of the duos. After these there's nothing on the board for two of you alone."
+  },
+  "edda-cd7836ce18e9f890": {
+   "speaker": "edda",
+   "scene": "scene/trials30/14",
+   "sig": "7c154f0262d7",
+   "cost": 48,
+   "text": "Go and find out what two of you can do that twelve can't. Then come back and tell me, because I've forgotten."
+  },
+  "narrator-df4fb86c75a2abe7": {
+   "speaker": "narrator",
+   "scene": "scene/war3/15",
+   "sig": "87a3480f34ec",
+   "cost": 58,
+   "text": "The Practice Ring. Sawdust, a rail worn smooth by elbows, and a sergeant who has watched a thousand recruits find out what they are."
+  },
+  "narrator-1326b4dd584ffd3b": {
+   "speaker": "narrator",
+   "scene": "scene/war3/15",
+   "sig": "53c10827d381",
+   "cost": 65,
+   "text": "Four bouts, and then Sergeant Pell himself. Nobody will heal you, and nobody else may step into the ring. Win the last bout and the trial is yours."
+  },
+  "narrator-782310970d5dfdae": {
+   "speaker": "narrator",
+   "scene": "scene/war3/15",
+   "sig": "0b5d75ae87b7",
+   "cost": 103,
+   "text": "Fight one at a time. Kick each time it comes ready: at your age it is most of what a warrior hits for. Between bouts, rest until you are whole. The third bout is two at once, so take the bruiser first and let the novice wait its turn."
+  },
+  "narrator-b09216ba8051193c": {
+   "speaker": "narrator",
+   "scene": "scene/war30/57",
+   "sig": "b3f8d15dd292",
+   "cost": 32,
+   "text": "The Champion's Round. Four bouts, and four habits you will have to break."
+  },
+  "narrator-9913d895d5e3cfe9": {
+   "speaker": "narrator",
+   "scene": "scene/war30/57",
+   "sig": "587572fc23e8",
+   "cost": 38,
+   "text": "A berserker, two chanters, a man who closes his own wounds, and the Standing Champion."
+  },
+  "narrator-919e4d4b14ba9746": {
+   "speaker": "narrator",
+   "scene": "scene/war30/57",
+   "sig": "3214d8230b35",
+   "cost": 114,
+   "text": "The berserker must fall before you do: Bulwark early. The two chanters mend each other: bash one, then the other. The third man heals himself, so never stop swinging. And the Champion drags back anyone who walks off to rest, so be whole when you start on him."
+  },
+  "narrator-feb4dc0122a8ed88": {
+   "speaker": "narrator",
+   "scene": "scene/clr3/16",
+   "sig": "828110178d0a",
+   "cost": 45,
+   "text": "The Pilgrim's Road. Pilgrim Osk walks ahead of you with a warrior's arm and no sense of danger at all."
+  },
+  "narrator-4ac8236d60245822": {
+   "speaker": "narrator",
+   "scene": "scene/clr3/16",
+   "sig": "f448aefe50ef",
+   "cost": 59,
+   "text": "He will fight whatever is on the road. Your work is to keep him on his feet as far as the Toll-Taker. If Osk falls, the trial is lost."
+  },
+  "narrator-f1c99233fb554dea": {
+   "speaker": "narrator",
+   "scene": "scene/clr3/16",
+   "sig": "22a5e0f38f43",
+   "cost": 112,
+   "text": "Minor Healing takes a moment to cast, so start it while he still has half his health, not when he is nearly down. When he is whole, Smite whatever he is fighting. Let him go into every fight first: you are the one thing on this road that must not be hit."
+  },
+  "narrator-a8292457d96c0f3c": {
+   "speaker": "narrator",
+   "scene": "scene/clr30/58",
+   "sig": "719170a20c23",
+   "cost": 43,
+   "text": "The Last Vigil. Ser Anwen holds the line, and each blow from a Vigil-Breaker is a quarter of her."
+  },
+  "narrator-f1180934694c4f80": {
+   "speaker": "narrator",
+   "scene": "scene/clr30/58",
+   "sig": "396a4622255f",
+   "cost": 45,
+   "text": "Breakers, bones, and shades that throw fire and fear from the back. If Anwen falls, the trial is lost."
+  },
+  "narrator-4a083eb491de39ed": {
+   "speaker": "narrator",
+   "scene": "scene/clr30/58",
+   "sig": "4db209ee28e2",
+   "cost": 77,
+   "text": "Complete Restoration is slow and total: start it before she needs it, and have it land as the next blow does. The shades go first, banished, before anything else in the room."
+  },
+  "narrator-8949a55672158909": {
+   "speaker": "narrator",
+   "scene": "scene/pal3/17",
+   "sig": "af2a1a3cc227",
+   "cost": 41,
+   "text": "First Vigil. A chapel with the candles out, and the dead standing where the mourners used to."
+  },
+  "narrator-f666c33b3bb2c4e5": {
+   "speaker": "narrator",
+   "scene": "scene/pal3/17",
+   "sig": "0353c6c9e185",
+   "cost": 51,
+   "text": "Three rooms of bones, and the Vigil-Breaker at the end. You are alone, and nothing here comes back once it is down."
+  },
+  "narrator-7e0aeeed8e3a4bf4": {
+   "speaker": "narrator",
+   "scene": "scene/pal3/17",
+   "sig": "0ee49ec34cc1",
+   "cost": 105,
+   "text": "The dead take more from your holy spells than from your sword: Banish Undead and Smite them as they come. The Vigil-Breaker drinks what he takes from you, so the fight with him runs long. Lay on Hands makes you whole once. Keep it for him."
+  },
+  "narrator-44886947e90a1097": {
+   "speaker": "narrator",
+   "scene": "scene/pal30/59",
+   "sig": "bb3f9352d1fc",
+   "cost": 28,
+   "text": "The Unhallowed Well. The dead here have the living behind them."
+  },
+  "narrator-43427498363e382b": {
+   "speaker": "narrator",
+   "scene": "scene/pal30/59",
+   "sig": "c41d6cd01814",
+   "cost": 53,
+   "text": "Thralls and drowned knights, and cultists whose chant puts a thrall back on its feet. The Well-Keeper mends himself too."
+  },
+  "narrator-bce16c5a28e5a3f9": {
+   "speaker": "narrator",
+   "scene": "scene/pal30/59",
+   "sig": "f540c399ecae",
+   "cost": 70,
+   "text": "Your holy spells do nothing special to a cultist. Stun the chant, then cut down the one chanting. Keep a stun for the Well-Keeper and Lay on Hands for yourself."
+  },
+  "narrator-2ac32bb5c331c2d0": {
+   "speaker": "narrator",
+   "scene": "scene/rng3/18",
+   "sig": "0b7362389783",
+   "cost": 59,
+   "text": "The Hedge Line. A long field with a hedge down one side, and something in the hedge that breaks branches the way you would break bread."
+  },
+  "narrator-75c6b83abf8d49c2": {
+   "speaker": "narrator",
+   "scene": "scene/rng3/18",
+   "sig": "602fd751a2fd",
+   "cost": 49,
+   "text": "Hedge trolls: three of them, the last one old and very large. Any one of them will beat you in a straight fight."
+  },
+  "narrator-a2ca7aec1fbee566": {
+   "speaker": "narrator",
+   "scene": "scene/rng3/18",
+   "sig": "6b5511a7adac",
+   "cost": 109,
+   "text": "So do not fight straight. They are slower than you. Open with an Aimed Shot from as far off as you can see them, set the Stinging Swarm on them, and walk backwards while it bites. Turn and shoot when there is room. The field is long: use all of it."
+  },
+  "narrator-7b04ffbbfe1ca8ca": {
+   "speaker": "narrator",
+   "scene": "scene/rng30/60",
+   "sig": "d880d1e1e6ea",
+   "cost": 36,
+   "text": "The Wind Pasture. Runners who were born on this grass and have never lost a race."
+  },
+  "narrator-1edf1f02f635c197": {
+   "speaker": "narrator",
+   "scene": "scene/rng30/60",
+   "sig": "d19eaf598b89",
+   "cost": 36,
+   "text": "Nothing here can be snared, and all of it outruns you. Swift Hroth is the fastest."
+  },
+  "narrator-88de40ea5f70b173": {
+   "speaker": "narrator",
+   "scene": "scene/rng30/60",
+   "sig": "8ea8bf74a561",
+   "cost": 64,
+   "text": "But it can be rooted. Root, walk out of reach, shoot until the roots give, and root again. The menders stand still at the back: shoot them first."
+  },
+  "narrator-f016d46c37726ee5": {
+   "speaker": "narrator",
+   "scene": "scene/shd3/19",
+   "sig": "dcf15f1ac028",
+   "cost": 48,
+   "text": "A Small Cruelty. Footpads on a quiet road, and a chief who takes a little more than he needs, because he can."
+  },
+  "narrator-630318198b3db715": {
+   "speaker": "narrator",
+   "scene": "scene/shd3/19",
+   "sig": "ad2ac39315cb",
+   "cost": 46,
+   "text": "Two of his men, then Chief Marrow. The men are a fair fight. The chief is not, and was never meant to be."
+  },
+  "narrator-82f722944cc53a98": {
+   "speaker": "narrator",
+   "scene": "scene/shd3/19",
+   "sig": "6fc8d829725a",
+   "cost": 90,
+   "text": "Put a Blight Bolt on him early and let it work. When the fight turns against you, and it will, Harm Touch him. It is the hardest blow you own and it comes ready rarely, so save it for exactly that moment."
+  },
+  "narrator-98a5efed69e4a29": {
+   "speaker": "narrator",
+   "scene": "scene/shd30/61",
+   "sig": "7a35be96052d",
+   "cost": 32,
+   "text": "The Sunken Chapel. The dead do not frighten, so the old trick is no use."
+  },
+  "narrator-22f4ab7c77bda7a9": {
+   "speaker": "narrator",
+   "scene": "scene/shd30/61",
+   "sig": "982787eb0450",
+   "cost": 48,
+   "text": "Three to a room is two too many. The Gravecaller at the end is alive, frightens very well, and mends himself."
+  },
+  "narrator-cc1d631ab43d8d61": {
+   "speaker": "narrator",
+   "scene": "scene/shd30/61",
+   "sig": "7972cf6af9e4",
+   "cost": 62,
+   "text": "Feign Death: lie down, let the far ones lose interest, and stand up to the one at your feet. Drink them. For the Gravecaller, bash the chant."
+  },
+  "narrator-42886a9ec623383f": {
+   "speaker": "narrator",
+   "scene": "scene/dru3/20",
+   "sig": "1a6caca672fe",
+   "cost": 37,
+   "text": "The Briar Patch. Mud, thorn and a smell of standing water. Some of the mud is moving."
+  },
+  "narrator-d81ab17425b3ef52": {
+   "speaker": "narrator",
+   "scene": "scene/dru3/20",
+   "sig": "31e7a52a00d4",
+   "cost": 34,
+   "text": "Mud-lumps: three of them, the last one bigger. Each hits like a falling tree."
+  },
+  "narrator-734dd8222d8fd586": {
+   "speaker": "narrator",
+   "scene": "scene/dru3/20",
+   "sig": "9b75869ddbef",
+   "cost": 107,
+   "text": "And each moves like one once it is snared. Ensnare it as it comes, Burst of Flame, step back, and burn it again. If one reaches you anyway, the Dizzying Blast stuns it for a heartbeat: use the heartbeat to step away. Barkskin before you start."
+  },
+  "narrator-86dc3a9bce181cf8": {
+   "speaker": "narrator",
+   "scene": "scene/dru30/62",
+   "sig": "5a4cd938cfdb",
+   "cost": 29,
+   "text": "What Grows Back. A bog of moss trolls that close their own wounds."
+  },
+  "narrator-38763a282323ba6c": {
+   "speaker": "narrator",
+   "scene": "scene/dru30/62",
+   "sig": "5e7b5b54178a",
+   "cost": 42,
+   "text": "Claws barely mark them, so a borrowed bear is no answer here. Old Regrowth is the worst of them."
+  },
+  "narrator-37808457cac26e5e": {
+   "speaker": "narrator",
+   "scene": "scene/dru30/62",
+   "sig": "e3e1cc8269d8",
+   "cost": 86,
+   "text": "Fire is. Snare one, root its friend, and lay every burning thing you know on the same troll at once: it must lose blood faster than it grows it. Evacuate takes you out in a hurry if it goes wrong."
+  },
+  "narrator-4819ea5ed6bf8c1": {
+   "speaker": "narrator",
+   "scene": "scene/mnk3/21",
+   "sig": "65d6fe710f5c",
+   "cost": 34,
+   "text": "Play Dead. Three cookfires in a dark field, two figures at every one of them."
+  },
+  "narrator-e07989d3260e9f6f": {
+   "speaker": "narrator",
+   "scene": "scene/mnk3/21",
+   "sig": "9aff15c3a4e1",
+   "cost": 37,
+   "text": "Two is one too many for you at this age. Cinder waits at the last fire with two more."
+  },
+  "narrator-83cfc208c46c457c": {
+   "speaker": "narrator",
+   "scene": "scene/mnk3/21",
+   "sig": "aceb2288a903",
+   "cost": 108,
+   "text": "Throw a stone to bring them, and when both come, fall down with Feign Death. They lose interest one at a time, the furthest first. Get up when one has gone home and the other is still near you, and fight that one alone. Do it again at every fire."
+  },
+  "narrator-93db2d7235cb9913": {
+   "speaker": "narrator",
+   "scene": "scene/mnk30/63",
+   "sig": "d0e305488077",
+   "cost": 29,
+   "text": "The Slow Wardens. A warden at every fire, slow, and far beyond you."
+  },
+  "narrator-3bd7bb959180a699": {
+   "speaker": "narrator",
+   "scene": "scene/mnk30/63",
+   "sig": "ba6f2a292f0a",
+   "cost": 43,
+   "text": "Nothing you were sent for stands apart from one. The Quick Singer waits at the last fire with two."
+  },
+  "narrator-4ab3f1033fd3ef7a": {
+   "speaker": "narrator",
+   "scene": "scene/mnk30/63",
+   "sig": "14637ae8fa25",
+   "cost": 88,
+   "text": "Throw from as far off as you can and let the quick ones outrun their warden to you. Lie down. The furthest loses interest first: get up when the warden has gone home and the one at your feet has not."
+  },
+  "narrator-31b9e5210f02d19f": {
+   "speaker": "narrator",
+   "scene": "scene/brd3/22",
+   "sig": "4f279093a9ac",
+   "cost": 32,
+   "text": "First Verse. A reed bank at dusk, and an audience of things with shells."
+  },
+  "narrator-2dfacc8b2408088c": {
+   "speaker": "narrator",
+   "scene": "scene/brd3/22",
+   "sig": "8fc946a8f43d",
+   "cost": 36,
+   "text": "Crawlers, then two together, then the Old Snapper. You have two songs and a sword."
+  },
+  "narrator-fc98812760577858": {
+   "speaker": "narrator",
+   "scene": "scene/brd3/22",
+   "sig": "9ff51972e5e4",
+   "cost": 87,
+   "text": "The Anthem of War and the Battle Chant each last a few breaths. Keep both going, singing one as the other fades, and you fight like two of yourself. Let either lapse and you are one bard in a swamp."
+  },
+  "narrator-34d0f2c82e03b6de": {
+   "speaker": "narrator",
+   "scene": "scene/brd30/64",
+   "sig": "11221e391a01",
+   "cost": 40,
+   "text": "The Drover's Hounds. Oxen slow enough to walk away from, as before, and hounds that are not."
+  },
+  "narrator-f5dbe529ccbf9693": {
+   "speaker": "narrator",
+   "scene": "scene/brd30/64",
+   "sig": "2d87d1da2c80",
+   "cost": 28,
+   "text": "No march outpaces a hound. The Drover waits at the end with two."
+  },
+  "narrator-fc09f6af013d28b6": {
+   "speaker": "narrator",
+   "scene": "scene/brd30/64",
+   "sig": "c5f4d3d00ea3",
+   "cost": 79,
+   "text": "So a hound sleeps to the Lullaby, or stands bound by the chant, while the oxen follow you round the field. Kill the hounds one at a time, face to face, behind the Psalm of Embers."
+  },
+  "narrator-18494f6ef06beb45": {
+   "speaker": "narrator",
+   "scene": "scene/rog3/23",
+   "sig": "650cc8e7d83f",
+   "cost": 44,
+   "text": "The Sleeping Porter. A gatehouse, and gatemen who have been here long enough to be very good at it."
+  },
+  "narrator-fd28afeb04fab41a": {
+   "speaker": "narrator",
+   "scene": "scene/rog3/23",
+   "sig": "8dd4705119eb",
+   "cost": 58,
+   "text": "They would kill you in two blows, and you are not asked to fight them. Porter Lubb, in the last room, is the only one that matters."
+  },
+  "narrator-f5712de91fda0e43": {
+   "speaker": "narrator",
+   "scene": "scene/rog3/23",
+   "sig": "cbab7c3d5e56",
+   "cost": 85,
+   "text": "Hide, then Sneak. A gateman cannot see a rogue who is hidden and moving slowly, but he can see one who hurries or strikes. Go past them, find the Porter with his back to the door, and Backstab."
+  },
+  "narrator-766fd7e624d1a797": {
+   "speaker": "narrator",
+   "scene": "scene/rog30/65",
+   "sig": "1bc3027e84df",
+   "cost": 32,
+   "text": "The Changing of the Guard. Out of doors this time, and the wardens walk."
+  },
+  "narrator-e824a148d1d3f6fb": {
+   "speaker": "narrator",
+   "scene": "scene/rog30/65",
+   "sig": "afaf4c56be9f",
+   "cost": 33,
+   "text": "Bursar Quill keeps a mender at his shoulder and closes his own cuts besides."
+  },
+  "narrator-ec7c16cf7f236041": {
+   "speaker": "narrator",
+   "scene": "scene/rog30/65",
+   "sig": "b29c9c9446f2",
+   "cost": 67,
+   "text": "Watch a whole round before you move. Knife the mender first, then open on the Bursar from behind, and Evade to get behind him again before he heals over."
+  },
+  "narrator-8cd069d354525ee5": {
+   "speaker": "narrator",
+   "scene": "scene/shm3/24",
+   "sig": "4ec41349ae75",
+   "cost": 42,
+   "text": "Spirit and Sinew. A quarry pit with one way in, and things in it that used to be someone's dogs."
+  },
+  "narrator-2988fd9c7db64d5c": {
+   "speaker": "narrator",
+   "scene": "scene/shm3/24",
+   "sig": "14ca66db8d47",
+   "cost": 40,
+   "text": "Two whelps, then Knuckle. Nothing here is clever. All of it hits harder than you would like."
+  },
+  "narrator-e3789cf395ec6cd1": {
+   "speaker": "narrator",
+   "scene": "scene/shm3/24",
+   "sig": "b4f67face87d",
+   "cost": 113,
+   "text": "Everything you know makes you a little harder to kill. Wear all of it before the first blow: Barkskin, Might, Deftness, Warding, Cat's Grace. Then Frost Bite them as they come, and mend yourself with Minor Healing in the gaps between blows, not during them."
+  },
+  "narrator-d48bb0d9d6342adb": {
+   "speaker": "narrator",
+   "scene": "scene/shm30/66",
+   "sig": "f16af114c352",
+   "cost": 35,
+   "text": "The Rival Circle. Witch-doctors who do what you do: mend the thrall and rot you."
+  },
+  "narrator-b10c05d4e0b40f5d": {
+   "speaker": "narrator",
+   "scene": "scene/shm30/66",
+   "sig": "2fe3491a247d",
+   "cost": 33,
+   "text": "Thralls and witch-doctors, and Grandmother Ash, who does all of it at once."
+  },
+  "narrator-eae438b91759b618": {
+   "speaker": "narrator",
+   "scene": "scene/shm30/66",
+   "sig": "41c32b1bc87f",
+   "cost": 77,
+   "text": "Slow the thrall and give it to your Spirit Companion. Root one witch-doctor and poison the other past what she can mend. Cannibalize for the mana, because this is a long night."
+  },
+  "narrator-824b4fdd8fb454a4": {
+   "speaker": "narrator",
+   "scene": "scene/nec3/25",
+   "sig": "f947250c6164",
+   "cost": 40,
+   "text": "Thin Blood. A bog, and waders who move through it as if they have all the time in the world."
+  },
+  "narrator-693290bf20c674e0": {
+   "speaker": "narrator",
+   "scene": "scene/nec3/25",
+   "sig": "3996c9bd4f3f",
+   "cost": 43,
+   "text": "They hit softly and take a very long time to fall. The Long Wader at the end is more of the same."
+  },
+  "narrator-cfe37123fa996aa": {
+   "speaker": "narrator",
+   "scene": "scene/nec3/25",
+   "sig": "369a4080138f",
+   "cost": 86,
+   "text": "So let the fight pay for itself. Put Plague on each one and let it rot. Life Tap takes their blood and gives it back to you. A necromancer who is losing health has tapped too little, not too late."
+  },
+  "narrator-20e3bce6991a921f": {
+   "speaker": "narrator",
+   "scene": "scene/nec30/67",
+   "sig": "4e4109e2a56f",
+   "cost": 38,
+   "text": "The Unafraid. Zealots. Nothing dead here to borrow, and nothing that will run from you."
+  },
+  "narrator-75c45ad1b37f1f78": {
+   "speaker": "narrator",
+   "scene": "scene/nec30/67",
+   "sig": "531ed7dcbb31",
+   "cost": 36,
+   "text": "Zealots, their chaplains, and the Inquisitor, who cannot be stilled or frightened."
+  },
+  "narrator-d9b964ad5860a993": {
+   "speaker": "narrator",
+   "scene": "scene/nec30/67",
+   "sig": "69809bf3d2ee",
+   "cost": 67,
+   "text": "Your skeleton holds one, Mesmerize holds another, and darkness and rot do the rest. When the Inquisitor turns to you, Feign Death, and die convincingly."
+  },
+  "narrator-4a1a399a3f817251": {
+   "speaker": "narrator",
+   "scene": "scene/wiz3/26",
+   "sig": "d3b0b957d393",
+   "cost": 38,
+   "text": "Glass Jaw. An open moor, and small bright things that hunt by the glint of your staff."
+  },
+  "narrator-3a31b383e390b866": {
+   "speaker": "narrator",
+   "scene": "scene/wiz3/26",
+   "sig": "d149025c7b46",
+   "cost": 58,
+   "text": "Glass pups. Three of their bites will finish you, and two of your Shocks will finish them. The Glass Mother is only a little harder."
+  },
+  "narrator-30b1579bcfc0bfd": {
+   "speaker": "narrator",
+   "scene": "scene/wiz3/26",
+   "sig": "10d3856c91e7",
+   "cost": 92,
+   "text": "The whole trial is distance. Start casting the moment you can see one, and you will land two before it arrives. If it arrives, it was too close when you started: walk back, and begin the next one further off."
+  },
+  "narrator-dadc821d3f43ed64": {
+   "speaker": "narrator",
+   "scene": "scene/wiz30/68",
+   "sig": "a88c09db62a4",
+   "cost": 44,
+   "text": "The Tide. One at a time, each of them enormous, each closing its wounds while you catch your breath."
+  },
+  "narrator-7da5f3bfc83669a2": {
+   "speaker": "narrator",
+   "scene": "scene/wiz30/68",
+   "sig": "aa5d744f9260",
+   "cost": 31,
+   "text": "So you may not catch it. The Tide's Herald at the end cannot be rooted."
+  },
+  "narrator-9049f4cc381fb271": {
+   "speaker": "narrator",
+   "scene": "scene/wiz30/68",
+   "sig": "c51605f84cfc",
+   "cost": 90,
+   "text": "Root, burn without pause, Harvest the moment it is ready, and start the next spell before the roots give. The Herald can be snared, and the Dizzying Blast stops it for a heartbeat when it comes too close."
+  },
+  "narrator-7c1f94f2ec1ca8cc": {
+   "speaker": "narrator",
+   "scene": "scene/mag3/27",
+   "sig": "c1c339974033",
+   "cost": 36,
+   "text": "The Lent Hand. A tunnel full of scrap, and goblins who have never had to share it."
+  },
+  "narrator-309c9237af1f7982": {
+   "speaker": "narrator",
+   "scene": "scene/mag3/27",
+   "sig": "d954e801b3ca",
+   "cost": 45,
+   "text": "Goblins, then Under-Foreman Nib with one more. You do not fight them. You lend them something to fight."
+  },
+  "narrator-a710e428afe4dbe0": {
+   "speaker": "narrator",
+   "scene": "scene/mag3/27",
+   "sig": "e3e827bc4457",
+   "cost": 86,
+   "text": "Summon the elemental before you step in. Send it first, and wait until they are all looking at it. Then burn them from behind it. If it falls, back out of reach and call another before you go on."
+  },
+  "narrator-efe3769984bbc791": {
+   "speaker": "narrator",
+   "scene": "scene/mag30/69",
+   "sig": "e3c27b79792f",
+   "cost": 38,
+   "text": "The Kiln-Born. Your bolts slide off them, and only the elemental's fists leave a mark."
+  },
+  "narrator-554fd314927d0f03": {
+   "speaker": "narrator",
+   "scene": "scene/mag30/69",
+   "sig": "3e8f33bac0af",
+   "cost": 33,
+   "text": "Kiln-born at the front, kiln-witches behind, and the Kiln-Heart at the end."
+  },
+  "narrator-df9cc01d124866b0": {
+   "speaker": "narrator",
+   "scene": "scene/mag30/69",
+   "sig": "3c13c785f4f7",
+   "cost": 61,
+   "text": "It is the sword now and you are its squire: Burnout it, mend it, keep it standing. The kiln-witches at the back are flesh. Those are yours."
+  },
+  "narrator-adf76f8e7b626aa0": {
+   "speaker": "narrator",
+   "scene": "scene/enc3/28",
+   "sig": "989899beb5b4",
+   "cost": 28,
+   "text": "One Too Many. A drowned cellar, and tadpoles that come in pairs."
+  },
+  "narrator-5f14dda685540a1": {
+   "speaker": "narrator",
+   "scene": "scene/enc3/28",
+   "sig": "326d1ada5820",
+   "cost": 38,
+   "text": "Always two, and your Animation can hold one. Bully Gulp at the end brings a friend too."
+  },
+  "narrator-4449fc6febb4eaa5": {
+   "speaker": "narrator",
+   "scene": "scene/enc3/28",
+   "sig": "241ba1723253",
+   "cost": 93,
+   "text": "Mesmerize one: it sleeps where it stands. Set the Animation on the other and Suffocate it. Anything that hits a sleeper wakes it, so leave the sleeper alone, and if it wakes, sleep it again before it reaches you."
+  },
+  "narrator-c8efd0c1813d1004": {
+   "speaker": "narrator",
+   "scene": "scene/enc30/70",
+   "sig": "dff804368258",
+   "cost": 29,
+   "text": "The Sleeping Room. Nobody here will be led: no champion to borrow."
+  },
+  "narrator-50d020ec79273698": {
+   "speaker": "narrator",
+   "scene": "scene/enc30/70",
+   "sig": "64ef37c608ee",
+   "cost": 25,
+   "text": "Five to a room, and the Dream-Warden, who will not sleep."
+  },
+  "narrator-fd157eff663cffc2": {
+   "speaker": "narrator",
+   "scene": "scene/enc30/70",
+   "sig": "6a02bed366be",
+   "cost": 84,
+   "text": "Put the whole room to sleep in one breath with the Entrancing Wave, wake one, and let your Animation and the choke have it. Four of his will sleep for as long as you keep count. Wear the Rune."
+  },
+  "narrator-d54b7dbaa932140": {
+   "speaker": "narrator",
+   "scene": "scene/war10/29",
+   "sig": "5d93272c8424",
+   "cost": 48,
+   "text": "The Drill Yard. Straw men, and real men practising on them. Drillmaster Hask is watching to see which you are."
+  },
+  "narrator-228dc3b90007f321": {
+   "speaker": "narrator",
+   "scene": "scene/war10/29",
+   "sig": "2b417de395f5",
+   "cost": 31,
+   "text": "Four bouts. Recruits, and chanters behind them who mend what you break."
+  },
+  "narrator-8f141447ab00a6a7": {
+   "speaker": "narrator",
+   "scene": "scene/war10/29",
+   "sig": "1adbe9a45b94",
+   "cost": 93,
+   "text": "Nobody is going to heal you, so rest between bouts. The chanters' hands come up before a mend: Bash then, and the spell is lost. Kill the chanter before the recruit, or you will be killing the recruit all night."
+  },
+  "narrator-7e7d44453f905860": {
+   "speaker": "narrator",
+   "scene": "scene/clr10/30",
+   "sig": "c6ece16788a4",
+   "cost": 41,
+   "text": "The Shallow Graves. Brother Hale walks in front with his shield up and his eyes shut, praying."
+  },
+  "narrator-cbcb106684300023": {
+   "speaker": "narrator",
+   "scene": "scene/clr10/30",
+   "sig": "28396f6aa53b",
+   "cost": 58,
+   "text": "Diggers, ghouls, and whisperers who burn him from the back of the room. If Hale falls, the trial is lost. The Sexton is at the end."
+  },
+  "narrator-4a05fb301ead30ed": {
+   "speaker": "narrator",
+   "scene": "scene/clr10/30",
+   "sig": "d1ece4820ff1",
+   "cost": 111,
+   "text": "Fortitude on Hale before the first step. He holds one of the dead and you hold him up with Greater Healing. Root the second where it stands, and Banish Undead on the third. When a whisperer starts to burn him, it goes first, whatever else is happening."
+  },
+  "narrator-e811c7e42f9524ee": {
+   "speaker": "narrator",
+   "scene": "scene/pal10/31",
+   "sig": "30ea38a03f09",
+   "cost": 49,
+   "text": "Oath at the Barrow. An old knight's grave, and the knight still in it, and very angry about something he swore."
+  },
+  "narrator-503b04f532f2d834": {
+   "speaker": "narrator",
+   "scene": "scene/pal10/31",
+   "sig": "fd3f78114fde",
+   "cost": 38,
+   "text": "Guards, and whisperers who throw fire from the back. The Oathbreaker drinks your blood."
+  },
+  "narrator-eed9ffc65d96424a": {
+   "speaker": "narrator",
+   "scene": "scene/pal10/31",
+   "sig": "09af30ad8afc",
+   "cost": 80,
+   "text": "A Bash stuns, and a stunned whisperer loses its spell: watch for the cast and stop it. The dead still burn under Banish Undead. You have one Lay on Hands, and the Oathbreaker is why."
+  },
+  "narrator-5659aad411aa439b": {
+   "speaker": "narrator",
+   "scene": "scene/rng10/32",
+   "sig": "8f0618fc0bc6",
+   "cost": 35,
+   "text": "The Long Meadow. Bears in the grass, and men in the trees who came to take them."
+  },
+  "narrator-2f0d1f658e534aba": {
+   "speaker": "narrator",
+   "scene": "scene/rng10/32",
+   "sig": "cdb06df2389f",
+   "cost": 59,
+   "text": "The poachers' brutes, then the Poacher King. The bears are not your quarry, and they will not look at you unless you give them reason."
+  },
+  "narrator-905dc17af542d80": {
+   "speaker": "narrator",
+   "scene": "scene/rng10/32",
+   "sig": "b9d3965ef4cc",
+   "cost": 77,
+   "text": "The brutes hit like falling trees and walk like them too. Ensnare first, then shoot and give ground. Root holds one in place if you need it to. Never let one stand beside you."
+  },
+  "narrator-d292eb25c33032f7": {
+   "speaker": "narrator",
+   "scene": "scene/shd10/33",
+   "sig": "894bd45c768e",
+   "cost": 30,
+   "text": "The Dread Road. A deserters' camp, every man of them harder than you."
+  },
+  "narrator-75c09df369e954a3": {
+   "speaker": "narrator",
+   "scene": "scene/shd10/33",
+   "sig": "90c1978d8bbc",
+   "cost": 36,
+   "text": "Three fights, the last with their Captain. Any of them will beat you face to face."
+  },
+  "narrator-7c0e2f6605315b89": {
+   "speaker": "narrator",
+   "scene": "scene/shd10/33",
+   "sig": "5eb7cd5960b4",
+   "cost": 82,
+   "text": "So do not stand face to face. Fear sends a man running, and a running man does not hit back: Life Tap him while he goes. When the fear breaks he will come back angry. Frighten him again."
+  },
+  "narrator-f05d4b453fc6eff4": {
+   "speaker": "narrator",
+   "scene": "scene/dru10/34",
+   "sig": "61baff06d2b5",
+   "cost": 42,
+   "text": "Thornwalk. Old Bram swings an axe at anything that moves and has never once in his life blocked."
+  },
+  "narrator-bb052fe5dcd1601b": {
+   "speaker": "narrator",
+   "scene": "scene/dru10/34",
+   "sig": "d2c67715911e",
+   "cost": 58,
+   "text": "Charcoal burners and their Axe-Warden. The wolves in the wood are not your concern: leave them be. If Bram falls, the trial is lost."
+  },
+  "narrator-fdff2c6083814c11": {
+   "speaker": "narrator",
+   "scene": "scene/dru10/34",
+   "sig": "b1b8b210e281",
+   "cost": 79,
+   "text": "Thorns and Barkskin on Bram before every fight. Hold the second burner in Root, snare anything that runs, and mend Bram between his swings. You are not here to hit things. Bram is."
+  },
+  "narrator-9d5bb9c271add357": {
+   "speaker": "narrator",
+   "scene": "scene/mnk10/35",
+   "sig": "73c9cc10b677",
+   "cost": 27,
+   "text": "Three Fires. The same dark field, and three at every fire now."
+  },
+  "narrator-17d42049ddf856c5": {
+   "speaker": "narrator",
+   "scene": "scene/mnk10/35",
+   "sig": "bf43915348cb",
+   "cost": 30,
+   "text": "You can fight one. Ember-Eye waits at the last fire with two keepers."
+  },
+  "narrator-df23ec6ac57d67b": {
+   "speaker": "narrator",
+   "scene": "scene/mnk10/35",
+   "sig": "a54f85051202",
+   "cost": 99,
+   "text": "Bring them with a stone and fall down. Watch who loses interest first. Stand up when the one at your feet is alone. Stunning Fist stops a spell mid-word, and Mend closes a third of your own wounds when you are alone with one."
+  },
+  "narrator-9545e6ec887e4f69": {
+   "speaker": "narrator",
+   "scene": "scene/brd10/36",
+   "sig": "44568412a8f4",
+   "cost": 35,
+   "text": "The Marching Song. A wide marsh, and lumberers too strong to stand in front of."
+  },
+  "narrator-21e05f9d0684ed7d": {
+   "speaker": "narrator",
+   "scene": "scene/brd10/36",
+   "sig": "0ef0cf1f149c",
+   "cost": 30,
+   "text": "Two kinds of fight here: one at a time, then two, then Old Mossback."
+  },
+  "narrator-3343358a963144fc": {
+   "speaker": "narrator",
+   "scene": "scene/brd10/36",
+   "sig": "490c490a3eeb",
+   "cost": 88,
+   "text": "They are too slow to catch a bard who never stops walking. Sing the Marching Tune and the Chant of Embers, and lead them round in a long loop while the chant burns. Stop walking, and you stop living."
+  },
+  "narrator-3923ae01800d7323": {
+   "speaker": "narrator",
+   "scene": "scene/rog10/37",
+   "sig": "2f077198ca69",
+   "cost": 35,
+   "text": "The Quiet Door. A strongroom with wardens at every door who are far beyond you."
+  },
+  "narrator-37336456377355a5": {
+   "speaker": "narrator",
+   "scene": "scene/rog10/37",
+   "sig": "91d45e37b388",
+   "cost": 39,
+   "text": "You cannot fight them, and you are not asked to. Paymaster Dreg is the one you came for."
+  },
+  "narrator-6daa0c27e6f074c2": {
+   "speaker": "narrator",
+   "scene": "scene/rog10/37",
+   "sig": "d61ae0f8df2e",
+   "cost": 80,
+   "text": "Hide, Sneak, and take the long way between rooms. Find him with his back to you and Backstab. If it goes wrong, Evade takes the anger off you for a moment: hide again in that moment."
+  },
+  "narrator-e9273c01db97fd48": {
+   "speaker": "narrator",
+   "scene": "scene/shm10/38",
+   "sig": "d1147baecc8f",
+   "cost": 41,
+   "text": "The Heavy Hand. Quarryman Dunn is very large and very calm, and has never been hit by an ogre."
+  },
+  "narrator-3796c72d9b71b972": {
+   "speaker": "narrator",
+   "scene": "scene/shm10/38",
+   "sig": "b51b8c34a84e",
+   "cost": 55,
+   "text": "Four rooms of quarry ogres, and Maul at the end. Each blow from an ogre is a third of Dunn. If Dunn falls, the trial is lost."
+  },
+  "narrator-25a59c3a24d539bd": {
+   "speaker": "narrator",
+   "scene": "scene/shm10/38",
+   "sig": "076b4826a610",
+   "cost": 88,
+   "text": "Drowsy Spirit first, always. A slowed ogre lands half as many blows. Then Might and Barkskin on Dunn, then mend what still gets through. Slow, then strength, then healing: in that order, every fight."
+  },
+  "narrator-54f7bdea08eb93d3": {
+   "speaker": "narrator",
+   "scene": "scene/nec10/39",
+   "sig": "7a16be48b67d",
+   "cost": 26,
+   "text": "Bone and Patience. A graveyard, and the people robbing it."
+  },
+  "narrator-14fd506c5f09af69": {
+   "speaker": "narrator",
+   "scene": "scene/nec10/39",
+   "sig": "c1b82c941e39",
+   "cost": 47,
+   "text": "Robbers, and the Robber Chief, who cannot be rooted. Nothing here dies quickly, and nothing here needs to."
+  },
+  "narrator-42756f84c88f5210": {
+   "speaker": "narrator",
+   "scene": "scene/nec10/39",
+   "sig": "6017c0bf8384",
+   "cost": 81,
+   "text": "Raise Dead before you start: your skeleton holds one. Fear sends the second away, and Clinging Dark keeps it slow on the way back. Rot them, drink them, and keep your skeleton mended."
+  },
+  "narrator-5de250ecb72979df": {
+   "speaker": "narrator",
+   "scene": "scene/wiz10/40",
+   "sig": "432ff845fc0d",
+   "cost": 33,
+   "text": "Standing Stones. A circle on a hill, and glass stalkers that hunt the light."
+  },
+  "narrator-60a56ffabe498c0b": {
+   "speaker": "narrator",
+   "scene": "scene/wiz10/40",
+   "sig": "008a538c0c16",
+   "cost": 48,
+   "text": "Two of their blows will kill you, and three of your spells will kill them. The Stonebreaker hits harder still."
+  },
+  "narrator-324a168c88817366": {
+   "speaker": "narrator",
+   "scene": "scene/wiz10/40",
+   "sig": "5c76765e0a8b",
+   "cost": 93,
+   "text": "They must never arrive. Root them at the edge of sight and burn them where they stand. When two come, Root one and kill the other. If one gets too close anyway, Concussive Burst stuns it long enough to step away."
+  },
+  "narrator-1ad6c3fbc2f8a92a": {
+   "speaker": "narrator",
+   "scene": "scene/mag10/41",
+   "sig": "88f57ac90a7d",
+   "cost": 40,
+   "text": "The Elemental's Share. Goblin tunnels, and a foreman who has learned to aim at the master."
+  },
+  "narrator-58ffe7cf00777a22": {
+   "speaker": "narrator",
+   "scene": "scene/mag10/41",
+   "sig": "0e62a61e928f",
+   "cost": 31,
+   "text": "Goblins, then Foreman Grist. Your elemental is the only armour you own."
+  },
+  "narrator-310a6b585d836b31": {
+   "speaker": "narrator",
+   "scene": "scene/mag10/41",
+   "sig": "a1068982a8be",
+   "cost": 82,
+   "text": "Send it in first and let it be hit instead of you. Burnout makes it stronger for a while, and Mend Servant keeps it standing. Lava Bolt from behind it. If it falls, run, and call another."
+  },
+  "narrator-2f03f5beaf51b9b": {
+   "speaker": "narrator",
+   "scene": "scene/enc10/42",
+   "sig": "9f500a6fe301",
+   "cost": 32,
+   "text": "Three's a Crowd. A gambling den, and bravos who never go anywhere alone."
+  },
+  "narrator-a711ce3c4cbae622": {
+   "speaker": "narrator",
+   "scene": "scene/enc10/42",
+   "sig": "1cc1cb572740",
+   "cost": 46,
+   "text": "Two, then three, then Bravo-Captain Ullo with two more. Any one alone is a fair fight for your Animation."
+  },
+  "narrator-6ea66dd4d75ecdf8": {
+   "speaker": "narrator",
+   "scene": "scene/enc10/42",
+   "sig": "057664cf2f3d",
+   "cost": 87,
+   "text": "Put two to sleep with Mesmerize, and fight the third with your Animation and Suffocate. Do not, under any circumstances, hit a sleeper. When a sleep runs short, renew it before it lapses, not after."
+  },
+  "narrator-7482743b076e68dc": {
+   "speaker": "narrator",
+   "scene": "scene/war20/43",
+   "sig": "66ceba1910cc",
+   "cost": 32,
+   "text": "Hold the Stair. A tower stair too narrow to pass, and men coming down it."
+  },
+  "narrator-da711881b696b22": {
+   "speaker": "narrator",
+   "scene": "scene/war20/43",
+   "sig": "a65fae654623",
+   "cost": 43,
+   "text": "Veterans, chanters who throw fire as well as mending, and the Stair-Captain, who hits like a door."
+  },
+  "narrator-5528408d07c6e758": {
+   "speaker": "narrator",
+   "scene": "scene/war20/43",
+   "sig": "7039f7f03f90",
+   "cost": 82,
+   "text": "The chanters still need bashing: stop the mend, stop the fire. Bulwark halves what you take for a while and comes ready rarely. Use it when the Captain lands his heavy blows, not before."
+  },
+  "narrator-11211618d34c26b7": {
+   "speaker": "narrator",
+   "scene": "scene/clr20/44",
+   "sig": "bcdfef033ecb",
+   "cost": 35,
+   "text": "The Ossuary. Bones stacked to the ceiling, and some of them not staying stacked."
+  },
+  "narrator-c8f37ab3d8744770": {
+   "speaker": "narrator",
+   "scene": "scene/clr20/44",
+   "sig": "f72b32be9a0e",
+   "cost": 46,
+   "text": "Skeletons in twos and threes, shades that frighten, and the Bone Abbot, who heals himself by hurting you."
+  },
+  "narrator-793741f8e470c983": {
+   "speaker": "narrator",
+   "scene": "scene/clr20/44",
+   "sig": "6851be2f6318",
+   "cost": 96,
+   "text": "Root what you are not banishing. When a shade frightens you, you run where you cannot choose: kill the shade before anything else. Against the Abbot, Complete Restoration is slow and total. Start it before you need it."
+  },
+  "narrator-dca1f886a7be3394": {
+   "speaker": "narrator",
+   "scene": "scene/pal20/45",
+   "sig": "33eaff1810eb",
+   "cost": 40,
+   "text": "The Barrow King. The old knight's lord, in a longer grave, with his whole court around him."
+  },
+  "narrator-6a7482f731bce0bd": {
+   "speaker": "narrator",
+   "scene": "scene/pal20/45",
+   "sig": "44b1c7c4c97d",
+   "cost": 37,
+   "text": "Four rooms of thanes, knights and seers. The King at the end drinks and burns both."
+  },
+  "narrator-a2a85b1b858538fb": {
+   "speaker": "narrator",
+   "scene": "scene/pal20/45",
+   "sig": "15e978b4d5fe",
+   "cost": 93,
+   "text": "You can calm the dead now with Lull, and root them. Take the barrow apart one grave at a time: Lull the room so only one comes, Root the second if it comes anyway. Stun the seers. Save Lay on Hands for the King."
+  },
+  "narrator-68a4d0884fcb5ac7": {
+   "speaker": "narrator",
+   "scene": "scene/rng20/46",
+   "sig": "eac112715ae6",
+   "cost": 37,
+   "text": "The High Pasture. Open grass to the skyline, and hill giants grazing it like sheep."
+  },
+  "narrator-811ef75896787988": {
+   "speaker": "narrator",
+   "scene": "scene/rng20/46",
+   "sig": "f4834276df7e",
+   "cost": 44,
+   "text": "Giants cannot be rooted and cannot be outfought. Old Cragfoot is the largest. Leave the bears alone."
+  },
+  "narrator-53be434001ed612a": {
+   "speaker": "narrator",
+   "scene": "scene/rng20/46",
+   "sig": "d3e4b9f82df7",
+   "cost": 76,
+   "text": "They can be snared, and you have a bow, and the whole pasture to back across. Ensnare, shoot, walk, shoot. Never let one close. If one does, run first and think afterwards."
+  },
+  "narrator-2d74d3498326ef78": {
+   "speaker": "narrator",
+   "scene": "scene/shd20/47",
+   "sig": "45262469700d",
+   "cost": 26,
+   "text": "Fear and Snare. The Black Reeve's road, and his men on it."
+  },
+  "narrator-33167f7a34be9a1c": {
+   "speaker": "narrator",
+   "scene": "scene/shd20/47",
+   "sig": "be13a0089d87",
+   "cost": 44,
+   "text": "A frightened man runs; a snared, frightened man walks. The Reeve himself cannot be frightened at all."
+  },
+  "narrator-1ca1844bcd616486": {
+   "speaker": "narrator",
+   "scene": "scene/shd20/47",
+   "sig": "dde2237ca826",
+   "cost": 92,
+   "text": "Clinging Dark, then Fear: they shuffle away slowly while you drink them. For the Reeve you have your raised dead and Harm Touch. Raise the skeleton before you start on him, and touch him when the fight turns."
+  },
+  "narrator-2831b3ead3a97a0a": {
+   "speaker": "narrator",
+   "scene": "scene/dru20/48",
+   "sig": "27829bbf1462",
+   "cost": 33,
+   "text": "The Borrowed Bear. Poachers' camps among the great bears they came to take."
+  },
+  "narrator-1bb49eb22274b5a5": {
+   "speaker": "narrator",
+   "scene": "scene/dru20/48",
+   "sig": "1112015b269b",
+   "cost": 46,
+   "text": "Too many poachers for you, and a herbwife who mends them. Snare-Hand Morl at the end will not be charmed."
+  },
+  "narrator-571893aa87b848a4": {
+   "speaker": "narrator",
+   "scene": "scene/dru20/48",
+   "sig": "c89420b07700",
+   "cost": 79,
+   "text": "The bears are too much for the poachers. Borrow one with Charm Animal and send it in. Keep an eye on the leash. When it slips, be somewhere else, and charm it again from far away."
+  },
+  "narrator-fef633b6d8b7b475": {
+   "speaker": "narrator",
+   "scene": "scene/mnk20/49",
+   "sig": "8cc30794f6fc",
+   "cost": 31,
+   "text": "Silent Halls. Goblin halls with four to a room and casters among them."
+  },
+  "narrator-ba82aaf1948b29d3": {
+   "speaker": "narrator",
+   "scene": "scene/mnk20/49",
+   "sig": "2f57aa84400c",
+   "cost": 41,
+   "text": "Split them by lying down, as you always have. The Hall-Singer at the end both mends and burns."
+  },
+  "narrator-b7ee7c4d32e6335b": {
+   "speaker": "narrator",
+   "scene": "scene/mnk20/49",
+   "sig": "a79e934441eb",
+   "cost": 65,
+   "text": "Fall down and let the room go home a goblin at a time. Put your fist in the Hall-Singer's mouth every time he opens it: Stunning Fist stops a spell."
+  },
+  "narrator-9f22d813825bbc93": {
+   "speaker": "narrator",
+   "scene": "scene/brd20/50",
+   "sig": "583e3440e0cb",
+   "cost": 32,
+   "text": "The Long Chorus. The marsh again, and the lumberers have brought family."
+  },
+  "narrator-af2ea04eac243d17": {
+   "speaker": "narrator",
+   "scene": "scene/brd20/50",
+   "sig": "5586428f1955",
+   "cost": 30,
+   "text": "Four behind you at once, and the Drowned Ox at the end with two more."
+  },
+  "narrator-c41144d854b30ebc": {
+   "speaker": "narrator",
+   "scene": "scene/brd20/50",
+   "sig": "0fd91d453942",
+   "cost": 78,
+   "text": "Four behind you is not a disaster, it is an audience. The Binding Dirge slows their hands. Keep marching, keep the dirge and the chant going, and wear all of them down together."
+  },
+  "narrator-5b9fdb478408a24e": {
+   "speaker": "narrator",
+   "scene": "scene/rog20/51",
+   "sig": "133850b43e2a",
+   "cost": 35,
+   "text": "The Counting House. Three rooms of wardens, and a Steward who checks behind him."
+  },
+  "narrator-f752ebc2ace7eb07": {
+   "speaker": "narrator",
+   "scene": "scene/rog20/51",
+   "sig": "51b28a79812c",
+   "cost": 40,
+   "text": "The wardens would end you in a breath. Steward Vane is the one you came for, and he turns."
+  },
+  "narrator-993aff2cea33ea1": {
+   "speaker": "narrator",
+   "scene": "scene/rog20/51",
+   "sig": "8273ff4cfecb",
+   "cost": 63,
+   "text": "Envenom the blade before you open. Hide, Sneak, and Backstab from behind him. When he turns to face you, Evade, slip behind him, and open again."
+  },
+  "narrator-b4a42faddd4728b3": {
+   "speaker": "narrator",
+   "scene": "scene/shm20/52",
+   "sig": "c6c29ec89bf8",
+   "cost": 28,
+   "text": "The Giant's Patience. A pit with giants in it, and their mother."
+  },
+  "narrator-c9add763ea9e8221": {
+   "speaker": "narrator",
+   "scene": "scene/shm20/52",
+   "sig": "5850985a84a7",
+   "cost": 40,
+   "text": "A giant, then another, then Mother Gravel. When a giant stamps, everyone near it falls over."
+  },
+  "narrator-7601d0a3ae33e43f": {
+   "speaker": "narrator",
+   "scene": "scene/shm20/52",
+   "sig": "78d7cb542d1a",
+   "cost": 74,
+   "text": "Slow them with Drowsy Spirit, sicken them with Envenomed Breath, and let Regrowth mend you over time. Stand out of reach of the stamping and let the poison do the work."
+  },
+  "narrator-9c4ef049f0c4dff6": {
+   "speaker": "narrator",
+   "scene": "scene/nec20/53",
+   "sig": "25ee0b79419c",
+   "cost": 40,
+   "text": "The Borrowed Dead. A cloister, and knights standing alone in the halls with nobody to serve."
+  },
+  "narrator-b7cd8921df35aa7a": {
+   "speaker": "narrator",
+   "scene": "scene/nec20/53",
+   "sig": "bc67daa47565",
+   "cost": 40,
+   "text": "They will serve whoever asks firmly. The Hollow Abbess will not, and cannot be frightened."
+  },
+  "narrator-afb27f52546def2d": {
+   "speaker": "narrator",
+   "scene": "scene/nec20/53",
+   "sig": "3a1869ca4a3f",
+   "cost": 76,
+   "text": "Dominate Undead on a knight: it is stronger than anything you can raise. Send it into the rooms, then to her. Keep it mended. When the leash slips, step away and ask again."
+  },
+  "narrator-574f884d6e4e1114": {
+   "speaker": "narrator",
+   "scene": "scene/wiz20/54",
+   "sig": "bafa43b0daa0",
+   "cost": 31,
+   "text": "Four Corners. Four packs of glass hounds on a hill of standing stones."
+  },
+  "narrator-347a947610eb9d0d": {
+   "speaker": "narrator",
+   "scene": "scene/wiz20/54",
+   "sig": "d842592f46c1",
+   "cost": 30,
+   "text": "Four at a time, and slow. The Glass King at the end cannot be rooted."
+  },
+  "narrator-cac0e07ba324a747": {
+   "speaker": "narrator",
+   "scene": "scene/wiz20/54",
+   "sig": "45efdd5685b3",
+   "cost": 84,
+   "text": "Gather them, snare them so they come together, and bring the Pillar of Flame down on all four at once. The King cannot be rooted, but he can be outrun. Snare him, and burn him while you walk."
+  },
+  "narrator-59baaa241ed7fcf1": {
+   "speaker": "narrator",
+   "scene": "scene/mag20/55",
+   "sig": "38311c7ed2b4",
+   "cost": 32,
+   "text": "Fire Against Fire. A forge, with a caster behind every hand who works it."
+  },
+  "narrator-d1a5c795c8e6f5d6": {
+   "speaker": "narrator",
+   "scene": "scene/mag20/55",
+   "sig": "b542ec14b119",
+   "cost": 41,
+   "text": "Forge hands at the front, flamecallers and witches at the back, and Overseer Slag at the end."
+  },
+  "narrator-617b673113ee7f27": {
+   "speaker": "narrator",
+   "scene": "scene/mag20/55",
+   "sig": "195df1ee18ce",
+   "cost": 81,
+   "text": "The elemental takes the front; your bolts and your Rain of Blades take the back. Burnout the elemental before the Overseer, not after: it needs to be at its strongest when he arrives."
+  },
+  "narrator-f9bd1f7b81320ddf": {
+   "speaker": "narrator",
+   "scene": "scene/enc20/56",
+   "sig": "ff0ddc374ef1",
+   "cost": 39,
+   "text": "Their Best Against Them. A fighting pit, with a champion standing alone before each room."
+  },
+  "narrator-cf3a8db7ede99f08": {
+   "speaker": "narrator",
+   "scene": "scene/enc20/56",
+   "sig": "eb4bb807a9bc",
+   "cost": 44,
+   "text": "The champions are stronger than anything in the rooms. The Ringmaster will neither sleep nor be led."
+  },
+  "narrator-b41ac9cedcc5bf3": {
+   "speaker": "narrator",
+   "scene": "scene/enc20/56",
+   "sig": "216bab122393",
+   "cost": 84,
+   "text": "Charm a champion and make him yours. Keep the Ringmaster's friends asleep while your champion fights. Mind the leash: when it slips, he will remember who held it. Sleep him and take him back."
+  },
+  "narrator-4198995ef6244a75": {
+   "speaker": "narrator",
+   "scene": "scene/dread10/71",
+   "sig": "4229fa0bd491",
+   "cost": 33,
+   "text": "Slow and Dread. A gatehouse full of ogres, for a shadow knight and a shaman."
+  },
+  "narrator-55a879bb918174b6": {
+   "speaker": "narrator",
+   "scene": "scene/dread10/71",
+   "sig": "0259992ad8d2",
+   "cost": 39,
+   "text": "Ogres that would flatten either of you alone. Gorm Twice-Fed at the end brings one more."
+  },
+  "narrator-a9dd699633623eff": {
+   "speaker": "narrator",
+   "scene": "scene/dread10/71",
+   "sig": "db3b56a09402",
+   "cost": 109,
+   "text": "The shaman slows each ogre with Drowsy Spirit before anything else, and keeps the knight standing. The knight holds them, and frightens the second one away while the first is killed. Slowed, they are a fight; slowed and frightened, they are a meal."
+  },
+  "narrator-6c95a2fb1e4beb14": {
+   "speaker": "narrator",
+   "scene": "scene/leash10/73",
+   "sig": "b54cdd722578",
+   "cost": 44,
+   "text": "The Lamp and the Lullaby. A crypt with three dead to a room, for a cleric and an enchanter or bard."
+  },
+  "narrator-15447e7ff2e9797f": {
+   "speaker": "narrator",
+   "scene": "scene/leash10/73",
+   "sig": "7398f33732c1",
+   "cost": 16,
+   "text": "The Verger at the end will not sleep."
+  },
+  "narrator-aa333e886e6bf427": {
+   "speaker": "narrator",
+   "scene": "scene/leash10/73",
+   "sig": "739f63afa786",
+   "cost": 79,
+   "text": "One of you sends them to sleep, the other sends them on. The enchanter or bard holds two asleep while the cleric banishes the third. Do not let the cleric's spells touch a sleeper."
+  },
+  "narrator-bb50f93eec3e330b": {
+   "speaker": "narrator",
+   "scene": "scene/leash10x3/85",
+   "sig": "9b712a2289d3",
+   "cost": 30,
+   "text": "Three Leashes. A pit with no armour among you and nobody to heal you."
+  },
+  "narrator-32a9636ab99035b6": {
+   "speaker": "narrator",
+   "scene": "scene/leash10x3/85",
+   "sig": "f5ad46a27318",
+   "cost": 49,
+   "text": "Magician, necromancer, and an enchanter or shaman. Three pets, three masters, and Pit-Boss Cinderjaw at the end."
+  },
+  "narrator-2c5ddfd987a749b0": {
+   "speaker": "narrator",
+   "scene": "scene/leash10x3/85",
+   "sig": "f9b303de12b4",
+   "cost": 66,
+   "text": "The masters must never be the ones being hit. Send the pets in first, all three, and wait until the room is looking at them. Then burn the flamecaller."
+  },
+  "narrator-db43eb207d85bda4": {
+   "speaker": "narrator",
+   "scene": "scene/fire10/75",
+   "sig": "75433279cade",
+   "cost": 33,
+   "text": "Behind the Fire. A slag tunnel, for a rogue and a magician or necromancer."
+  },
+  "narrator-4adb2e2a97a81005": {
+   "speaker": "narrator",
+   "scene": "scene/fire10/75",
+   "sig": "934dac1aa2c9",
+   "cost": 42,
+   "text": "Slag haulers with far too much blood for anyone fighting fair. Boss Clinker at the end has more."
+  },
+  "narrator-b84c33cbdec01f9a": {
+   "speaker": "narrator",
+   "scene": "scene/fire10/75",
+   "sig": "b27630d5ebce",
+   "cost": 61,
+   "text": "The pet holds the hauler's attention. The rogue stands where its attention is not, behind it, and Backstabs. Never stand in front together."
+  },
+  "narrator-ff630dbe5c28f752": {
+   "speaker": "narrator",
+   "scene": "scene/thorn10/77",
+   "sig": "94262db7a06c",
+   "cost": 42,
+   "text": "Thorns on the Wall. Rats: dozens of them, fast, feeble, and far too many to kill one at a time."
+  },
+  "narrator-dfcae1b718ab6453": {
+   "speaker": "narrator",
+   "scene": "scene/thorn10/77",
+   "sig": "4cb598ff9d95",
+   "cost": 23,
+   "text": "A tank and a druid. The Rat-Catcher waits at the end."
+  },
+  "narrator-f9c09223123a5e8": {
+   "speaker": "narrator",
+   "scene": "scene/thorn10/77",
+   "sig": "02e682d430d9",
+   "cost": 73,
+   "text": "So do not kill them one at a time. The druid puts Thorns on the tank and the rats kill themselves on him. The tank holds them all and keeps swinging. The druid mends."
+  },
+  "narrator-d88b5baeb1cc7cc2": {
+   "speaker": "narrator",
+   "scene": "scene/hold10/83",
+   "sig": "ec61bbfd5ec5",
+   "cost": 33,
+   "text": "Hold, Mend, Hush. A barracks hall, four to a room, and a chanter among them."
+  },
+  "narrator-ef2b5fc90af20346": {
+   "speaker": "narrator",
+   "scene": "scene/hold10/83",
+   "sig": "ada3672dd1ac",
+   "cost": 47,
+   "text": "A tank, a healer, and an enchanter or bard. Captain Thrum waits at the end and will neither sleep nor flee."
+  },
+  "narrator-cd155e408af0b1d4": {
+   "speaker": "narrator",
+   "scene": "scene/hold10/83",
+   "sig": "a3225e5887f1",
+   "cost": 70,
+   "text": "One of you stands in front, one keeps them standing, one decides how many are awake. Sleep two, hold one, and kill them one at a time. Kill the chanter first."
+  },
+  "narrator-6ed1954ad4e22e7b": {
+   "speaker": "narrator",
+   "scene": "scene/walk10/87",
+   "sig": "954a6227c357",
+   "cost": 18,
+   "text": "The Long Way Round. Marsh oxen in threes."
+  },
+  "narrator-7e20db60ea67360a": {
+   "speaker": "narrator",
+   "scene": "scene/walk10/87",
+   "sig": "452b20d1cbee",
+   "cost": 36,
+   "text": "A ranger or druid, a wizard, and a bard. The Bell-Ox at the end cannot be rooted."
+  },
+  "narrator-5a501230872af890": {
+   "speaker": "narrator",
+   "scene": "scene/walk10/87",
+   "sig": "7e2cdf268210",
+   "cost": 54,
+   "text": "Too strong to stand before and too slow to catch a marching song. One of you snares, one burns, one keeps everyone walking."
+  },
+  "narrator-999e938a57f847d1": {
+   "speaker": "narrator",
+   "scene": "scene/dread20/72",
+   "sig": "92a7bda8b8d3",
+   "cost": 28,
+   "text": "Slower and Dreader. Giants this time, in pairs, and they stamp."
+  },
+  "narrator-5294f84149b2bff4": {
+   "speaker": "narrator",
+   "scene": "scene/dread20/72",
+   "sig": "0088698c015d",
+   "cost": 15,
+   "text": "The Thane at the end fears nothing."
+  },
+  "narrator-ff6fab955098ebb": {
+   "speaker": "narrator",
+   "scene": "scene/dread20/72",
+   "sig": "a6bef9c6af8d",
+   "cost": 85,
+   "text": "The shaman slows and casts Malaise to strip their resistance. The knight raises his dead to stand beside him, holds one giant, and frightens the other. Stand back from the stamping, both of you."
+  },
+  "narrator-1c4df915e15e228f": {
+   "speaker": "narrator",
+   "scene": "scene/leash20/74",
+   "sig": "2cf2a101d6fa",
+   "cost": 42,
+   "text": "The Leash and the Lamp. A bound knight stands outside each room, worth three of what is inside."
+  },
+  "narrator-b63e1252c58d4751": {
+   "speaker": "narrator",
+   "scene": "scene/leash20/74",
+   "sig": "ed813161cfa0",
+   "cost": 28,
+   "text": "Shades, a chained giant, and the Giant-King's Shade at the end."
+  },
+  "narrator-4f9f58e1a3f7eda4": {
+   "speaker": "narrator",
+   "scene": "scene/leash20/74",
+   "sig": "dc58ee878a6e",
+   "cost": 56,
+   "text": "The enchanter charms the knight. The cleric keeps it alive while it fights for you, and banishes it the moment the leash slips."
+  },
+  "narrator-d7b73d681db8083d": {
+   "speaker": "narrator",
+   "scene": "scene/leash20x3/86",
+   "sig": "4c089e2813d0",
+   "cost": 23,
+   "text": "Three Leashes, No Fire. Slag-skins shrug off spells."
+  },
+  "narrator-149ad3d66bb1ddc": {
+   "speaker": "narrator",
+   "scene": "scene/leash20x3/86",
+   "sig": "c0c9df5d00f4",
+   "cost": 42,
+   "text": "So the pets do the killing, and the three of you keep them at it. The Slag-Father mends himself."
+  },
+  "narrator-568df53eb2c23df5": {
+   "speaker": "narrator",
+   "scene": "scene/leash20x3/86",
+   "sig": "5dd3b5b9c788",
+   "cost": 57,
+   "text": "Mend them, quicken them, burn them out. The flamecallers and the witch behind are flesh, and they aim at masters: those are yours."
+  },
+  "narrator-2ee1bed4f1d448b3": {
+   "speaker": "narrator",
+   "scene": "scene/fire20/76",
+   "sig": "6efffdd57556",
+   "cost": 31,
+   "text": "Further Behind the Fire. Witches mend from the back of every room now."
+  },
+  "narrator-54554ed10ee0a1fd": {
+   "speaker": "narrator",
+   "scene": "scene/fire20/76",
+   "sig": "1466a323e3f8",
+   "cost": 25,
+   "text": "Clinker's Widow waits at the end with a witch of her own."
+  },
+  "narrator-5de0a80e8352e014": {
+   "speaker": "narrator",
+   "scene": "scene/fire20/76",
+   "sig": "788815cc35e9",
+   "cost": 47,
+   "text": "That is where a rogue goes first, unseen: Hide, Sneak, and take the witch while the pet holds the breakers."
+  },
+  "narrator-82d7cac67a7d9012": {
+   "speaker": "narrator",
+   "scene": "scene/thorn20/78",
+   "sig": "cd77f9081fa0",
+   "cost": 36,
+   "text": "More Thorns, Higher Wall. The rats have grown and brought a piper who mends them."
+  },
+  "narrator-f465d318fc4026a9": {
+   "speaker": "narrator",
+   "scene": "scene/thorn20/78",
+   "sig": "6d595ae585b8",
+   "cost": 13,
+   "text": "The Rat-King waits at the end."
+  },
+  "narrator-e42f6d7b6048c172": {
+   "speaker": "narrator",
+   "scene": "scene/thorn20/78",
+   "sig": "30dc26f3c4fd",
+   "cost": 50,
+   "text": "Thorns, Regrowth, Bulwark, and a bash for the piper. The tank keeps the rats on himself; the druid keeps the tank."
+  },
+  "narrator-a92ae4d563abe694": {
+   "speaker": "narrator",
+   "scene": "scene/hold20/84",
+   "sig": "682d7c09dff6",
+   "cost": 28,
+   "text": "The Stamping Hall. A giant in every room, and it will not sleep."
+  },
+  "narrator-3e7aabf21b7c013d": {
+   "speaker": "narrator",
+   "scene": "scene/hold20/84",
+   "sig": "1be74275f22f",
+   "cost": 33,
+   "text": "When it stamps, everyone near it falls over. Thrum's Giant waits at the end."
+  },
+  "narrator-1328803b251fe4ba": {
+   "speaker": "narrator",
+   "scene": "scene/hold20/84",
+   "sig": "2d8919aa7bf0",
+   "cost": 53,
+   "text": "Only the tank stands near. Sleep the legionnaires, slow whichever giant is swinging, and root the second where it stands."
+  },
+  "narrator-d43bc64601275eea": {
+   "speaker": "narrator",
+   "scene": "scene/walk20/88",
+   "sig": "a851b9fb108a",
+   "cost": 37,
+   "text": "The Byre. The same oxen, indoors, with nowhere to walk them and no snare that takes."
+  },
+  "narrator-3533a681968d5cfa": {
+   "speaker": "narrator",
+   "scene": "scene/walk20/88",
+   "sig": "d5577351f9ff",
+   "cost": 34,
+   "text": "So nobody walks. The Byre-Bull at the end will not sleep, but roots hold him."
+  },
+  "narrator-ccdc2597b6b5e587": {
+   "speaker": "narrator",
+   "scene": "scene/walk20/88",
+   "sig": "f25683e55783",
+   "cost": 60,
+   "text": "One ox sleeps to the Lullaby, one stands in roots, and the third is burned where it stands. The druid might ask an ox to stand in front."
+  },
+  "narrator-261ba05100b623aa": {
+   "speaker": "narrator",
+   "scene": "scene/dread30/79",
+   "sig": "3a1736e92fd7",
+   "cost": 33,
+   "text": "Slowest and Dreadest. The giants have brought a rime-singer who mends them."
+  },
+  "narrator-3ee895a21a5cb415": {
+   "speaker": "narrator",
+   "scene": "scene/dread30/79",
+   "sig": "284ae82d488e",
+   "cost": 13,
+   "text": "Jarl Hoarfrost fears nothing."
+  },
+  "narrator-6a536ef35290acb": {
+   "speaker": "narrator",
+   "scene": "scene/dread30/79",
+   "sig": "1e074997ec10",
+   "cost": 61,
+   "text": "Silence the singer first: frighten her off, or kill her while the giants are slowed. Then the old way: slow, hold, and frighten the spare."
+  },
+  "narrator-9e6871539c260b18": {
+   "speaker": "narrator",
+   "scene": "scene/leash30/80",
+   "sig": "846552572eb8",
+   "cost": 26,
+   "text": "Two Leashes, One Lamp. Two bound knights stand outside now."
+  },
+  "narrator-540524e62a8936a": {
+   "speaker": "narrator",
+   "scene": "scene/leash30/80",
+   "sig": "5321c53ab678",
+   "cost": 37,
+   "text": "The rooms hold ghouls whose rot does not wash off. The Oath-Keeper waits at the end."
+  },
+  "narrator-e2b524689ebc5b2f": {
+   "speaker": "narrator",
+   "scene": "scene/leash30/80",
+   "sig": "2985db1f9699",
+   "cost": 56,
+   "text": "Charm one knight, put the other to sleep, and keep the cures coming. The cleric minds the rot; the enchanter minds the leashes."
+  },
+  "narrator-ca4e45af701dc1a2": {
+   "speaker": "narrator",
+   "scene": "scene/fire30/81",
+   "sig": "611d1c2d5ba1",
+   "cost": 27,
+   "text": "The Whole Foundry. Flamecallers stand beside the witches now."
+  },
+  "narrator-6ece81646a9672ea": {
+   "speaker": "narrator",
+   "scene": "scene/fire30/81",
+   "sig": "6741ee116da8",
+   "cost": 35,
+   "text": "They aim at whoever is hurting them most. Forgemaster Clinker waits at the end."
+  },
+  "narrator-5012cfbe5d3ce085": {
+   "speaker": "narrator",
+   "scene": "scene/fire30/81",
+   "sig": "657f70a5c79e",
+   "cost": 71,
+   "text": "The pet takes the breakers. The rogue has two soft targets and must choose the order. The witch mends; the flamecaller burns. Pick, and do it before you are seen."
+  },
+  "narrator-eeefbc8b0d1fb0a1": {
+   "speaker": "narrator",
+   "scene": "scene/thorn30/82",
+   "sig": "28c7001efae0",
+   "cost": 33,
+   "text": "The Wall Itself. The rats come with wolves that bite hard enough to matter."
+  },
+  "narrator-ebc55f22338481ec": {
+   "speaker": "narrator",
+   "scene": "scene/thorn30/82",
+   "sig": "261d25ce017a",
+   "cost": 23,
+   "text": "A piper mends them. The Rat-Emperor waits at the end."
+  },
+  "narrator-7ef3adc1f8fa6c74": {
+   "speaker": "narrator",
+   "scene": "scene/thorn30/82",
+   "sig": "0041d24c7a52",
+   "cost": 37,
+   "text": "Thorns will not kill a wolf: pick those off by hand while the rats break on the tank."
   }
  }
 }
