@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (62) and goes under the category it fits.
+takes the next number (63) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -19,6 +19,9 @@ takes the next number (62) and goes under the category it fits.
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
 - 61. Humor and music: Lark the bard really sings, and the game is funnier
+
+**Voice**
+- 62. Re-record the last 87 directed lines, on or after 3 January 2027 (ElevenLabs credits ran out)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -176,6 +179,23 @@ rank carries over or starts again. The story for both is designed in `docs/world
 55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
 
 ---
+
+## Voice
+
+### 62. Re-record the last 87 directed lines (on or after 3 January 2027)
+
+On 3 December 2026 every spoken line that had no acting direction was given one in
+`Assets/Voice/acting.txt` (400 lines), and the re-recording ran until the month's ElevenLabs
+credits were gone: 313 lines were made, 87 are left. The 87 still play their old, undirected
+recordings, so nothing is silent in the meantime. The credits reset on 2 January 2027.
+
+- Run `python3 scripts/voices.py plan --only all` first; it should show 87 lines, 22,451 characters
+  (narrator 13,575, Ysolde 4,189, Maren 3,042, Pell 809, Hesk 594, Orlenne 242). At the rate of the
+  first run that is about 9,900 credits.
+- Then `python3 scripts/voices.py make --budget 23000 --only all`, commit the new recordings and
+  `manifest.json`, and rebuild the app.
+- Listen to a handful of the directed lines against their old versions before moving this to Done;
+  if a direction made a line worse, change it in `acting.txt` and the line is made again.
 
 ## Design
 

@@ -1,5 +1,5 @@
 {
- "spent": 96638,
+ "spent": 120168,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -1362,9 +1362,9 @@
   "hesk-72d98c4b2c41917f": {
    "speaker": "hesk",
    "scene": "hint//mending",
-   "sig": "db332be10ac5",
-   "cost": 123,
-   "text": "Look at it. You've hit it for all it's worth and it's still whole. It mends faster than you're hurting it, and it'll do that all day. Either everyone hits it at once with the thing it can't shrug off, or you walk away now. The name under its health tells you which thing that is."
+   "sig": "dedb061ca86f",
+   "cost": 141,
+   "text": "[quick, hoarse, exasperated, then plain] Look at it. You've hit it for all it's worth and it's still whole. It mends faster than you're hurting it, and it'll do that all day. Either everyone hits it at once with the thing it can't shrug off, or you walk away now. The name under its health tells you which thing that is."
   },
   "edda-ea5c289d6521e918": {
    "speaker": "edda",
@@ -4560,1186 +4560,1186 @@
   },
   "narrator-df4fb86c75a2abe7": {
    "speaker": "narrator",
-   "scene": "scene/war3/15",
-   "sig": "87a3480f34ec",
-   "cost": 58,
-   "text": "The Practice Ring. Sawdust, a rail worn smooth by elbows, and a sergeant who has watched a thousand recruits find out what they are."
+   "scene": "scene/war3/13",
+   "sig": "4c84b6aaaec8",
+   "cost": 76,
+   "text": "[low, unhurried, setting the scene] The Practice Ring. ... Sawdust, a rail worn smooth by elbows, and a sergeant who has watched a thousand recruits find out what they are."
   },
   "narrator-1326b4dd584ffd3b": {
    "speaker": "narrator",
-   "scene": "scene/war3/15",
-   "sig": "53c10827d381",
-   "cost": 65,
-   "text": "Four bouts, and then Sergeant Pell himself. Nobody will heal you, and nobody else may step into the ring. Win the last bout and the trial is yours."
+   "scene": "scene/war3/13",
+   "sig": "ec7461d380e6",
+   "cost": 76,
+   "text": "[level, a plain warning] Four bouts, and then Sergeant Pell himself. Nobody will heal you, and nobody else may step into the ring. Win the last bout and the trial is yours."
   },
   "narrator-782310970d5dfdae": {
    "speaker": "narrator",
-   "scene": "scene/war3/15",
-   "sig": "0b5d75ae87b7",
-   "cost": 103,
-   "text": "Fight one at a time. Kick each time it comes ready: at your age it is most of what a warrior hits for. Between bouts, rest until you are whole. The third bout is two at once, so take the bruiser first and let the novice wait its turn."
+   "scene": "scene/war3/13",
+   "sig": "10b17904d6a1",
+   "cost": 117,
+   "text": "[brisk, practical, instructing] Fight one at a time. Kick each time it comes ready: at your age it is most of what a warrior hits for. Between bouts, rest until you are whole. The third bout is two at once, so take the bruiser first and let the novice wait its turn."
   },
   "narrator-b09216ba8051193c": {
    "speaker": "narrator",
-   "scene": "scene/war30/57",
-   "sig": "b3f8d15dd292",
-   "cost": 32,
-   "text": "The Champion's Round. Four bouts, and four habits you will have to break."
+   "scene": "scene/war30/55",
+   "sig": "ce76c23640e5",
+   "cost": 50,
+   "text": "[low, unhurried, setting the scene] The Champion's Round. ... Four bouts, and four habits you will have to break."
   },
   "narrator-9913d895d5e3cfe9": {
    "speaker": "narrator",
-   "scene": "scene/war30/57",
-   "sig": "587572fc23e8",
-   "cost": 38,
-   "text": "A berserker, two chanters, a man who closes his own wounds, and the Standing Champion."
+   "scene": "scene/war30/55",
+   "sig": "d724197442d4",
+   "cost": 49,
+   "text": "[level, a plain warning] A berserker, two chanters, a man who closes his own wounds, and the Standing Champion."
   },
   "narrator-919e4d4b14ba9746": {
    "speaker": "narrator",
-   "scene": "scene/war30/57",
-   "sig": "3214d8230b35",
-   "cost": 114,
-   "text": "The berserker must fall before you do: Bulwark early. The two chanters mend each other: bash one, then the other. The third man heals himself, so never stop swinging. And the Champion drags back anyone who walks off to rest, so be whole when you start on him."
+   "scene": "scene/war30/55",
+   "sig": "094ef34b8357",
+   "cost": 128,
+   "text": "[brisk, practical, instructing] The berserker must fall before you do: Bulwark early. The two chanters mend each other: bash one, then the other. The third man heals himself, so never stop swinging. And the Champion drags back anyone who walks off to rest, so be whole when you start on him."
   },
   "narrator-feb4dc0122a8ed88": {
    "speaker": "narrator",
-   "scene": "scene/clr3/16",
-   "sig": "828110178d0a",
-   "cost": 45,
-   "text": "The Pilgrim's Road. Pilgrim Osk walks ahead of you with a warrior's arm and no sense of danger at all."
+   "scene": "scene/clr3/14",
+   "sig": "ec434547c012",
+   "cost": 62,
+   "text": "[easy, open, looking out over it] The Pilgrim's Road. ... Pilgrim Osk walks ahead of you with a warrior's arm and no sense of danger at all."
   },
   "narrator-4ac8236d60245822": {
    "speaker": "narrator",
-   "scene": "scene/clr3/16",
-   "sig": "f448aefe50ef",
-   "cost": 59,
-   "text": "He will fight whatever is on the road. Your work is to keep him on his feet as far as the Toll-Taker. If Osk falls, the trial is lost."
+   "scene": "scene/clr3/14",
+   "sig": "613db8e3f24f",
+   "cost": 76,
+   "text": "[level, a plain warning, a little dry] He will fight whatever is on the road. Your work is to keep him on his feet as far as the Toll-Taker. If Osk falls, the trial is lost."
   },
   "narrator-f1c99233fb554dea": {
    "speaker": "narrator",
-   "scene": "scene/clr3/16",
-   "sig": "22a5e0f38f43",
-   "cost": 112,
-   "text": "Minor Healing takes a moment to cast, so start it while he still has half his health, not when he is nearly down. When he is whole, Smite whatever he is fighting. Let him go into every fight first: you are the one thing on this road that must not be hit."
+   "scene": "scene/clr3/14",
+   "sig": "14ec9be4d9e8",
+   "cost": 126,
+   "text": "[brisk, practical, instructing] Minor Healing takes a moment to cast, so start it while he still has half his health, not when he is nearly down. When he is whole, Smite whatever he is fighting. Let him go into every fight first: you are the one thing on this road that must not be hit."
   },
   "narrator-a8292457d96c0f3c": {
    "speaker": "narrator",
-   "scene": "scene/clr30/58",
-   "sig": "719170a20c23",
-   "cost": 43,
-   "text": "The Last Vigil. Ser Anwen holds the line, and each blow from a Vigil-Breaker is a quarter of her."
+   "scene": "scene/clr30/56",
+   "sig": "442f7020c4de",
+   "cost": 64,
+   "text": "[hushed, close, as if not to wake anything] The Last Vigil. ... Ser Anwen holds the line, and each blow from a Vigil-Breaker is a quarter of her."
   },
   "narrator-f1180934694c4f80": {
    "speaker": "narrator",
-   "scene": "scene/clr30/58",
-   "sig": "396a4622255f",
-   "cost": 45,
-   "text": "Breakers, bones, and shades that throw fire and fear from the back. If Anwen falls, the trial is lost."
+   "scene": "scene/clr30/56",
+   "sig": "300b9aa65415",
+   "cost": 58,
+   "text": "[low, level, a plain warning] Breakers, bones, and shades that throw fire and fear from the back. If Anwen falls, the trial is lost."
   },
   "narrator-4a083eb491de39ed": {
    "speaker": "narrator",
-   "scene": "scene/clr30/58",
-   "sig": "4db209ee28e2",
-   "cost": 77,
-   "text": "Complete Restoration is slow and total: start it before she needs it, and have it land as the next blow does. The shades go first, banished, before anything else in the room."
+   "scene": "scene/clr30/56",
+   "sig": "06403937c555",
+   "cost": 95,
+   "text": "[brisk but quiet, practical, instructing] Complete Restoration is slow and total: start it before she needs it, and have it land as the next blow does. The shades go first, banished, before anything else in the room."
   },
   "narrator-8949a55672158909": {
    "speaker": "narrator",
-   "scene": "scene/pal3/17",
-   "sig": "af2a1a3cc227",
-   "cost": 41,
-   "text": "First Vigil. A chapel with the candles out, and the dead standing where the mourners used to."
+   "scene": "scene/pal3/15",
+   "sig": "7b68dee35832",
+   "cost": 62,
+   "text": "[hushed, close, as if not to wake anything] First Vigil. ... A chapel with the candles out, and the dead standing where the mourners used to."
   },
   "narrator-f666c33b3bb2c4e5": {
    "speaker": "narrator",
-   "scene": "scene/pal3/17",
-   "sig": "0353c6c9e185",
-   "cost": 51,
-   "text": "Three rooms of bones, and the Vigil-Breaker at the end. You are alone, and nothing here comes back once it is down."
+   "scene": "scene/pal3/15",
+   "sig": "014c55dd244a",
+   "cost": 64,
+   "text": "[low, level, a plain warning] Three rooms of bones, and the Vigil-Breaker at the end. You are alone, and nothing here comes back once it is down."
   },
   "narrator-7e0aeeed8e3a4bf4": {
    "speaker": "narrator",
-   "scene": "scene/pal3/17",
-   "sig": "0ee49ec34cc1",
-   "cost": 105,
-   "text": "The dead take more from your holy spells than from your sword: Banish Undead and Smite them as they come. The Vigil-Breaker drinks what he takes from you, so the fight with him runs long. Lay on Hands makes you whole once. Keep it for him."
+   "scene": "scene/pal3/15",
+   "sig": "969813475499",
+   "cost": 124,
+   "text": "[brisk but quiet, practical, instructing] The dead take more from your holy spells than from your sword: Banish Undead and Smite them as they come. The Vigil-Breaker drinks what he takes from you, so the fight with him runs long. Lay on Hands makes you whole once. Keep it for him."
   },
   "narrator-44886947e90a1097": {
    "speaker": "narrator",
-   "scene": "scene/pal30/59",
-   "sig": "bb3f9352d1fc",
-   "cost": 28,
-   "text": "The Unhallowed Well. The dead here have the living behind them."
+   "scene": "scene/pal30/57",
+   "sig": "0a7923c742c1",
+   "cost": 49,
+   "text": "[hushed, close, as if not to wake anything] The Unhallowed Well. ... The dead here have the living behind them."
   },
   "narrator-43427498363e382b": {
    "speaker": "narrator",
-   "scene": "scene/pal30/59",
-   "sig": "c41d6cd01814",
-   "cost": 53,
-   "text": "Thralls and drowned knights, and cultists whose chant puts a thrall back on its feet. The Well-Keeper mends himself too."
+   "scene": "scene/pal30/57",
+   "sig": "30d38ab155d4",
+   "cost": 66,
+   "text": "[low, level, a plain warning] Thralls and drowned knights, and cultists whose chant puts a thrall back on its feet. The Well-Keeper mends himself too."
   },
   "narrator-bce16c5a28e5a3f9": {
    "speaker": "narrator",
-   "scene": "scene/pal30/59",
-   "sig": "f540c399ecae",
-   "cost": 70,
-   "text": "Your holy spells do nothing special to a cultist. Stun the chant, then cut down the one chanting. Keep a stun for the Well-Keeper and Lay on Hands for yourself."
+   "scene": "scene/pal30/57",
+   "sig": "fce9ed9b697b",
+   "cost": 89,
+   "text": "[brisk but quiet, practical, instructing] Your holy spells do nothing special to a cultist. Stun the chant, then cut down the one chanting. Keep a stun for the Well-Keeper and Lay on Hands for yourself."
   },
   "narrator-2ac32bb5c331c2d0": {
    "speaker": "narrator",
-   "scene": "scene/rng3/18",
-   "sig": "0b7362389783",
-   "cost": 59,
-   "text": "The Hedge Line. A long field with a hedge down one side, and something in the hedge that breaks branches the way you would break bread."
+   "scene": "scene/rng3/16",
+   "sig": "2edf2372bc35",
+   "cost": 76,
+   "text": "[easy, open, looking out over it] The Hedge Line. ... A long field with a hedge down one side, and something in the hedge that breaks branches the way you would break bread."
   },
   "narrator-75c6b83abf8d49c2": {
    "speaker": "narrator",
-   "scene": "scene/rng3/18",
-   "sig": "602fd751a2fd",
-   "cost": 49,
-   "text": "Hedge trolls: three of them, the last one old and very large. Any one of them will beat you in a straight fight."
+   "scene": "scene/rng3/16",
+   "sig": "3b80ec44ad88",
+   "cost": 66,
+   "text": "[level, a plain warning, a little dry] Hedge trolls: three of them, the last one old and very large. Any one of them will beat you in a straight fight."
   },
   "narrator-a2ca7aec1fbee566": {
    "speaker": "narrator",
-   "scene": "scene/rng3/18",
-   "sig": "6b5511a7adac",
-   "cost": 109,
-   "text": "So do not fight straight. They are slower than you. Open with an Aimed Shot from as far off as you can see them, set the Stinging Swarm on them, and walk backwards while it bites. Turn and shoot when there is room. The field is long: use all of it."
+   "scene": "scene/rng3/16",
+   "sig": "0984842820b4",
+   "cost": 123,
+   "text": "[brisk, practical, instructing] So do not fight straight. They are slower than you. Open with an Aimed Shot from as far off as you can see them, set the Stinging Swarm on them, and walk backwards while it bites. Turn and shoot when there is room. The field is long: use all of it."
   },
   "narrator-7b04ffbbfe1ca8ca": {
    "speaker": "narrator",
-   "scene": "scene/rng30/60",
-   "sig": "d880d1e1e6ea",
-   "cost": 36,
-   "text": "The Wind Pasture. Runners who were born on this grass and have never lost a race."
+   "scene": "scene/rng30/58",
+   "sig": "65d03b4bdd7d",
+   "cost": 52,
+   "text": "[easy, open, looking out over it] The Wind Pasture. ... Runners who were born on this grass and have never lost a race."
   },
   "narrator-1edf1f02f635c197": {
    "speaker": "narrator",
-   "scene": "scene/rng30/60",
-   "sig": "d19eaf598b89",
-   "cost": 36,
-   "text": "Nothing here can be snared, and all of it outruns you. Swift Hroth is the fastest."
+   "scene": "scene/rng30/58",
+   "sig": "0d996bc596ea",
+   "cost": 53,
+   "text": "[level, a plain warning, a little dry] Nothing here can be snared, and all of it outruns you. Swift Hroth is the fastest."
   },
   "narrator-88de40ea5f70b173": {
    "speaker": "narrator",
-   "scene": "scene/rng30/60",
-   "sig": "8ea8bf74a561",
-   "cost": 64,
-   "text": "But it can be rooted. Root, walk out of reach, shoot until the roots give, and root again. The menders stand still at the back: shoot them first."
+   "scene": "scene/rng30/58",
+   "sig": "498ad6433cd6",
+   "cost": 78,
+   "text": "[brisk, practical, instructing] But it can be rooted. Root, walk out of reach, shoot until the roots give, and root again. The menders stand still at the back: shoot them first."
   },
   "narrator-f016d46c37726ee5": {
    "speaker": "narrator",
-   "scene": "scene/shd3/19",
-   "sig": "dcf15f1ac028",
-   "cost": 48,
-   "text": "A Small Cruelty. Footpads on a quiet road, and a chief who takes a little more than he needs, because he can."
+   "scene": "scene/shd3/17",
+   "sig": "333d2995b822",
+   "cost": 65,
+   "text": "[easy, open, looking out over it] A Small Cruelty. ... Footpads on a quiet road, and a chief who takes a little more than he needs, because he can."
   },
   "narrator-630318198b3db715": {
    "speaker": "narrator",
-   "scene": "scene/shd3/19",
-   "sig": "ad2ac39315cb",
-   "cost": 46,
-   "text": "Two of his men, then Chief Marrow. The men are a fair fight. The chief is not, and was never meant to be."
+   "scene": "scene/shd3/17",
+   "sig": "06f2c179d10a",
+   "cost": 63,
+   "text": "[level, a plain warning, a little dry] Two of his men, then Chief Marrow. The men are a fair fight. The chief is not, and was never meant to be."
   },
   "narrator-82f722944cc53a98": {
    "speaker": "narrator",
-   "scene": "scene/shd3/19",
-   "sig": "6fc8d829725a",
-   "cost": 90,
-   "text": "Put a Blight Bolt on him early and let it work. When the fight turns against you, and it will, Harm Touch him. It is the hardest blow you own and it comes ready rarely, so save it for exactly that moment."
+   "scene": "scene/shd3/17",
+   "sig": "c08f312b740e",
+   "cost": 104,
+   "text": "[brisk, practical, instructing] Put a Blight Bolt on him early and let it work. When the fight turns against you, and it will, Harm Touch him. It is the hardest blow you own and it comes ready rarely, so save it for exactly that moment."
   },
   "narrator-98a5efed69e4a29": {
    "speaker": "narrator",
-   "scene": "scene/shd30/61",
-   "sig": "7a35be96052d",
-   "cost": 32,
-   "text": "The Sunken Chapel. The dead do not frighten, so the old trick is no use."
+   "scene": "scene/shd30/59",
+   "sig": "6f73c5d15498",
+   "cost": 53,
+   "text": "[hushed, close, as if not to wake anything] The Sunken Chapel. ... The dead do not frighten, so the old trick is no use."
   },
   "narrator-22f4ab7c77bda7a9": {
    "speaker": "narrator",
-   "scene": "scene/shd30/61",
-   "sig": "982787eb0450",
-   "cost": 48,
-   "text": "Three to a room is two too many. The Gravecaller at the end is alive, frightens very well, and mends himself."
+   "scene": "scene/shd30/59",
+   "sig": "5ed4171026a9",
+   "cost": 61,
+   "text": "[low, level, a plain warning] Three to a room is two too many. The Gravecaller at the end is alive, frightens very well, and mends himself."
   },
   "narrator-cc1d631ab43d8d61": {
    "speaker": "narrator",
-   "scene": "scene/shd30/61",
-   "sig": "7972cf6af9e4",
-   "cost": 62,
-   "text": "Feign Death: lie down, let the far ones lose interest, and stand up to the one at your feet. Drink them. For the Gravecaller, bash the chant."
+   "scene": "scene/shd30/59",
+   "sig": "4a3cf6b4b1a2",
+   "cost": 81,
+   "text": "[brisk but quiet, practical, instructing] Feign Death: lie down, let the far ones lose interest, and stand up to the one at your feet. Drink them. For the Gravecaller, bash the chant."
   },
   "narrator-42886a9ec623383f": {
    "speaker": "narrator",
-   "scene": "scene/dru3/20",
-   "sig": "1a6caca672fe",
-   "cost": 37,
-   "text": "The Briar Patch. Mud, thorn and a smell of standing water. Some of the mud is moving."
+   "scene": "scene/dru3/18",
+   "sig": "82a47600cdc1",
+   "cost": 54,
+   "text": "[easy, open, looking out over it] The Briar Patch. ... Mud, thorn and a smell of standing water. Some of the mud is moving."
   },
   "narrator-d81ab17425b3ef52": {
    "speaker": "narrator",
-   "scene": "scene/dru3/20",
-   "sig": "31e7a52a00d4",
-   "cost": 34,
-   "text": "Mud-lumps: three of them, the last one bigger. Each hits like a falling tree."
+   "scene": "scene/dru3/18",
+   "sig": "835cea3fb4f9",
+   "cost": 51,
+   "text": "[level, a plain warning, a little dry] Mud-lumps: three of them, the last one bigger. Each hits like a falling tree."
   },
   "narrator-734dd8222d8fd586": {
    "speaker": "narrator",
-   "scene": "scene/dru3/20",
-   "sig": "9b75869ddbef",
-   "cost": 107,
-   "text": "And each moves like one once it is snared. Ensnare it as it comes, Burst of Flame, step back, and burn it again. If one reaches you anyway, the Dizzying Blast stuns it for a heartbeat: use the heartbeat to step away. Barkskin before you start."
+   "scene": "scene/dru3/18",
+   "sig": "7354e9533a2a",
+   "cost": 121,
+   "text": "[brisk, practical, instructing] And each moves like one once it is snared. Ensnare it as it comes, Burst of Flame, step back, and burn it again. If one reaches you anyway, the Dizzying Blast stuns it for a heartbeat: use the heartbeat to step away. Barkskin before you start."
   },
   "narrator-86dc3a9bce181cf8": {
    "speaker": "narrator",
-   "scene": "scene/dru30/62",
-   "sig": "5a4cd938cfdb",
-   "cost": 29,
-   "text": "What Grows Back. A bog of moss trolls that close their own wounds."
+   "scene": "scene/dru30/60",
+   "sig": "9037726fb988",
+   "cost": 46,
+   "text": "[easy, open, looking out over it] What Grows Back. ... A bog of moss trolls that close their own wounds."
   },
   "narrator-38763a282323ba6c": {
    "speaker": "narrator",
-   "scene": "scene/dru30/62",
-   "sig": "5e7b5b54178a",
-   "cost": 42,
-   "text": "Claws barely mark them, so a borrowed bear is no answer here. Old Regrowth is the worst of them."
+   "scene": "scene/dru30/60",
+   "sig": "f23e32024c1e",
+   "cost": 59,
+   "text": "[level, a plain warning, a little dry] Claws barely mark them, so a borrowed bear is no answer here. Old Regrowth is the worst of them."
   },
   "narrator-37808457cac26e5e": {
    "speaker": "narrator",
-   "scene": "scene/dru30/62",
-   "sig": "e3e1cc8269d8",
-   "cost": 86,
-   "text": "Fire is. Snare one, root its friend, and lay every burning thing you know on the same troll at once: it must lose blood faster than it grows it. Evacuate takes you out in a hurry if it goes wrong."
+   "scene": "scene/dru30/60",
+   "sig": "7f0f69988174",
+   "cost": 100,
+   "text": "[brisk, practical, instructing] Fire is. Snare one, root its friend, and lay every burning thing you know on the same troll at once: it must lose blood faster than it grows it. Evacuate takes you out in a hurry if it goes wrong."
   },
   "narrator-4819ea5ed6bf8c1": {
    "speaker": "narrator",
-   "scene": "scene/mnk3/21",
-   "sig": "65d6fe710f5c",
-   "cost": 34,
-   "text": "Play Dead. Three cookfires in a dark field, two figures at every one of them."
+   "scene": "scene/mnk3/19",
+   "sig": "9dc716971289",
+   "cost": 51,
+   "text": "[easy, open, looking out over it] Play Dead. ... Three cookfires in a dark field, two figures at every one of them."
   },
   "narrator-e07989d3260e9f6f": {
    "speaker": "narrator",
-   "scene": "scene/mnk3/21",
-   "sig": "9aff15c3a4e1",
-   "cost": 37,
-   "text": "Two is one too many for you at this age. Cinder waits at the last fire with two more."
+   "scene": "scene/mnk3/19",
+   "sig": "89ba14ececbd",
+   "cost": 55,
+   "text": "[level, a plain warning, a little dry] Two is one too many for you at this age. Cinder waits at the last fire with two more."
   },
   "narrator-83cfc208c46c457c": {
    "speaker": "narrator",
-   "scene": "scene/mnk3/21",
-   "sig": "aceb2288a903",
-   "cost": 108,
-   "text": "Throw a stone to bring them, and when both come, fall down with Feign Death. They lose interest one at a time, the furthest first. Get up when one has gone home and the other is still near you, and fight that one alone. Do it again at every fire."
+   "scene": "scene/mnk3/19",
+   "sig": "598616c4fcec",
+   "cost": 122,
+   "text": "[brisk, practical, instructing] Throw a stone to bring them, and when both come, fall down with Feign Death. They lose interest one at a time, the furthest first. Get up when one has gone home and the other is still near you, and fight that one alone. Do it again at every fire."
   },
   "narrator-93db2d7235cb9913": {
    "speaker": "narrator",
-   "scene": "scene/mnk30/63",
-   "sig": "d0e305488077",
-   "cost": 29,
-   "text": "The Slow Wardens. A warden at every fire, slow, and far beyond you."
+   "scene": "scene/mnk30/61",
+   "sig": "24d9e4ececfa",
+   "cost": 46,
+   "text": "[easy, open, looking out over it] The Slow Wardens. ... A warden at every fire, slow, and far beyond you."
   },
   "narrator-3bd7bb959180a699": {
    "speaker": "narrator",
-   "scene": "scene/mnk30/63",
-   "sig": "ba6f2a292f0a",
-   "cost": 43,
-   "text": "Nothing you were sent for stands apart from one. The Quick Singer waits at the last fire with two."
+   "scene": "scene/mnk30/61",
+   "sig": "affac63e8587",
+   "cost": 60,
+   "text": "[level, a plain warning, a little dry] Nothing you were sent for stands apart from one. The Quick Singer waits at the last fire with two."
   },
   "narrator-4ab3f1033fd3ef7a": {
    "speaker": "narrator",
-   "scene": "scene/mnk30/63",
-   "sig": "14637ae8fa25",
-   "cost": 88,
-   "text": "Throw from as far off as you can and let the quick ones outrun their warden to you. Lie down. The furthest loses interest first: get up when the warden has gone home and the one at your feet has not."
+   "scene": "scene/mnk30/61",
+   "sig": "6d8a508190be",
+   "cost": 102,
+   "text": "[brisk, practical, instructing] Throw from as far off as you can and let the quick ones outrun their warden to you. Lie down. The furthest loses interest first: get up when the warden has gone home and the one at your feet has not."
   },
   "narrator-31b9e5210f02d19f": {
    "speaker": "narrator",
-   "scene": "scene/brd3/22",
-   "sig": "4f279093a9ac",
-   "cost": 32,
-   "text": "First Verse. A reed bank at dusk, and an audience of things with shells."
+   "scene": "scene/brd3/20",
+   "sig": "11fdc58188fe",
+   "cost": 48,
+   "text": "[easy, open, looking out over it] First Verse. ... A reed bank at dusk, and an audience of things with shells."
   },
   "narrator-2dfacc8b2408088c": {
    "speaker": "narrator",
-   "scene": "scene/brd3/22",
-   "sig": "8fc946a8f43d",
-   "cost": 36,
-   "text": "Crawlers, then two together, then the Old Snapper. You have two songs and a sword."
+   "scene": "scene/brd3/20",
+   "sig": "a8f65290af52",
+   "cost": 53,
+   "text": "[level, a plain warning, a little dry] Crawlers, then two together, then the Old Snapper. You have two songs and a sword."
   },
   "narrator-fc98812760577858": {
    "speaker": "narrator",
-   "scene": "scene/brd3/22",
-   "sig": "9ff51972e5e4",
-   "cost": 87,
-   "text": "The Anthem of War and the Battle Chant each last a few breaths. Keep both going, singing one as the other fades, and you fight like two of yourself. Let either lapse and you are one bard in a swamp."
+   "scene": "scene/brd3/20",
+   "sig": "fbd9b39d9cd7",
+   "cost": 101,
+   "text": "[brisk, practical, instructing] The Anthem of War and the Battle Chant each last a few breaths. Keep both going, singing one as the other fades, and you fight like two of yourself. Let either lapse and you are one bard in a swamp."
   },
   "narrator-34d0f2c82e03b6de": {
    "speaker": "narrator",
-   "scene": "scene/brd30/64",
-   "sig": "11221e391a01",
-   "cost": 40,
-   "text": "The Drover's Hounds. Oxen slow enough to walk away from, as before, and hounds that are not."
+   "scene": "scene/brd30/62",
+   "sig": "f55ea6e8f15f",
+   "cost": 57,
+   "text": "[easy, open, looking out over it] The Drover's Hounds. ... Oxen slow enough to walk away from, as before, and hounds that are not."
   },
   "narrator-f5dbe529ccbf9693": {
    "speaker": "narrator",
-   "scene": "scene/brd30/64",
-   "sig": "2d87d1da2c80",
-   "cost": 28,
-   "text": "No march outpaces a hound. The Drover waits at the end with two."
+   "scene": "scene/brd30/62",
+   "sig": "aded2b970176",
+   "cost": 45,
+   "text": "[level, a plain warning, a little dry] No march outpaces a hound. The Drover waits at the end with two."
   },
   "narrator-fc09f6af013d28b6": {
    "speaker": "narrator",
-   "scene": "scene/brd30/64",
-   "sig": "c5f4d3d00ea3",
-   "cost": 79,
-   "text": "So a hound sleeps to the Lullaby, or stands bound by the chant, while the oxen follow you round the field. Kill the hounds one at a time, face to face, behind the Psalm of Embers."
+   "scene": "scene/brd30/62",
+   "sig": "21db715f99b8",
+   "cost": 93,
+   "text": "[brisk, practical, instructing] So a hound sleeps to the Lullaby, or stands bound by the chant, while the oxen follow you round the field. Kill the hounds one at a time, face to face, behind the Psalm of Embers."
   },
   "narrator-18494f6ef06beb45": {
    "speaker": "narrator",
-   "scene": "scene/rog3/23",
-   "sig": "650cc8e7d83f",
-   "cost": 44,
-   "text": "The Sleeping Porter. A gatehouse, and gatemen who have been here long enough to be very good at it."
+   "scene": "scene/rog3/21",
+   "sig": "7847549b7494",
+   "cost": 61,
+   "text": "[low, unhurried, setting the scene] The Sleeping Porter. ... A gatehouse, and gatemen who have been here long enough to be very good at it."
   },
   "narrator-fd28afeb04fab41a": {
    "speaker": "narrator",
-   "scene": "scene/rog3/23",
-   "sig": "8dd4705119eb",
-   "cost": 58,
-   "text": "They would kill you in two blows, and you are not asked to fight them. Porter Lubb, in the last room, is the only one that matters."
+   "scene": "scene/rog3/21",
+   "sig": "c236a5b2b164",
+   "cost": 69,
+   "text": "[level, a plain warning] They would kill you in two blows, and you are not asked to fight them. Porter Lubb, in the last room, is the only one that matters."
   },
   "narrator-f5712de91fda0e43": {
    "speaker": "narrator",
-   "scene": "scene/rog3/23",
-   "sig": "cbab7c3d5e56",
-   "cost": 85,
-   "text": "Hide, then Sneak. A gateman cannot see a rogue who is hidden and moving slowly, but he can see one who hurries or strikes. Go past them, find the Porter with his back to the door, and Backstab."
+   "scene": "scene/rog3/21",
+   "sig": "8740c0bd7e94",
+   "cost": 99,
+   "text": "[brisk, practical, instructing] Hide, then Sneak. A gateman cannot see a rogue who is hidden and moving slowly, but he can see one who hurries or strikes. Go past them, find the Porter with his back to the door, and Backstab."
   },
   "narrator-766fd7e624d1a797": {
    "speaker": "narrator",
-   "scene": "scene/rog30/65",
-   "sig": "1bc3027e84df",
-   "cost": 32,
-   "text": "The Changing of the Guard. Out of doors this time, and the wardens walk."
+   "scene": "scene/rog30/63",
+   "sig": "b60cdaf8bcf8",
+   "cost": 48,
+   "text": "[easy, open, looking out over it] The Changing of the Guard. ... Out of doors this time, and the wardens walk."
   },
   "narrator-e824a148d1d3f6fb": {
    "speaker": "narrator",
-   "scene": "scene/rog30/65",
-   "sig": "afaf4c56be9f",
-   "cost": 33,
-   "text": "Bursar Quill keeps a mender at his shoulder and closes his own cuts besides."
+   "scene": "scene/rog30/63",
+   "sig": "9b45e05c0360",
+   "cost": 51,
+   "text": "[level, a plain warning, a little dry] Bursar Quill keeps a mender at his shoulder and closes his own cuts besides."
   },
   "narrator-ec7c16cf7f236041": {
    "speaker": "narrator",
-   "scene": "scene/rog30/65",
-   "sig": "b29c9c9446f2",
-   "cost": 67,
-   "text": "Watch a whole round before you move. Knife the mender first, then open on the Bursar from behind, and Evade to get behind him again before he heals over."
+   "scene": "scene/rog30/63",
+   "sig": "cbbda197b4eb",
+   "cost": 81,
+   "text": "[brisk, practical, instructing] Watch a whole round before you move. Knife the mender first, then open on the Bursar from behind, and Evade to get behind him again before he heals over."
   },
   "narrator-8cd069d354525ee5": {
    "speaker": "narrator",
-   "scene": "scene/shm3/24",
-   "sig": "4ec41349ae75",
-   "cost": 42,
-   "text": "Spirit and Sinew. A quarry pit with one way in, and things in it that used to be someone's dogs."
+   "scene": "scene/shm3/22",
+   "sig": "b662040863ae",
+   "cost": 60,
+   "text": "[low, unhurried, setting the scene] Spirit and Sinew. ... A quarry pit with one way in, and things in it that used to be someone's dogs."
   },
   "narrator-2988fd9c7db64d5c": {
    "speaker": "narrator",
-   "scene": "scene/shm3/24",
-   "sig": "14ca66db8d47",
-   "cost": 40,
-   "text": "Two whelps, then Knuckle. Nothing here is clever. All of it hits harder than you would like."
+   "scene": "scene/shm3/22",
+   "sig": "2e18a4df6704",
+   "cost": 51,
+   "text": "[level, a plain warning] Two whelps, then Knuckle. Nothing here is clever. All of it hits harder than you would like."
   },
   "narrator-e3789cf395ec6cd1": {
    "speaker": "narrator",
-   "scene": "scene/shm3/24",
-   "sig": "b4f67face87d",
-   "cost": 113,
-   "text": "Everything you know makes you a little harder to kill. Wear all of it before the first blow: Barkskin, Might, Deftness, Warding, Cat's Grace. Then Frost Bite them as they come, and mend yourself with Minor Healing in the gaps between blows, not during them."
+   "scene": "scene/shm3/22",
+   "sig": "b48f9219c566",
+   "cost": 127,
+   "text": "[brisk, practical, instructing] Everything you know makes you a little harder to kill. Wear all of it before the first blow: Barkskin, Might, Deftness, Warding, Cat's Grace. Then Frost Bite them as they come, and mend yourself with Minor Healing in the gaps between blows, not during them."
   },
   "narrator-d48bb0d9d6342adb": {
    "speaker": "narrator",
-   "scene": "scene/shm30/66",
-   "sig": "f16af114c352",
-   "cost": 35,
-   "text": "The Rival Circle. Witch-doctors who do what you do: mend the thrall and rot you."
+   "scene": "scene/shm30/64",
+   "sig": "f05164dce9fd",
+   "cost": 53,
+   "text": "[low, unhurried, setting the scene] The Rival Circle. ... Witch-doctors who do what you do: mend the thrall and rot you."
   },
   "narrator-b10c05d4e0b40f5d": {
    "speaker": "narrator",
-   "scene": "scene/shm30/66",
-   "sig": "2fe3491a247d",
-   "cost": 33,
-   "text": "Thralls and witch-doctors, and Grandmother Ash, who does all of it at once."
+   "scene": "scene/shm30/64",
+   "sig": "d567d765a77e",
+   "cost": 44,
+   "text": "[level, a plain warning] Thralls and witch-doctors, and Grandmother Ash, who does all of it at once."
   },
   "narrator-eae438b91759b618": {
    "speaker": "narrator",
-   "scene": "scene/shm30/66",
-   "sig": "41c32b1bc87f",
-   "cost": 77,
-   "text": "Slow the thrall and give it to your Spirit Companion. Root one witch-doctor and poison the other past what she can mend. Cannibalize for the mana, because this is a long night."
+   "scene": "scene/shm30/64",
+   "sig": "7b0de2d2f7fa",
+   "cost": 92,
+   "text": "[brisk, practical, instructing] Slow the thrall and give it to your Spirit Companion. Root one witch-doctor and poison the other past what she can mend. Cannibalize for the mana, because this is a long night."
   },
   "narrator-824b4fdd8fb454a4": {
    "speaker": "narrator",
-   "scene": "scene/nec3/25",
-   "sig": "f947250c6164",
-   "cost": 40,
-   "text": "Thin Blood. A bog, and waders who move through it as if they have all the time in the world."
+   "scene": "scene/nec3/23",
+   "sig": "239745c3a534",
+   "cost": 57,
+   "text": "[easy, open, looking out over it] Thin Blood. ... A bog, and waders who move through it as if they have all the time in the world."
   },
   "narrator-693290bf20c674e0": {
    "speaker": "narrator",
-   "scene": "scene/nec3/25",
-   "sig": "3996c9bd4f3f",
-   "cost": 43,
-   "text": "They hit softly and take a very long time to fall. The Long Wader at the end is more of the same."
+   "scene": "scene/nec3/23",
+   "sig": "49231cf2f118",
+   "cost": 60,
+   "text": "[level, a plain warning, a little dry] They hit softly and take a very long time to fall. The Long Wader at the end is more of the same."
   },
   "narrator-cfe37123fa996aa": {
    "speaker": "narrator",
-   "scene": "scene/nec3/25",
-   "sig": "369a4080138f",
-   "cost": 86,
-   "text": "So let the fight pay for itself. Put Plague on each one and let it rot. Life Tap takes their blood and gives it back to you. A necromancer who is losing health has tapped too little, not too late."
+   "scene": "scene/nec3/23",
+   "sig": "d90a5ffd8615",
+   "cost": 100,
+   "text": "[brisk, practical, instructing] So let the fight pay for itself. Put Plague on each one and let it rot. Life Tap takes their blood and gives it back to you. A necromancer who is losing health has tapped too little, not too late."
   },
   "narrator-20e3bce6991a921f": {
    "speaker": "narrator",
-   "scene": "scene/nec30/67",
-   "sig": "4e4109e2a56f",
-   "cost": 38,
-   "text": "The Unafraid. Zealots. Nothing dead here to borrow, and nothing that will run from you."
+   "scene": "scene/nec30/65",
+   "sig": "5d702dbfd412",
+   "cost": 56,
+   "text": "[low, unhurried, setting the scene] The Unafraid. ... Zealots. Nothing dead here to borrow, and nothing that will run from you."
   },
   "narrator-75c45ad1b37f1f78": {
    "speaker": "narrator",
-   "scene": "scene/nec30/67",
-   "sig": "531ed7dcbb31",
-   "cost": 36,
-   "text": "Zealots, their chaplains, and the Inquisitor, who cannot be stilled or frightened."
+   "scene": "scene/nec30/65",
+   "sig": "745deaf4299f",
+   "cost": 47,
+   "text": "[level, a plain warning] Zealots, their chaplains, and the Inquisitor, who cannot be stilled or frightened."
   },
   "narrator-d9b964ad5860a993": {
    "speaker": "narrator",
-   "scene": "scene/nec30/67",
-   "sig": "69809bf3d2ee",
-   "cost": 67,
-   "text": "Your skeleton holds one, Mesmerize holds another, and darkness and rot do the rest. When the Inquisitor turns to you, Feign Death, and die convincingly."
+   "scene": "scene/nec30/65",
+   "sig": "208dc300a2aa",
+   "cost": 81,
+   "text": "[brisk, practical, instructing] Your skeleton holds one, Mesmerize holds another, and darkness and rot do the rest. When the Inquisitor turns to you, Feign Death, and die convincingly."
   },
   "narrator-4a1a399a3f817251": {
    "speaker": "narrator",
-   "scene": "scene/wiz3/26",
-   "sig": "d3b0b957d393",
-   "cost": 38,
-   "text": "Glass Jaw. An open moor, and small bright things that hunt by the glint of your staff."
+   "scene": "scene/wiz3/24",
+   "sig": "ad1bc59f3839",
+   "cost": 55,
+   "text": "[easy, open, looking out over it] Glass Jaw. ... An open moor, and small bright things that hunt by the glint of your staff."
   },
   "narrator-3a31b383e390b866": {
    "speaker": "narrator",
-   "scene": "scene/wiz3/26",
-   "sig": "d149025c7b46",
-   "cost": 58,
-   "text": "Glass pups. Three of their bites will finish you, and two of your Shocks will finish them. The Glass Mother is only a little harder."
+   "scene": "scene/wiz3/24",
+   "sig": "4a20503442c2",
+   "cost": 75,
+   "text": "[level, a plain warning, a little dry] Glass pups. Three of their bites will finish you, and two of your Shocks will finish them. The Glass Mother is only a little harder."
   },
   "narrator-30b1579bcfc0bfd": {
    "speaker": "narrator",
-   "scene": "scene/wiz3/26",
-   "sig": "10d3856c91e7",
-   "cost": 92,
-   "text": "The whole trial is distance. Start casting the moment you can see one, and you will land two before it arrives. If it arrives, it was too close when you started: walk back, and begin the next one further off."
+   "scene": "scene/wiz3/24",
+   "sig": "2828e635ab0f",
+   "cost": 106,
+   "text": "[brisk, practical, instructing] The whole trial is distance. Start casting the moment you can see one, and you will land two before it arrives. If it arrives, it was too close when you started: walk back, and begin the next one further off."
   },
   "narrator-dadc821d3f43ed64": {
    "speaker": "narrator",
-   "scene": "scene/wiz30/68",
-   "sig": "a88c09db62a4",
-   "cost": 44,
-   "text": "The Tide. One at a time, each of them enormous, each closing its wounds while you catch your breath."
+   "scene": "scene/wiz30/66",
+   "sig": "0d5433c1f9bd",
+   "cost": 61,
+   "text": "[easy, open, looking out over it] The Tide. ... One at a time, each of them enormous, each closing its wounds while you catch your breath."
   },
   "narrator-7da5f3bfc83669a2": {
    "speaker": "narrator",
-   "scene": "scene/wiz30/68",
-   "sig": "aa5d744f9260",
-   "cost": 31,
-   "text": "So you may not catch it. The Tide's Herald at the end cannot be rooted."
+   "scene": "scene/wiz30/66",
+   "sig": "6b3c9610c6aa",
+   "cost": 48,
+   "text": "[level, a plain warning, a little dry] So you may not catch it. The Tide's Herald at the end cannot be rooted."
   },
   "narrator-9049f4cc381fb271": {
    "speaker": "narrator",
-   "scene": "scene/wiz30/68",
-   "sig": "c51605f84cfc",
-   "cost": 90,
-   "text": "Root, burn without pause, Harvest the moment it is ready, and start the next spell before the roots give. The Herald can be snared, and the Dizzying Blast stops it for a heartbeat when it comes too close."
+   "scene": "scene/wiz30/66",
+   "sig": "b9105f364f2e",
+   "cost": 104,
+   "text": "[brisk, practical, instructing] Root, burn without pause, Harvest the moment it is ready, and start the next spell before the roots give. The Herald can be snared, and the Dizzying Blast stops it for a heartbeat when it comes too close."
   },
   "narrator-7c1f94f2ec1ca8cc": {
    "speaker": "narrator",
-   "scene": "scene/mag3/27",
-   "sig": "c1c339974033",
-   "cost": 36,
-   "text": "The Lent Hand. A tunnel full of scrap, and goblins who have never had to share it."
+   "scene": "scene/mag3/25",
+   "sig": "583b3803305a",
+   "cost": 54,
+   "text": "[low, unhurried, setting the scene] The Lent Hand. ... A tunnel full of scrap, and goblins who have never had to share it."
   },
   "narrator-309c9237af1f7982": {
    "speaker": "narrator",
-   "scene": "scene/mag3/27",
-   "sig": "d954e801b3ca",
-   "cost": 45,
-   "text": "Goblins, then Under-Foreman Nib with one more. You do not fight them. You lend them something to fight."
+   "scene": "scene/mag3/25",
+   "sig": "7776d01978c2",
+   "cost": 56,
+   "text": "[level, a plain warning] Goblins, then Under-Foreman Nib with one more. You do not fight them. You lend them something to fight."
   },
   "narrator-a710e428afe4dbe0": {
    "speaker": "narrator",
-   "scene": "scene/mag3/27",
-   "sig": "e3e827bc4457",
-   "cost": 86,
-   "text": "Summon the elemental before you step in. Send it first, and wait until they are all looking at it. Then burn them from behind it. If it falls, back out of reach and call another before you go on."
+   "scene": "scene/mag3/25",
+   "sig": "ccb7a8b27b07",
+   "cost": 100,
+   "text": "[brisk, practical, instructing] Summon the elemental before you step in. Send it first, and wait until they are all looking at it. Then burn them from behind it. If it falls, back out of reach and call another before you go on."
   },
   "narrator-efe3769984bbc791": {
    "speaker": "narrator",
-   "scene": "scene/mag30/69",
-   "sig": "e3c27b79792f",
-   "cost": 38,
-   "text": "The Kiln-Born. Your bolts slide off them, and only the elemental's fists leave a mark."
+   "scene": "scene/mag30/67",
+   "sig": "d6ead9e00dd4",
+   "cost": 55,
+   "text": "[low, unhurried, setting the scene] The Kiln-Born. ... Your bolts slide off them, and only the elemental's fists leave a mark."
   },
   "narrator-554fd314927d0f03": {
    "speaker": "narrator",
-   "scene": "scene/mag30/69",
-   "sig": "3e8f33bac0af",
-   "cost": 33,
-   "text": "Kiln-born at the front, kiln-witches behind, and the Kiln-Heart at the end."
+   "scene": "scene/mag30/67",
+   "sig": "b907446f21de",
+   "cost": 44,
+   "text": "[level, a plain warning] Kiln-born at the front, kiln-witches behind, and the Kiln-Heart at the end."
   },
   "narrator-df9cc01d124866b0": {
    "speaker": "narrator",
-   "scene": "scene/mag30/69",
-   "sig": "3c13c785f4f7",
-   "cost": 61,
-   "text": "It is the sword now and you are its squire: Burnout it, mend it, keep it standing. The kiln-witches at the back are flesh. Those are yours."
+   "scene": "scene/mag30/67",
+   "sig": "1f53c47f9b81",
+   "cost": 75,
+   "text": "[brisk, practical, instructing] It is the sword now and you are its squire: Burnout it, mend it, keep it standing. The kiln-witches at the back are flesh. Those are yours."
   },
   "narrator-adf76f8e7b626aa0": {
    "speaker": "narrator",
-   "scene": "scene/enc3/28",
-   "sig": "989899beb5b4",
-   "cost": 28,
-   "text": "One Too Many. A drowned cellar, and tadpoles that come in pairs."
+   "scene": "scene/enc3/26",
+   "sig": "3ec726e2cfbf",
+   "cost": 46,
+   "text": "[low, unhurried, setting the scene] One Too Many. ... A drowned cellar, and tadpoles that come in pairs."
   },
   "narrator-5f14dda685540a1": {
    "speaker": "narrator",
-   "scene": "scene/enc3/28",
-   "sig": "326d1ada5820",
-   "cost": 38,
-   "text": "Always two, and your Animation can hold one. Bully Gulp at the end brings a friend too."
+   "scene": "scene/enc3/26",
+   "sig": "f23862d5bdaf",
+   "cost": 49,
+   "text": "[level, a plain warning] Always two, and your Animation can hold one. Bully Gulp at the end brings a friend too."
   },
   "narrator-4449fc6febb4eaa5": {
    "speaker": "narrator",
-   "scene": "scene/enc3/28",
-   "sig": "241ba1723253",
-   "cost": 93,
-   "text": "Mesmerize one: it sleeps where it stands. Set the Animation on the other and Suffocate it. Anything that hits a sleeper wakes it, so leave the sleeper alone, and if it wakes, sleep it again before it reaches you."
+   "scene": "scene/enc3/26",
+   "sig": "0360225b9b44",
+   "cost": 107,
+   "text": "[brisk, practical, instructing] Mesmerize one: it sleeps where it stands. Set the Animation on the other and Suffocate it. Anything that hits a sleeper wakes it, so leave the sleeper alone, and if it wakes, sleep it again before it reaches you."
   },
   "narrator-c8efd0c1813d1004": {
    "speaker": "narrator",
-   "scene": "scene/enc30/70",
-   "sig": "dff804368258",
-   "cost": 29,
-   "text": "The Sleeping Room. Nobody here will be led: no champion to borrow."
+   "scene": "scene/enc30/68",
+   "sig": "11f1a9105a9d",
+   "cost": 47,
+   "text": "[low, unhurried, setting the scene] The Sleeping Room. ... Nobody here will be led: no champion to borrow."
   },
   "narrator-50d020ec79273698": {
    "speaker": "narrator",
-   "scene": "scene/enc30/70",
-   "sig": "64ef37c608ee",
-   "cost": 25,
-   "text": "Five to a room, and the Dream-Warden, who will not sleep."
+   "scene": "scene/enc30/68",
+   "sig": "e57387eb185b",
+   "cost": 36,
+   "text": "[level, a plain warning] Five to a room, and the Dream-Warden, who will not sleep."
   },
   "narrator-fd157eff663cffc2": {
    "speaker": "narrator",
-   "scene": "scene/enc30/70",
-   "sig": "6a02bed366be",
-   "cost": 84,
-   "text": "Put the whole room to sleep in one breath with the Entrancing Wave, wake one, and let your Animation and the choke have it. Four of his will sleep for as long as you keep count. Wear the Rune."
+   "scene": "scene/enc30/68",
+   "sig": "f147f52e99e1",
+   "cost": 99,
+   "text": "[brisk, practical, instructing] Put the whole room to sleep in one breath with the Entrancing Wave, wake one, and let your Animation and the choke have it. Four of his will sleep for as long as you keep count. Wear the Rune."
   },
   "narrator-d54b7dbaa932140": {
    "speaker": "narrator",
-   "scene": "scene/war10/29",
-   "sig": "5d93272c8424",
-   "cost": 48,
-   "text": "The Drill Yard. Straw men, and real men practising on them. Drillmaster Hask is watching to see which you are."
+   "scene": "scene/war10/27",
+   "sig": "57b664b70966",
+   "cost": 66,
+   "text": "[low, unhurried, setting the scene] The Drill Yard. ... Straw men, and real men practising on them. Drillmaster Hask is watching to see which you are."
   },
   "narrator-228dc3b90007f321": {
    "speaker": "narrator",
-   "scene": "scene/war10/29",
-   "sig": "2b417de395f5",
-   "cost": 31,
-   "text": "Four bouts. Recruits, and chanters behind them who mend what you break."
+   "scene": "scene/war10/27",
+   "sig": "632174d7b845",
+   "cost": 42,
+   "text": "[level, a plain warning] Four bouts. Recruits, and chanters behind them who mend what you break."
   },
   "narrator-8f141447ab00a6a7": {
    "speaker": "narrator",
-   "scene": "scene/war10/29",
-   "sig": "1adbe9a45b94",
-   "cost": 93,
-   "text": "Nobody is going to heal you, so rest between bouts. The chanters' hands come up before a mend: Bash then, and the spell is lost. Kill the chanter before the recruit, or you will be killing the recruit all night."
+   "scene": "scene/war10/27",
+   "sig": "6ab07f4fb35c",
+   "cost": 107,
+   "text": "[brisk, practical, instructing] Nobody is going to heal you, so rest between bouts. The chanters' hands come up before a mend: Bash then, and the spell is lost. Kill the chanter before the recruit, or you will be killing the recruit all night."
   },
   "narrator-7e7d44453f905860": {
    "speaker": "narrator",
-   "scene": "scene/clr10/30",
-   "sig": "c6ece16788a4",
-   "cost": 41,
-   "text": "The Shallow Graves. Brother Hale walks in front with his shield up and his eyes shut, praying."
+   "scene": "scene/clr10/28",
+   "sig": "6a6b4c40a7c0",
+   "cost": 62,
+   "text": "[hushed, close, as if not to wake anything] The Shallow Graves. ... Brother Hale walks in front with his shield up and his eyes shut, praying."
   },
   "narrator-cbcb106684300023": {
    "speaker": "narrator",
-   "scene": "scene/clr10/30",
-   "sig": "28396f6aa53b",
-   "cost": 58,
-   "text": "Diggers, ghouls, and whisperers who burn him from the back of the room. If Hale falls, the trial is lost. The Sexton is at the end."
+   "scene": "scene/clr10/28",
+   "sig": "fd1545260489",
+   "cost": 71,
+   "text": "[low, level, a plain warning] Diggers, ghouls, and whisperers who burn him from the back of the room. If Hale falls, the trial is lost. The Sexton is at the end."
   },
   "narrator-4a05fb301ead30ed": {
    "speaker": "narrator",
-   "scene": "scene/clr10/30",
-   "sig": "d1ece4820ff1",
-   "cost": 111,
-   "text": "Fortitude on Hale before the first step. He holds one of the dead and you hold him up with Greater Healing. Root the second where it stands, and Banish Undead on the third. When a whisperer starts to burn him, it goes first, whatever else is happening."
+   "scene": "scene/clr10/28",
+   "sig": "76e4bc69c2e1",
+   "cost": 129,
+   "text": "[brisk but quiet, practical, instructing] Fortitude on Hale before the first step. He holds one of the dead and you hold him up with Greater Healing. Root the second where it stands, and Banish Undead on the third. When a whisperer starts to burn him, it goes first, whatever else is happening."
   },
   "narrator-e811c7e42f9524ee": {
    "speaker": "narrator",
-   "scene": "scene/pal10/31",
-   "sig": "30ea38a03f09",
-   "cost": 49,
-   "text": "Oath at the Barrow. An old knight's grave, and the knight still in it, and very angry about something he swore."
+   "scene": "scene/pal10/29",
+   "sig": "a2848c349135",
+   "cost": 70,
+   "text": "[hushed, close, as if not to wake anything] Oath at the Barrow. ... An old knight's grave, and the knight still in it, and very angry about something he swore."
   },
   "narrator-503b04f532f2d834": {
    "speaker": "narrator",
-   "scene": "scene/pal10/31",
-   "sig": "fd3f78114fde",
-   "cost": 38,
-   "text": "Guards, and whisperers who throw fire from the back. The Oathbreaker drinks your blood."
+   "scene": "scene/pal10/29",
+   "sig": "f8868b6f0d18",
+   "cost": 51,
+   "text": "[low, level, a plain warning] Guards, and whisperers who throw fire from the back. The Oathbreaker drinks your blood."
   },
   "narrator-eed9ffc65d96424a": {
    "speaker": "narrator",
-   "scene": "scene/pal10/31",
-   "sig": "09af30ad8afc",
-   "cost": 80,
-   "text": "A Bash stuns, and a stunned whisperer loses its spell: watch for the cast and stop it. The dead still burn under Banish Undead. You have one Lay on Hands, and the Oathbreaker is why."
+   "scene": "scene/pal10/29",
+   "sig": "d9aaf78f74a2",
+   "cost": 99,
+   "text": "[brisk but quiet, practical, instructing] A Bash stuns, and a stunned whisperer loses its spell: watch for the cast and stop it. The dead still burn under Banish Undead. You have one Lay on Hands, and the Oathbreaker is why."
   },
   "narrator-5659aad411aa439b": {
    "speaker": "narrator",
-   "scene": "scene/rng10/32",
-   "sig": "8f0618fc0bc6",
-   "cost": 35,
-   "text": "The Long Meadow. Bears in the grass, and men in the trees who came to take them."
+   "scene": "scene/rng10/30",
+   "sig": "500efbb5adae",
+   "cost": 52,
+   "text": "[easy, open, looking out over it] The Long Meadow. ... Bears in the grass, and men in the trees who came to take them."
   },
   "narrator-2f0d1f658e534aba": {
    "speaker": "narrator",
-   "scene": "scene/rng10/32",
-   "sig": "cdb06df2389f",
-   "cost": 59,
-   "text": "The poachers' brutes, then the Poacher King. The bears are not your quarry, and they will not look at you unless you give them reason."
+   "scene": "scene/rng10/30",
+   "sig": "f264e5afadd9",
+   "cost": 76,
+   "text": "[level, a plain warning, a little dry] The poachers' brutes, then the Poacher King. The bears are not your quarry, and they will not look at you unless you give them reason."
   },
   "narrator-905dc17af542d80": {
    "speaker": "narrator",
-   "scene": "scene/rng10/32",
-   "sig": "b9d3965ef4cc",
-   "cost": 77,
-   "text": "The brutes hit like falling trees and walk like them too. Ensnare first, then shoot and give ground. Root holds one in place if you need it to. Never let one stand beside you."
+   "scene": "scene/rng10/30",
+   "sig": "861511664079",
+   "cost": 91,
+   "text": "[brisk, practical, instructing] The brutes hit like falling trees and walk like them too. Ensnare first, then shoot and give ground. Root holds one in place if you need it to. Never let one stand beside you."
   },
   "narrator-d292eb25c33032f7": {
    "speaker": "narrator",
-   "scene": "scene/shd10/33",
-   "sig": "894bd45c768e",
-   "cost": 30,
-   "text": "The Dread Road. A deserters' camp, every man of them harder than you."
+   "scene": "scene/shd10/31",
+   "sig": "f0d5239d2d7f",
+   "cost": 47,
+   "text": "[easy, open, looking out over it] The Dread Road. ... A deserters' camp, every man of them harder than you."
   },
   "narrator-75c09df369e954a3": {
    "speaker": "narrator",
-   "scene": "scene/shd10/33",
-   "sig": "90c1978d8bbc",
-   "cost": 36,
-   "text": "Three fights, the last with their Captain. Any of them will beat you face to face."
+   "scene": "scene/shd10/31",
+   "sig": "33e1cb4d85e0",
+   "cost": 53,
+   "text": "[level, a plain warning, a little dry] Three fights, the last with their Captain. Any of them will beat you face to face."
   },
   "narrator-7c0e2f6605315b89": {
    "speaker": "narrator",
-   "scene": "scene/shd10/33",
-   "sig": "5eb7cd5960b4",
-   "cost": 82,
-   "text": "So do not stand face to face. Fear sends a man running, and a running man does not hit back: Life Tap him while he goes. When the fear breaks he will come back angry. Frighten him again."
+   "scene": "scene/shd10/31",
+   "sig": "7cac4ba6209a",
+   "cost": 96,
+   "text": "[brisk, practical, instructing] So do not stand face to face. Fear sends a man running, and a running man does not hit back: Life Tap him while he goes. When the fear breaks he will come back angry. Frighten him again."
   },
   "narrator-f05d4b453fc6eff4": {
    "speaker": "narrator",
-   "scene": "scene/dru10/34",
-   "sig": "61baff06d2b5",
-   "cost": 42,
-   "text": "Thornwalk. Old Bram swings an axe at anything that moves and has never once in his life blocked."
+   "scene": "scene/dru10/32",
+   "sig": "612cf6c54882",
+   "cost": 59,
+   "text": "[easy, open, looking out over it] Thornwalk. ... Old Bram swings an axe at anything that moves and has never once in his life blocked."
   },
   "narrator-bb052fe5dcd1601b": {
    "speaker": "narrator",
-   "scene": "scene/dru10/34",
-   "sig": "d2c67715911e",
-   "cost": 58,
-   "text": "Charcoal burners and their Axe-Warden. The wolves in the wood are not your concern: leave them be. If Bram falls, the trial is lost."
+   "scene": "scene/dru10/32",
+   "sig": "69ea1597f849",
+   "cost": 75,
+   "text": "[level, a plain warning, a little dry] Charcoal burners and their Axe-Warden. The wolves in the wood are not your concern: leave them be. If Bram falls, the trial is lost."
   },
   "narrator-fdff2c6083814c11": {
    "speaker": "narrator",
-   "scene": "scene/dru10/34",
-   "sig": "b1b8b210e281",
-   "cost": 79,
-   "text": "Thorns and Barkskin on Bram before every fight. Hold the second burner in Root, snare anything that runs, and mend Bram between his swings. You are not here to hit things. Bram is."
+   "scene": "scene/dru10/32",
+   "sig": "675477e83d3e",
+   "cost": 93,
+   "text": "[brisk, practical, instructing] Thorns and Barkskin on Bram before every fight. Hold the second burner in Root, snare anything that runs, and mend Bram between his swings. You are not here to hit things. Bram is."
   },
   "narrator-9d5bb9c271add357": {
    "speaker": "narrator",
-   "scene": "scene/mnk10/35",
-   "sig": "73c9cc10b677",
-   "cost": 27,
-   "text": "Three Fires. The same dark field, and three at every fire now."
+   "scene": "scene/mnk10/33",
+   "sig": "1bccfcdee518",
+   "cost": 44,
+   "text": "[easy, open, looking out over it] Three Fires. ... The same dark field, and three at every fire now."
   },
   "narrator-17d42049ddf856c5": {
    "speaker": "narrator",
-   "scene": "scene/mnk10/35",
-   "sig": "bf43915348cb",
-   "cost": 30,
-   "text": "You can fight one. Ember-Eye waits at the last fire with two keepers."
+   "scene": "scene/mnk10/33",
+   "sig": "a861fa643a24",
+   "cost": 48,
+   "text": "[level, a plain warning, a little dry] You can fight one. Ember-Eye waits at the last fire with two keepers."
   },
   "narrator-df23ec6ac57d67b": {
    "speaker": "narrator",
-   "scene": "scene/mnk10/35",
-   "sig": "a54f85051202",
-   "cost": 99,
-   "text": "Bring them with a stone and fall down. Watch who loses interest first. Stand up when the one at your feet is alone. Stunning Fist stops a spell mid-word, and Mend closes a third of your own wounds when you are alone with one."
+   "scene": "scene/mnk10/33",
+   "sig": "9ead8cfa9e01",
+   "cost": 113,
+   "text": "[brisk, practical, instructing] Bring them with a stone and fall down. Watch who loses interest first. Stand up when the one at your feet is alone. Stunning Fist stops a spell mid-word, and Mend closes a third of your own wounds when you are alone with one."
   },
   "narrator-9545e6ec887e4f69": {
    "speaker": "narrator",
-   "scene": "scene/brd10/36",
-   "sig": "44568412a8f4",
-   "cost": 35,
-   "text": "The Marching Song. A wide marsh, and lumberers too strong to stand in front of."
+   "scene": "scene/brd10/34",
+   "sig": "008cd5726561",
+   "cost": 51,
+   "text": "[easy, open, looking out over it] The Marching Song. ... A wide marsh, and lumberers too strong to stand in front of."
   },
   "narrator-21e05f9d0684ed7d": {
    "speaker": "narrator",
-   "scene": "scene/brd10/36",
-   "sig": "0ef0cf1f149c",
-   "cost": 30,
-   "text": "Two kinds of fight here: one at a time, then two, then Old Mossback."
+   "scene": "scene/brd10/34",
+   "sig": "148d6a42d637",
+   "cost": 47,
+   "text": "[level, a plain warning, a little dry] Two kinds of fight here: one at a time, then two, then Old Mossback."
   },
   "narrator-3343358a963144fc": {
    "speaker": "narrator",
-   "scene": "scene/brd10/36",
-   "sig": "490c490a3eeb",
-   "cost": 88,
-   "text": "They are too slow to catch a bard who never stops walking. Sing the Marching Tune and the Chant of Embers, and lead them round in a long loop while the chant burns. Stop walking, and you stop living."
+   "scene": "scene/brd10/34",
+   "sig": "8788fed57e1d",
+   "cost": 102,
+   "text": "[brisk, practical, instructing] They are too slow to catch a bard who never stops walking. Sing the Marching Tune and the Chant of Embers, and lead them round in a long loop while the chant burns. Stop walking, and you stop living."
   },
   "narrator-3923ae01800d7323": {
    "speaker": "narrator",
-   "scene": "scene/rog10/37",
-   "sig": "2f077198ca69",
-   "cost": 35,
-   "text": "The Quiet Door. A strongroom with wardens at every door who are far beyond you."
+   "scene": "scene/rog10/35",
+   "sig": "9e531298498a",
+   "cost": 52,
+   "text": "[low, unhurried, setting the scene] The Quiet Door. ... A strongroom with wardens at every door who are far beyond you."
   },
   "narrator-37336456377355a5": {
    "speaker": "narrator",
-   "scene": "scene/rog10/37",
-   "sig": "91d45e37b388",
-   "cost": 39,
-   "text": "You cannot fight them, and you are not asked to. Paymaster Dreg is the one you came for."
+   "scene": "scene/rog10/35",
+   "sig": "3487f05f1992",
+   "cost": 50,
+   "text": "[level, a plain warning] You cannot fight them, and you are not asked to. Paymaster Dreg is the one you came for."
   },
   "narrator-6daa0c27e6f074c2": {
    "speaker": "narrator",
-   "scene": "scene/rog10/37",
-   "sig": "d61ae0f8df2e",
-   "cost": 80,
-   "text": "Hide, Sneak, and take the long way between rooms. Find him with his back to you and Backstab. If it goes wrong, Evade takes the anger off you for a moment: hide again in that moment."
+   "scene": "scene/rog10/35",
+   "sig": "c8d1d4c8195e",
+   "cost": 94,
+   "text": "[brisk, practical, instructing] Hide, Sneak, and take the long way between rooms. Find him with his back to you and Backstab. If it goes wrong, Evade takes the anger off you for a moment: hide again in that moment."
   },
   "narrator-e9273c01db97fd48": {
    "speaker": "narrator",
-   "scene": "scene/shm10/38",
-   "sig": "d1147baecc8f",
-   "cost": 41,
-   "text": "The Heavy Hand. Quarryman Dunn is very large and very calm, and has never been hit by an ogre."
+   "scene": "scene/shm10/36",
+   "sig": "3d49da0df91d",
+   "cost": 59,
+   "text": "[low, unhurried, setting the scene] The Heavy Hand. ... Quarryman Dunn is very large and very calm, and has never been hit by an ogre."
   },
   "narrator-3796c72d9b71b972": {
    "speaker": "narrator",
-   "scene": "scene/shm10/38",
-   "sig": "b51b8c34a84e",
-   "cost": 55,
-   "text": "Four rooms of quarry ogres, and Maul at the end. Each blow from an ogre is a third of Dunn. If Dunn falls, the trial is lost."
+   "scene": "scene/shm10/36",
+   "sig": "0f61013fecd5",
+   "cost": 66,
+   "text": "[level, a plain warning] Four rooms of quarry ogres, and Maul at the end. Each blow from an ogre is a third of Dunn. If Dunn falls, the trial is lost."
   },
   "narrator-25a59c3a24d539bd": {
    "speaker": "narrator",
-   "scene": "scene/shm10/38",
-   "sig": "076b4826a610",
-   "cost": 88,
-   "text": "Drowsy Spirit first, always. A slowed ogre lands half as many blows. Then Might and Barkskin on Dunn, then mend what still gets through. Slow, then strength, then healing: in that order, every fight."
+   "scene": "scene/shm10/36",
+   "sig": "3c58c752d8f5",
+   "cost": 102,
+   "text": "[brisk, practical, instructing] Drowsy Spirit first, always. A slowed ogre lands half as many blows. Then Might and Barkskin on Dunn, then mend what still gets through. Slow, then strength, then healing: in that order, every fight."
   },
   "narrator-54f7bdea08eb93d3": {
    "speaker": "narrator",
-   "scene": "scene/nec10/39",
-   "sig": "7a16be48b67d",
-   "cost": 26,
-   "text": "Bone and Patience. A graveyard, and the people robbing it."
+   "scene": "scene/nec10/37",
+   "sig": "8927683cf096",
+   "cost": 42,
+   "text": "[easy, open, looking out over it] Bone and Patience. ... A graveyard, and the people robbing it."
   },
   "narrator-14fd506c5f09af69": {
    "speaker": "narrator",
-   "scene": "scene/nec10/39",
-   "sig": "c1b82c941e39",
-   "cost": 47,
-   "text": "Robbers, and the Robber Chief, who cannot be rooted. Nothing here dies quickly, and nothing here needs to."
+   "scene": "scene/nec10/37",
+   "sig": "6fc984d2b169",
+   "cost": 64,
+   "text": "[level, a plain warning, a little dry] Robbers, and the Robber Chief, who cannot be rooted. Nothing here dies quickly, and nothing here needs to."
   },
   "narrator-42756f84c88f5210": {
    "speaker": "narrator",
-   "scene": "scene/nec10/39",
-   "sig": "6017c0bf8384",
-   "cost": 81,
-   "text": "Raise Dead before you start: your skeleton holds one. Fear sends the second away, and Clinging Dark keeps it slow on the way back. Rot them, drink them, and keep your skeleton mended."
+   "scene": "scene/nec10/37",
+   "sig": "8016ceb0c5c0",
+   "cost": 95,
+   "text": "[brisk, practical, instructing] Raise Dead before you start: your skeleton holds one. Fear sends the second away, and Clinging Dark keeps it slow on the way back. Rot them, drink them, and keep your skeleton mended."
   },
   "narrator-5de250ecb72979df": {
    "speaker": "narrator",
-   "scene": "scene/wiz10/40",
-   "sig": "432ff845fc0d",
-   "cost": 33,
-   "text": "Standing Stones. A circle on a hill, and glass stalkers that hunt the light."
+   "scene": "scene/wiz10/38",
+   "sig": "1545c4fb1684",
+   "cost": 50,
+   "text": "[easy, open, looking out over it] Standing Stones. ... A circle on a hill, and glass stalkers that hunt the light."
   },
   "narrator-60a56ffabe498c0b": {
    "speaker": "narrator",
-   "scene": "scene/wiz10/40",
-   "sig": "008a538c0c16",
-   "cost": 48,
-   "text": "Two of their blows will kill you, and three of your spells will kill them. The Stonebreaker hits harder still."
+   "scene": "scene/wiz10/38",
+   "sig": "31c1002926a8",
+   "cost": 66,
+   "text": "[level, a plain warning, a little dry] Two of their blows will kill you, and three of your spells will kill them. The Stonebreaker hits harder still."
   },
   "narrator-324a168c88817366": {
    "speaker": "narrator",
-   "scene": "scene/wiz10/40",
-   "sig": "5c76765e0a8b",
-   "cost": 93,
-   "text": "They must never arrive. Root them at the edge of sight and burn them where they stand. When two come, Root one and kill the other. If one gets too close anyway, Concussive Burst stuns it long enough to step away."
+   "scene": "scene/wiz10/38",
+   "sig": "a9e10316ce52",
+   "cost": 107,
+   "text": "[brisk, practical, instructing] They must never arrive. Root them at the edge of sight and burn them where they stand. When two come, Root one and kill the other. If one gets too close anyway, Concussive Burst stuns it long enough to step away."
   },
   "narrator-1ad6c3fbc2f8a92a": {
    "speaker": "narrator",
-   "scene": "scene/mag10/41",
-   "sig": "88f57ac90a7d",
-   "cost": 40,
-   "text": "The Elemental's Share. Goblin tunnels, and a foreman who has learned to aim at the master."
+   "scene": "scene/mag10/39",
+   "sig": "984d40e8764a",
+   "cost": 57,
+   "text": "[low, unhurried, setting the scene] The Elemental's Share. ... Goblin tunnels, and a foreman who has learned to aim at the master."
   },
   "narrator-58ffe7cf00777a22": {
    "speaker": "narrator",
-   "scene": "scene/mag10/41",
-   "sig": "0e62a61e928f",
-   "cost": 31,
-   "text": "Goblins, then Foreman Grist. Your elemental is the only armour you own."
+   "scene": "scene/mag10/39",
+   "sig": "3dd1d4b47cfd",
+   "cost": 42,
+   "text": "[level, a plain warning] Goblins, then Foreman Grist. Your elemental is the only armour you own."
   },
   "narrator-310a6b585d836b31": {
    "speaker": "narrator",
-   "scene": "scene/mag10/41",
-   "sig": "a1068982a8be",
-   "cost": 82,
-   "text": "Send it in first and let it be hit instead of you. Burnout makes it stronger for a while, and Mend Servant keeps it standing. Lava Bolt from behind it. If it falls, run, and call another."
+   "scene": "scene/mag10/39",
+   "sig": "ec2ef81c584f",
+   "cost": 96,
+   "text": "[brisk, practical, instructing] Send it in first and let it be hit instead of you. Burnout makes it stronger for a while, and Mend Servant keeps it standing. Lava Bolt from behind it. If it falls, run, and call another."
   },
   "narrator-2f03f5beaf51b9b": {
    "speaker": "narrator",
-   "scene": "scene/enc10/42",
-   "sig": "9f500a6fe301",
-   "cost": 32,
-   "text": "Three's a Crowd. A gambling den, and bravos who never go anywhere alone."
+   "scene": "scene/enc10/40",
+   "sig": "3daca42b1081",
+   "cost": 49,
+   "text": "[low, unhurried, setting the scene] Three's a Crowd. ... A gambling den, and bravos who never go anywhere alone."
   },
   "narrator-a711ce3c4cbae622": {
    "speaker": "narrator",
-   "scene": "scene/enc10/42",
-   "sig": "1cc1cb572740",
-   "cost": 46,
-   "text": "Two, then three, then Bravo-Captain Ullo with two more. Any one alone is a fair fight for your Animation."
+   "scene": "scene/enc10/40",
+   "sig": "da50a2db07a3",
+   "cost": 57,
+   "text": "[level, a plain warning] Two, then three, then Bravo-Captain Ullo with two more. Any one alone is a fair fight for your Animation."
   },
   "narrator-6ea66dd4d75ecdf8": {
    "speaker": "narrator",
-   "scene": "scene/enc10/42",
-   "sig": "057664cf2f3d",
-   "cost": 87,
-   "text": "Put two to sleep with Mesmerize, and fight the third with your Animation and Suffocate. Do not, under any circumstances, hit a sleeper. When a sleep runs short, renew it before it lapses, not after."
+   "scene": "scene/enc10/40",
+   "sig": "63224403d6ff",
+   "cost": 101,
+   "text": "[brisk, practical, instructing] Put two to sleep with Mesmerize, and fight the third with your Animation and Suffocate. Do not, under any circumstances, hit a sleeper. When a sleep runs short, renew it before it lapses, not after."
   },
   "narrator-7482743b076e68dc": {
    "speaker": "narrator",
-   "scene": "scene/war20/43",
-   "sig": "66ceba1910cc",
-   "cost": 32,
-   "text": "Hold the Stair. A tower stair too narrow to pass, and men coming down it."
+   "scene": "scene/war20/41",
+   "sig": "7579fd0458b0",
+   "cost": 50,
+   "text": "[low, unhurried, setting the scene] Hold the Stair. ... A tower stair too narrow to pass, and men coming down it."
   },
   "narrator-da711881b696b22": {
    "speaker": "narrator",
-   "scene": "scene/war20/43",
-   "sig": "a65fae654623",
-   "cost": 43,
-   "text": "Veterans, chanters who throw fire as well as mending, and the Stair-Captain, who hits like a door."
+   "scene": "scene/war20/41",
+   "sig": "2cf897871ba9",
+   "cost": 54,
+   "text": "[level, a plain warning] Veterans, chanters who throw fire as well as mending, and the Stair-Captain, who hits like a door."
   },
   "narrator-5528408d07c6e758": {
    "speaker": "narrator",
-   "scene": "scene/war20/43",
-   "sig": "7039f7f03f90",
-   "cost": 82,
-   "text": "The chanters still need bashing: stop the mend, stop the fire. Bulwark halves what you take for a while and comes ready rarely. Use it when the Captain lands his heavy blows, not before."
+   "scene": "scene/war20/41",
+   "sig": "79234ae0d361",
+   "cost": 96,
+   "text": "[brisk, practical, instructing] The chanters still need bashing: stop the mend, stop the fire. Bulwark halves what you take for a while and comes ready rarely. Use it when the Captain lands his heavy blows, not before."
   },
   "narrator-11211618d34c26b7": {
    "speaker": "narrator",
-   "scene": "scene/clr20/44",
-   "sig": "bcdfef033ecb",
-   "cost": 35,
-   "text": "The Ossuary. Bones stacked to the ceiling, and some of them not staying stacked."
+   "scene": "scene/clr20/42",
+   "sig": "ef1e0416320d",
+   "cost": 56,
+   "text": "[hushed, close, as if not to wake anything] The Ossuary. ... Bones stacked to the ceiling, and some of them not staying stacked."
   },
   "narrator-c8f37ab3d8744770": {
    "speaker": "narrator",
-   "scene": "scene/clr20/44",
-   "sig": "f72b32be9a0e",
-   "cost": 46,
-   "text": "Skeletons in twos and threes, shades that frighten, and the Bone Abbot, who heals himself by hurting you."
+   "scene": "scene/clr20/42",
+   "sig": "74460d45ead0",
+   "cost": 59,
+   "text": "[low, level, a plain warning] Skeletons in twos and threes, shades that frighten, and the Bone Abbot, who heals himself by hurting you."
   },
   "narrator-793741f8e470c983": {
    "speaker": "narrator",
-   "scene": "scene/clr20/44",
-   "sig": "6851be2f6318",
-   "cost": 96,
-   "text": "Root what you are not banishing. When a shade frightens you, you run where you cannot choose: kill the shade before anything else. Against the Abbot, Complete Restoration is slow and total. Start it before you need it."
+   "scene": "scene/clr20/42",
+   "sig": "5c7b79045063",
+   "cost": 114,
+   "text": "[brisk but quiet, practical, instructing] Root what you are not banishing. When a shade frightens you, you run where you cannot choose: kill the shade before anything else. Against the Abbot, Complete Restoration is slow and total. Start it before you need it."
   },
   "narrator-dca1f886a7be3394": {
    "speaker": "narrator",
-   "scene": "scene/pal20/45",
-   "sig": "33eaff1810eb",
-   "cost": 40,
-   "text": "The Barrow King. The old knight's lord, in a longer grave, with his whole court around him."
+   "scene": "scene/pal20/43",
+   "sig": "6e998fca7f73",
+   "cost": 61,
+   "text": "[hushed, close, as if not to wake anything] The Barrow King. ... The old knight's lord, in a longer grave, with his whole court around him."
   },
   "narrator-6a7482f731bce0bd": {
    "speaker": "narrator",
-   "scene": "scene/pal20/45",
-   "sig": "44b1c7c4c97d",
-   "cost": 37,
-   "text": "Four rooms of thanes, knights and seers. The King at the end drinks and burns both."
+   "scene": "scene/pal20/43",
+   "sig": "9cfb8cbb81a5",
+   "cost": 50,
+   "text": "[low, level, a plain warning] Four rooms of thanes, knights and seers. The King at the end drinks and burns both."
   },
   "narrator-a2a85b1b858538fb": {
    "speaker": "narrator",
-   "scene": "scene/pal20/45",
-   "sig": "15e978b4d5fe",
-   "cost": 93,
-   "text": "You can calm the dead now with Lull, and root them. Take the barrow apart one grave at a time: Lull the room so only one comes, Root the second if it comes anyway. Stun the seers. Save Lay on Hands for the King."
+   "scene": "scene/pal20/43",
+   "sig": "86f0e50c5a10",
+   "cost": 111,
+   "text": "[brisk but quiet, practical, instructing] You can calm the dead now with Lull, and root them. Take the barrow apart one grave at a time: Lull the room so only one comes, Root the second if it comes anyway. Stun the seers. Save Lay on Hands for the King."
   },
   "narrator-68a4d0884fcb5ac7": {
    "speaker": "narrator",
-   "scene": "scene/rng20/46",
-   "sig": "eac112715ae6",
-   "cost": 37,
-   "text": "The High Pasture. Open grass to the skyline, and hill giants grazing it like sheep."
+   "scene": "scene/rng20/44",
+   "sig": "28c8d08b373c",
+   "cost": 53,
+   "text": "[easy, open, looking out over it] The High Pasture. ... Open grass to the skyline, and hill giants grazing it like sheep."
   },
   "narrator-811ef75896787988": {
    "speaker": "narrator",
-   "scene": "scene/rng20/46",
-   "sig": "f4834276df7e",
-   "cost": 44,
-   "text": "Giants cannot be rooted and cannot be outfought. Old Cragfoot is the largest. Leave the bears alone."
+   "scene": "scene/rng20/44",
+   "sig": "614e08c65ca5",
+   "cost": 61,
+   "text": "[level, a plain warning, a little dry] Giants cannot be rooted and cannot be outfought. Old Cragfoot is the largest. Leave the bears alone."
   },
   "narrator-53be434001ed612a": {
    "speaker": "narrator",
-   "scene": "scene/rng20/46",
-   "sig": "d3e4b9f82df7",
-   "cost": 76,
-   "text": "They can be snared, and you have a bow, and the whole pasture to back across. Ensnare, shoot, walk, shoot. Never let one close. If one does, run first and think afterwards."
+   "scene": "scene/rng20/44",
+   "sig": "b8b65177c9b2",
+   "cost": 90,
+   "text": "[brisk, practical, instructing] They can be snared, and you have a bow, and the whole pasture to back across. Ensnare, shoot, walk, shoot. Never let one close. If one does, run first and think afterwards."
   },
   "narrator-2d74d3498326ef78": {
    "speaker": "narrator",
-   "scene": "scene/shd20/47",
-   "sig": "45262469700d",
-   "cost": 26,
-   "text": "Fear and Snare. The Black Reeve's road, and his men on it."
+   "scene": "scene/shd20/45",
+   "sig": "780e4fdd57d1",
+   "cost": 42,
+   "text": "[easy, open, looking out over it] Fear and Snare. ... The Black Reeve's road, and his men on it."
   },
   "narrator-33167f7a34be9a1c": {
    "speaker": "narrator",
-   "scene": "scene/shd20/47",
-   "sig": "be13a0089d87",
-   "cost": 44,
-   "text": "A frightened man runs; a snared, frightened man walks. The Reeve himself cannot be frightened at all."
+   "scene": "scene/shd20/45",
+   "sig": "2de64709f7cf",
+   "cost": 62,
+   "text": "[level, a plain warning, a little dry] A frightened man runs; a snared, frightened man walks. The Reeve himself cannot be frightened at all."
   },
   "narrator-1ca1844bcd616486": {
    "speaker": "narrator",
-   "scene": "scene/shd20/47",
-   "sig": "dde2237ca826",
-   "cost": 92,
-   "text": "Clinging Dark, then Fear: they shuffle away slowly while you drink them. For the Reeve you have your raised dead and Harm Touch. Raise the skeleton before you start on him, and touch him when the fight turns."
+   "scene": "scene/shd20/45",
+   "sig": "17175a6e746b",
+   "cost": 106,
+   "text": "[brisk, practical, instructing] Clinging Dark, then Fear: they shuffle away slowly while you drink them. For the Reeve you have your raised dead and Harm Touch. Raise the skeleton before you start on him, and touch him when the fight turns."
   },
   "narrator-2831b3ead3a97a0a": {
    "speaker": "narrator",
-   "scene": "scene/dru20/48",
-   "sig": "27829bbf1462",
-   "cost": 33,
-   "text": "The Borrowed Bear. Poachers' camps among the great bears they came to take."
+   "scene": "scene/dru20/46",
+   "sig": "475f60bada5d",
+   "cost": 50,
+   "text": "[easy, open, looking out over it] The Borrowed Bear. ... Poachers' camps among the great bears they came to take."
   },
   "narrator-1bb49eb22274b5a5": {
    "speaker": "narrator",
-   "scene": "scene/dru20/48",
-   "sig": "1112015b269b",
-   "cost": 46,
-   "text": "Too many poachers for you, and a herbwife who mends them. Snare-Hand Morl at the end will not be charmed."
+   "scene": "scene/dru20/46",
+   "sig": "c2aacb549122",
+   "cost": 63,
+   "text": "[level, a plain warning, a little dry] Too many poachers for you, and a herbwife who mends them. Snare-Hand Morl at the end will not be charmed."
   },
   "narrator-571893aa87b848a4": {
    "speaker": "narrator",
-   "scene": "scene/dru20/48",
-   "sig": "c89420b07700",
-   "cost": 79,
-   "text": "The bears are too much for the poachers. Borrow one with Charm Animal and send it in. Keep an eye on the leash. When it slips, be somewhere else, and charm it again from far away."
+   "scene": "scene/dru20/46",
+   "sig": "a94da8fd3598",
+   "cost": 93,
+   "text": "[brisk, practical, instructing] The bears are too much for the poachers. Borrow one with Charm Animal and send it in. Keep an eye on the leash. When it slips, be somewhere else, and charm it again from far away."
   },
   "narrator-fef633b6d8b7b475": {
    "speaker": "narrator",
-   "scene": "scene/mnk20/49",
-   "sig": "8cc30794f6fc",
-   "cost": 31,
-   "text": "Silent Halls. Goblin halls with four to a room and casters among them."
+   "scene": "scene/mnk20/47",
+   "sig": "c6de449fb1c1",
+   "cost": 48,
+   "text": "[low, unhurried, setting the scene] Silent Halls. ... Goblin halls with four to a room and casters among them."
   },
   "narrator-ba82aaf1948b29d3": {
    "speaker": "narrator",
-   "scene": "scene/mnk20/49",
-   "sig": "2f57aa84400c",
-   "cost": 41,
-   "text": "Split them by lying down, as you always have. The Hall-Singer at the end both mends and burns."
+   "scene": "scene/mnk20/47",
+   "sig": "3e7c1f06ebd1",
+   "cost": 52,
+   "text": "[level, a plain warning] Split them by lying down, as you always have. The Hall-Singer at the end both mends and burns."
   },
   "narrator-b7ee7c4d32e6335b": {
    "speaker": "narrator",
-   "scene": "scene/mnk20/49",
-   "sig": "a79e934441eb",
-   "cost": 65,
-   "text": "Fall down and let the room go home a goblin at a time. Put your fist in the Hall-Singer's mouth every time he opens it: Stunning Fist stops a spell."
+   "scene": "scene/mnk20/47",
+   "sig": "5ba57e6585e2",
+   "cost": 79,
+   "text": "[brisk, practical, instructing] Fall down and let the room go home a goblin at a time. Put your fist in the Hall-Singer's mouth every time he opens it: Stunning Fist stops a spell."
   },
   "narrator-9f22d813825bbc93": {
    "speaker": "narrator",
-   "scene": "scene/brd20/50",
-   "sig": "583e3440e0cb",
-   "cost": 32,
-   "text": "The Long Chorus. The marsh again, and the lumberers have brought family."
+   "scene": "scene/brd20/48",
+   "sig": "9835ad64e72a",
+   "cost": 48,
+   "text": "[easy, open, looking out over it] The Long Chorus. ... The marsh again, and the lumberers have brought family."
   },
   "narrator-af2ea04eac243d17": {
    "speaker": "narrator",
-   "scene": "scene/brd20/50",
-   "sig": "5586428f1955",
-   "cost": 30,
-   "text": "Four behind you at once, and the Drowned Ox at the end with two more."
+   "scene": "scene/brd20/48",
+   "sig": "614a542547ac",
+   "cost": 48,
+   "text": "[level, a plain warning, a little dry] Four behind you at once, and the Drowned Ox at the end with two more."
   },
   "narrator-c41144d854b30ebc": {
    "speaker": "narrator",
-   "scene": "scene/brd20/50",
-   "sig": "0fd91d453942",
-   "cost": 78,
-   "text": "Four behind you is not a disaster, it is an audience. The Binding Dirge slows their hands. Keep marching, keep the dirge and the chant going, and wear all of them down together."
+   "scene": "scene/brd20/48",
+   "sig": "fc78642a662b",
+   "cost": 92,
+   "text": "[brisk, practical, instructing] Four behind you is not a disaster, it is an audience. The Binding Dirge slows their hands. Keep marching, keep the dirge and the chant going, and wear all of them down together."
   },
   "narrator-5b9fdb478408a24e": {
    "speaker": "narrator",
-   "scene": "scene/rog20/51",
-   "sig": "133850b43e2a",
-   "cost": 35,
-   "text": "The Counting House. Three rooms of wardens, and a Steward who checks behind him."
+   "scene": "scene/rog20/49",
+   "sig": "16f3bc898657",
+   "cost": 53,
+   "text": "[low, unhurried, setting the scene] The Counting House. ... Three rooms of wardens, and a Steward who checks behind him."
   },
   "narrator-f752ebc2ace7eb07": {
    "speaker": "narrator",
-   "scene": "scene/rog20/51",
-   "sig": "51b28a79812c",
-   "cost": 40,
-   "text": "The wardens would end you in a breath. Steward Vane is the one you came for, and he turns."
+   "scene": "scene/rog20/49",
+   "sig": "14b8bd4b6037",
+   "cost": 51,
+   "text": "[level, a plain warning] The wardens would end you in a breath. Steward Vane is the one you came for, and he turns."
   },
   "narrator-993aff2cea33ea1": {
    "speaker": "narrator",
-   "scene": "scene/rog20/51",
-   "sig": "8273ff4cfecb",
-   "cost": 63,
-   "text": "Envenom the blade before you open. Hide, Sneak, and Backstab from behind him. When he turns to face you, Evade, slip behind him, and open again."
+   "scene": "scene/rog20/49",
+   "sig": "0dfd6fc1d5bc",
+   "cost": 77,
+   "text": "[brisk, practical, instructing] Envenom the blade before you open. Hide, Sneak, and Backstab from behind him. When he turns to face you, Evade, slip behind him, and open again."
   },
   "narrator-b4a42faddd4728b3": {
    "speaker": "narrator",
-   "scene": "scene/shm20/52",
-   "sig": "c6c29ec89bf8",
-   "cost": 28,
-   "text": "The Giant's Patience. A pit with giants in it, and their mother."
+   "scene": "scene/shm20/50",
+   "sig": "85cf3dc90a07",
+   "cost": 46,
+   "text": "[low, unhurried, setting the scene] The Giant's Patience. ... A pit with giants in it, and their mother."
   },
   "narrator-c9add763ea9e8221": {
    "speaker": "narrator",
-   "scene": "scene/shm20/52",
-   "sig": "5850985a84a7",
-   "cost": 40,
-   "text": "A giant, then another, then Mother Gravel. When a giant stamps, everyone near it falls over."
+   "scene": "scene/shm20/50",
+   "sig": "f495f39c709d",
+   "cost": 51,
+   "text": "[level, a plain warning] A giant, then another, then Mother Gravel. When a giant stamps, everyone near it falls over."
   },
   "narrator-7601d0a3ae33e43f": {
    "speaker": "narrator",
-   "scene": "scene/shm20/52",
-   "sig": "78d7cb542d1a",
-   "cost": 74,
-   "text": "Slow them with Drowsy Spirit, sicken them with Envenomed Breath, and let Regrowth mend you over time. Stand out of reach of the stamping and let the poison do the work."
+   "scene": "scene/shm20/50",
+   "sig": "42feb5876c27",
+   "cost": 88,
+   "text": "[brisk, practical, instructing] Slow them with Drowsy Spirit, sicken them with Envenomed Breath, and let Regrowth mend you over time. Stand out of reach of the stamping and let the poison do the work."
   },
   "narrator-9c4ef049f0c4dff6": {
    "speaker": "narrator",
-   "scene": "scene/nec20/53",
-   "sig": "25ee0b79419c",
-   "cost": 40,
-   "text": "The Borrowed Dead. A cloister, and knights standing alone in the halls with nobody to serve."
+   "scene": "scene/nec20/51",
+   "sig": "e9d7e97097a9",
+   "cost": 62,
+   "text": "[hushed, close, as if not to wake anything] The Borrowed Dead. ... A cloister, and knights standing alone in the halls with nobody to serve."
   },
   "narrator-b7cd8921df35aa7a": {
    "speaker": "narrator",
-   "scene": "scene/nec20/53",
-   "sig": "bc67daa47565",
-   "cost": 40,
-   "text": "They will serve whoever asks firmly. The Hollow Abbess will not, and cannot be frightened."
+   "scene": "scene/nec20/51",
+   "sig": "94120b2f4436",
+   "cost": 53,
+   "text": "[low, level, a plain warning] They will serve whoever asks firmly. The Hollow Abbess will not, and cannot be frightened."
   },
   "narrator-afb27f52546def2d": {
    "speaker": "narrator",
-   "scene": "scene/nec20/53",
-   "sig": "3a1869ca4a3f",
-   "cost": 76,
-   "text": "Dominate Undead on a knight: it is stronger than anything you can raise. Send it into the rooms, then to her. Keep it mended. When the leash slips, step away and ask again."
+   "scene": "scene/nec20/51",
+   "sig": "bc82770de300",
+   "cost": 94,
+   "text": "[brisk but quiet, practical, instructing] Dominate Undead on a knight: it is stronger than anything you can raise. Send it into the rooms, then to her. Keep it mended. When the leash slips, step away and ask again."
   },
   "narrator-574f884d6e4e1114": {
    "speaker": "narrator",
-   "scene": "scene/wiz20/54",
-   "sig": "bafa43b0daa0",
-   "cost": 31,
-   "text": "Four Corners. Four packs of glass hounds on a hill of standing stones."
+   "scene": "scene/wiz20/52",
+   "sig": "e4f760dc8d4d",
+   "cost": 48,
+   "text": "[easy, open, looking out over it] Four Corners. ... Four packs of glass hounds on a hill of standing stones."
   },
   "narrator-347a947610eb9d0d": {
    "speaker": "narrator",
-   "scene": "scene/wiz20/54",
-   "sig": "d842592f46c1",
-   "cost": 30,
-   "text": "Four at a time, and slow. The Glass King at the end cannot be rooted."
+   "scene": "scene/wiz20/52",
+   "sig": "d06512f903f6",
+   "cost": 48,
+   "text": "[level, a plain warning, a little dry] Four at a time, and slow. The Glass King at the end cannot be rooted."
   },
   "narrator-cac0e07ba324a747": {
    "speaker": "narrator",
-   "scene": "scene/wiz20/54",
-   "sig": "45efdd5685b3",
-   "cost": 84,
-   "text": "Gather them, snare them so they come together, and bring the Pillar of Flame down on all four at once. The King cannot be rooted, but he can be outrun. Snare him, and burn him while you walk."
+   "scene": "scene/wiz20/52",
+   "sig": "0ef635edb984",
+   "cost": 98,
+   "text": "[brisk, practical, instructing] Gather them, snare them so they come together, and bring the Pillar of Flame down on all four at once. The King cannot be rooted, but he can be outrun. Snare him, and burn him while you walk."
   },
   "narrator-59baaa241ed7fcf1": {
    "speaker": "narrator",
-   "scene": "scene/mag20/55",
-   "sig": "38311c7ed2b4",
-   "cost": 32,
-   "text": "Fire Against Fire. A forge, with a caster behind every hand who works it."
+   "scene": "scene/mag20/53",
+   "sig": "86735dd01b1a",
+   "cost": 50,
+   "text": "[low, unhurried, setting the scene] Fire Against Fire. ... A forge, with a caster behind every hand who works it."
   },
   "narrator-d1a5c795c8e6f5d6": {
    "speaker": "narrator",
-   "scene": "scene/mag20/55",
-   "sig": "b542ec14b119",
-   "cost": 41,
-   "text": "Forge hands at the front, flamecallers and witches at the back, and Overseer Slag at the end."
+   "scene": "scene/mag20/53",
+   "sig": "d6c3b43cdbeb",
+   "cost": 52,
+   "text": "[level, a plain warning] Forge hands at the front, flamecallers and witches at the back, and Overseer Slag at the end."
   },
   "narrator-617b673113ee7f27": {
    "speaker": "narrator",
-   "scene": "scene/mag20/55",
-   "sig": "195df1ee18ce",
-   "cost": 81,
-   "text": "The elemental takes the front; your bolts and your Rain of Blades take the back. Burnout the elemental before the Overseer, not after: it needs to be at its strongest when he arrives."
+   "scene": "scene/mag20/53",
+   "sig": "ed5e10c9c4f4",
+   "cost": 95,
+   "text": "[brisk, practical, instructing] The elemental takes the front; your bolts and your Rain of Blades take the back. Burnout the elemental before the Overseer, not after: it needs to be at its strongest when he arrives."
   },
   "narrator-f9bd1f7b81320ddf": {
    "speaker": "narrator",
-   "scene": "scene/enc20/56",
-   "sig": "ff0ddc374ef1",
-   "cost": 39,
-   "text": "Their Best Against Them. A fighting pit, with a champion standing alone before each room."
+   "scene": "scene/enc20/54",
+   "sig": "96cd32576e00",
+   "cost": 57,
+   "text": "[low, unhurried, setting the scene] Their Best Against Them. ... A fighting pit, with a champion standing alone before each room."
   },
   "narrator-cf3a8db7ede99f08": {
    "speaker": "narrator",
-   "scene": "scene/enc20/56",
-   "sig": "eb4bb807a9bc",
-   "cost": 44,
-   "text": "The champions are stronger than anything in the rooms. The Ringmaster will neither sleep nor be led."
+   "scene": "scene/enc20/54",
+   "sig": "2bbc55b4021a",
+   "cost": 55,
+   "text": "[level, a plain warning] The champions are stronger than anything in the rooms. The Ringmaster will neither sleep nor be led."
   },
   "narrator-b41ac9cedcc5bf3": {
    "speaker": "narrator",
-   "scene": "scene/enc20/56",
-   "sig": "216bab122393",
-   "cost": 84,
-   "text": "Charm a champion and make him yours. Keep the Ringmaster's friends asleep while your champion fights. Mind the leash: when it slips, he will remember who held it. Sleep him and take him back."
+   "scene": "scene/enc20/54",
+   "sig": "c0c78ffbc224",
+   "cost": 98,
+   "text": "[brisk, practical, instructing] Charm a champion and make him yours. Keep the Ringmaster's friends asleep while your champion fights. Mind the leash: when it slips, he will remember who held it. Sleep him and take him back."
   },
   "narrator-4198995ef6244a75": {
    "speaker": "narrator",
-   "scene": "scene/dread10/71",
-   "sig": "4229fa0bd491",
-   "cost": 33,
-   "text": "Slow and Dread. A gatehouse full of ogres, for a shadow knight and a shaman."
+   "scene": "scene/dread1/69",
+   "sig": "a284acc97345",
+   "cost": 51,
+   "text": "[low, unhurried, setting the scene] Slow and Dread. ... A gatehouse full of ogres, for a shadow knight and a shaman."
   },
   "narrator-55a879bb918174b6": {
    "speaker": "narrator",
@@ -5750,10 +5750,10 @@
   },
   "narrator-a9dd699633623eff": {
    "speaker": "narrator",
-   "scene": "scene/dread10/71",
-   "sig": "db3b56a09402",
-   "cost": 109,
-   "text": "The shaman slows each ogre with Drowsy Spirit before anything else, and keeps the knight standing. The knight holds them, and frightens the second one away while the first is killed. Slowed, they are a fight; slowed and frightened, they are a meal."
+   "scene": "scene/dread1/69",
+   "sig": "e6c276e12ad9",
+   "cost": 123,
+   "text": "[brisk, practical, instructing] The shaman slows each ogre with Drowsy Spirit before anything else, and keeps the knight standing. The knight holds them, and frightens the second one away while the first is killed. Slowed, they are a fight; slowed and frightened, they are a meal."
   },
   "narrator-6c95a2fb1e4beb14": {
    "speaker": "narrator",
@@ -5778,31 +5778,31 @@
   },
   "narrator-bb50f93eec3e330b": {
    "speaker": "narrator",
-   "scene": "scene/leash10x3/85",
-   "sig": "9b712a2289d3",
-   "cost": 30,
-   "text": "Three Leashes. A pit with no armour among you and nobody to heal you."
+   "scene": "scene/pets1/83",
+   "sig": "28ac7d5238ee",
+   "cost": 48,
+   "text": "[low, unhurried, setting the scene] Three Leashes. ... A pit with no armour among you and nobody to heal you."
   },
   "narrator-32a9636ab99035b6": {
    "speaker": "narrator",
-   "scene": "scene/leash10x3/85",
-   "sig": "f5ad46a27318",
-   "cost": 49,
-   "text": "Magician, necromancer, and an enchanter or shaman. Three pets, three masters, and Pit-Boss Cinderjaw at the end."
+   "scene": "scene/pets1/83",
+   "sig": "02ae1a88325a",
+   "cost": 60,
+   "text": "[level, a plain warning] Magician, necromancer, and an enchanter or shaman. Three pets, three masters, and Pit-Boss Cinderjaw at the end."
   },
   "narrator-2c5ddfd987a749b0": {
    "speaker": "narrator",
-   "scene": "scene/leash10x3/85",
-   "sig": "f9b303de12b4",
-   "cost": 66,
-   "text": "The masters must never be the ones being hit. Send the pets in first, all three, and wait until the room is looking at them. Then burn the flamecaller."
+   "scene": "scene/pets1/83",
+   "sig": "f1fe2476e1e6",
+   "cost": 81,
+   "text": "[brisk, practical, instructing] The masters must never be the ones being hit. Send the pets in first, all three, and wait until the room is looking at them. Then burn the flamecaller."
   },
   "narrator-db43eb207d85bda4": {
    "speaker": "narrator",
-   "scene": "scene/fire10/75",
-   "sig": "75433279cade",
-   "cost": 33,
-   "text": "Behind the Fire. A slag tunnel, for a rogue and a magician or necromancer."
+   "scene": "scene/fire1/73",
+   "sig": "8ff2809386e0",
+   "cost": 50,
+   "text": "[low, unhurried, setting the scene] Behind the Fire. ... A slag tunnel, for a rogue and a magician or necromancer."
   },
   "narrator-4adb2e2a97a81005": {
    "speaker": "narrator",
@@ -5813,17 +5813,17 @@
   },
   "narrator-b84c33cbdec01f9a": {
    "speaker": "narrator",
-   "scene": "scene/fire10/75",
-   "sig": "b27630d5ebce",
-   "cost": 61,
-   "text": "The pet holds the hauler's attention. The rogue stands where its attention is not, behind it, and Backstabs. Never stand in front together."
+   "scene": "scene/fire1/73",
+   "sig": "962de1872de4",
+   "cost": 75,
+   "text": "[brisk, practical, instructing] The pet holds the hauler's attention. The rogue stands where its attention is not, behind it, and Backstabs. Never stand in front together."
   },
   "narrator-ff630dbe5c28f752": {
    "speaker": "narrator",
-   "scene": "scene/thorn10/77",
-   "sig": "94262db7a06c",
-   "cost": 42,
-   "text": "Thorns on the Wall. Rats: dozens of them, fast, feeble, and far too many to kill one at a time."
+   "scene": "scene/thorn1/75",
+   "sig": "b46b0951cb1a",
+   "cost": 59,
+   "text": "[easy, open, looking out over it] Thorns on the Wall. ... Rats: dozens of them, fast, feeble, and far too many to kill one at a time."
   },
   "narrator-dfcae1b718ab6453": {
    "speaker": "narrator",
@@ -5841,52 +5841,52 @@
   },
   "narrator-d88b5baeb1cc7cc2": {
    "speaker": "narrator",
-   "scene": "scene/hold10/83",
-   "sig": "ec61bbfd5ec5",
-   "cost": 33,
-   "text": "Hold, Mend, Hush. A barracks hall, four to a room, and a chanter among them."
+   "scene": "scene/hold1/81",
+   "sig": "090a2643ac09",
+   "cost": 51,
+   "text": "[low, unhurried, setting the scene] Hold, Mend, Hush. ... A barracks hall, four to a room, and a chanter among them."
   },
   "narrator-ef2b5fc90af20346": {
    "speaker": "narrator",
-   "scene": "scene/hold10/83",
-   "sig": "ada3672dd1ac",
-   "cost": 47,
-   "text": "A tank, a healer, and an enchanter or bard. Captain Thrum waits at the end and will neither sleep nor flee."
+   "scene": "scene/hold1/81",
+   "sig": "0fe88ccf879e",
+   "cost": 58,
+   "text": "[level, a plain warning] A tank, a healer, and an enchanter or bard. Captain Thrum waits at the end and will neither sleep nor flee."
   },
   "narrator-cd155e408af0b1d4": {
    "speaker": "narrator",
-   "scene": "scene/hold10/83",
-   "sig": "a3225e5887f1",
-   "cost": 70,
-   "text": "One of you stands in front, one keeps them standing, one decides how many are awake. Sleep two, hold one, and kill them one at a time. Kill the chanter first."
+   "scene": "scene/hold1/81",
+   "sig": "e0bca6617de6",
+   "cost": 84,
+   "text": "[brisk, practical, instructing] One of you stands in front, one keeps them standing, one decides how many are awake. Sleep two, hold one, and kill them one at a time. Kill the chanter first."
   },
   "narrator-6ed1954ad4e22e7b": {
    "speaker": "narrator",
-   "scene": "scene/walk10/87",
-   "sig": "954a6227c357",
-   "cost": 18,
-   "text": "The Long Way Round. Marsh oxen in threes."
+   "scene": "scene/walk1/85",
+   "sig": "f98eb75f53c8",
+   "cost": 35,
+   "text": "[easy, open, looking out over it] The Long Way Round. ... Marsh oxen in threes."
   },
   "narrator-7e20db60ea67360a": {
    "speaker": "narrator",
-   "scene": "scene/walk10/87",
-   "sig": "452b20d1cbee",
-   "cost": 36,
-   "text": "A ranger or druid, a wizard, and a bard. The Bell-Ox at the end cannot be rooted."
+   "scene": "scene/walk1/85",
+   "sig": "3216390f2616",
+   "cost": 53,
+   "text": "[level, a plain warning, a little dry] A ranger or druid, a wizard, and a bard. The Bell-Ox at the end cannot be rooted."
   },
   "narrator-5a501230872af890": {
    "speaker": "narrator",
-   "scene": "scene/walk10/87",
-   "sig": "7e2cdf268210",
-   "cost": 54,
-   "text": "Too strong to stand before and too slow to catch a marching song. One of you snares, one burns, one keeps everyone walking."
+   "scene": "scene/walk1/85",
+   "sig": "6b2a14d6da26",
+   "cost": 68,
+   "text": "[brisk, practical, instructing] Too strong to stand before and too slow to catch a marching song. One of you snares, one burns, one keeps everyone walking."
   },
   "narrator-999e938a57f847d1": {
    "speaker": "narrator",
-   "scene": "scene/dread20/72",
-   "sig": "92a7bda8b8d3",
-   "cost": 28,
-   "text": "Slower and Dreader. Giants this time, in pairs, and they stamp."
+   "scene": "scene/dread2/70",
+   "sig": "8e35dba84118",
+   "cost": 45,
+   "text": "[low, unhurried, setting the scene] Slower and Dreader. ... Giants this time, in pairs, and they stamp."
   },
   "narrator-5294f84149b2bff4": {
    "speaker": "narrator",
@@ -5897,17 +5897,17 @@
   },
   "narrator-ff6fab955098ebb": {
    "speaker": "narrator",
-   "scene": "scene/dread20/72",
-   "sig": "a6bef9c6af8d",
-   "cost": 85,
-   "text": "The shaman slows and casts Malaise to strip their resistance. The knight raises his dead to stand beside him, holds one giant, and frightens the other. Stand back from the stamping, both of you."
+   "scene": "scene/dread2/70",
+   "sig": "e8cca30c793f",
+   "cost": 99,
+   "text": "[brisk, practical, instructing] The shaman slows and casts Malaise to strip their resistance. The knight raises his dead to stand beside him, holds one giant, and frightens the other. Stand back from the stamping, both of you."
   },
   "narrator-1c4df915e15e228f": {
    "speaker": "narrator",
-   "scene": "scene/leash20/74",
-   "sig": "2cf2a101d6fa",
-   "cost": 42,
-   "text": "The Leash and the Lamp. A bound knight stands outside each room, worth three of what is inside."
+   "scene": "scene/leash2/72",
+   "sig": "1c1b533cbeb6",
+   "cost": 63,
+   "text": "[hushed, close, as if not to wake anything] The Leash and the Lamp. ... A bound knight stands outside each room, worth three of what is inside."
   },
   "narrator-b63e1252c58d4751": {
    "speaker": "narrator",
@@ -5925,31 +5925,31 @@
   },
   "narrator-d7b73d681db8083d": {
    "speaker": "narrator",
-   "scene": "scene/leash20x3/86",
-   "sig": "4c089e2813d0",
-   "cost": 23,
-   "text": "Three Leashes, No Fire. Slag-skins shrug off spells."
+   "scene": "scene/pets2/84",
+   "sig": "80ac7cf17185",
+   "cost": 40,
+   "text": "[low, unhurried, setting the scene] Three Leashes, No Fire. ... Slag-skins shrug off spells."
   },
   "narrator-149ad3d66bb1ddc": {
    "speaker": "narrator",
-   "scene": "scene/leash20x3/86",
-   "sig": "c0c9df5d00f4",
-   "cost": 42,
-   "text": "So the pets do the killing, and the three of you keep them at it. The Slag-Father mends himself."
+   "scene": "scene/pets2/84",
+   "sig": "1d14c883ec58",
+   "cost": 53,
+   "text": "[level, a plain warning] So the pets do the killing, and the three of you keep them at it. The Slag-Father mends himself."
   },
   "narrator-568df53eb2c23df5": {
    "speaker": "narrator",
-   "scene": "scene/leash20x3/86",
-   "sig": "5dd3b5b9c788",
-   "cost": 57,
-   "text": "Mend them, quicken them, burn them out. The flamecallers and the witch behind are flesh, and they aim at masters: those are yours."
+   "scene": "scene/pets2/84",
+   "sig": "a590553493db",
+   "cost": 71,
+   "text": "[brisk, practical, instructing] Mend them, quicken them, burn them out. The flamecallers and the witch behind are flesh, and they aim at masters: those are yours."
   },
   "narrator-2ee1bed4f1d448b3": {
    "speaker": "narrator",
-   "scene": "scene/fire20/76",
-   "sig": "6efffdd57556",
-   "cost": 31,
-   "text": "Further Behind the Fire. Witches mend from the back of every room now."
+   "scene": "scene/fire2/74",
+   "sig": "c1361b31693d",
+   "cost": 48,
+   "text": "[low, unhurried, setting the scene] Further Behind the Fire. ... Witches mend from the back of every room now."
   },
   "narrator-54554ed10ee0a1fd": {
    "speaker": "narrator",
@@ -5960,17 +5960,17 @@
   },
   "narrator-5de0a80e8352e014": {
    "speaker": "narrator",
-   "scene": "scene/fire20/76",
-   "sig": "788815cc35e9",
-   "cost": 47,
-   "text": "That is where a rogue goes first, unseen: Hide, Sneak, and take the witch while the pet holds the breakers."
+   "scene": "scene/fire2/74",
+   "sig": "ec252a21e394",
+   "cost": 61,
+   "text": "[brisk, practical, instructing] That is where a rogue goes first, unseen: Hide, Sneak, and take the witch while the pet holds the breakers."
   },
   "narrator-82d7cac67a7d9012": {
    "speaker": "narrator",
-   "scene": "scene/thorn20/78",
-   "sig": "cd77f9081fa0",
-   "cost": 36,
-   "text": "More Thorns, Higher Wall. The rats have grown and brought a piper who mends them."
+   "scene": "scene/thorn2/76",
+   "sig": "d1393b5bd141",
+   "cost": 52,
+   "text": "[easy, open, looking out over it] More Thorns, Higher Wall. ... The rats have grown and brought a piper who mends them."
   },
   "narrator-f465d318fc4026a9": {
    "speaker": "narrator",
@@ -5981,59 +5981,59 @@
   },
   "narrator-e42f6d7b6048c172": {
    "speaker": "narrator",
-   "scene": "scene/thorn20/78",
-   "sig": "30dc26f3c4fd",
-   "cost": 50,
-   "text": "Thorns, Regrowth, Bulwark, and a bash for the piper. The tank keeps the rats on himself; the druid keeps the tank."
+   "scene": "scene/thorn2/76",
+   "sig": "0e56863ffce4",
+   "cost": 64,
+   "text": "[brisk, practical, instructing] Thorns, Regrowth, Bulwark, and a bash for the piper. The tank keeps the rats on himself; the druid keeps the tank."
   },
   "narrator-a92ae4d563abe694": {
    "speaker": "narrator",
-   "scene": "scene/hold20/84",
-   "sig": "682d7c09dff6",
-   "cost": 28,
-   "text": "The Stamping Hall. A giant in every room, and it will not sleep."
+   "scene": "scene/hold2/82",
+   "sig": "1fdca635fa41",
+   "cost": 46,
+   "text": "[low, unhurried, setting the scene] The Stamping Hall. ... A giant in every room, and it will not sleep."
   },
   "narrator-3e7aabf21b7c013d": {
    "speaker": "narrator",
-   "scene": "scene/hold20/84",
-   "sig": "1be74275f22f",
-   "cost": 33,
-   "text": "When it stamps, everyone near it falls over. Thrum's Giant waits at the end."
+   "scene": "scene/hold2/82",
+   "sig": "024e96a6edc3",
+   "cost": 44,
+   "text": "[level, a plain warning] When it stamps, everyone near it falls over. Thrum's Giant waits at the end."
   },
   "narrator-1328803b251fe4ba": {
    "speaker": "narrator",
-   "scene": "scene/hold20/84",
-   "sig": "2d8919aa7bf0",
-   "cost": 53,
-   "text": "Only the tank stands near. Sleep the legionnaires, slow whichever giant is swinging, and root the second where it stands."
+   "scene": "scene/hold2/82",
+   "sig": "303c23e6b416",
+   "cost": 67,
+   "text": "[brisk, practical, instructing] Only the tank stands near. Sleep the legionnaires, slow whichever giant is swinging, and root the second where it stands."
   },
   "narrator-d43bc64601275eea": {
    "speaker": "narrator",
-   "scene": "scene/walk20/88",
-   "sig": "a851b9fb108a",
-   "cost": 37,
-   "text": "The Byre. The same oxen, indoors, with nowhere to walk them and no snare that takes."
+   "scene": "scene/walk2/86",
+   "sig": "f03e0ad5ec30",
+   "cost": 55,
+   "text": "[low, unhurried, setting the scene] The Byre. ... The same oxen, indoors, with nowhere to walk them and no snare that takes."
   },
   "narrator-3533a681968d5cfa": {
    "speaker": "narrator",
-   "scene": "scene/walk20/88",
-   "sig": "d5577351f9ff",
-   "cost": 34,
-   "text": "So nobody walks. The Byre-Bull at the end will not sleep, but roots hold him."
+   "scene": "scene/walk2/86",
+   "sig": "6e652c3b977d",
+   "cost": 45,
+   "text": "[level, a plain warning] So nobody walks. The Byre-Bull at the end will not sleep, but roots hold him."
   },
   "narrator-ccdc2597b6b5e587": {
    "speaker": "narrator",
-   "scene": "scene/walk20/88",
-   "sig": "f25683e55783",
-   "cost": 60,
-   "text": "One ox sleeps to the Lullaby, one stands in roots, and the third is burned where it stands. The druid might ask an ox to stand in front."
+   "scene": "scene/walk2/86",
+   "sig": "8681fd1447aa",
+   "cost": 74,
+   "text": "[brisk, practical, instructing] One ox sleeps to the Lullaby, one stands in roots, and the third is burned where it stands. The druid might ask an ox to stand in front."
   },
   "narrator-261ba05100b623aa": {
    "speaker": "narrator",
-   "scene": "scene/dread30/79",
-   "sig": "3a1736e92fd7",
-   "cost": 33,
-   "text": "Slowest and Dreadest. The giants have brought a rime-singer who mends them."
+   "scene": "scene/dread3/77",
+   "sig": "d50eb2d03257",
+   "cost": 51,
+   "text": "[low, unhurried, setting the scene] Slowest and Dreadest. ... The giants have brought a rime-singer who mends them."
   },
   "narrator-3ee895a21a5cb415": {
    "speaker": "narrator",
@@ -6044,17 +6044,17 @@
   },
   "narrator-6a536ef35290acb": {
    "speaker": "narrator",
-   "scene": "scene/dread30/79",
-   "sig": "1e074997ec10",
-   "cost": 61,
-   "text": "Silence the singer first: frighten her off, or kill her while the giants are slowed. Then the old way: slow, hold, and frighten the spare."
+   "scene": "scene/dread3/77",
+   "sig": "06bcb0dd0950",
+   "cost": 75,
+   "text": "[brisk, practical, instructing] Silence the singer first: frighten her off, or kill her while the giants are slowed. Then the old way: slow, hold, and frighten the spare."
   },
   "narrator-9e6871539c260b18": {
    "speaker": "narrator",
-   "scene": "scene/leash30/80",
-   "sig": "846552572eb8",
-   "cost": 26,
-   "text": "Two Leashes, One Lamp. Two bound knights stand outside now."
+   "scene": "scene/leash3/78",
+   "sig": "d57d04f1bf6c",
+   "cost": 47,
+   "text": "[hushed, close, as if not to wake anything] Two Leashes, One Lamp. ... Two bound knights stand outside now."
   },
   "narrator-540524e62a8936a": {
    "speaker": "narrator",
@@ -6072,10 +6072,10 @@
   },
   "narrator-ca4e45af701dc1a2": {
    "speaker": "narrator",
-   "scene": "scene/fire30/81",
-   "sig": "611d1c2d5ba1",
-   "cost": 27,
-   "text": "The Whole Foundry. Flamecallers stand beside the witches now."
+   "scene": "scene/fire3/79",
+   "sig": "820202ed3ec9",
+   "cost": 44,
+   "text": "[low, unhurried, setting the scene] The Whole Foundry. ... Flamecallers stand beside the witches now."
   },
   "narrator-6ece81646a9672ea": {
    "speaker": "narrator",
@@ -6086,17 +6086,17 @@
   },
   "narrator-5012cfbe5d3ce085": {
    "speaker": "narrator",
-   "scene": "scene/fire30/81",
-   "sig": "657f70a5c79e",
-   "cost": 71,
-   "text": "The pet takes the breakers. The rogue has two soft targets and must choose the order. The witch mends; the flamecaller burns. Pick, and do it before you are seen."
+   "scene": "scene/fire3/79",
+   "sig": "b46809b11c41",
+   "cost": 85,
+   "text": "[brisk, practical, instructing] The pet takes the breakers. The rogue has two soft targets and must choose the order. The witch mends; the flamecaller burns. Pick, and do it before you are seen."
   },
   "narrator-eeefbc8b0d1fb0a1": {
    "speaker": "narrator",
-   "scene": "scene/thorn30/82",
-   "sig": "28c7001efae0",
-   "cost": 33,
-   "text": "The Wall Itself. The rats come with wolves that bite hard enough to matter."
+   "scene": "scene/thorn3/80",
+   "sig": "9d635d31f2c7",
+   "cost": 50,
+   "text": "[easy, open, looking out over it] The Wall Itself. ... The rats come with wolves that bite hard enough to matter."
   },
   "narrator-ebc55f22338481ec": {
    "speaker": "narrator",
@@ -6107,150 +6107,150 @@
   },
   "narrator-7ef3adc1f8fa6c74": {
    "speaker": "narrator",
-   "scene": "scene/thorn30/82",
-   "sig": "0041d24c7a52",
-   "cost": 37,
-   "text": "Thorns will not kill a wolf: pick those off by hand while the rats break on the tank."
+   "scene": "scene/thorn3/80",
+   "sig": "3a2286c61cb6",
+   "cost": 51,
+   "text": "[brisk, practical, instructing] Thorns will not kill a wolf: pick those off by hand while the rats break on the tank."
   },
   "edda-cdc979572bfc9067": {
    "speaker": "edda",
    "scene": "scene/trials48/12",
-   "sig": "64a087522b02",
-   "cost": 64,
-   "text": "A word before you go out again. The duos and trios are open to you now. Two or three of you, the right two or three, and nobody else in the room."
+   "sig": "61bad29cf15e",
+   "cost": 78,
+   "text": "[brisk, dry, a word at the door] A word before you go out again. The duos and trios are open to you now. Two or three of you, the right two or three, and nobody else in the room."
   },
   "edda-3008e59651794247": {
    "speaker": "edda",
    "scene": "scene/trials48/12",
-   "sig": "5d49ace68d71",
-   "cost": 99,
-   "text": "Every seat comes home with something of its own, and nobody else in the land is giving it away. A blade that drinks. Plate a tank would kill for. That's what you'll be wearing when you go up against what's waiting at the top."
+   "sig": "d467579700d8",
+   "cost": 115,
+   "text": "[warming, a quartermaster's relish] Every seat comes home with something of its own, and nobody else in the land is giving it away. A blade that drinks. Plate a tank would kill for. That's what you'll be wearing when you go up against what's waiting at the top."
   },
   "edda-7f39c0520eb50d0e": {
    "speaker": "edda",
    "scene": "scene/trials48/12",
-   "sig": "df4ec3fc74f1",
-   "cost": 69,
-   "text": "Each pair has someone in it a full group leaves at home: a knight, a ranger, a druid, a bard, one with a pet. Bring them. I've marked the ones you can field."
+   "sig": "34d60c67afd2",
+   "cost": 77,
+   "text": "[brisk, practical] Each pair has someone in it a full group leaves at home: a knight, a ranger, a druid, a bard, one with a pet. Bring them. I've marked the ones you can field."
   },
   "narrator-c1ef329ccafdcb49": {
    "speaker": "narrator",
    "scene": "scene/dread1/69",
-   "sig": "8145b1e01589",
-   "cost": 80,
-   "text": "Ogres that would flatten either of you alone. Gorm Twice-Fed at the end brings one more. Gorm's blade goes home with the knight, and it drinks; his fetish goes home with the shaman."
+   "sig": "8910de362451",
+   "cost": 91,
+   "text": "[level, a plain warning] Ogres that would flatten either of you alone. Gorm Twice-Fed at the end brings one more. Gorm's blade goes home with the knight, and it drinks; his fetish goes home with the shaman."
   },
   "narrator-e31a81c58486dac": {
    "speaker": "narrator",
    "scene": "scene/leash1/71",
-   "sig": "cf4b155aa65a",
-   "cost": 49,
-   "text": "The Lamp and the Lullaby. A crypt with three dead to a room, for a paladin or cleric, and an enchanter or bard."
+   "sig": "0eb1bd9a7650",
+   "cost": 70,
+   "text": "[hushed, close, as if not to wake anything] The Lamp and the Lullaby. ... A crypt with three dead to a room, for a paladin or cleric, and an enchanter or bard."
   },
   "narrator-b161bb2c2ae118fc": {
    "speaker": "narrator",
    "scene": "scene/leash1/71",
-   "sig": "29b98b77565e",
-   "cost": 55,
-   "text": "The Verger at the end will not sleep. His lamp-chain quickens a healer's prayers, and the ribbon makes a chanter's gifts last."
+   "sig": "76a777f7cbbd",
+   "cost": 69,
+   "text": "[low, level, a plain warning] The Verger at the end will not sleep. His lamp-chain quickens a healer's prayers, and the ribbon makes a chanter's gifts last."
   },
   "narrator-ac2793c1a8da5ff5": {
    "speaker": "narrator",
    "scene": "scene/leash1/71",
-   "sig": "43e746295b6a",
-   "cost": 77,
-   "text": "One of you sends them to sleep, the other sends them on. The enchanter or bard holds two asleep while the holy one banishes the third. Do not let your spells touch a sleeper."
+   "sig": "3d043165af64",
+   "cost": 95,
+   "text": "[brisk but quiet, practical, instructing] One of you sends them to sleep, the other sends them on. The enchanter or bard holds two asleep while the holy one banishes the third. Do not let your spells touch a sleeper."
   },
   "narrator-d07fb4e52c2dc1c7": {
    "speaker": "narrator",
    "scene": "scene/fire1/73",
-   "sig": "8b57a4150317",
-   "cost": 53,
-   "text": "Slag haulers with far too much blood for anyone fighting fair. Boss Clinker at the end has more, and a knife that burns."
+   "sig": "35f15593f20e",
+   "cost": 64,
+   "text": "[level, a plain warning] Slag haulers with far too much blood for anyone fighting fair. Boss Clinker at the end has more, and a knife that burns."
   },
   "narrator-c69456dce02bba34": {
    "speaker": "narrator",
    "scene": "scene/thorn1/75",
-   "sig": "dbda95181c05",
-   "cost": 47,
-   "text": "A tank, and a druid or ranger. The Rat-Catcher waits at the end, behind a spiked shield the tank will want."
+   "sig": "1309b1b5b913",
+   "cost": 64,
+   "text": "[level, a plain warning, a little dry] A tank, and a druid or ranger. The Rat-Catcher waits at the end, behind a spiked shield the tank will want."
   },
   "narrator-d24c32b49ae09ec1": {
    "speaker": "narrator",
    "scene": "scene/thorn1/75",
-   "sig": "a477b52944e6",
-   "cost": 68,
-   "text": "So do not kill them one at a time. Thorns go on the tank and the rats kill themselves on him. The tank holds them all and keeps swinging. The other mends."
+   "sig": "ef6f4f7cd0c7",
+   "cost": 82,
+   "text": "[brisk, practical, instructing] So do not kill them one at a time. Thorns go on the tank and the rats kill themselves on him. The tank holds them all and keeps swinging. The other mends."
   },
   "narrator-cf6ffda485db8852": {
    "speaker": "narrator",
    "scene": "scene/dread2/70",
-   "sig": "0a7e2a4e1cee",
-   "cost": 59,
-   "text": "The Thane at the end fears nothing. His mantle holds a ward for the knight; the shaman gets fetters that make every blessing quicker."
+   "sig": "875dae058ac6",
+   "cost": 70,
+   "text": "[level, a plain warning] The Thane at the end fears nothing. His mantle holds a ward for the knight; the shaman gets fetters that make every blessing quicker."
   },
   "narrator-6a1af49fee738d61": {
    "speaker": "narrator",
    "scene": "scene/leash2/72",
-   "sig": "4aa8a0cf9bfc",
-   "cost": 53,
-   "text": "Shades, a chained giant, and the Giant-King's Shade at the end. Win, and the paladin's gauntlets hold a light that heals."
+   "sig": "0d5c4aff822a",
+   "cost": 66,
+   "text": "[low, level, a plain warning] Shades, a chained giant, and the Giant-King's Shade at the end. Win, and the paladin's gauntlets hold a light that heals."
   },
   "narrator-3201a45bff5998f3": {
    "speaker": "narrator",
    "scene": "scene/leash2/72",
-   "sig": "1c07ef611367",
-   "cost": 56,
-   "text": "The enchanter charms the knight. The paladin keeps it alive while it fights for you, and banishes it the moment the leash slips."
+   "sig": "857e103cef6f",
+   "cost": 75,
+   "text": "[brisk but quiet, practical, instructing] The enchanter charms the knight. The paladin keeps it alive while it fights for you, and banishes it the moment the leash slips."
   },
   "narrator-253793a227973f06": {
    "speaker": "narrator",
    "scene": "scene/fire2/74",
-   "sig": "f30cec267d2b",
-   "cost": 64,
-   "text": "Clinker's Widow waits at the end with a witch of her own. Her cloak is soot-black and quick, and her earring keeps a pet's blessings on it longer."
+   "sig": "88c92353366d",
+   "cost": 75,
+   "text": "[level, a plain warning] Clinker's Widow waits at the end with a witch of her own. Her cloak is soot-black and quick, and her earring keeps a pet's blessings on it longer."
   },
   "narrator-4eae3d674de18bd9": {
    "speaker": "narrator",
    "scene": "scene/thorn2/76",
-   "sig": "a6b4ca6e7829",
-   "cost": 50,
-   "text": "The Rat-King waits at the end. His crown is for the tank; the piper's briar cloak puts thorns on anyone you like."
+   "sig": "d6af902c8609",
+   "cost": 67,
+   "text": "[level, a plain warning, a little dry] The Rat-King waits at the end. His crown is for the tank; the piper's briar cloak puts thorns on anyone you like."
   },
   "narrator-5ec55e44ad352ae1": {
    "speaker": "narrator",
    "scene": "scene/dread3/77",
-   "sig": "76d4938aedf0",
-   "cost": 45,
-   "text": "Jarl Hoarfrost fears nothing. His axe carries the winter in it, and the singer's torc is the shaman's."
+   "sig": "ea7688ec6482",
+   "cost": 56,
+   "text": "[level, a plain warning] Jarl Hoarfrost fears nothing. His axe carries the winter in it, and the singer's torc is the shaman's."
   },
   "narrator-cee2da61925cfdb1": {
    "speaker": "narrator",
    "scene": "scene/leash3/78",
-   "sig": "e87ab8f0290a",
-   "cost": 51,
-   "text": "The rooms hold ghouls whose rot does not wash off. The Oath-Keeper waits at the end, with a mace that burns the dead."
+   "sig": "f11fe37a8457",
+   "cost": 65,
+   "text": "[low, level, a plain warning] The rooms hold ghouls whose rot does not wash off. The Oath-Keeper waits at the end, with a mace that burns the dead."
   },
   "narrator-9721d3a6962e50f2": {
    "speaker": "narrator",
    "scene": "scene/leash3/78",
-   "sig": "4f5e11f4ccf1",
-   "cost": 57,
-   "text": "Charm one knight, put the other to sleep, and keep the healing coming. The paladin minds the rot; the enchanter minds the leashes."
+   "sig": "6bf79cc4d292",
+   "cost": 76,
+   "text": "[brisk but quiet, practical, instructing] Charm one knight, put the other to sleep, and keep the healing coming. The paladin minds the rot; the enchanter minds the leashes."
   },
   "narrator-5f4a995fbaa4851f": {
    "speaker": "narrator",
    "scene": "scene/fire3/79",
-   "sig": "79a3cfc064ef",
-   "cost": 57,
-   "text": "They aim at whoever is hurting them most. Forgemaster Clinker waits at the end, and his last knife is the best a rogue will find."
+   "sig": "9fc3cf5f3b12",
+   "cost": 68,
+   "text": "[level, a plain warning] They aim at whoever is hurting them most. Forgemaster Clinker waits at the end, and his last knife is the best a rogue will find."
   },
   "narrator-3b327fd1216acbf0": {
    "speaker": "narrator",
    "scene": "scene/thorn3/80",
-   "sig": "8e0bc5159cff",
-   "cost": 37,
-   "text": "A piper mends them. The Rat-Emperor waits at the end, in plate a tank would kill for."
+   "sig": "0499760c3caa",
+   "cost": 55,
+   "text": "[level, a plain warning, a little dry] A piper mends them. The Rat-Emperor waits at the end, in plate a tank would kill for."
   },
   "narrator-e47ee714d55aecf": {
    "speaker": "narrator",
@@ -6276,23 +6276,23 @@
   "edda-540f291a90ccf63a": {
    "speaker": "edda",
    "scene": "scene/watchdone/88",
-   "sig": "b69cd7f2a915",
-   "cost": 92,
-   "text": "Six recruits came back from the Watch, and every one of them is a level or two higher than when they went. Did you see that? Nobody told them to fight. They stood in your thorns and the swarm did it for them."
+   "sig": "a023b2b735d3",
+   "cost": 106,
+   "text": "[pleased, a little incredulous] Six recruits came back from the Watch, and every one of them is a level or two higher than when they went. Did you see that? Nobody told them to fight. They stood in your thorns and the swarm did it for them."
   },
   "edda-81035c8df4c27432": {
    "speaker": "edda",
    "scene": "scene/watchdone/88",
-   "sig": "1748a4373896",
-   "cost": 134,
-   "text": "You can do that with your own. Take a druid along as a helper, outside the group, with whoever is behind: thorns on them, heals when they need it, and keep your own hands off the kills. The kills are theirs, and so is the learning. It's the quickest way I know to bring someone new up to the rest of you."
+   "sig": "96b81a870bd7",
+   "cost": 147,
+   "text": "[brisk, practical, teaching] You can do that with your own. Take a druid along as a helper, outside the group, with whoever is behind: thorns on them, heals when they need it, and keep your own hands off the kills. The kills are theirs, and so is the learning. It's the quickest way I know to bring someone new up to the rest of you."
   },
   "edda-cc31a05530afc535": {
    "speaker": "edda",
    "scene": "scene/watchdone/88",
-   "sig": "485d6c41d080",
-   "cost": 66,
-   "text": "And the commissions are open now. Gear for one class, won by others: a knight and a ranger fighting for a warrior's shield. Go and see who you'll need."
+   "sig": "70c56d061280",
+   "cost": 80,
+   "text": "[brisk, dry, sending you off] And the commissions are open now. Gear for one class, won by others: a knight and a ranger fighting for a warrior's shield. Go and see who you'll need."
   },
   "narrator-91417808b16f5f72": {
    "speaker": "narrator",
@@ -6444,163 +6444,163 @@
   "narrator-eee0138e05c45df0": {
    "speaker": "narrator",
    "scene": "edda/hail/0",
-   "sig": "c62eac37c512",
-   "cost": 73,
-   "text": "You give her all of it: the link, the woman in it, the choir, the count, the asking. She does not write. When you come to the lamps she takes her hand off the ledger."
+   "sig": "811176283d55",
+   "cost": 87,
+   "text": "[close, quiet, a long telling] You give her all of it: the link, the woman in it, the choir, the count, the asking. She does not write. When you come to the lamps she takes her hand off the ledger."
   },
   "edda-9686ad04028f4e79": {
    "speaker": "edda",
    "scene": "edda/hail/0",
-   "sig": "f40876766119",
-   "cost": 87,
-   "text": "Ford to stone, at dusk. First article. The lamps to be lit, that we be counted. I told you once that nobody living knew what the counting was. I had it for a clerk's word. The toll, counting heads."
+   "sig": "405af07581fb",
+   "cost": 115,
+   "text": "[low, reading it out, slow] Ford to stone, at dusk. [turning to the old sheet, quieter] First article. The lamps to be lit, that we be counted. I told you once that nobody living knew what the counting was. I had it for a clerk's word. The toll, counting heads."
   },
   "edda-dad671fc6abb3476": {
    "speaker": "edda",
    "scene": "edda/hail/0",
-   "sig": "3f4d1429c84e",
-   "cost": 161,
-   "text": "It was never the toll. Something up there was counting us, kindly, by our lights, since before Orlenne had a wall. And when the city got itself a dragon on a chain it stopped lighting them, because who wants to be counted by a thing you own? And the Hall kept one over the door, lit at noon, for three hundred years, with no notion why. Like a dog waiting at a gate."
+   "sig": "b94cdf5bc2a4",
+   "cost": 184,
+   "text": "[slow, working it out aloud, something like wonder] It was never the toll. Something up there was counting us, kindly, by our lights, since before Orlenne had a wall. And when the city got itself a dragon on a chain it stopped lighting them, because who wants to be counted by a thing you own? And the Hall kept one over the door, lit at noon, for three hundred years, with no notion why. Like a dog waiting at a gate."
   },
   "edda-4dc2140f7053a338": {
    "speaker": "edda",
    "scene": "edda/hail/0",
-   "sig": "915629e66d3e",
-   "cost": 119,
-   "text": "So. The dead-share. A third of the take for a year, to the kin of every name with a line through it, and the name's not struck till it's carried. You said yes to that on a mountain, for dragons. I carried one late for twenty years. I'm not having this Hall carry another."
+   "sig": "e039d88811d8",
+   "cost": 140,
+   "text": "[brisk, a decision made] So. The dead-share. A third of the take for a year, to the kin of every name with a line through it, and the name's not struck till it's carried. You said yes to that on a mountain, for dragons. [almost a smile in it] I carried one late for twenty years. I'm not having this Hall carry another."
   },
   "edda-eaa861bd6b62aa67": {
    "speaker": "edda",
    "scene": "edda/hail/0",
-   "sig": "65e0ce700e84",
-   "cost": 65,
-   "text": "We light them tonight. All of them, ford to stone. Then south, your faceless woman says, and then north. I'll count you out and I'll count you back."
+   "sig": "143b8ed527e4",
+   "cost": 93,
+   "text": "[quiet, firm, an order given gently] [writing, not looking up] We light them tonight. All of them, ford to stone. Then south, your faceless woman says, and then north. I'll count you out and I'll count you back."
   },
   "narrator-e090f61a3ff0d494": {
    "speaker": "narrator",
    "scene": "edda/hail/1",
-   "sig": "c33d88fd0108",
-   "cost": 42,
-   "text": "You tell her the Elder is dead. The square outside already knows; somebody is ringing something."
+   "sig": "5761cff6955e",
+   "cost": 49,
+   "text": "[close, quiet] You tell her the Elder is dead. The square outside already knows; somebody is ringing something."
   },
   "edda-9243adb95d07fc50": {
    "speaker": "edda",
    "scene": "edda/hail/1",
-   "sig": "a8477e72223e",
-   "cost": 50,
-   "text": "And all of you back. That's the whole of what I want from any day. I've said that to you before and meant it more."
+   "sig": "5a6d6b3995bc",
+   "cost": 75,
+   "text": "[a breath let out, relief kept small] And all of you back. [slower, writing] That's the whole of what I want from any day. I've said that to you before and meant it more."
   },
   "edda-7f38164f25cb86f9": {
    "speaker": "edda",
    "scene": "edda/hail/1",
-   "sig": "44e70264f6c6",
-   "cost": 103,
-   "text": "Maren came down an hour ahead of you and wouldn't come in. She said there's a woman up there standing by a chain, singing two parts, who told her to go home. She said the lintel was a roll, same as I thought, and that we've closed it."
+   "sig": "ea012e0710f1",
+   "cost": 123,
+   "text": "[level, passing on a report, uneasy under it] Maren came down an hour ahead of you and wouldn't come in. She said there's a woman up there standing by a chain, singing two parts, who told her to go home. She said the lintel was a roll, same as I thought, and that we've closed it."
   },
   "edda-f36bc8180ccd6789": {
    "speaker": "edda",
    "scene": "edda/hail/1",
-   "sig": "02a423c4b255",
-   "cost": 117,
-   "text": "I know what the Hall owes on a line, and I know what it is to have nobody left to carry it to. I'd hoped to get through the rest of my life without learning that at a bigger size. Go and eat. They'll want to cheer you, and you earned it, and that's the worst of it."
+   "sig": "41589b8137a1",
+   "cost": 131,
+   "text": "[low, heavy, plain] [very quiet] I know what the Hall owes on a line, and I know what it is to have nobody left to carry it to. I'd hoped to get through the rest of my life without learning that at a bigger size. Go and eat. They'll want to cheer you, and you earned it, and that's the worst of it."
   },
   "narrator-7326f49187d1c3c0": {
    "speaker": "narrator",
    "scene": "edda/hail/2",
-   "sig": "0fa1281e7beb",
-   "cost": 60,
-   "text": "She hears the cairn out, and writes nine lines in the thin book, and blots each one. Then you give her the lintel, and she stops writing."
+   "sig": "f49dd3ff184d",
+   "cost": 73,
+   "text": "[close, quiet, then stopping] She hears the cairn out, and writes nine lines in the thin book, and blots each one. Then you give her the lintel, and she stops writing."
   },
   "edda-5c9098577373899d": {
    "speaker": "edda",
    "scene": "edda/hail/2",
-   "sig": "78e5afea471b",
-   "cost": 33,
-   "text": "Say them again. Who is warm. Who is patient. Who is hungry. Who remembers."
+   "sig": "04ada59ac833",
+   "cost": 48,
+   "text": "[sharp, quiet, each one set down] Say them again. Who is warm. Who is patient. Who is hungry. Who remembers."
   },
   "edda-fe3fb01508f95be0": {
    "speaker": "edda",
    "scene": "edda/hail/2",
-   "sig": "e3643d79af5d",
-   "cost": 80,
-   "text": "That's not a boast over a door. That's a roll. Names, and what each one's for. I keep one. You don't write down what a body's for unless you'd have to cover for them if they dropped."
+   "sig": "729d70ad5c93",
+   "cost": 99,
+   "text": "[flat, certain, a clerk who knows a ledger] That's not a boast over a door. That's a roll. Names, and what each one's for. I keep one. You don't write down what a body's for unless you'd have to cover for them if they dropped."
   },
   "edda-2507516e783a3b43": {
    "speaker": "edda",
    "scene": "edda/hail/2",
-   "sig": "31f35af2c8e0",
-   "cost": 129,
-   "text": "And the dead one on the Aerie, who doesn't know it and won't stop. I know her too. That's Brann at his forge, and the Regent in his chair. That's somebody who can't be spared from a watch because no relief ever came. Somebody up that mountain is short-handed, and has been for a very long time."
+   "sig": "92e14b8b9208",
+   "cost": 140,
+   "text": "[slow, grim recognition] And the dead one on the Aerie, who doesn't know it and won't stop. I know her too. That's Brann at his forge, and the Regent in his chair. That's somebody who can't be spared from a watch because no relief ever came. Somebody up that mountain is short-handed, and has been for a very long time."
   },
   "edda-59d13e8123c90229": {
    "speaker": "edda",
    "scene": "edda/hail/2",
-   "sig": "bddc0d7b2f1c",
-   "cost": 100,
-   "text": "And the Hall goes up there for scales. I've a column for it. I was proud of the column. If it's a roll, somebody keeps it, and we have been putting lines through it. I know what the Hall owes on a line. I'd like to know who to."
+   "sig": "7e0b19bf1550",
+   "cost": 125,
+   "text": "[low, ashamed and angry at once] [barely above a whisper] And the Hall goes up there for scales. I've a column for it. I was proud of the column. If it's a roll, somebody keeps it, and we have been putting lines through it. I know what the Hall owes on a line. I'd like to know who to."
   },
   "narrator-78e95ab9690565eb": {
    "speaker": "narrator",
    "scene": "edda/hail/3",
-   "sig": "16ad83d87b8d",
-   "cost": 42,
-   "text": "There is a second book on the table, thin, with a string round it. You have not seen it before."
+   "sig": "05a70b65af2b",
+   "cost": 48,
+   "text": "[close, quiet] There is a second book on the table, thin, with a string round it. You have not seen it before."
   },
   "edda-c5075b76fd6cd44a": {
    "speaker": "edda",
    "scene": "edda/hail/3",
-   "sig": "c9ec2f27546b",
-   "cost": 126,
-   "text": "Climbers' book. The Hall used to stand surety for folk going over the Wyrmspine: write them in at the ford, strike them when they came back down. Nine went up in the spring after the mountain went quiet, to see whether the old dead one on the Bone Aerie was dead yet. None's been struck."
+   "sig": "bf2aece00302",
+   "cost": 142,
+   "text": "[dry, matter of fact, an old duty] Climbers' book. The Hall used to stand surety for folk going over the Wyrmspine: write them in at the ford, strike them when they came back down. Nine went up in the spring after the mountain went quiet, to see whether the old dead one on the Bone Aerie was dead yet. None's been struck."
   },
   "edda-c7c7f6a93f2292ed": {
    "speaker": "edda",
    "scene": "edda/hail/3",
-   "sig": "f467cdd849c2",
-   "cost": 82,
-   "text": "They'll have left a cairn. That sort always does; it's the last sensible thing they do. And past the Aerie there's a hall with writing over the door, that Maren wants and can't climb to."
+   "sig": "0a6b1f374a62",
+   "cost": 95,
+   "text": "[dry, a little fond of fools] They'll have left a cairn. That sort always does; it's the last sensible thing they do. And past the Aerie there's a hall with writing over the door, that Maren wants and can't climb to."
   },
   "edda-2b6a262f4f49feb4": {
    "speaker": "edda",
    "scene": "edda/hail/3",
-   "sig": "78c474d8e492",
-   "cost": 35,
-   "text": "I want to know whose names to put a line through. Will you go up for the count?"
+   "sig": "0524e5d215e6",
+   "cost": 55,
+   "text": "[plain, asking a favour she dislikes asking] I want to know whose names to put a line through. Will you go up for the count?"
   },
   "edda-4081684e5bbd6fc": {
    "speaker": "edda",
    "scene": "edda/go up for the count/4",
-   "sig": "2c0c0300baec",
-   "cost": 36,
-   "text": "Count yourselves first. Then again at the top. It's the second count people skip."
+   "sig": "06e51215a07a",
+   "cost": 48,
+   "text": "[clipped, dry, in earnest] Count yourselves first. Then again at the top. It's the second count people skip."
   },
   "narrator-2a9ebf226be4bbed": {
    "speaker": "narrator",
    "scene": "edda/hail/5",
-   "sig": "78ed31314072",
-   "cost": 49,
-   "text": "She turns the ledger round. Pasted inside the front board is a sheet gone brown, in a hand much older than hers."
+   "sig": "c96b44e14559",
+   "cost": 56,
+   "text": "[close, quiet] She turns the ledger round. Pasted inside the front board is a sheet gone brown, in a hand much older than hers."
   },
   "edda-adf829ee688432bd": {
    "speaker": "edda",
    "scene": "edda/hail/5",
-   "sig": "c2509e686c5d",
-   "cost": 114,
-   "text": "The articles. You've signed under them, so you'd best hear them once. First: the lamps to be lit at dusk, ford to stone, that we be counted. Nobody's lit a way-lamp in forty years, and nobody living knows what the counting was. We kept the one over the door."
+   "sig": "9a723dfac5e6",
+   "cost": 128,
+   "text": "[reading aloud, formal, then dry] The articles. You've signed under them, so you'd best hear them once. First: the lamps to be lit at dusk, ford to stone, that we be counted. Nobody's lit a way-lamp in forty years, and nobody living knows what the counting was. We kept the one over the door."
   },
   "edda-f61e0bf57a79e68c": {
    "speaker": "edda",
    "scene": "edda/hail/5",
-   "sig": "ef072e0b8b46",
-   "cost": 120,
-   "text": "Second's the one I taught you: one at a time. Third is the dead-share. When a Lamplighter doesn't come back, a third of the Hall's take for a year goes to their kin, and the Hall carries it to their door itself. The name isn't struck from the book until it's been carried."
+   "sig": "3278815173a3",
+   "cost": 132,
+   "text": "[level, each word weighed] Second's the one I taught you: one at a time. Third is the dead-share. When a Lamplighter doesn't come back, a third of the Hall's take for a year goes to their kin, and the Hall carries it to their door itself. The name isn't struck from the book until it's been carried."
   },
   "edda-f8c18b768969cd46": {
    "speaker": "edda",
    "scene": "edda/hail/5",
-   "sig": "ff0332ca6567",
-   "cost": 27,
-   "text": "There are three names in here not struck. Don't ask me today."
+   "sig": "65f8f4a94c96",
+   "cost": 44,
+   "text": "[quiet, shut, not today] [closing it] There are three names in here not struck. Don't ask me today."
   },
   "edda-4d02ec6f89793027": {
    "speaker": "edda",
@@ -6612,366 +6612,366 @@
   "edda-86c206d7fd8c8481": {
    "speaker": "edda",
    "scene": "edda/go up for the count/42",
-   "sig": "9f424a82cba9",
-   "cost": 12,
-   "text": "It's counted. I've the book."
+   "sig": "1c031ee7d528",
+   "cost": 19,
+   "text": "[quiet, final] It's counted. I've the book."
   },
   "narrator-77e68416694ea464": {
    "speaker": "narrator",
    "scene": "pell/hail/0",
-   "sig": "56c62cf4b984",
-   "cost": 38,
-   "text": "You give him the stone's words, and then the knife's. He has you say the knife's again."
+   "sig": "dc28434fbd5e",
+   "cost": 45,
+   "text": "[close, quiet] You give him the stone's words, and then the knife's. He has you say the knife's again."
   },
   "pell-52e55b7720e658f6": {
    "speaker": "pell",
    "scene": "pell/hail/0",
-   "sig": "d2daed0539b0",
-   "cost": 62,
-   "text": "No fire owed and none kept. What sleeps above sleeps of its own will. So that's where she went: out of the bargain. Off the edge of the paper."
+   "sig": "c1a06eff557d",
+   "cost": 85,
+   "text": "[slow, turning it over, a low whistle in the voice] No fire owed and none kept. What sleeps above sleeps of its own will. So that's where she went: out of the bargain. Off the edge of the paper."
   },
   "pell-bb138ad106e5836a": {
    "speaker": "pell",
    "scene": "pell/hail/0",
-   "sig": "df12f8d8326c",
-   "cost": 103,
-   "text": "And small and neat, the scratching, you say, and in trade-tongue. I've carried that hand over the river forty years and taken its nails. She gets about, the tinker's sister. Or she heard it through the rock and paid somebody to climb."
+   "sig": "abe6c5ae1333",
+   "cost": 116,
+   "text": "[creaky, musing, half amused] And small and neat, the scratching, you say, and in trade-tongue. I've carried that hand over the river forty years and taken its nails. She gets about, the tinker's sister. Or she heard it through the rock and paid somebody to climb."
   },
   "pell-8f08bea1685298b8": {
    "speaker": "pell",
    "scene": "pell/hail/0",
-   "sig": "ce9e3ea9a1e2",
-   "cost": 110,
-   "text": "They all heard her. I'll tell you what I don't like. I've the remembering of every Pell there's been, and I never once wondered who we had the trick of it from. It isn't a thing people do. Take it to the archive lass. It's her blood went up that road."
+   "sig": "21c987f05461",
+   "cost": 126,
+   "text": "[slow, troubled, lower as it goes] They all heard her. I'll tell you what I don't like. I've the remembering of every Pell there's been, and I never once wondered who we had the trick of it from. It isn't a thing people do. Take it to the archive lass. It's her blood went up that road."
   },
   "narrator-876a1423ad271397": {
    "speaker": "narrator",
    "scene": "pell/hail/1",
-   "sig": "3b78b5dba0e5",
-   "cost": 26,
-   "text": "He is looking upriver, which is not the way his work lies."
+   "sig": "d5d8070dc355",
+   "cost": 32,
+   "text": "[close, quiet] He is looking upriver, which is not the way his work lies."
   },
   "pell-232a9e995c782e24": {
    "speaker": "pell",
    "scene": "pell/hail/1",
-   "sig": "fee66b92195c",
-   "cost": 144,
-   "text": "There's a piece of the remembering I never had cause to take out. The Pell that carried the woman with no face in the water: he didn't put her off at any landing. She had him pole on past the last weir, to where the river's a stair, and set her down by a stone. Square letters. He couldn't read, and I can't read it for him now."
+   "sig": "5f39f690a3fa",
+   "cost": 165,
+   "text": "[slow, remembering something that is not his] There's a piece of the remembering I never had cause to take out. The Pell that carried the woman with no face in the water: he didn't put her off at any landing. She had him pole on past the last weir, to where the river's a stair, and set her down by a stone. Square letters. He couldn't read, and I can't read it for him now."
   },
   "pell-c0d759554d78f4c": {
    "speaker": "pell",
    "scene": "pell/hail/1",
-   "sig": "1e50d2c48046",
-   "cost": 78,
-   "text": "Then she walked up the giants' road in court shoes. He watched till the snow took her. That's the end of what I was handed, and it's sat in me forty years like a stone in a boot."
+   "sig": "5c084a686053",
+   "cost": 91,
+   "text": "[hushed, slow, an old ache] Then she walked up the giants' road in court shoes. He watched till the snow took her. That's the end of what I was handed, and it's sat in me forty years like a stone in a boot."
   },
   "pell-abf3db02f847856c": {
    "speaker": "pell",
    "scene": "pell/hail/1",
-   "sig": "fc1dfa5a182e",
-   "cost": 80,
-   "text": "It's the frost giants' road now, and a jarl called Hrothmar holds it, who'd not let a ferryman by. You've been letting yourselves by things all year. Will you read the stone for me?"
+   "sig": "236efa83a22d",
+   "cost": 92,
+   "text": "[gruff, then asking plainly] It's the frost giants' road now, and a jarl called Hrothmar holds it, who'd not let a ferryman by. You've been letting yourselves by things all year. Will you read the stone for me?"
   },
   "pell-123aba6d1edb3295": {
    "speaker": "pell",
    "scene": "pell/read the stone/2",
-   "sig": "1319031fcf7d",
-   "cost": 62,
-   "text": "Read what's under it and all. Folk who cut stones say what they were told to. It's whoever comes after with a knife that says what happened."
+   "sig": "f113a4e933b1",
+   "cost": 68,
+   "text": "[dry, knowing] Read what's under it and all. Folk who cut stones say what they were told to. It's whoever comes after with a knife that says what happened."
   },
   "pell-75dc0940d76aad59": {
    "speaker": "pell",
    "scene": "pell/hail/3",
-   "sig": "e8f23bdfd08d",
-   "cost": 81,
-   "text": "Lamps on the ford road. I stood in the boat and watched them go up, one after another, and I knew the order they'd be lit in before they were. That's remembering, that is, and not mine."
+   "sig": "5f5d42210d87",
+   "cost": 97,
+   "text": "[wondering, slow, a little afraid] Lamps on the ford road. I stood in the boat and watched them go up, one after another, and I knew the order they'd be lit in before they were. That's remembering, that is, and not mine."
   },
   "pell-1420c5bd27cdfb7e": {
    "speaker": "pell",
    "scene": "pell/hail/3",
-   "sig": "d8df37bdfd4d",
-   "cost": 76,
-   "text": "There was a Pell who was paid to carry the first lamp oil over. Paid by what, I can't get at. But it's from then we have the trick of handing it down. I think it was wages."
+   "sig": "e57548adbee3",
+   "cost": 103,
+   "text": "[musing, then very quiet on the last words] There was a Pell who was paid to carry the first lamp oil over. Paid by what, I can't get at. But it's from then we have the trick of handing it down. [a long look away] I think it was wages."
   },
   "pell-af964f735b75b2ce": {
    "speaker": "pell",
    "scene": "pell/read the stone/23",
-   "sig": "d7a2cb8df19c",
-   "cost": 20,
-   "text": "It's read. I'd as soon it hadn't needed to be."
+   "sig": "9e170dd6dc6c",
+   "cost": 26,
+   "text": "[low, tired] It's read. I'd as soon it hadn't needed to be."
   },
   "narrator-d42feaf77b9db35c": {
    "speaker": "narrator",
    "scene": "ilse/hail/0",
-   "sig": "71635d5b3648",
-   "cost": 43,
-   "text": "She reads it under her breath, beating time on the shrine step, and stops in the same place twice."
+   "sig": "fdc944e8e126",
+   "cost": 50,
+   "text": "[close, quiet] She reads it under her breath, beating time on the shrine step, and stops in the same place twice."
   },
   "ilse-7c96fe3187684881": {
    "speaker": "ilse",
    "scene": "ilse/hail/0",
-   "sig": "7dbc2d42f1dd",
-   "cost": 83,
-   "text": "Here. And here. Do you hear it? No, why would you. There are rests. Four beats where nobody sings, and then they come back in a third higher, as you would if someone had just answered you."
+   "sig": "7c82fd9f05ce",
+   "cost": 102,
+   "text": "[urgent, hushed, counting under her breath] Here. And here. Do you hear it? No, why would you. There are rests. Four beats where nobody sings, and then they come back in a third higher, as you would if someone had just answered you."
   },
   "ilse-4c96eebeccf1743c": {
    "speaker": "ilse",
    "scene": "ilse/hail/0",
-   "sig": "2c463d532572",
-   "cost": 104,
-   "text": "This is one part. It was written for a great many voices, and they have kept theirs perfectly for longer than they can remember, and forgotten that there were others. They stand in a fane and leave silences for a choir that is not there."
+   "sig": "f82d4d84a16a",
+   "cost": 118,
+   "text": "[precise, soft, dawning sorrow] This is one part. It was written for a great many voices, and they have kept theirs perfectly for longer than they can remember, and forgotten that there were others. They stand in a fane and leave silences for a choir that is not there."
   },
   "ilse-65cf2495d0fef718": {
    "speaker": "ilse",
    "scene": "ilse/hail/0",
-   "sig": "dd0a8afe527e",
-   "cost": 104,
-   "text": "And he who is the garden breathes what they burn, and is the gentler for it. They keep a wyrm drowsy with smoke so that he will go on doing his part in his sleep. It is kinder than a chain. I notice that is all I can find to say for it."
+   "sig": "d93d3be38189",
+   "cost": 130,
+   "text": "[quiet, careful, troubled] And he who is the garden breathes what they burn, and is the gentler for it. They keep a wyrm drowsy with smoke so that he will go on doing his part in his sleep. [a long pause, then dry and sad] It is kinder than a chain. I notice that is all I can find to say for it."
   },
   "ilse-5063a92907c76c0f": {
    "speaker": "ilse",
    "scene": "ilse/hail/0",
-   "sig": "104ddec7e1aa",
-   "cost": 122,
-   "text": "You killed the hierophant. I asked for a wall, and I did not ask what stood in front of it. Nobody is burning the censers now. I am in no position to be shocked; I learned Slack from an order that drowned a city. But somebody should write down who sings his part when he wakes."
+   "sig": "66c685e83efc",
+   "cost": 137,
+   "text": "[level, exact, refusing to flinch] You killed the hierophant. I asked for a wall, and I did not ask what stood in front of it. Nobody is burning the censers now. I am in no position to be shocked; I learned Slack from an order that drowned a city. But somebody should write down who sings his part when he wakes."
   },
   "narrator-ea4ed631ca427589": {
    "speaker": "narrator",
    "scene": "ilse/hail/1",
-   "sig": "6d861299e039",
-   "cost": 39,
-   "text": "She is hoarse. She has been singing in a cistern, at the turn of every tide, with frogs."
+   "sig": "704a10476a02",
+   "cost": 53,
+   "text": "[close, quiet, a little amused] She is hoarse. She has been singing in a cistern, at the turn of every tide, with frogs."
   },
   "ilse-7289445dcffb9598": {
    "speaker": "ilse",
    "scene": "ilse/hail/1",
-   "sig": "13222ccc794d",
-   "cost": 91,
-   "text": "Oolu had a guest at Slack. One of the scaled people from the fen beyond the mountains, come a very long way to stand at the back and listen. It left before the close. Oolu says it wept, or did what they do."
+   "sig": "4f90c6e74311",
+   "cost": 110,
+   "text": "[hoarse, bright, pleased to be telling it] Oolu had a guest at Slack. One of the scaled people from the fen beyond the mountains, come a very long way to stand at the back and listen. It left before the close. Oolu says it wept, or did what they do."
   },
   "ilse-fd874d625211c11b": {
    "speaker": "ilse",
    "scene": "ilse/hail/1",
-   "sig": "84a19d5857c7",
-   "cost": 70,
-   "text": "It left this. Four lines, each resting on the one before. Seed before root, root before leaf. That is not a prayer. A prayer asks. That is an order of service."
+   "sig": "abaf9fb229d5",
+   "cost": 93,
+   "text": "[hoarse, precise, growing certain] It left this. [holding it out] Four lines, each resting on the one before. Seed before root, root before leaf. That is not a prayer. A prayer asks. That is an order of service."
   },
   "ilse-d6d5d4f6cb094ad0": {
    "speaker": "ilse",
    "scene": "ilse/hail/1",
-   "sig": "8c2690b1c53e",
-   "cost": 85,
-   "text": "They keep a fane in Sallowmere and a garden behind it, and their hierophant does not receive. I should like the whole of what they say, as it stands on their wall. Will you bring me the litany?"
+   "sig": "76297e0875e9",
+   "cost": 97,
+   "text": "[hoarse, formal, a request] They keep a fane in Sallowmere and a garden behind it, and their hierophant does not receive. I should like the whole of what they say, as it stands on their wall. Will you bring me the litany?"
   },
   "ilse-290862e22f02c605": {
    "speaker": "ilse",
    "scene": "ilse/bring me the litany/2",
-   "sig": "4ca9899bb4eb",
-   "cost": 44,
-   "text": "Mind the handprints, if there are handprints. With us it was a row of little blue cups. One was mine."
+   "sig": "a1079e4fd6ae",
+   "cost": 59,
+   "text": "[soft, an old hurt said lightly] Mind the handprints, if there are handprints. With us it was a row of little blue cups. One was mine."
   },
   "ilse-eb3ab478c64cbab9": {
    "speaker": "ilse",
    "scene": "ilse/bring me the litany/19",
-   "sig": "9debd486ec4c",
-   "cost": 20,
-   "text": "I have it by heart. I find I leave the rests."
+   "sig": "782fa22d9f3f",
+   "cost": 29,
+   "text": "[hoarse, very quiet] I have it by heart. I find I leave the rests."
   },
   "narrator-2ca6ba0e10081696": {
    "speaker": "narrator",
    "scene": "maren/hail/0",
-   "sig": "ab3a26d34f9a",
-   "cost": 41,
-   "text": "She has the rubbing of the Toll Stone flat under both hands before you have finished speaking."
+   "sig": "e38dd0fe3a5c",
+   "cost": 48,
+   "text": "[close, quiet] She has the rubbing of the Toll Stone flat under both hands before you have finished speaking."
   },
   "maren-350f2b36664d47e3": {
    "speaker": "maren",
    "scene": "maren/hail/0",
-   "sig": "da713157cb50",
-   "cost": 120,
-   "text": "Sleeps of its own will. That is a term of art. Orlenne put it on a boundary: we attest that what is past this stone has agreed to nothing. Somebody was honest for the length of one sentence, three hundred years ago, and then went back down and forged a link for her anyway."
+   "sig": "dc1937264bcd",
+   "cost": 142,
+   "text": "[rapid, exact, a scholar's relish turning bitter] Sleeps of its own will. That is a term of art. Orlenne put it on a boundary: we attest that what is past this stone has agreed to nothing. Somebody was honest for the length of one sentence, three hundred years ago, and then went back down and forged a link for her anyway."
   },
   "maren-dbedff61f0afecd2": {
    "speaker": "maren",
    "scene": "maren/hail/0",
-   "sig": "a9c2ab589d2b",
-   "cost": 69,
-   "text": "And Ysolde read it on her way past. She would have. She read everything, and then she did the thing nobody else in my family has managed. She went and asked."
+   "sig": "fc251d5aaddd",
+   "cost": 82,
+   "text": "[slower, something like envy] And Ysolde read it on her way past. She would have. She read everything, and then she did the thing nobody else in my family has managed. She went and asked."
   },
   "maren-67856d432c827468": {
    "speaker": "maren",
    "scene": "maren/hail/0",
-   "sig": "b71ebd627ae2",
-   "cost": 95,
-   "text": "Formally. There is no evidence she reached the top. No. I'm not going to do that any more. There's no evidence because nobody went to look, and nobody went to look because the one who should have was indexing barley."
+   "sig": "d63c656f3111",
+   "cost": 130,
+   "text": "[stiff, formal, a recital] FORMALLY. There is no evidence she reached the top. [stopping herself, then plain and angry at herself] No. I'm not going to do that any more. There's no evidence because nobody went to look, and nobody went to look because the one who should have was indexing barley."
   },
   "maren-ca673aaa10fc781d": {
    "speaker": "maren",
    "scene": "maren/hail/0",
-   "sig": "da4373ace100",
-   "cost": 78,
-   "text": "They all heard her, and she has stopped. Whatever is up there has had a season to think about that. I want to know what a dragon does when it is owed and nobody has rung a bell."
+   "sig": "3a4ec820ef27",
+   "cost": 84,
+   "text": "[low, intent] They all heard her, and she has stopped. Whatever is up there has had a season to think about that. I want to know what a dragon does when it is owed and nobody has rung a bell."
   },
   "narrator-21293bf8c427da6f": {
    "speaker": "narrator",
    "scene": "maren/hail/1",
-   "sig": "76067006daa8",
-   "cost": 58,
-   "text": "She is wearing boots. You have never looked at Maren Quill's feet before, and now you understand that she has only ever owned shoes."
+   "sig": "703d7db74843",
+   "cost": 71,
+   "text": "[close, quiet, a little wry] She is wearing boots. You have never looked at Maren Quill's feet before, and now you understand that she has only ever owned shoes."
   },
   "maren-77d05627e32f780": {
    "speaker": "maren",
    "scene": "maren/hail/1",
-   "sig": "9dce595f0cc5",
-   "cost": 126,
-   "text": "Halvard had her called three times on the last night, and she was not present, and he had her glass carried in instead. I have read that line a hundred times as a piece of his cruelty. It is also simply a summons that was never answered. It is still open. She was a Marrane, and so am I."
+   "sig": "816cd2d875f7",
+   "cost": 149,
+   "text": "[level, exact, reading a record she knows by heart] Halvard had her called three times on the last night, and she was not present, and he had her glass carried in instead. I have read that line a hundred times as a piece of his cruelty. It is also simply a summons that was never answered. It is still open. She was a Marrane, and so am I."
   },
   "maren-e0d93cca2c4aa882": {
    "speaker": "maren",
    "scene": "maren/hail/1",
-   "sig": "28b231cb9414",
-   "cost": 111,
-   "text": "There's a line in the physicians' bench-book that I indexed and did not read. The body, having no likeness to grow old in, cannot finish. They took her likeness before she left. I have always rather hoped she got away. I had not asked myself what from."
+   "sig": "9a330f737d9a",
+   "cost": 136,
+   "text": "[careful, then very even, holding it down] There's a line in the physicians' bench-book that I indexed and did not read. The body, having no likeness to grow old in, cannot finish. They took her likeness before she left. [very evenly] I have always rather hoped she got away. I had not asked myself what from."
   },
   "maren-bba778ae79227c27": {
    "speaker": "maren",
    "scene": "maren/hail/1",
-   "sig": "b45536d8ea21",
-   "cost": 128,
-   "text": "I am going up to the Open Sky, behind you, because whatever is at the top has been owed an answer by my family since before that roll was punched, and you are the only people I know who can get an archivist up a mountain. I won't ask you not to fight. I'm asking you to let me answer first."
+   "sig": "1fdd6d1eb893",
+   "cost": 145,
+   "text": "[resolved, quick, then asking outright] I am going up to the Open Sky, behind you, because whatever is at the top has been owed an answer by my family since before that roll was punched, and you are the only people I know who can get an archivist up a mountain. I won't ask you not to fight. I'm asking you to let me answer first."
   },
   "maren-8a16574853c02342": {
    "speaker": "maren",
    "scene": "maren/answer first/2",
-   "sig": "2ebb5b696166",
-   "cost": 48,
-   "text": "Thank you. If I go formal up there, tread on my foot. She's hearing it straight from one of us or not at all."
+   "sig": "131878fb1f48",
+   "cost": 63,
+   "text": "[warm, quick, a breath of a laugh] Thank you. If I go formal up there, tread on my foot. She's hearing it straight from one of us or not at all."
   },
   "maren-1d04a6ec69898571": {
    "speaker": "maren",
    "scene": "maren/hail/3",
-   "sig": "a5b5af79ff50",
-   "cost": 81,
-   "text": "She came down as far as the Toll Stone and not a step past it. She says she left the Compact at that stone and will not walk back in. I go up on market days. She corrects my catalogue."
+   "sig": "54c395dae4c7",
+   "cost": 95,
+   "text": "[lighter, fond, a little rueful] She came down as far as the Toll Stone and not a step past it. She says she left the Compact at that stone and will not walk back in. I go up on market days. She corrects my catalogue."
   },
   "maren-a2fbe8baeddb6878": {
    "speaker": "maren",
    "scene": "maren/hail/3",
-   "sig": "c27b1ff809a1",
-   "cost": 126,
-   "text": "She can't finish, you know. Not without the likeness, and the likeness is in a mirror upriver with her handwriting on it, and neither of us knows how the two are put back. The physicians had the art from somewhere south, over the water. Glass, she said. Done once before, and done wrong."
+   "sig": "67323cf80005",
+   "cost": 141,
+   "text": "[quiet, worried, thinking aloud] She can't finish, you know. Not without the likeness, and the likeness is in a mirror upriver with her handwriting on it, and neither of us knows how the two are put back. The physicians had the art from somewhere south, over the water. Glass, she said. Done once before, and done wrong."
   },
   "maren-947c88c5950ceb7d": {
    "speaker": "maren",
    "scene": "maren/hail/3",
-   "sig": "a567400becfd",
-   "cost": 78,
-   "text": "I asked her whether it was enough. Halvard's question. I'd had it saved up for eleven years and I gave it to the wrong ancestor. She said: ask me when I've a face to answer with."
+   "sig": "85fe9473f0ff",
+   "cost": 85,
+   "text": "[rueful, quiet] I asked her whether it was enough. Halvard's question. I'd had it saved up for eleven years and I gave it to the wrong ancestor. She said: ask me when I've a face to answer with."
   },
   "maren-c0eb69a4d8339555": {
    "speaker": "maren",
    "scene": "maren/hail/4",
-   "sig": "79b29e181e9e",
-   "cost": 79,
-   "text": "I didn't answer first. I'm not blaming you. I was a long way behind you on the path, and I'd stopped to get my breath, and by the time I had a sentence ready the sky had come down."
+   "sig": "2a0d77d31c28",
+   "cost": 104,
+   "text": "[stiff and formal, then letting it drop] I didn't answer first. [plain, tired] I'm not blaming you. I was a long way behind you on the path, and I'd stopped to get my breath, and by the time I had a sentence ready the sky had come down."
   },
   "maren-96e2fcc65c7f864e": {
    "speaker": "maren",
    "scene": "maren/hail/4",
-   "sig": "10350de2ac0b",
-   "cost": 53,
-   "text": "She's still up there. She sent me home. She said one Marrane on that mountain was already one more than it had asked for."
+   "sig": "6b0d0822df16",
+   "cost": 60,
+   "text": "[small, level] She's still up there. She sent me home. She said one Marrane on that mountain was already one more than it had asked for."
   },
   "maren-331eeb6214e3fbc8": {
    "speaker": "maren",
    "scene": "maren/answer first/41",
-   "sig": "51f5c0e300ed",
-   "cost": 17,
-   "text": "It's answered. Not by me, or not only."
+   "sig": "708c5f248545",
+   "cost": 23,
+   "text": "[quiet, even] It's answered. Not by me, or not only."
   },
   "narrator-3eaa09bcf3e5f20b": {
    "speaker": "narrator",
    "scene": "ysolde/hail/0",
-   "sig": "c7870ae31cc4",
-   "cost": 47,
-   "text": "She is standing. The link lies behind her, and the hall beyond is very quiet, and she is listening to that."
+   "sig": "22d17d0522f3",
+   "cost": 59,
+   "text": "[close, quiet, very still] She is standing. The link lies behind her, and the hall beyond is very quiet, and she is listening to that."
   },
   "ysolde-3f4bbe53fc101790": {
    "speaker": "ysolde",
    "scene": "ysolde/hail/0",
-   "sig": "71de4a976f31",
-   "cost": 31,
-   "text": "You've done it. I heard her part stop. I have heard a great many stop."
+   "sig": "8ccec0965c48",
+   "cost": 49,
+   "text": "[controlled, cold, court-bred, worn thin] You've done it. I heard her part stop. I have heard a great many stop."
   },
   "ysolde-fedd4f3db3d5dcb2": {
    "speaker": "ysolde",
    "scene": "ysolde/hail/0",
-   "sig": "17f8e4f18c05",
-   "cost": 92,
-   "text": "I sang beside her for three hundred years. I know her line as well as my own; I shall have to. Go down. There is nothing more up here that you can kill, unless you count me, and that has been tried by experts."
+   "sig": "266402a0530d",
+   "cost": 110,
+   "text": "[level, dry as dust, without self-pity] I sang beside her for three hundred years. I know her line as well as my own; I shall have to. Go down. There is nothing more up here that you can kill, unless you count me, and that has been tried by experts."
   },
   "ysolde-1b3f7a16b30de4d6": {
    "speaker": "ysolde",
    "scene": "ysolde/hail/1",
-   "sig": "3c33130ed9c3",
-   "cost": 107,
-   "text": "She has gone up into the north wind. She will be back on this rock at the turn of every season, to hear what you have learned to carry, and she will not be gentle about it. It is how they teach their young. Nobody dies of it who doesn't insist."
+   "sig": "0cb4735f77b7",
+   "cost": 120,
+   "text": "[level, exact, almost fond] She has gone up into the north wind. She will be back on this rock at the turn of every season, to hear what you have learned to carry, and she will not be gentle about it. It is how they teach their young. Nobody dies of it who doesn't insist."
   },
   "ysolde-f47a229ef8ad831a": {
    "speaker": "ysolde",
    "scene": "ysolde/hail/1",
-   "sig": "89700be18412",
-   "cost": 41,
-   "text": "Take the girl down. She keeps looking at where my face should be, and it's making her formal."
+   "sig": "ea512591ce6a",
+   "cost": 51,
+   "text": "[dry, quick, an aside] Take the girl down. She keeps looking at where my face should be, and it's making her formal."
   },
   "ysolde-6bf84fd356f35ae5": {
    "speaker": "ysolde",
    "scene": "ysolde/hail/2",
-   "sig": "db75183f75f2",
-   "cost": 55,
-   "text": "You came back up. Ask me about the link, or the child, or what she asks. I have nothing but time. The physicians saw to that."
+   "sig": "fe693e220c27",
+   "cost": 69,
+   "text": "[dry, patient, faintly amused] You came back up. Ask me about the link, or the child, or what she asks. I have nothing but time. The physicians saw to that."
   },
   "narrator-3e6b6c4fefa96395": {
    "speaker": "narrator",
    "scene": "ysolde/hail/3",
-   "sig": "bc2aea8b10ed",
-   "cost": 56,
-   "text": "She does not get up. Behind you on the path there is the sound of an archivist arriving at the top of a mountain, and stopping."
+   "sig": "3e0bab31a8a1",
+   "cost": 62,
+   "text": "[close, quiet] She does not get up. Behind you on the path there is the sound of an archivist arriving at the top of a mountain, and stopping."
   },
   "maren-aeb8728a28bb52d4": {
    "speaker": "maren",
    "scene": "ysolde/hail/3",
-   "sig": "193f5d4ab8e8",
-   "cost": 43,
-   "text": "Called three times. Not present. I'm sorry. I had a sentence ready. I'm Maren. I think I'm yours."
+   "sig": "d692e1a52083",
+   "cost": 70,
+   "text": "[stiff, formal, a recital] Called three times. Not present. [breaking, in her own voice, small] I'm sorry. I had a sentence ready. I'm Maren. I think I'm yours."
   },
   "ysolde-408bc4a6a5de71f8": {
    "speaker": "ysolde",
    "scene": "ysolde/hail/3",
-   "sig": "a0af9d1b7468",
-   "cost": 86,
-   "text": "You have Halvard's hands. Poor girl. Sit down, all of you. She knows you are here and she is in no hurry; she has never been in a hurry in her life. I am Ysolde Marrane. I am what closes the link."
+   "sig": "d8da96c6a151",
+   "cost": 103,
+   "text": "[dry, court-bred, unexpectedly gentle] You have Halvard's hands. Poor girl. Sit down, all of you. She knows you are here and she is in no hurry; she has never been in a hurry in her life. I am Ysolde Marrane. I am what closes the link."
   },
   "ysolde-109bb8716c17ffb8": {
    "speaker": "ysolde",
    "scene": "ysolde/hail/3",
-   "sig": "967de5059986",
-   "cost": 70,
-   "text": "Before any of you touches steel, one of my name is going to tell her the truth about the child. It will be the second time that has happened. I did the first."
+   "sig": "1d1365b41e24",
+   "cost": 83,
+   "text": "[level, exact, iron under it] Before any of you touches steel, one of my name is going to tell her the truth about the child. It will be the second time that has happened. I did the first."
   },
   "ysolde-9545ec907aa60437": {
    "speaker": "ysolde",
    "scene": "ysolde/the link/4",
-   "sig": "3581e9bdf8e7",
-   "cost": 205,
-   "text": "My husband's grandfather had it forged for her, and carried up, and left open against the day she agreed. He believed she was holding out for terms. They cannot be taken from, you see. It isn't that they forbid it. They have no word for it. Nobody had ever taken a thing from a dragon without asking, in all the time there had been dragons, until a Marrane lifted an egg from under a sleeper. They still don't understand what we did. They only know that it was done."
+   "sig": "4ee9da553f1f",
+   "cost": 223,
+   "text": "[controlled, exact, a cold wonder at it] My husband's grandfather had it forged for her, and carried up, and left open against the day she agreed. He believed she was holding out for terms. They cannot be taken from, you see. It isn't that they forbid it. They have no word for it. Nobody had ever taken a thing from a dragon without asking, in all the time there had been dragons, until a Marrane lifted an egg from under a sleeper. They still don't understand what we did. They only know that it was done."
   },
   "ysolde-eeacd06cc54df7be": {
    "speaker": "ysolde",
    "scene": "ysolde/the link/4",
-   "sig": "e07abfc1aef3",
-   "cost": 114,
-   "text": "So I came up and gave her the one thing my family understood. A hostage. One of ours for one of theirs, and I told her why, which was the part that was new. I sat down in the gap. She asked whether I consented. It was the first time in my life that anyone had."
+   "sig": "81fb1fd0a70d",
+   "cost": 135,
+   "text": "[level, quiet, the last sentence barely said] So I came up and gave her the one thing my family understood. A hostage. One of ours for one of theirs, and I told her why, which was the part that was new. I sat down in the gap. She asked whether I consented. It was the first time in my life that anyone had."
   },
   "ysolde-a4bd027cf51f1102": {
    "speaker": "ysolde",
@@ -7165,65 +7165,65 @@
   "hesk-ee44ea7d35b476d8": {
    "speaker": "hesk",
    "scene": "hesk/hail/0",
-   "sig": "94284a284e26",
-   "cost": 27,
-   "text": "A choir of them, is it, up the mountain. All saying it north."
+   "sig": "f3f7bd4dbbb4",
+   "cost": 45,
+   "text": "[slow, wary, hands gone still] A choir of them, is it, up the mountain. All saying it north. [stopping]"
   },
   "hesk-3ce92cafcaf98f91": {
    "speaker": "hesk",
    "scene": "hesk/hail/0",
-   "sig": "214aecaf7709",
-   "cost": 103,
-   "text": "Skrit said the Sleeper. King's word, old word; my grandmother's grandmother had it. Nix never did. Nix said she. I took it they were the one thing. We're not a people who keep two words where one will do. You carry nails by the weight."
+   "sig": "0b1a2fbfbeae",
+   "cost": 121,
+   "text": "[quick, hoarse, working it out, uneasy] Skrit said the Sleeper. King's word, old word; my grandmother's grandmother had it. Nix never did. Nix said she. I took it they were the one thing. We're not a people who keep two words where one will do. You carry nails by the weight."
   },
   "hesk-c779ec07e0cf3914": {
    "speaker": "hesk",
    "scene": "hesk/hail/0",
-   "sig": "3e220781f12c",
-   "cost": 12,
-   "text": "So what's the old word for?"
+   "sig": "5dd4836a154f",
+   "cost": 25,
+   "text": "[very quiet, a real question] So what's the old word for?"
   },
   "tam-85c17189564e1e3f": {
    "speaker": "tam",
    "scene": "tam/hail/0",
-   "sig": "7f2bc87d19db",
-   "cost": 34,
-   "text": "Lamp oil! Forty lamps, ford to stone, every dusk, and who's the Hall's factor?"
+   "sig": "8b6ba3a45646",
+   "cost": 56,
+   "text": "[booming, delighted with himself] Lamp oil! Forty lamps, ford to stone, every dusk, and who's the Hall's factor? [a real laugh]"
   },
   "tam-b85f708c2b51d93e": {
    "speaker": "tam",
    "scene": "tam/hail/0",
-   "sig": "4a90545cb0e9",
-   "cost": 68,
-   "text": "My youngest asked who they're for. I said: so we're counted. She said, by who? I've four children and that's the first time one of them has frightened me."
+   "sig": "a9d60a4b9e4a",
+   "cost": 83,
+   "text": "[quieter, the laugh gone, shaken] My youngest asked who they're for. I said: so we're counted. She said, by who? I've four children and that's the first time one of them has frightened me."
   },
   "sela-28229dc280e35aa7": {
    "speaker": "sela",
    "scene": "sela/hail/0",
-   "sig": "f66cca7658e6",
-   "cost": 37,
-   "text": "You told a dragon the Hall would pay its dead-share. I waited twenty years for mine."
+   "sig": "bd2caf5d0f26",
+   "cost": 61,
+   "text": "[quiet, level, the laugh bitten off] You told a dragon the Hall would pay its dead-share. [almost a laugh] I waited twenty years for mine."
   },
   "sela-db2d39e0bfa09898": {
    "speaker": "sela",
    "scene": "sela/hail/0",
-   "sig": "0f7a08fe7806",
-   "cost": 44,
-   "text": "I'll light the stone end. It's by my wood. Don't thank me. I want to see whether anything looks down."
+   "sig": "51a70cb80f7d",
+   "cost": 55,
+   "text": "[quiet, guarded, flat] I'll light the stone end. It's by my wood. Don't thank me. I want to see whether anything looks down."
   },
   "sela-8d02cbac8a4da05": {
    "speaker": "sela",
    "scene": "sela/hail/1",
-   "sig": "ca040077b6fe",
-   "cost": 34,
-   "text": "They're ringing bells for you in the square, and the mountain's quiet, I hear."
+   "sig": "d96f11bff647",
+   "cost": 48,
+   "text": "[quiet, level, at a distance] They're ringing bells for you in the square, and the mountain's quiet, I hear."
   },
   "sela-ea8835b021cef404": {
    "speaker": "sela",
    "scene": "sela/hail/1",
-   "sig": "0e528b8108ee",
-   "cost": 48,
-   "text": "I know what a wood sounds like when the last of something has gone out of it. It isn't peace. It's only fewer."
+   "sig": "109b15e541e6",
+   "cost": 62,
+   "text": "[low, exact, no comfort in it] I know what a wood sounds like when the last of something has gone out of it. It isn't peace. It's only fewer."
   },
   "narrator-db62281a9500b5ef": {
    "speaker": "narrator",

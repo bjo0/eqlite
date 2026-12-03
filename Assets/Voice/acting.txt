@@ -868,3 +868,415 @@
 [low, grave, slow] The Smoke That Walks. ... A burnt hall, and the smoke has not left it.
 [grave, level, each fact set down like a stone] Six of you. A blade goes through the Smoke and comes out clean. Fire does not. Past half its health it gathers itself again whenever the burning slackens.
 [quiet, certain, no comfort in it] The wizard's, the magician's and the bard's commissions were made against it. The bard's horn quickens every spell in the party. Burn it to half, and then burn harder.
+
+# Direction for the lines that had none (3 December 2026): trial briefings, introductions, notes, Act IV.
+## narrator
+[close, quiet, a long telling] You give her all of it: the link, the woman in it, the choir, the count, the asking. She does not write. When you come to the lamps she takes her hand off the ledger.
+[close, quiet] You tell her the Elder is dead. The square outside already knows; somebody is ringing something.
+[close, quiet, then stopping] She hears the cairn out, and writes nine lines in the thin book, and blots each one. Then you give her the lintel, and she stops writing.
+[close, quiet] There is a second book on the table, thin, with a string round it. You have not seen it before.
+[close, quiet] She turns the ledger round. Pasted inside the front board is a sheet gone brown, in a hand much older than hers.
+[close, quiet] You give him the stone's words, and then the knife's. He has you say the knife's again.
+[close, quiet] He is looking upriver, which is not the way his work lies.
+[close, quiet] She reads it under her breath, beating time on the shrine step, and stops in the same place twice.
+[close, quiet, a little amused] She is hoarse. She has been singing in a cistern, at the turn of every tide, with frogs.
+[close, quiet] She has the rubbing of the Toll Stone flat under both hands before you have finished speaking.
+[close, quiet, a little wry] She is wearing boots. You have never looked at Maren Quill's feet before, and now you understand that she has only ever owned shoes.
+[close, quiet, very still] She is standing. The link lies behind her, and the hall beyond is very quiet, and she is listening to that.
+[close, quiet] She does not get up. Behind you on the path there is the sound of an archivist arriving at the top of a mountain, and stopping.
+[close, quiet, slow] For a time Ysolde says nothing. Something very large shifts in the hall beyond, like weather making up its mind.
+[close, quiet, very slow] Ysolde closes her eyes. It is the only thing about her face you will remember.
+[close, quiet] Ysolde looks at her for some time.
+[close, quiet, very slow] Nothing moves in the hall beyond. It goes on not moving for a long time.
+[hushed, slow] She gets up out of the link. It takes her a long time. Behind her the whole sky seems to lean down into the cave mouth and look at you, once, and withdraw.
+[plain, an introduction, the name given its due] Edda Rourke, Guildmistress of the Lamplighters.
+[quiet, observing, a little wry] Fifty, rangy, a runner gone to sinew. She keeps the guild ledger open on the table and one hand flat on it, like a woman holding a door shut.
+[plain, an introduction, the name given its due] Tam Berrow, Grain Factor.
+[quiet, observing, a little wry] A big soft man with flour to the elbows who gives every child at the stall a heel of bread and then looks round to see who noticed.
+[plain, an introduction, the name given its due] Pell, Ferryman.
+[quiet, observing, a little wry] Old as the landing stage and the same colour. He talks to the river between passengers and seems to get answers.
+[plain, an introduction, the name given its due] Sister Ilse Varn, Keeper of the Ford Shrine.
+[quiet, observing, a little wry] A thin grey woman in a tide-priest's blue gone nearly white with washing. She keeps the shrine swept and does not appear to pray in it.
+[plain, an introduction, the name given its due] Maren Quill, Archivist of Fordwatch.
+[quiet, observing, a little wry] Thirty, ink to the wrist, a river-and-flame signet on a cord round her neck that she tucks away when she sees you looking.
+[plain, an introduction, the name given its due] Hesk, Tinker, late of Emberdeep.
+[quiet, observing, a little wry] A goblin in a town coat two sizes large, mending kettles at the edge of the market where he can see every way out. His hands are stained red to the wrist: forge-rust, not blood. He will tell you so before you ask.
+[plain, an introduction, the name given its due] Jory, Farmhand.
+[quiet, observing, a little wry] Sixteen, all elbows, with a split lip and the unsteady grin of someone who has been brave for four days and would like to stop.
+[plain, an introduction, the name given its due] Oolu the Unsung, Keeper of the Cistern.
+[quiet, observing, a little wry] A frog mystic, old enough that the green has gone to grey at the throat, squatting at the cistern's edge with one three-fingered hand in the water as if taking its pulse.
+[plain, an introduction, the name given its due] Sela Alder, Woodward of the Antler Wood.
+[quiet, observing, a little wry] Twenty-eight, weathered, with an unstrung bow across her back that is too long for her and was plainly made for someone else. She stands in the square where she can see the Hall door, and does not go in.
+[plain, an introduction, the name given its due] Nix, Wyrm-speaker of Emberdeep.
+[quiet, observing, a little wry] A goblin woman sitting against the wall with her hood back and her red hands open in her lap. She has Hesk's jaw and none of his hurry.
+[quiet, observing, unhurried] A standing stone at the foot of the road, cut in the square letters of Orlenne and half buried in drift:
+[quiet, observing, slower on the scratched words] Under it, scratched much later with a knife: She sang for three hundred years and they all heard her. Now she has stopped. Ask yourself what they do next.
+[quiet, observing, unhurried] Somebody lost in the maze kept a tally on the wall, and under the tally wrote the only thing they had learned:
+[quiet, a riddle said carefully, each wind its own beat] The hollow below has three horns. She was hatched in a north wind, she hunts on a west wind, and the east wind is the one that brings her home. Sound them as her life goes and she has nothing left to tell you.
+[quiet, observing, unhurried] Painted on the wall in green that has not faded, the words the scaled people say over the garden:
+[solemn, liturgical, unhurried] SEED BEFORE ROOT. ROOT BEFORE LEAF. LEAF BEFORE FRUIT. HE WHO IS THE GARDEN BREATHES WHAT WE BURN, AND IS THE GENTLER FOR IT.
+[quiet, observing, a small chill] Below, a row of handprints, small ones among them.
+[quiet, observing, unhurried] A cairn of flat stones, and under the top stone a page in oilcloth:
+[flat, frightened, written in a hurry and read slowly] We came up to see whether the old one was truly dead. She is. She does not know it. When we hurt her she called, and what answered were the ones we had already buried on the way up. Bring priests.
+[quiet, observing, unhurried] Four names are cut over the door, in a script made for claws and not for chisels. Somebody has chalked the common tongue beside each:
+[grave, formal, each name its own breath] CINDREL, WHO IS WARM. HOARFEL, WHO IS PATIENT. VENNATH, WHO IS HUNGRY. ORROWYN, WHO REMEMBERS THEIR SISTER UNDER THE MOUNTAIN, AND WHO TOOK HER.
+[quiet, observing, unhurried] One link of a chain as long as a man, lying on the floor of the cave with its ends a hand apart. It was forged, and carried up here, and never shut.
+[close, quiet, flat] She did not.
+[unhurried, a storyteller, close and a little rueful] There is a stone at the head of the river, where the Orl stops being a road and becomes a stair. Orlenne set it there in the year of the Compact, and it is the only honest document the city ever issued. It says that past this point no fire is owed and none is kept, and that what sleeps above sleeps of its own will. Then the men who cut it went home and forged a chain for the sleeper anyway, one link of it, against the day she should see reason.
+[unhurried, a storyteller, close and a little rueful] Ysolde Marrane read it on her way by. She had come up the river in a boat full of priests who would not look at her, having that week ended a city, and she had left her son with people who would write him into a margin. She had no likeness. The physicians had taken it some time before, and she had struck the man who did it; but the ferryman watched her lean out over the water the whole way, as one feels for a tooth. She went up the giants' road in court shoes. The ferryman's memory, which is longer than he is, stops at the snow.
+[unhurried, a storyteller, close and a little rueful] The archivist had always rather hoped that she got away. It was the one soft thing she permitted herself about her family. It had not occurred to her, in eleven years of indexing them, that there are two directions in which a person can leave a bargain, and that Ysolde had never in her life taken the easy one.
+[unhurried, a storyteller, close and a little rueful] In the fen beyond the mountains there is a people with scales, and a painted wall, and a row of handprints at the height of a child. Every one of them puts a hand there in its sixth year and is taught the four lines. Seed before root. Root before leaf. They are taught where to breathe. They are taught, with great strictness, where not to sing: four beats here, four there, and you come back in a third higher. No one has ever told a child of that people what the silences are for. No one knows. They are kept as exactly as the words.
+[unhurried, a storyteller, close and a little rueful] Behind the fane is the garden, and the garden is a wyrm, and he breathes what they burn and is the gentler for it. He sings in his sleep. They have arranged that he shall never do otherwise. It is kinder than a chain, and it was devised by kinder people, and one of them walked the whole width of the mountains to stand at the back of a drowned cistern and hear frogs sing a different part of the same thing. It wept, or did what they do. Then it went home to tell its hierophant that the rests had been for someone.
+[unhurried, a storyteller, close and a little rueful] The Lamplighters reached the hierophant first. They had been asked for the words on a wall, and he was standing in front of it. The priest who sent them heard the rests at once, being of an order that had cut a verse of its own, and she heard too what it meant that nobody would now be burning the censers. The Lamplighters had ended one more quiet arrangement that they had not understood. They were, by this time, very good at it.
+[unhurried, a storyteller, close and a little rueful] She had been hatched into the count, as all of them were. Before she had a shape to herself she had the line: here, and here, and here, sung north through the roots of the world by every throat there was, and she had added hers before her eyes were open. It was not a duty. A duty is a thing you could decline. It was nearer to having a place in a nest, and knowing by the warmth on each side who was beside you.
+[unhurried, a storyteller, close and a little rueful] Then one of the places went strange. Her sister under the southern mountain did not stop, but her line turned downward, to a single listener, and it said the same thing and meant something else. The Elder did not understand what had been done. Her kind had no word for it, having never needed one. She understood only that there was a gap on one side of her where there had been warmth, and she did what one does in a nest, and spread to cover it. She sang two lines. She had sung two lines for three hundred years. She was very tired, in the way that mountains are.
+[unhurried, a storyteller, close and a little rueful] The small quick ones had come up, in that time. First one without a face, who sat down in the open iron and said in a voice like a wren's that she was there to be held, and why. It was the first true thing the Elder had been told by anything that made fire with its hands. She had asked whether the small one consented. She asked everything; it was the only way she knew to want something. Later the others came, in sixes and in companies, bright with borrowed strength, and they did not ask. Wherever they had been, a line stopped.
+[unhurried, a storyteller, close and a little rueful] She did not hate them. She had watched their valley once, kindly, when they kept a road of lights along the river so that she could count them too. The lights had gone out an age ago. She lay on the open sky and held the line for all the ones who had stopped, and under the ice at the top of the world something turned over, a little, and listened harder. The Elder counted what she had left. Then she did the only thing her kind has ever done about anything. She began to think how to ask.
+[unhurried, a storyteller, close and a little rueful] They did not fight her. It is the least sung thing the Lamplighters ever did, and there are fourteen people in Fordwatch who will tell you it was the hardest: to stand at the top of the world in the best steel they owned, with the greatest fight of their lives one arch away, and let an archivist go first.
+[unhurried, a storyteller, close and a little rueful] She told the truth. That was all. A woman in borrowed boots stood in front of her own ancestor, and of something the size of weather, and said what the Lamplighters had done with the child under the mountain: all of it, including the parts she had argued for. Nobody of her name had done as much in three hundred years but one, and that one was sitting in the open link, listening, with a face no eye could keep hold of. What the Elder made of it depended on what there was to tell. But she had not come to judge. She had a count, and it was short, and she asked the strongest things in the valley whether they would answer for the names they had struck. They said yes. They did not know to what. It is the only honest way anyone has ever said it.
+[unhurried, a storyteller, close and a little rueful] That dusk, for the first time in three hundred years, the way-lamps were lit along the ford road, from the ford to the stone. The guildmistress lit the first. A woodward lit the last and stood by it, looking up. It had been the first article of the Hall for longer than there had been a Hall: that we be counted. Fordwatch had thought itself a toll town, and then a lamp town. It had been a voice. A small flat one, long dropped out, coming back in a third too high.
+[unhurried, a storyteller, close and a little rueful] They killed her on the open sky, fourteen of them, at the top of everything, and it was the greatest feat of arms that has been or will be, and this time they let it be called that. Fordwatch rang every bell it had. The grain factor wept. Children were named for the ones who struck the last blows.
+[unhurried, a storyteller, close and a little rueful] The archivist had asked to speak first. She was a long way down the path with her hand on the rock, getting her breath and arranging a sentence, when the sky came down; and when she reached the cave there was only a woman standing by an iron link as long as herself, with a face no eye could keep hold of, already singing. Two lines at once, in a throat that could not wear out. She sent the archivist home. She said one Marrane on that mountain was more than it had asked for.
+[unhurried, a storyteller, close and a little rueful] The guildmistress wrote them all back in and did not close the book. She had worked out by then what the names over the brood's door were, having kept such a list herself. She knew what her Hall owed on a line struck through, and to whom it was carried, and that there was now no door to carry it to. She had the lamp over the Hall door taken down and cleaned. Nobody had asked her to. She said she wanted to see what it had been for.
+[low, unhurried, setting the scene] The Practice Ring. ... Sawdust, a rail worn smooth by elbows, and a sergeant who has watched a thousand recruits find out what they are.
+[level, a plain warning] Four bouts, and then Sergeant Pell himself. Nobody will heal you, and nobody else may step into the ring. Win the last bout and the trial is yours.
+[brisk, practical, instructing] Fight one at a time. Kick each time it comes ready: at your age it is most of what a warrior hits for. Between bouts, rest until you are whole. The third bout is two at once, so take the bruiser first and let the novice wait its turn.
+[easy, open, looking out over it] The Pilgrim's Road. ... Pilgrim Osk walks ahead of you with a warrior's arm and no sense of danger at all.
+[level, a plain warning, a little dry] He will fight whatever is on the road. Your work is to keep him on his feet as far as the Toll-Taker. If Osk falls, the trial is lost.
+[brisk, practical, instructing] Minor Healing takes a moment to cast, so start it while he still has half his health, not when he is nearly down. When he is whole, Smite whatever he is fighting. Let him go into every fight first: you are the one thing on this road that must not be hit.
+[hushed, close, as if not to wake anything] First Vigil. ... A chapel with the candles out, and the dead standing where the mourners used to.
+[low, level, a plain warning] Three rooms of bones, and the Vigil-Breaker at the end. You are alone, and nothing here comes back once it is down.
+[brisk but quiet, practical, instructing] The dead take more from your holy spells than from your sword: Banish Undead and Smite them as they come. The Vigil-Breaker drinks what he takes from you, so the fight with him runs long. Lay on Hands makes you whole once. Keep it for him.
+[easy, open, looking out over it] The Hedge Line. ... A long field with a hedge down one side, and something in the hedge that breaks branches the way you would break bread.
+[level, a plain warning, a little dry] Hedge trolls: three of them, the last one old and very large. Any one of them will beat you in a straight fight.
+[brisk, practical, instructing] So do not fight straight. They are slower than you. Open with an Aimed Shot from as far off as you can see them, set the Stinging Swarm on them, and walk backwards while it bites. Turn and shoot when there is room. The field is long: use all of it.
+[easy, open, looking out over it] A Small Cruelty. ... Footpads on a quiet road, and a chief who takes a little more than he needs, because he can.
+[level, a plain warning, a little dry] Two of his men, then Chief Marrow. The men are a fair fight. The chief is not, and was never meant to be.
+[brisk, practical, instructing] Put a Blight Bolt on him early and let it work. When the fight turns against you, and it will, Harm Touch him. It is the hardest blow you own and it comes ready rarely, so save it for exactly that moment.
+[easy, open, looking out over it] The Briar Patch. ... Mud, thorn and a smell of standing water. Some of the mud is moving.
+[level, a plain warning, a little dry] Mud-lumps: three of them, the last one bigger. Each hits like a falling tree.
+[brisk, practical, instructing] And each moves like one once it is snared. Ensnare it as it comes, Burst of Flame, step back, and burn it again. If one reaches you anyway, the Dizzying Blast stuns it for a heartbeat: use the heartbeat to step away. Barkskin before you start.
+[easy, open, looking out over it] Play Dead. ... Three cookfires in a dark field, two figures at every one of them.
+[level, a plain warning, a little dry] Two is one too many for you at this age. Cinder waits at the last fire with two more.
+[brisk, practical, instructing] Throw a stone to bring them, and when both come, fall down with Feign Death. They lose interest one at a time, the furthest first. Get up when one has gone home and the other is still near you, and fight that one alone. Do it again at every fire.
+[easy, open, looking out over it] First Verse. ... A reed bank at dusk, and an audience of things with shells.
+[level, a plain warning, a little dry] Crawlers, then two together, then the Old Snapper. You have two songs and a sword.
+[brisk, practical, instructing] The Anthem of War and the Battle Chant each last a few breaths. Keep both going, singing one as the other fades, and you fight like two of yourself. Let either lapse and you are one bard in a swamp.
+[low, unhurried, setting the scene] The Sleeping Porter. ... A gatehouse, and gatemen who have been here long enough to be very good at it.
+[level, a plain warning] They would kill you in two blows, and you are not asked to fight them. Porter Lubb, in the last room, is the only one that matters.
+[brisk, practical, instructing] Hide, then Sneak. A gateman cannot see a rogue who is hidden and moving slowly, but he can see one who hurries or strikes. Go past them, find the Porter with his back to the door, and Backstab.
+[low, unhurried, setting the scene] Spirit and Sinew. ... A quarry pit with one way in, and things in it that used to be someone's dogs.
+[level, a plain warning] Two whelps, then Knuckle. Nothing here is clever. All of it hits harder than you would like.
+[brisk, practical, instructing] Everything you know makes you a little harder to kill. Wear all of it before the first blow: Barkskin, Might, Deftness, Warding, Cat's Grace. Then Frost Bite them as they come, and mend yourself with Minor Healing in the gaps between blows, not during them.
+[easy, open, looking out over it] Thin Blood. ... A bog, and waders who move through it as if they have all the time in the world.
+[level, a plain warning, a little dry] They hit softly and take a very long time to fall. The Long Wader at the end is more of the same.
+[brisk, practical, instructing] So let the fight pay for itself. Put Plague on each one and let it rot. Life Tap takes their blood and gives it back to you. A necromancer who is losing health has tapped too little, not too late.
+[easy, open, looking out over it] Glass Jaw. ... An open moor, and small bright things that hunt by the glint of your staff.
+[level, a plain warning, a little dry] Glass pups. Three of their bites will finish you, and two of your Shocks will finish them. The Glass Mother is only a little harder.
+[brisk, practical, instructing] The whole trial is distance. Start casting the moment you can see one, and you will land two before it arrives. If it arrives, it was too close when you started: walk back, and begin the next one further off.
+[low, unhurried, setting the scene] The Lent Hand. ... A tunnel full of scrap, and goblins who have never had to share it.
+[level, a plain warning] Goblins, then Under-Foreman Nib with one more. You do not fight them. You lend them something to fight.
+[brisk, practical, instructing] Summon the elemental before you step in. Send it first, and wait until they are all looking at it. Then burn them from behind it. If it falls, back out of reach and call another before you go on.
+[low, unhurried, setting the scene] One Too Many. ... A drowned cellar, and tadpoles that come in pairs.
+[level, a plain warning] Always two, and your Animation can hold one. Bully Gulp at the end brings a friend too.
+[brisk, practical, instructing] Mesmerize one: it sleeps where it stands. Set the Animation on the other and Suffocate it. Anything that hits a sleeper wakes it, so leave the sleeper alone, and if it wakes, sleep it again before it reaches you.
+[low, unhurried, setting the scene] The Drill Yard. ... Straw men, and real men practising on them. Drillmaster Hask is watching to see which you are.
+[level, a plain warning] Four bouts. Recruits, and chanters behind them who mend what you break.
+[brisk, practical, instructing] Nobody is going to heal you, so rest between bouts. The chanters' hands come up before a mend: Bash then, and the spell is lost. Kill the chanter before the recruit, or you will be killing the recruit all night.
+[hushed, close, as if not to wake anything] The Shallow Graves. ... Brother Hale walks in front with his shield up and his eyes shut, praying.
+[low, level, a plain warning] Diggers, ghouls, and whisperers who burn him from the back of the room. If Hale falls, the trial is lost. The Sexton is at the end.
+[brisk but quiet, practical, instructing] Fortitude on Hale before the first step. He holds one of the dead and you hold him up with Greater Healing. Root the second where it stands, and Banish Undead on the third. When a whisperer starts to burn him, it goes first, whatever else is happening.
+[hushed, close, as if not to wake anything] Oath at the Barrow. ... An old knight's grave, and the knight still in it, and very angry about something he swore.
+[low, level, a plain warning] Guards, and whisperers who throw fire from the back. The Oathbreaker drinks your blood.
+[brisk but quiet, practical, instructing] A Bash stuns, and a stunned whisperer loses its spell: watch for the cast and stop it. The dead still burn under Banish Undead. You have one Lay on Hands, and the Oathbreaker is why.
+[easy, open, looking out over it] The Long Meadow. ... Bears in the grass, and men in the trees who came to take them.
+[level, a plain warning, a little dry] The poachers' brutes, then the Poacher King. The bears are not your quarry, and they will not look at you unless you give them reason.
+[brisk, practical, instructing] The brutes hit like falling trees and walk like them too. Ensnare first, then shoot and give ground. Root holds one in place if you need it to. Never let one stand beside you.
+[easy, open, looking out over it] The Dread Road. ... A deserters' camp, every man of them harder than you.
+[level, a plain warning, a little dry] Three fights, the last with their Captain. Any of them will beat you face to face.
+[brisk, practical, instructing] So do not stand face to face. Fear sends a man running, and a running man does not hit back: Life Tap him while he goes. When the fear breaks he will come back angry. Frighten him again.
+[easy, open, looking out over it] Thornwalk. ... Old Bram swings an axe at anything that moves and has never once in his life blocked.
+[level, a plain warning, a little dry] Charcoal burners and their Axe-Warden. The wolves in the wood are not your concern: leave them be. If Bram falls, the trial is lost.
+[brisk, practical, instructing] Thorns and Barkskin on Bram before every fight. Hold the second burner in Root, snare anything that runs, and mend Bram between his swings. You are not here to hit things. Bram is.
+[easy, open, looking out over it] Three Fires. ... The same dark field, and three at every fire now.
+[level, a plain warning, a little dry] You can fight one. Ember-Eye waits at the last fire with two keepers.
+[brisk, practical, instructing] Bring them with a stone and fall down. Watch who loses interest first. Stand up when the one at your feet is alone. Stunning Fist stops a spell mid-word, and Mend closes a third of your own wounds when you are alone with one.
+[easy, open, looking out over it] The Marching Song. ... A wide marsh, and lumberers too strong to stand in front of.
+[level, a plain warning, a little dry] Two kinds of fight here: one at a time, then two, then Old Mossback.
+[brisk, practical, instructing] They are too slow to catch a bard who never stops walking. Sing the Marching Tune and the Chant of Embers, and lead them round in a long loop while the chant burns. Stop walking, and you stop living.
+[low, unhurried, setting the scene] The Quiet Door. ... A strongroom with wardens at every door who are far beyond you.
+[level, a plain warning] You cannot fight them, and you are not asked to. Paymaster Dreg is the one you came for.
+[brisk, practical, instructing] Hide, Sneak, and take the long way between rooms. Find him with his back to you and Backstab. If it goes wrong, Evade takes the anger off you for a moment: hide again in that moment.
+[low, unhurried, setting the scene] The Heavy Hand. ... Quarryman Dunn is very large and very calm, and has never been hit by an ogre.
+[level, a plain warning] Four rooms of quarry ogres, and Maul at the end. Each blow from an ogre is a third of Dunn. If Dunn falls, the trial is lost.
+[brisk, practical, instructing] Drowsy Spirit first, always. A slowed ogre lands half as many blows. Then Might and Barkskin on Dunn, then mend what still gets through. Slow, then strength, then healing: in that order, every fight.
+[easy, open, looking out over it] Bone and Patience. ... A graveyard, and the people robbing it.
+[level, a plain warning, a little dry] Robbers, and the Robber Chief, who cannot be rooted. Nothing here dies quickly, and nothing here needs to.
+[brisk, practical, instructing] Raise Dead before you start: your skeleton holds one. Fear sends the second away, and Clinging Dark keeps it slow on the way back. Rot them, drink them, and keep your skeleton mended.
+[easy, open, looking out over it] Standing Stones. ... A circle on a hill, and glass stalkers that hunt the light.
+[level, a plain warning, a little dry] Two of their blows will kill you, and three of your spells will kill them. The Stonebreaker hits harder still.
+[brisk, practical, instructing] They must never arrive. Root them at the edge of sight and burn them where they stand. When two come, Root one and kill the other. If one gets too close anyway, Concussive Burst stuns it long enough to step away.
+[low, unhurried, setting the scene] The Elemental's Share. ... Goblin tunnels, and a foreman who has learned to aim at the master.
+[level, a plain warning] Goblins, then Foreman Grist. Your elemental is the only armour you own.
+[brisk, practical, instructing] Send it in first and let it be hit instead of you. Burnout makes it stronger for a while, and Mend Servant keeps it standing. Lava Bolt from behind it. If it falls, run, and call another.
+[low, unhurried, setting the scene] Three's a Crowd. ... A gambling den, and bravos who never go anywhere alone.
+[level, a plain warning] Two, then three, then Bravo-Captain Ullo with two more. Any one alone is a fair fight for your Animation.
+[brisk, practical, instructing] Put two to sleep with Mesmerize, and fight the third with your Animation and Suffocate. Do not, under any circumstances, hit a sleeper. When a sleep runs short, renew it before it lapses, not after.
+[low, unhurried, setting the scene] Hold the Stair. ... A tower stair too narrow to pass, and men coming down it.
+[level, a plain warning] Veterans, chanters who throw fire as well as mending, and the Stair-Captain, who hits like a door.
+[brisk, practical, instructing] The chanters still need bashing: stop the mend, stop the fire. Bulwark halves what you take for a while and comes ready rarely. Use it when the Captain lands his heavy blows, not before.
+[hushed, close, as if not to wake anything] The Ossuary. ... Bones stacked to the ceiling, and some of them not staying stacked.
+[low, level, a plain warning] Skeletons in twos and threes, shades that frighten, and the Bone Abbot, who heals himself by hurting you.
+[brisk but quiet, practical, instructing] Root what you are not banishing. When a shade frightens you, you run where you cannot choose: kill the shade before anything else. Against the Abbot, Complete Restoration is slow and total. Start it before you need it.
+[hushed, close, as if not to wake anything] The Barrow King. ... The old knight's lord, in a longer grave, with his whole court around him.
+[low, level, a plain warning] Four rooms of thanes, knights and seers. The King at the end drinks and burns both.
+[brisk but quiet, practical, instructing] You can calm the dead now with Lull, and root them. Take the barrow apart one grave at a time: Lull the room so only one comes, Root the second if it comes anyway. Stun the seers. Save Lay on Hands for the King.
+[easy, open, looking out over it] The High Pasture. ... Open grass to the skyline, and hill giants grazing it like sheep.
+[level, a plain warning, a little dry] Giants cannot be rooted and cannot be outfought. Old Cragfoot is the largest. Leave the bears alone.
+[brisk, practical, instructing] They can be snared, and you have a bow, and the whole pasture to back across. Ensnare, shoot, walk, shoot. Never let one close. If one does, run first and think afterwards.
+[easy, open, looking out over it] Fear and Snare. ... The Black Reeve's road, and his men on it.
+[level, a plain warning, a little dry] A frightened man runs; a snared, frightened man walks. The Reeve himself cannot be frightened at all.
+[brisk, practical, instructing] Clinging Dark, then Fear: they shuffle away slowly while you drink them. For the Reeve you have your raised dead and Harm Touch. Raise the skeleton before you start on him, and touch him when the fight turns.
+[easy, open, looking out over it] The Borrowed Bear. ... Poachers' camps among the great bears they came to take.
+[level, a plain warning, a little dry] Too many poachers for you, and a herbwife who mends them. Snare-Hand Morl at the end will not be charmed.
+[brisk, practical, instructing] The bears are too much for the poachers. Borrow one with Charm Animal and send it in. Keep an eye on the leash. When it slips, be somewhere else, and charm it again from far away.
+[low, unhurried, setting the scene] Silent Halls. ... Goblin halls with four to a room and casters among them.
+[level, a plain warning] Split them by lying down, as you always have. The Hall-Singer at the end both mends and burns.
+[brisk, practical, instructing] Fall down and let the room go home a goblin at a time. Put your fist in the Hall-Singer's mouth every time he opens it: Stunning Fist stops a spell.
+[easy, open, looking out over it] The Long Chorus. ... The marsh again, and the lumberers have brought family.
+[level, a plain warning, a little dry] Four behind you at once, and the Drowned Ox at the end with two more.
+[brisk, practical, instructing] Four behind you is not a disaster, it is an audience. The Binding Dirge slows their hands. Keep marching, keep the dirge and the chant going, and wear all of them down together.
+[low, unhurried, setting the scene] The Counting House. ... Three rooms of wardens, and a Steward who checks behind him.
+[level, a plain warning] The wardens would end you in a breath. Steward Vane is the one you came for, and he turns.
+[brisk, practical, instructing] Envenom the blade before you open. Hide, Sneak, and Backstab from behind him. When he turns to face you, Evade, slip behind him, and open again.
+[low, unhurried, setting the scene] The Giant's Patience. ... A pit with giants in it, and their mother.
+[level, a plain warning] A giant, then another, then Mother Gravel. When a giant stamps, everyone near it falls over.
+[brisk, practical, instructing] Slow them with Drowsy Spirit, sicken them with Envenomed Breath, and let Regrowth mend you over time. Stand out of reach of the stamping and let the poison do the work.
+[hushed, close, as if not to wake anything] The Borrowed Dead. ... A cloister, and knights standing alone in the halls with nobody to serve.
+[low, level, a plain warning] They will serve whoever asks firmly. The Hollow Abbess will not, and cannot be frightened.
+[brisk but quiet, practical, instructing] Dominate Undead on a knight: it is stronger than anything you can raise. Send it into the rooms, then to her. Keep it mended. When the leash slips, step away and ask again.
+[easy, open, looking out over it] Four Corners. ... Four packs of glass hounds on a hill of standing stones.
+[level, a plain warning, a little dry] Four at a time, and slow. The Glass King at the end cannot be rooted.
+[brisk, practical, instructing] Gather them, snare them so they come together, and bring the Pillar of Flame down on all four at once. The King cannot be rooted, but he can be outrun. Snare him, and burn him while you walk.
+[low, unhurried, setting the scene] Fire Against Fire. ... A forge, with a caster behind every hand who works it.
+[level, a plain warning] Forge hands at the front, flamecallers and witches at the back, and Overseer Slag at the end.
+[brisk, practical, instructing] The elemental takes the front; your bolts and your Rain of Blades take the back. Burnout the elemental before the Overseer, not after: it needs to be at its strongest when he arrives.
+[low, unhurried, setting the scene] Their Best Against Them. ... A fighting pit, with a champion standing alone before each room.
+[level, a plain warning] The champions are stronger than anything in the rooms. The Ringmaster will neither sleep nor be led.
+[brisk, practical, instructing] Charm a champion and make him yours. Keep the Ringmaster's friends asleep while your champion fights. Mind the leash: when it slips, he will remember who held it. Sleep him and take him back.
+[low, unhurried, setting the scene] The Champion's Round. ... Four bouts, and four habits you will have to break.
+[level, a plain warning] A berserker, two chanters, a man who closes his own wounds, and the Standing Champion.
+[brisk, practical, instructing] The berserker must fall before you do: Bulwark early. The two chanters mend each other: bash one, then the other. The third man heals himself, so never stop swinging. And the Champion drags back anyone who walks off to rest, so be whole when you start on him.
+[hushed, close, as if not to wake anything] The Last Vigil. ... Ser Anwen holds the line, and each blow from a Vigil-Breaker is a quarter of her.
+[low, level, a plain warning] Breakers, bones, and shades that throw fire and fear from the back. If Anwen falls, the trial is lost.
+[brisk but quiet, practical, instructing] Complete Restoration is slow and total: start it before she needs it, and have it land as the next blow does. The shades go first, banished, before anything else in the room.
+[hushed, close, as if not to wake anything] The Unhallowed Well. ... The dead here have the living behind them.
+[low, level, a plain warning] Thralls and drowned knights, and cultists whose chant puts a thrall back on its feet. The Well-Keeper mends himself too.
+[brisk but quiet, practical, instructing] Your holy spells do nothing special to a cultist. Stun the chant, then cut down the one chanting. Keep a stun for the Well-Keeper and Lay on Hands for yourself.
+[easy, open, looking out over it] The Wind Pasture. ... Runners who were born on this grass and have never lost a race.
+[level, a plain warning, a little dry] Nothing here can be snared, and all of it outruns you. Swift Hroth is the fastest.
+[brisk, practical, instructing] But it can be rooted. Root, walk out of reach, shoot until the roots give, and root again. The menders stand still at the back: shoot them first.
+[hushed, close, as if not to wake anything] The Sunken Chapel. ... The dead do not frighten, so the old trick is no use.
+[low, level, a plain warning] Three to a room is two too many. The Gravecaller at the end is alive, frightens very well, and mends himself.
+[brisk but quiet, practical, instructing] Feign Death: lie down, let the far ones lose interest, and stand up to the one at your feet. Drink them. For the Gravecaller, bash the chant.
+[easy, open, looking out over it] What Grows Back. ... A bog of moss trolls that close their own wounds.
+[level, a plain warning, a little dry] Claws barely mark them, so a borrowed bear is no answer here. Old Regrowth is the worst of them.
+[brisk, practical, instructing] Fire is. Snare one, root its friend, and lay every burning thing you know on the same troll at once: it must lose blood faster than it grows it. Evacuate takes you out in a hurry if it goes wrong.
+[easy, open, looking out over it] The Slow Wardens. ... A warden at every fire, slow, and far beyond you.
+[level, a plain warning, a little dry] Nothing you were sent for stands apart from one. The Quick Singer waits at the last fire with two.
+[brisk, practical, instructing] Throw from as far off as you can and let the quick ones outrun their warden to you. Lie down. The furthest loses interest first: get up when the warden has gone home and the one at your feet has not.
+[easy, open, looking out over it] The Drover's Hounds. ... Oxen slow enough to walk away from, as before, and hounds that are not.
+[level, a plain warning, a little dry] No march outpaces a hound. The Drover waits at the end with two.
+[brisk, practical, instructing] So a hound sleeps to the Lullaby, or stands bound by the chant, while the oxen follow you round the field. Kill the hounds one at a time, face to face, behind the Psalm of Embers.
+[easy, open, looking out over it] The Changing of the Guard. ... Out of doors this time, and the wardens walk.
+[level, a plain warning, a little dry] Bursar Quill keeps a mender at his shoulder and closes his own cuts besides.
+[brisk, practical, instructing] Watch a whole round before you move. Knife the mender first, then open on the Bursar from behind, and Evade to get behind him again before he heals over.
+[low, unhurried, setting the scene] The Rival Circle. ... Witch-doctors who do what you do: mend the thrall and rot you.
+[level, a plain warning] Thralls and witch-doctors, and Grandmother Ash, who does all of it at once.
+[brisk, practical, instructing] Slow the thrall and give it to your Spirit Companion. Root one witch-doctor and poison the other past what she can mend. Cannibalize for the mana, because this is a long night.
+[low, unhurried, setting the scene] The Unafraid. ... Zealots. Nothing dead here to borrow, and nothing that will run from you.
+[level, a plain warning] Zealots, their chaplains, and the Inquisitor, who cannot be stilled or frightened.
+[brisk, practical, instructing] Your skeleton holds one, Mesmerize holds another, and darkness and rot do the rest. When the Inquisitor turns to you, Feign Death, and die convincingly.
+[easy, open, looking out over it] The Tide. ... One at a time, each of them enormous, each closing its wounds while you catch your breath.
+[level, a plain warning, a little dry] So you may not catch it. The Tide's Herald at the end cannot be rooted.
+[brisk, practical, instructing] Root, burn without pause, Harvest the moment it is ready, and start the next spell before the roots give. The Herald can be snared, and the Dizzying Blast stops it for a heartbeat when it comes too close.
+[low, unhurried, setting the scene] The Kiln-Born. ... Your bolts slide off them, and only the elemental's fists leave a mark.
+[level, a plain warning] Kiln-born at the front, kiln-witches behind, and the Kiln-Heart at the end.
+[brisk, practical, instructing] It is the sword now and you are its squire: Burnout it, mend it, keep it standing. The kiln-witches at the back are flesh. Those are yours.
+[low, unhurried, setting the scene] The Sleeping Room. ... Nobody here will be led: no champion to borrow.
+[level, a plain warning] Five to a room, and the Dream-Warden, who will not sleep.
+[brisk, practical, instructing] Put the whole room to sleep in one breath with the Entrancing Wave, wake one, and let your Animation and the choke have it. Four of his will sleep for as long as you keep count. Wear the Rune.
+[low, unhurried, setting the scene] Slow and Dread. ... A gatehouse full of ogres, for a shadow knight and a shaman.
+[level, a plain warning] Ogres that would flatten either of you alone. Gorm Twice-Fed at the end brings one more. Gorm's blade goes home with the knight, and it drinks; his fetish goes home with the shaman.
+[brisk, practical, instructing] The shaman slows each ogre with Drowsy Spirit before anything else, and keeps the knight standing. The knight holds them, and frightens the second one away while the first is killed. Slowed, they are a fight; slowed and frightened, they are a meal.
+[low, unhurried, setting the scene] Slower and Dreader. ... Giants this time, in pairs, and they stamp.
+[level, a plain warning] The Thane at the end fears nothing. His mantle holds a ward for the knight; the shaman gets fetters that make every blessing quicker.
+[brisk, practical, instructing] The shaman slows and casts Malaise to strip their resistance. The knight raises his dead to stand beside him, holds one giant, and frightens the other. Stand back from the stamping, both of you.
+[hushed, close, as if not to wake anything] The Lamp and the Lullaby. ... A crypt with three dead to a room, for a paladin or cleric, and an enchanter or bard.
+[low, level, a plain warning] The Verger at the end will not sleep. His lamp-chain quickens a healer's prayers, and the ribbon makes a chanter's gifts last.
+[brisk but quiet, practical, instructing] One of you sends them to sleep, the other sends them on. The enchanter or bard holds two asleep while the holy one banishes the third. Do not let your spells touch a sleeper.
+[hushed, close, as if not to wake anything] The Leash and the Lamp. ... A bound knight stands outside each room, worth three of what is inside.
+[low, level, a plain warning] Shades, a chained giant, and the Giant-King's Shade at the end. Win, and the paladin's gauntlets hold a light that heals.
+[brisk but quiet, practical, instructing] The enchanter charms the knight. The paladin keeps it alive while it fights for you, and banishes it the moment the leash slips.
+[low, unhurried, setting the scene] Behind the Fire. ... A slag tunnel, for a rogue and a magician or necromancer.
+[level, a plain warning] Slag haulers with far too much blood for anyone fighting fair. Boss Clinker at the end has more, and a knife that burns.
+[brisk, practical, instructing] The pet holds the hauler's attention. The rogue stands where its attention is not, behind it, and Backstabs. Never stand in front together.
+[low, unhurried, setting the scene] Further Behind the Fire. ... Witches mend from the back of every room now.
+[level, a plain warning] Clinker's Widow waits at the end with a witch of her own. Her cloak is soot-black and quick, and her earring keeps a pet's blessings on it longer.
+[brisk, practical, instructing] That is where a rogue goes first, unseen: Hide, Sneak, and take the witch while the pet holds the breakers.
+[easy, open, looking out over it] Thorns on the Wall. ... Rats: dozens of them, fast, feeble, and far too many to kill one at a time.
+[level, a plain warning, a little dry] A tank, and a druid or ranger. The Rat-Catcher waits at the end, behind a spiked shield the tank will want.
+[brisk, practical, instructing] So do not kill them one at a time. Thorns go on the tank and the rats kill themselves on him. The tank holds them all and keeps swinging. The other mends.
+[easy, open, looking out over it] More Thorns, Higher Wall. ... The rats have grown and brought a piper who mends them.
+[level, a plain warning, a little dry] The Rat-King waits at the end. His crown is for the tank; the piper's briar cloak puts thorns on anyone you like.
+[brisk, practical, instructing] Thorns, Regrowth, Bulwark, and a bash for the piper. The tank keeps the rats on himself; the druid keeps the tank.
+[low, unhurried, setting the scene] Slowest and Dreadest. ... The giants have brought a rime-singer who mends them.
+[level, a plain warning] Jarl Hoarfrost fears nothing. His axe carries the winter in it, and the singer's torc is the shaman's.
+[brisk, practical, instructing] Silence the singer first: frighten her off, or kill her while the giants are slowed. Then the old way: slow, hold, and frighten the spare.
+[hushed, close, as if not to wake anything] Two Leashes, One Lamp. ... Two bound knights stand outside now.
+[low, level, a plain warning] The rooms hold ghouls whose rot does not wash off. The Oath-Keeper waits at the end, with a mace that burns the dead.
+[brisk but quiet, practical, instructing] Charm one knight, put the other to sleep, and keep the healing coming. The paladin minds the rot; the enchanter minds the leashes.
+[low, unhurried, setting the scene] The Whole Foundry. ... Flamecallers stand beside the witches now.
+[level, a plain warning] They aim at whoever is hurting them most. Forgemaster Clinker waits at the end, and his last knife is the best a rogue will find.
+[brisk, practical, instructing] The pet takes the breakers. The rogue has two soft targets and must choose the order. The witch mends; the flamecaller burns. Pick, and do it before you are seen.
+[easy, open, looking out over it] The Wall Itself. ... The rats come with wolves that bite hard enough to matter.
+[level, a plain warning, a little dry] A piper mends them. The Rat-Emperor waits at the end, in plate a tank would kill for.
+[brisk, practical, instructing] Thorns will not kill a wolf: pick those off by hand while the rats break on the tank.
+[low, unhurried, setting the scene] Hold, Mend, Hush. ... A barracks hall, four to a room, and a chanter among them.
+[level, a plain warning] A tank, a healer, and an enchanter or bard. Captain Thrum waits at the end and will neither sleep nor flee.
+[brisk, practical, instructing] One of you stands in front, one keeps them standing, one decides how many are awake. Sleep two, hold one, and kill them one at a time. Kill the chanter first.
+[low, unhurried, setting the scene] The Stamping Hall. ... A giant in every room, and it will not sleep.
+[level, a plain warning] When it stamps, everyone near it falls over. Thrum's Giant waits at the end.
+[brisk, practical, instructing] Only the tank stands near. Sleep the legionnaires, slow whichever giant is swinging, and root the second where it stands.
+[low, unhurried, setting the scene] Three Leashes. ... A pit with no armour among you and nobody to heal you.
+[level, a plain warning] Magician, necromancer, and an enchanter or shaman. Three pets, three masters, and Pit-Boss Cinderjaw at the end.
+[brisk, practical, instructing] The masters must never be the ones being hit. Send the pets in first, all three, and wait until the room is looking at them. Then burn the flamecaller.
+[low, unhurried, setting the scene] Three Leashes, No Fire. ... Slag-skins shrug off spells.
+[level, a plain warning] So the pets do the killing, and the three of you keep them at it. The Slag-Father mends himself.
+[brisk, practical, instructing] Mend them, quicken them, burn them out. The flamecallers and the witch behind are flesh, and they aim at masters: those are yours.
+[easy, open, looking out over it] The Long Way Round. ... Marsh oxen in threes.
+[level, a plain warning, a little dry] A ranger or druid, a wizard, and a bard. The Bell-Ox at the end cannot be rooted.
+[brisk, practical, instructing] Too strong to stand before and too slow to catch a marching song. One of you snares, one burns, one keeps everyone walking.
+[low, unhurried, setting the scene] The Byre. ... The same oxen, indoors, with nowhere to walk them and no snare that takes.
+[level, a plain warning] So nobody walks. The Byre-Bull at the end will not sleep, but roots hold him.
+[brisk, practical, instructing] One ox sleeps to the Lullaby, one stands in roots, and the third is burned where it stands. The druid might ask an ox to stand in front.
+## edda
+[low, reading it out, slow] Ford to stone, at dusk. [turning to the old sheet, quieter] First article. The lamps to be lit, that we be counted. I told you once that nobody living knew what the counting was. I had it for a clerk's word. The toll, counting heads.
+[slow, working it out aloud, something like wonder] It was never the toll. Something up there was counting us, kindly, by our lights, since before Orlenne had a wall. And when the city got itself a dragon on a chain it stopped lighting them, because who wants to be counted by a thing you own? And the Hall kept one over the door, lit at noon, for three hundred years, with no notion why. Like a dog waiting at a gate.
+[brisk, a decision made] So. The dead-share. A third of the take for a year, to the kin of every name with a line through it, and the name's not struck till it's carried. You said yes to that on a mountain, for dragons. [almost a smile in it] I carried one late for twenty years. I'm not having this Hall carry another.
+[quiet, firm, an order given gently] [writing, not looking up] We light them tonight. All of them, ford to stone. Then south, your faceless woman says, and then north. I'll count you out and I'll count you back.
+[a breath let out, relief kept small] And all of you back. [slower, writing] That's the whole of what I want from any day. I've said that to you before and meant it more.
+[level, passing on a report, uneasy under it] Maren came down an hour ahead of you and wouldn't come in. She said there's a woman up there standing by a chain, singing two parts, who told her to go home. She said the lintel was a roll, same as I thought, and that we've closed it.
+[low, heavy, plain] [very quiet] I know what the Hall owes on a line, and I know what it is to have nobody left to carry it to. I'd hoped to get through the rest of my life without learning that at a bigger size. Go and eat. They'll want to cheer you, and you earned it, and that's the worst of it.
+[sharp, quiet, each one set down] Say them again. Who is warm. Who is patient. Who is hungry. Who remembers.
+[flat, certain, a clerk who knows a ledger] That's not a boast over a door. That's a roll. Names, and what each one's for. I keep one. You don't write down what a body's for unless you'd have to cover for them if they dropped.
+[slow, grim recognition] And the dead one on the Aerie, who doesn't know it and won't stop. I know her too. That's Brann at his forge, and the Regent in his chair. That's somebody who can't be spared from a watch because no relief ever came. Somebody up that mountain is short-handed, and has been for a very long time.
+[low, ashamed and angry at once] [barely above a whisper] And the Hall goes up there for scales. I've a column for it. I was proud of the column. If it's a roll, somebody keeps it, and we have been putting lines through it. I know what the Hall owes on a line. I'd like to know who to.
+[dry, matter of fact, an old duty] Climbers' book. The Hall used to stand surety for folk going over the Wyrmspine: write them in at the ford, strike them when they came back down. Nine went up in the spring after the mountain went quiet, to see whether the old dead one on the Bone Aerie was dead yet. None's been struck.
+[dry, a little fond of fools] They'll have left a cairn. That sort always does; it's the last sensible thing they do. And past the Aerie there's a hall with writing over the door, that Maren wants and can't climb to.
+[plain, asking a favour she dislikes asking] I want to know whose names to put a line through. Will you go up for the count?
+[clipped, dry, in earnest] Count yourselves first. Then again at the top. It's the second count people skip.
+[reading aloud, formal, then dry] The articles. You've signed under them, so you'd best hear them once. First: the lamps to be lit at dusk, ford to stone, that we be counted. Nobody's lit a way-lamp in forty years, and nobody living knows what the counting was. We kept the one over the door.
+[level, each word weighed] Second's the one I taught you: one at a time. Third is the dead-share. When a Lamplighter doesn't come back, a third of the Hall's take for a year goes to their kin, and the Hall carries it to their door itself. The name isn't struck from the book until it's been carried.
+[quiet, shut, not today] [closing it] There are three names in here not struck. Don't ask me today.
+[quiet, final] It's counted. I've the book.
+[brisk, dry, a word at the door] A word before you go out again. The duos and trios are open to you now. Two or three of you, the right two or three, and nobody else in the room.
+[warming, a quartermaster's relish] Every seat comes home with something of its own, and nobody else in the land is giving it away. A blade that drinks. Plate a tank would kill for. That's what you'll be wearing when you go up against what's waiting at the top.
+[brisk, practical] Each pair has someone in it a full group leaves at home: a knight, a ranger, a druid, a bard, one with a pet. Bring them. I've marked the ones you can field.
+[pleased, a little incredulous] Six recruits came back from the Watch, and every one of them is a level or two higher than when they went. Did you see that? Nobody told them to fight. They stood in your thorns and the swarm did it for them.
+[brisk, practical, teaching] You can do that with your own. Take a druid along as a helper, outside the group, with whoever is behind: thorns on them, heals when they need it, and keep your own hands off the kills. The kills are theirs, and so is the learning. It's the quickest way I know to bring someone new up to the rest of you.
+[brisk, dry, sending you off] And the commissions are open now. Gear for one class, won by others: a knight and a ranger fighting for a warrior's shield. Go and see who you'll need.
+## tam
+[booming, delighted with himself] Lamp oil! Forty lamps, ford to stone, every dusk, and who's the Hall's factor? [a real laugh]
+[quieter, the laugh gone, shaken] My youngest asked who they're for. I said: so we're counted. She said, by who? I've four children and that's the first time one of them has frightened me.
+## pell
+[slow, turning it over, a low whistle in the voice] No fire owed and none kept. What sleeps above sleeps of its own will. So that's where she went: out of the bargain. Off the edge of the paper.
+[creaky, musing, half amused] And small and neat, the scratching, you say, and in trade-tongue. I've carried that hand over the river forty years and taken its nails. She gets about, the tinker's sister. Or she heard it through the rock and paid somebody to climb.
+[slow, troubled, lower as it goes] They all heard her. I'll tell you what I don't like. I've the remembering of every Pell there's been, and I never once wondered who we had the trick of it from. It isn't a thing people do. Take it to the archive lass. It's her blood went up that road.
+[slow, remembering something that is not his] There's a piece of the remembering I never had cause to take out. The Pell that carried the woman with no face in the water: he didn't put her off at any landing. She had him pole on past the last weir, to where the river's a stair, and set her down by a stone. Square letters. He couldn't read, and I can't read it for him now.
+[hushed, slow, an old ache] Then she walked up the giants' road in court shoes. He watched till the snow took her. That's the end of what I was handed, and it's sat in me forty years like a stone in a boot.
+[gruff, then asking plainly] It's the frost giants' road now, and a jarl called Hrothmar holds it, who'd not let a ferryman by. You've been letting yourselves by things all year. Will you read the stone for me?
+[dry, knowing] Read what's under it and all. Folk who cut stones say what they were told to. It's whoever comes after with a knife that says what happened.
+[wondering, slow, a little afraid] Lamps on the ford road. I stood in the boat and watched them go up, one after another, and I knew the order they'd be lit in before they were. That's remembering, that is, and not mine.
+[musing, then very quiet on the last words] There was a Pell who was paid to carry the first lamp oil over. Paid by what, I can't get at. But it's from then we have the trick of handing it down. [a long look away] I think it was wages.
+[low, tired] It's read. I'd as soon it hadn't needed to be.
+[slow, creaky, a flat warning] You've no druid and no ranger, and this is the wrong wood to be without one. Touch one wolf and the whole pack is on you in the same breath, and there's no singing a beast to sleep or slowing its jaws. Go back and fetch a woodsman, or go and hunt frogs instead.
+[slow, creaky, explaining a trick] A beast won't come for a druid or a ranger, not even when its packmate yelps. So your woodsman does the fetching here, and nobody else. One arrow, one wolf, walk it back. Anyone else throws the first stone and you get all four.
+[gruff, urgent, told you so] That's the pack, all of it, and that's how it will come every time. Beasts don't stop to think the way orcs do. Only a druid or a ranger can lift one out of a pack without the rest following. Run for the road if you still can.
+## ilse
+[urgent, hushed, counting under her breath] Here. And here. Do you hear it? No, why would you. There are rests. Four beats where nobody sings, and then they come back in a third higher, as you would if someone had just answered you.
+[precise, soft, dawning sorrow] This is one part. It was written for a great many voices, and they have kept theirs perfectly for longer than they can remember, and forgotten that there were others. They stand in a fane and leave silences for a choir that is not there.
+[quiet, careful, troubled] And he who is the garden breathes what they burn, and is the gentler for it. They keep a wyrm drowsy with smoke so that he will go on doing his part in his sleep. [a long pause, then dry and sad] It is kinder than a chain. I notice that is all I can find to say for it.
+[level, exact, refusing to flinch] You killed the hierophant. I asked for a wall, and I did not ask what stood in front of it. Nobody is burning the censers now. I am in no position to be shocked; I learned Slack from an order that drowned a city. But somebody should write down who sings his part when he wakes.
+[hoarse, bright, pleased to be telling it] Oolu had a guest at Slack. One of the scaled people from the fen beyond the mountains, come a very long way to stand at the back and listen. It left before the close. Oolu says it wept, or did what they do.
+[hoarse, precise, growing certain] It left this. [holding it out] Four lines, each resting on the one before. Seed before root, root before leaf. That is not a prayer. A prayer asks. That is an order of service.
+[hoarse, formal, a request] They keep a fane in Sallowmere and a garden behind it, and their hierophant does not receive. I should like the whole of what they say, as it stands on their wall. Will you bring me the litany?
+[soft, an old hurt said lightly] Mind the handprints, if there are handprints. With us it was a row of little blue cups. One was mine.
+[hoarse, very quiet] I have it by heart. I find I leave the rests.
+## maren
+[rapid, exact, a scholar's relish turning bitter] Sleeps of its own will. That is a term of art. Orlenne put it on a boundary: we attest that what is past this stone has agreed to nothing. Somebody was honest for the length of one sentence, three hundred years ago, and then went back down and forged a link for her anyway.
+[slower, something like envy] And Ysolde read it on her way past. She would have. She read everything, and then she did the thing nobody else in my family has managed. She went and asked.
+[stiff, formal, a recital] FORMALLY. There is no evidence she reached the top. [stopping herself, then plain and angry at herself] No. I'm not going to do that any more. There's no evidence because nobody went to look, and nobody went to look because the one who should have was indexing barley.
+[low, intent] They all heard her, and she has stopped. Whatever is up there has had a season to think about that. I want to know what a dragon does when it is owed and nobody has rung a bell.
+[level, exact, reading a record she knows by heart] Halvard had her called three times on the last night, and she was not present, and he had her glass carried in instead. I have read that line a hundred times as a piece of his cruelty. It is also simply a summons that was never answered. It is still open. She was a Marrane, and so am I.
+[careful, then very even, holding it down] There's a line in the physicians' bench-book that I indexed and did not read. The body, having no likeness to grow old in, cannot finish. They took her likeness before she left. [very evenly] I have always rather hoped she got away. I had not asked myself what from.
+[resolved, quick, then asking outright] I am going up to the Open Sky, behind you, because whatever is at the top has been owed an answer by my family since before that roll was punched, and you are the only people I know who can get an archivist up a mountain. I won't ask you not to fight. I'm asking you to let me answer first.
+[warm, quick, a breath of a laugh] Thank you. If I go formal up there, tread on my foot. She's hearing it straight from one of us or not at all.
+[lighter, fond, a little rueful] She came down as far as the Toll Stone and not a step past it. She says she left the Compact at that stone and will not walk back in. I go up on market days. She corrects my catalogue.
+[quiet, worried, thinking aloud] She can't finish, you know. Not without the likeness, and the likeness is in a mirror upriver with her handwriting on it, and neither of us knows how the two are put back. The physicians had the art from somewhere south, over the water. Glass, she said. Done once before, and done wrong.
+[rueful, quiet] I asked her whether it was enough. Halvard's question. I'd had it saved up for eleven years and I gave it to the wrong ancestor. She said: ask me when I've a face to answer with.
+[stiff and formal, then letting it drop] I didn't answer first. [plain, tired] I'm not blaming you. I was a long way behind you on the path, and I'd stopped to get my breath, and by the time I had a sentence ready the sky had come down.
+[small, level] She's still up there. She sent me home. She said one Marrane on that mountain was already one more than it had asked for.
+[quiet, even] It's answered. Not by me, or not only.
+[stiff, formal, a recital] Called three times. Not present. [breaking, in her own voice, small] I'm sorry. I had a sentence ready. I'm Maren. I think I'm yours.
+[level, owning it, quick before she can soften it] It's free. They carried it down themselves and laid it on the chain, and rang nothing. I argued for the bells. I want that heard too. I was wrong, and they did it anyway.
+[refusing the formal voice, flat, every word paid for] No. [flatly] The mother's dead. We rang the bells and a handful of them killed her. The child is in the forge where it always was, kept warm, and my town is rich on it. Six of these people stand at the door in shifts.
+[level, hiding nothing, steadier at the end] The mother's dead. We rang the bells and they killed her; I told them to. The child we gave to the goblins, who had heard her through the rock all their lives. It's being told everything. I am to go under the mountain myself, to be the one of our name it can ask.
+[flat, exact, counting it out] Dead. Both. They killed the mother, and then the coals were raked out of the first crucible so that nothing would ever be owed again. One woman put her name to it alone. It took four days.
+[quietly, then pleading plainly] QUIETLY. Edda will know. Come down with us. Please. There's a glass in my archive with your handwriting on it, and I've nobody to check my reading against.
+[rapid, exact, interested in spite of herself] Living glass. Whatever you cast at it slides off: it will not sleep, will not slow, will not be rooted, and a bolt does a fifth of its work. It heals over if you dawdle. What breaks it is plain force and plenty of it: fists, knives, arrows, and a second shield to hold the one you are not hitting.
+[level, exact, firm advice] I would not go further as you are. There is no one here who breaks things for a living. A monk, a rogue, a ranger: two of them at least, and a paladin or shadow knight to stand beside your shield. Your enchanter can stay home for once. If they are too green, the Giants' Forge will season them.
+[level, exact, dropping the formal voice as she goes] I have written 'the archivist' again. I mean me; I shall try to stop. I go up to the Toll Stone on market days and am corrected by a woman who cannot die until I find out how to give her back her face. The physicians had that art from the south, where she says all of this was done once before, with glass, and done wrong. So that is where the account goes next. I used to believe that my family's story was a debt. I think now that it was a rest: four beats where somebody was meant to answer.
+[level, exact, rueful, quiet and afraid at the end] I have written 'the archivist' again. I mean me. I had the question ready and I was not there to put it, which is how my family generally manages. One voice is holding the whole count now, and it is a human one, and it is my grandmother many times over, by way of a margin. She told me, before she sent me down, that it was done once before in the south with glass and done wrong, and that what listens under the northern ice is listening harder. So that is where the account goes. We are very strong. I have begun to wish it were the kind of trouble that helped with.
+## hesk
+[slow, wary, hands gone still] A choir of them, is it, up the mountain. All saying it north. [stopping]
+[quick, hoarse, working it out, uneasy] Skrit said the Sleeper. King's word, old word; my grandmother's grandmother had it. Nix never did. Nix said she. I took it they were the one thing. We're not a people who keep two words where one will do. You carry nails by the weight.
+[very quiet, a real question] So what's the old word for?
+[quick, hoarse, a tinker's verdict] That's quarry stone that got up and walked. A sword takes a chip off it and the chip grows back. Fire, frost, rot, anything out of a spellbook goes in as deep as ever. It's slow on its feet and it can be rooted, so hold it still and burn it down in one go.
+[sardonic, quick, counting on his fingers] Who's doing the burning? I count nobody. Wizard, magician, necromancer, druid: you want two of those in here, and I'd take three. Steel won't do it. If they're not grown yet, take them down the Cinder Tunnels with a stronger friend walking beside as a helper.
+[quick, hoarse, exasperated, then plain] Look at it. You've hit it for all it's worth and it's still whole. It mends faster than you're hurting it, and it'll do that all day. Either everyone hits it at once with the thing it can't shrug off, or you walk away now. The name under its health tells you which thing that is.
+## sela
+[quiet, level, the laugh bitten off] You told a dragon the Hall would pay its dead-share. [almost a laugh] I waited twenty years for mine.
+[quiet, guarded, flat] I'll light the stone end. It's by my wood. Don't thank me. I want to see whether anything looks down.
+[quiet, level, at a distance] They're ringing bells for you in the square, and the mountain's quiet, I hear.
+[low, exact, no comfort in it] I know what a wood sounds like when the last of something has gone out of it. It isn't peace. It's only fewer.
+## ysolde
+[controlled, cold, court-bred, worn thin] You've done it. I heard her part stop. I have heard a great many stop.
+[level, dry as dust, without self-pity] I sang beside her for three hundred years. I know her line as well as my own; I shall have to. Go down. There is nothing more up here that you can kill, unless you count me, and that has been tried by experts.
+[level, exact, almost fond] She has gone up into the north wind. She will be back on this rock at the turn of every season, to hear what you have learned to carry, and she will not be gentle about it. It is how they teach their young. Nobody dies of it who doesn't insist.
+[dry, quick, an aside] Take the girl down. She keeps looking at where my face should be, and it's making her formal.
+[dry, patient, faintly amused] You came back up. Ask me about the link, or the child, or what she asks. I have nothing but time. The physicians saw to that.
+[dry, court-bred, unexpectedly gentle] You have Halvard's hands. Poor girl. Sit down, all of you. She knows you are here and she is in no hurry; she has never been in a hurry in her life. I am Ysolde Marrane. I am what closes the link.
+[level, exact, iron under it] Before any of you touches steel, one of my name is going to tell her the truth about the child. It will be the second time that has happened. I did the first.
+[controlled, exact, a cold wonder at it] My husband's grandfather had it forged for her, and carried up, and left open against the day she agreed. He believed she was holding out for terms. They cannot be taken from, you see. It isn't that they forbid it. They have no word for it. Nobody had ever taken a thing from a dragon without asking, in all the time there had been dragons, until a Marrane lifted an egg from under a sleeper. They still don't understand what we did. They only know that it was done.
+[level, quiet, the last sentence barely said] So I came up and gave her the one thing my family understood. A hostage. One of ours for one of theirs, and I told her why, which was the part that was new. I sat down in the gap. She asked whether I consented. It was the first time in my life that anyone had.
+[matter of fact, tired, dry on the last line] And then there was the singing to do. Vaskyr had turned her voice down the mountain, to the child, and her part was going unsung. The Elder took it, with her own. Sevrane on the Aerie died forty years in and would not stop, because who else was there? I learned what I could. You would be surprised what a throat can do when it cannot wear out.
+[slow, quiet, something unclenching] She knows. She has known since the dusk it happened. Vaskyr came over the spine with it in her mouth, and there has been a new voice in the north ever since, very small, and flat. She wanted to hear whether you would say it straight. And I wanted to hear it said at all.
+[quiet, surprised at herself] Three hundred years I have sat here as surety for a thing I could not do myself. I had thought that when it was done I should feel discharged. I find I only feel that I may stop counting. Now hear what she asks.
+[cold, bitter, court-bred, held hard] So there are Marranes in Orlenne again, with better bread. I drowned a city to stop that. You'll forgive me. I am told it is a fault in me that I mind.
+[level, a cold warning, slower as it goes] She heard Vaskyr stop. She did not know why until now. She is not angry. I want you to understand how much worse that is. She is doing a sum. There is a voice in your crucible that has not yet said its first word. Hear what she asks.
+[dry, exact, grudging and then not] You killed the mother and then asked the child's leave to be forgiven. That is a Marrane all over. It is also the best one I have heard of.
+[quiet, reporting, a little wonder] She heard Vaskyr stop. She has listened since for the little one, and hears it turning toward small rough voices, through rock. She says it will be asked, then. She says that is more than was done for any of them. Hear what she asks.
+[very quiet, level] She says: two. That is all. She says it the way your guildmistress would, I think, from what I have heard through the stone of your guildmistress.
+[level, cold, without mercy or blame] I am not going to tell you it was wrong. I sat my husband in the dark for three hundred years on a principle. But you thought it was the last line in the book, and it was two lines in hers. Hear what she asks.
+[level, exact] One of my name will tell her. Not before they know it themselves. And then there is what she asks.
+[patient, exact, explaining to people who will not like it] It isn't vengeance. Put that out of your heads; it is a thing people do. What you call the brood is a choir. Each of them sings one line, north, all its life: I am here. Something under the ice at the top of the world is listening for all of them, and while it can hear them all, it sleeps. I was never told what it is. I was told what it is to them, and the word was the one Vaskyr used to the egg.
+[level, a list read out, tired at the end] The Hall goes up these mountains for scales. The rime wyrm. The dreamer in the garden. The four in the hall below, who were holding more parts between them than I could number. She does not call it murder. She calls it a count, and the count is short, and she is old, and I am one woman with a borrowed line.
+[formal, slow, the asking itself] So she asks. She can do nothing else; it is the whole of their law. Will the Lamplighters answer for them? For every name you have put a line through. I don't know what it will cost you. South, first, I think. It was done once before, down there, with glass, and done wrong. Then north.
+[dry, level, a warning without heat] Or you may go through that arch in arms. She will meet you. She has no word for that either, but she has watched us long enough to have learned the thing itself.
+[quiet, formal, something set down after a long time] She consents. So do you. I have sat three hundred years in the place where that was missing.
+[puzzled, careful, repeating it exactly] She says one thing more, and I can make nothing of it, so I shall give it you as it came. She says your road used to be lit. From the ford to the stone, at dusk. She says that is how she used to count you. I never saw a lamp on that road in my life.
+[level, final] It is answered, one way or the other.
+## orlenne
+[grave, formal, read slowly from stone] HERE THE COMPACT ENDS. BEYOND THIS STONE NO FIRE IS OWED AND NONE IS KEPT. WHAT SLEEPS ABOVE SLEEPS OF ITS OWN WILL.
+[grave, formal, read slowly from iron] Cast into it: FOR THE ELDER, WHEN SHE CONSENTS.
