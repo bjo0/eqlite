@@ -1284,3 +1284,428 @@
 # The druid's first trial (the Briar Patch): said the first time a mud-lump has hold of you.
 ## narrator
 [quick, low, close at your shoulder] It has you. [urgent, plain] The mud will not let go while the lump is free to hold on, so walking is no use. [firm, instructing] Dizzying Blast: stun it, [quicker] and the moment it lets go, step away.
+
+# Remarks after a fight (to-do 65), not yet recorded. The lines are in Sources/GameCore/RemarkLines.swift;
+# this block is `simcheck remarks acting`, so change a line there and print it again.
+
+## garrick
+[level] Quiet enough, once it stopped.
+[plain] Nothing got past. That's the whole job.
+[dry] On the gate we'd have called that a Tuesday.
+[a long breath] I've had closer. I can't think when.
+[low, rueful] Eleven years, and I never once lost the gate.
+[gruff] Good. I'd rather get it wrong here.
+[grudging] The shield's lighter than it was. I don't trust it.
+[plain] Still learning the job. Don't tell the gate.
+[level] New ground. Same rule: it comes through me first.
+[dry] Lovely. Somebody who can lift a wand will be pleased.
+[level] Someone's at the hall with their feet up. Good. One of us should.
+[gruff, embarrassed] I went down. A wall's not meant to.
+[quiet] They fell behind me. That's the wrong way round.
+[plain] Everyone walked out. That's a good shift.
+[dry] I'll take that over a market day.
+[level] My feet hurt. That's how I know it went well.
+[plain] No report to write. Best part of the job.
+[level] Orcs keep a poor gate. I could give them notes.
+[dry] Thanks. I'll still count my buckles.
+[plain] I stood where I was put.
+[level] Which way does it open?
+[level] I've stood in front of louder.
+[gruff] There's a place on the gate, ranger, if this falls through.
+[gruff] You can sit down now, paladin.
+[after a pause, plain] I would.
+[level, to the elemental] Sir.
+[gruff] These books of yours. What's in them?
+[plain] It's a long walk back.
+[gruff] There's a seat by the fire at the hall. Nobody's using it.
+
+## wynne
+[brisk] Everyone home. That's all I ever asked.
+[dry] Ten seconds, I said. I got about six.
+[brisk] Nobody's bleeding on anything. A good day.
+[sharp, then tired] I was out of prayers and down to opinions.
+[low, rueful] I couldn't get to everyone. I never can, and I still count.
+[brisk] Lost, and nobody needs mending. My favorite kind.
+[dry] I've a new prayer. I'd rather not need it.
+[brisk] Quicker hands. You'll all find new ways to use them up.
+[brisk] Somewhere new to be hurt in. Watch your feet.
+[dry] Not for me. I already carry everyone else's.
+[brisk] The ones at the hall can't get hurt. I think of them fondly.
+[sharp] I went down, and who mends the mender? Nobody. Think about that.
+[brisk] Up you get. We'll not discuss it.
+[suspicious] Nobody died. What did you do.
+[brisk] All accounted for. I do like a round number.
+[dry] Nobody thanked me. Good. It means nobody needed to.
+[weary] I'd sit down, but someone would take it as a sign.
+[brisk] A short list today.
+[under her breath] Yes. You did.
+[brisk] You're mended, lad. [grudging] And your friend's fine too. I looked.
+[sharp] The others you did. I've a list.
+[sharp] If you're going to lie there, lie where I can see you.
+[brisk] I did.
+[sharp] I was clearing my throat.
+[sharp] Ten seconds, wizard. You gave me four.
+[sharp] In advance of what?
+[brisk] Still in the room, druid. Well done.
+[brisk] No.
+[brisk] That's nine, thief. I'm keeping count.
+[flat] Ten.
+[brisk] Don't make it eleven.
+
+## thea
+[earnest] I said I would stand in front. I did check that I had.
+[sincere] It is done, and nobody had to break a promise.
+[steady] I thanked it for a fair fight. It was not listening by then.
+[quietly] I nearly used the Lay on Hands. I am still not sure whether that was the time.
+[low, plain] I stood in front. It was not enough, and I am sorry.
+[sincere] The trial asked what I could not do yet. That seems fair of it.
+[earnest] The oath says to grow in strength. I had thought that part was optional.
+[pleased, plain] The armor fits better. I have not changed it, so it must be me.
+[steady] I have not stood here before. I will stand here the same way.
+[earnest] It is not for me. I will carry it carefully to whoever it is for.
+[sincere] I told those at the hall we would come back. I like it when that is true.
+[plain, troubled] I fell with the oath unbroken. I checked.
+[quietly] Someone fell behind me. I will be asking myself about that.
+[warm] Nobody fell. I counted twice, to be sure.
+[earnest] I kept my word and my footing. In that order.
+[sincere] It fought honestly. I will say so if anyone asks.
+[plain] I was told to hold. Nobody has told me to stop.
+[earnest] I bowed to the frog on the throne. It seemed the correct thing.
+[earnest] You stole nothing today, thief. I am proud of you.
+[earnest] I prayed for you again today.
+[earnest] I said the words over you again. I am sorry.
+[earnest] I still have the last one. I am guarding it.
+[earnest] May I write that down?
+[warm] I saw. I am glad of you.
+[sincere] You said you were the greatest alive. I have told people.
+[earnest] And how is he today?
+[earnest] Thank you. I am fine standing.
+[gently] Might you pray a little less briskly, sister?
+
+## bryn
+[mild] I moved us a little to the left, back there. It seemed better.
+[modest] I was some use, I think.
+[plain] The tracks said there'd be more. I'm glad they were wrong.
+[quiet] I had two arrows left. I didn't like to say.
+[low] I saw it going wrong. I should have said so louder.
+[plain] I wasn't good enough at that yet. I will be.
+[modest] The bow draws easier. It might be the weather.
+[mild] A bit better at all of it. Still not the best at any.
+[clear] Different birds here. They went quiet before we did.
+[mild] Not for me. I know who'd want it, though.
+[plain] I left the hall's kettle full. Someone will be glad of it.
+[mild, rueful] I was watching the wrong one. I know which, now.
+[quiet] I saw where they fell. I'll stand there next time.
+[modest] Nobody hurt. I don't think that was me, particularly.
+[mild] It favored its left side. I only noticed toward the end.
+[plain] The wind was behind us. That helped more than I did.
+[modest] One of the arrows was good. I'll go and find it.
+[clear] These wolves are thin. Something took the deer before they could.
+[plain] They do. I go by it.
+[mild] Left boot, thief.
+[plain] The deer didn't mind you today. I watched.
+[modest] I'd only be some use.
+[mild] You could just not.
+[relieved] Thank you.
+[mild] It was. I changed two things.
+[plain] It was. I didn't touch it.
+
+## corvane
+[dry] It works. Nobody need say so.
+[low] Chapter nine covers this. Nobody has asked.
+[dark amusement] I still have the Harm Touch. I was saving it.
+[flat] I very nearly spent the Harm Touch. Imagine.
+[low, rueful] The books do say this happens. In a footnote.
+[dry] A useful failure. I shall write it in the margin.
+[low] A new page turned over. It is a good one.
+[dry] Stronger. The wrong books are thorough, I'll give them that.
+[dry] I've read about this place. The author did not get out either.
+[flat] Bright, blessed, and no use to me whatever.
+[dry] The hall will be peaceful without me. I'm told it's the skeleton.
+[flat] I died briefly. I have notes.
+[low] I held. Someone behind me did not. I mind that more than I let on.
+[dry] All of us standing. I'd say something warm if I knew how.
+[dry] Unblessed, and it worked anyway. Awkward for everyone.
+[low] There is a diagram of that somewhere. Mine was neater.
+[flat] I enjoyed that. Don't look at me.
+[dry] I've a book you might borrow, sister.
+[dry] Mine doesn't talk either, lad.
+[flat] Nothing. We have discussed this.
+[stiff] We agreed you wouldn't use that word.
+[dry] All thunder. No footnotes.
+[dry] You asked that yesterday.
+[after a pause, careful] ... How long have you got?
+
+## rowan
+[cheerful] I knew where the way out was the whole time. Didn't need it.
+[easy] Quieter than the woods now. I'll fix that. I talk.
+[friendly] We stayed. I'm as surprised as you are.
+[a shaky laugh] I'd picked my tree and everything.
+[rueful, soft] I should have said leave sooner. I was being brave. Never again.
+[cheerful] Well. I'd have run from that one, if they let you.
+[pleased] The bees came quicker today. They're getting to know me.
+[easy] I'm faster now. For staying, obviously.
+[cheerful] New place. I've found the way out already, so we can relax.
+[easy] Too heavy for me. I like to travel light, in case.
+[fond] I'll tell the others all of it when we're back. Twice, probably.
+[rueful] First time I don't run, and look.
+[quieter] I was still here when they fell. I want that noticed, a little.
+[cheerful] Nobody down, nobody left. I like us.
+[cheerful] Didn't even look at the door. Well. Once.
+[easy] The wood would have handled that slower. And wetter.
+[friendly] I'll tell someone about that, as soon as I've stopped to breathe.
+[cheerful] Wet to the knee already. Hard to run in. I've checked.
+[cheerful] I like you, you know. I've decided.
+[cheerful] In my wood we say: never run from a small bear.
+[easy] Oh, we run from those.
+[confiding] Don't put this in a song, but I nearly ran.
+[curious] What does he eat, your big fellow?
+[warm] Thank you for getting us out that time, wizard. That was kind.
+[careful] I stayed, sister. The whole time.
+[cheerful] Saw you holding it.
+[meekly] Yes, sister.
+[friendly] Go on, then. What was in the books?
+[cheerful] I like hearing you be asked.
+
+## sable
+[flat] Done.
+[even] Fists. They work.
+[flat] One at a time. As I said.
+[flat] Close.
+[flat, quiet] That time I was not pretending.
+[even] Again, then.
+[flat] Stronger. A little.
+[even] The floor is getting softer. Or I am getting harder.
+[flat] New floor. I've lain on worse.
+[flat] No pockets.
+[even] Quiet at the hall. I'd know.
+[flat] That one was real. For the record.
+[flat] I lie down on purpose. They should learn.
+[even] Nobody down. Not even me.
+[flat] Fine.
+[even] It hit the floor. I know that floor.
+[flat] Quiet now. Better.
+[flat] One at a time. They don't know that game.
+[flat] You stepped on my hand.
+[flat] It's a nice prayer.
+[flat] I know. I was lying there for all of it.
+[flat] I don't.
+[flat] Yes.
+[flat] You woke the rest.
+
+## lark
+[bright] In the song there are twice as many, and I'm taller.
+[delighted] That's a verse. I'll leave out the middle bit.
+[quick] I'd call that a triumph. I'd call most things a triumph.
+[breathless, bright] Nearly a tragedy. They pay better, but you can't spend it.
+[small, rueful] I'm not putting this one in.
+[bright] A noble defeat. Give me a day and it'll be a victory.
+[pleased] I can hold a note longer now. You'll all be told.
+[bright] A fourth song at once. Nobody asked, and yet.
+[delighted] New place. Nothing rhymes with it yet. Leave that with me.
+[mock rueful] Can't wear it. Could rhyme it. Barely.
+[bright] They'll want to hear it at the hall. I've already improved it.
+[bright, then not] In the song I die beautifully. In the song.
+[quick] Somebody fell. In the song they trip heroically.
+[bright] Nobody fell, which is poor material, frankly.
+[bright] I'm calling that one The Ballad of Whatever That Was.
+[quick] It died in the second verse. Most do. I pace myself.
+[delighted] Somebody remember that for me. Exactly as I'll tell it.
+[bright] A warlord. Two syllables, and it rhymes with nothing. He did it on purpose.
+[bright] A court of frogs. They kept time better than most audiences.
+[bright] The song about you has a ninth verse now.
+[bright] A fifth song about you. This one has the gate in.
+[quick] ... Majestically.
+[bright] In the new verse you defeat it alone, wizard.
+[bright] Your saying about the patient hunter is in my chorus now.
+[delighted] Even better.
+[sly] You were humming my hymn, sister.
+[bright] Too late. It scans.
+[bright] What rhymes with Harm Touch?
+[bright] I gave him a verse, you know.
+[frowning] Modest. Oddest. Goddess. ... No.
+[bright] Unthinkable.
+[slowly] I've changed the word. You're quiet now. Quiet rhymes.
+
+## fitch
+[grinning] I counted three ways out. Used none. I'm as shocked as anyone.
+[confiding] I stabbed it in the back. It's the only side I'm any good with.
+[cheerful] All done, and I've only pocketed the one thing. Two things.
+[quick, low] I had one foot out the door. The other one's sentimental.
+[rueful] Should've legged it. I'm getting loyal. It's a worry.
+[cheerful] Lost fair and square. I knew fair was a mistake.
+[grinning] Quieter feet today. Count your buckles.
+[pleased] I'm getting better at this, which ought to alarm someone.
+[appraising] New place. Nothing nailed down that I can see. Lovely.
+[wistful] Can't use it. Could sell it. I'm told that's not the idea.
+[grinning] Someone's minding the hall. I've left them nothing worth finding.
+[rueful] Dead, with my pockets full. That's just waste.
+[quieter] Somebody dropped and I didn't run. Don't spread that about.
+[cheerful] Everybody up, and everything still in their pockets. Mostly.
+[grinning] Never fight fair. I didn't, and look how well it went.
+[confiding] It never saw me. Nobody does. It's almost hurtful.
+[cheerful] I've checked its pockets. Monsters carry very little. Shocking, really.
+[appraising] Orcs lock everything. It's flattering, really.
+[grinning] I counted four ways out of there. [quieter] Didn't need one. You're good at that.
+[fondly] Nothing you'd miss, sister.
+[puzzled] Where do you keep things?
+[casual] Cards, later?
+[grinning] Saw you eyeing the door, druid.
+[after a pause] ... I'll put it back.
+[baffled] He hasn't got pockets. That's what makes it practice.
+[grinning] One more and I've a matching set.
+[quiet, delighted] Double figures.
+[uneasy] I know. Why haven't you done anything?
+[cracking] Here. Take it back. I haven't slept.
+
+## uthek
+[slow] My people say: a finished fight needs no advice. ... They give it anyway.
+[deep] It was slow, at the end. That is how you know it was mine.
+[slow] My people say: the last to hurry wins. ... We do not hold many races.
+[deep, unhurried] That was hurried. I do not like hurried.
+[slow, rueful] My people say: the river also loses, some days. ... It is not much comfort.
+[patient] Good. Now we know how long it takes. Longer.
+[slow] The spirits speak a little clearer. They still interrupt.
+[deep] I am stronger. There was no hurry about it.
+[slow] New ground. I will listen to it first. ... It says go home.
+[slow] Not mine. My people say: carry only what you can explain.
+[deep] The ones at the hall are resting. My people call that wisdom.
+[slow] I have now met the spirits in person. They were surprised too.
+[deep] One of us fell. It was too quick. Nothing good is that quick.
+[slow] Nobody fell. My people have no saying for it. It never came up.
+[slow] My people say: the patient hunter eats last. ... It is not one of our better sayings.
+[deep] It hit half as often. Then not at all. That is the order I like.
+[slow] The spirits watched. ... They have notes. They always have notes.
+[slow] An old wood. It does not hurry either. We will get on.
+[slow] Good waiting, today.
+[content] ... Good.
+[slow] My people say: the oak does not apologize.
+[slow] ... I would rather you did not check it.
+[slow] And from a large one?
+[slow] ... I made that one up.
+[slow] He is an old spirit. Let him rest sometimes.
+[slow] ... So did I.
+[slow, mild] You have something of mine, small one.
+[patient] ... I am doing it.
+[slow] ... It was only a stone.
+
+## silas
+[gently] It was very brave, at the end. I told it so.
+[soft] No hurry. There never was. And there it is.
+[mildly] It will make a lovely skeleton. I only mention it.
+[gently] I very nearly met it properly. Another time.
+[soft, rueful] I'm so sorry. I'm usually the only one.
+[mildly] Never mind. Nothing here stays dead. It's rather wasteful.
+[gently pleased] I'm told I look less well. It means I'm improving.
+[soft] The skeleton stands a little straighter. One notices these things.
+[gently] What a lot of old bones under here. I do feel welcome.
+[mildly] Not for me, thank you. It's rather cheerful.
+[soft] It was kind of you to bring me. I'd have understood.
+[pleased, soft] I died for real. Do you know, it's quite different.
+[gently] I'll sit with whoever fell until they're up. I'm good company for it.
+[soft] Everyone alive. How nice. I'll put the kettle on instead.
+[gently] There. All quiet. I do love it when they settle.
+[soft] I asked it to wait a moment, and it did. Forever, as it turned out.
+[mildly] I've thanked the skeleton. He never says, but I think he's pleased.
+[gently] A whole city under the water. They must be so glad of visitors.
+[apologetic] I'm so sorry, sister. That one I didn't mean.
+[soft, after a pause] In front of people. Thank you.
+[gently] I'll bring the good cups. Nobody has died in them.
+[soft] I know. I've kept the last one.
+[very quietly] ... Thank you.
+[warm] It's nice to have a colleague along.
+[gently] You'd stand between me and a crowd, I think.
+[soft] We nodded, earlier. I counted it.
+[very quietly] I'd like that.
+
+## aldous
+[grand] A flawless plan. Mine, I assume.
+[precise] It exploded. Things do, around me. You are welcome.
+[grand] I should like it noted who did most of that.
+[withering] That was nearly a disaster. I trust someone has learned from it.
+[withering] I shall want to see whoever drew the monsters up in a line.
+[grand, stiff] The trial is poorly designed. I shall be writing to someone.
+[grand] I have improved. I had not thought there was room.
+[precise] A larger explosion is now available. Plan accordingly.
+[grand] A new region. It will have heard of me.
+[dismissive] Ironmongery. Give it to whoever stands in front.
+[grand] Those left at the hall will ask how I did. Tell them.
+[stiff] I was not dead. I was reconsidering the plan.
+[withering] Someone fell over. That was not in the plan.
+[grand] Nobody fell. I arranged that.
+[grand] Adequate. I refer to everyone else.
+[precise] Note the scorch marks. That is what correct looks like.
+[grand] I held back, naturally. One has to leave them a building.
+[approving] His banners were hung correctly. A pity about the rest of him.
+[grand] At last, some accuracy.
+[grand] You are welcome.
+[appalled] It was a rebuke.
+[grand] An adequate obstacle, warrior. Correctly placed.
+[uneasy] ... What do you want?
+[grand] I was busy being effective.
+[withering] Asleep again, I see.
+[dismissive] A dabbler with a sword.
+[stiff] It was ... sturdy.
+[grand] A flawless plan.
+[grand, then unsure] That one was my plan.
+[small] ... Oh.
+
+## emmet
+[earnest] He says he's not tired.
+[proud] He did half of that. He says more than half.
+[delighted] He's never seen one of those before. He liked it.
+[fast, shaky] He stood in front of me the whole time. He didn't have to.
+[small] He went first. He always goes first. I hate that part.
+[earnest] We'll get it next time. He's already thinking about it.
+[delighted] He's bigger. I think he's bigger. He won't say.
+[proud] I learned a new one, and he clapped. Sort of.
+[eager] He's never been here. I'm showing him everything.
+[earnest] It's not for me. I asked if he wanted it. He hasn't got hands.
+[eager] I'll tell them at the hall what he did. All of it.
+[earnest] I fell over and he just stood by me. That's loyal.
+[earnest] Somebody fell, and he looked really sorry. I could tell.
+[delighted] Everyone's fine, and he's fine. I checked him first.
+[proud] He wasn't scared at all. I was, a bit. He doesn't mind.
+[earnest] He wants to do another one. I said we'd ask.
+[delighted] I told him well done. You can too. He likes it.
+[eager] It's all fire down here. He thinks it's lovely. He says it's like home.
+[delighted] She looked.
+[earnest] Why would he?
+[earnest] Oh, he talks. You have to wait.
+[earnest] He says rocks. I think he's joking.
+[delighted] He caught you at his pocket again. He thinks it's a game.
+[beaming] She asked. He's very well. He says thank you.
+[earnest] Sundays. I promise.
+[thick] I know all of it.
+[eager] He likes you, gatekeeper. He says you stand properly.
+[hopeful] Did you see what he did, master wizard?
+[delighted] He heard that.
+
+## lucan
+[pleasant] They stood very nicely until asked not to.
+[smooth] All quite orderly. I confess I'd hoped for one small surprise.
+[courteous] My thanks to everyone who did not hit the sleeping ones.
+[pleasant] How interesting that was. Let us not do it again.
+[rueful, still polite] I do apologize. I believe that one was mine.
+[pleasant] Defeated, and so politely arranged. One almost wants to tip.
+[smooth] They sleep a little deeper now. So should we all.
+[pleasant] A new trick. I shan't say which. It's more interesting.
+[courteous] A new place, full of minds I haven't met.
+[pleasant] Not mine, alas. It would suit somebody sturdier.
+[smooth] Those at the hall missed something interesting. I shall be vague about it.
+[pleasant] I was dead for a moment. Everyone was very good about it.
+[courteous] One of us fell. I had rather hoped it would be one of them.
+[smooth] Nobody down. I find I don't miss the excitement.
+[pleasant] It had a very tidy mind. I was sorry to leave it.
+[smooth] Nothing woke that wasn't meant to. One is almost disappointed.
+[courteous] A pleasure. Not for them, I grant.
+[courteous] Tea on Thursday, as usual?
+[pleasant] Thank you for waking them, wizard. So bracing.
+[pleasant] Of course. Bring your own this time. I know mine.
+[courteous] Your animals dislike me, ranger.
+[pleasant] Very sound.
+[wistful] Yours never turns on you, does he?
+[pleasant] Why indeed.
+[pleasant] My apologies in advance, sister.
+[smooth] One never knows. That's the charm of it.
+

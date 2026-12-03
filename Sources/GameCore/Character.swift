@@ -471,5 +471,9 @@ public struct SaveData: Codable {
     public var ranks: [String: Int]?
     /// The story so far. Optional so that saves from before there was one still load.
     public var story: QuestLog?
+    /// Remarks already heard after a fight, by id: none is said twice in a save. Optional for old saves.
+    public var remarks: [String]?
+    /// Scenarios the guild has set foot in, for the remark on a first visit. Optional for old saves.
+    public var visited: [String]?
     public init() {}
 }

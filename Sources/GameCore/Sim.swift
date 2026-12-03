@@ -265,6 +265,11 @@ public final class Simulation {
     public var outcome: Outcome?
     public var kills = 0
     public var deaths = 0
+    /// Adventurers who have died at least once on this run, and whether the win, when it came, was
+    /// a near thing: half the party down, or those left standing on a third of their health. For
+    /// what is said afterwards (see `Remarks`).
+    public var fell: Set<UUID> = []
+    public var closeCall = false
     /// Experience multiplier the guild has earned: faster with each adventurer at the level cap (see AppModel.xpBoost).
     public var xpBoost = 1.0
     /// Group members who have been told they are too far below the group to gain experience.
@@ -837,6 +842,7 @@ public final class Simulation {
         for c in actors where c.alive && c.charmedBy == t.id { breakCharm(c) }
         if t.isCharacter {
             deaths += 1
+            if let c = t.character { fell.insert(c.id) }
             checkHints(death: true)
             // Dying takes back a little of what was learned, once past the first few levels. It
             // never takes a level: the loss stops at the start of the one you are in.
@@ -1018,6 +1024,9 @@ public final class Simulation {
             if !objectiveCalled { objectiveCalled = true; say("\(scenario.objectiveName) is \(objectiveDead ? "dead" : "gone"). Finish the fight.") }
             return
         }
+        let party = characters, up = party.filter { $0.alive }
+        closeCall = (party.count > 1 && up.count * 2 <= party.count)
+            || up.reduce(0) { $0 + $1.hp } < 0.34 * up.reduce(0) { $0 + $1.effMaxHP }
         outcome = .victory; fx.append(.sound("victory")); say(objectiveDead ? "Victory! \(scenario.objectiveName) is dead." : "It is over. \(scenario.objectiveName) is gone.")
         for r in scenario.prizes.compactMap({ Loot.items[$0] }) {
             var it = r.make(level: scenario.levels.lowerBound, rng: &rng)

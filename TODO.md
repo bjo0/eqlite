@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (74) and goes under the category it fits.
+takes the next number (75) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -22,11 +22,11 @@ takes the next number (74) and goes under the category it fits.
 - 72. What the game teaches a child who plays it (aims settled; nothing built)
 
 **Humor and music**
-- 65. Remarks: the adventurers say something after a fight (64 is done; free to start)
 - 66. Lark's songbook: the words (64 is done; free to start)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
+- 74. Record the remarks (about 20,400 credits)
 - 67. The singing test (about 3,000 credits)
 - 69. A lute figure for each bard song in a fight (a few hundred credits)
 - 68. Record the songbook and play it in the game (after 66 and 67; 50,000 to 60,000 credits)
@@ -198,22 +198,6 @@ rank carries over or starts again. The story for both is designed in `docs/world
 
 ## Humor and music
 
-### 65. Remarks: the adventurers say something after a fight
-
-From to-do 61. Today each of the fourteen speaks once, in the class guide, and never again. Give
-them somewhere to be heard. Text first; recording is a later run of `scripts/voices.py`.
-
-- When a fight ends, one or two of those who were in it may say a line, shown where the summary is.
-  What can call a line: a win, a wipe, a trial lost, who fell and who did not, a level gained, a
-  drop for somebody else's class, who was left at home, a narrow win, a first time in a zone.
-- Each line is tied to a particular event and to who is present, and is retired once heard. When
-  nothing unheard fits, nobody speaks. No line twice, per save.
-- Lines between two adventurers come from the table in to-do 64.
-- A first set large enough that a play-through to level 20 does not run dry; count them and say so.
-- `simcheck` checks that every line names speakers that exist and that every event has lines.
-
-Needs to-do 64, which is done.
-
 ### 66. Lark's songbook: the words
 
 From to-do 61. No credits needed; this is the writing, so that recording (to-do 68) is only
@@ -235,6 +219,12 @@ Needs to-do 64, which is done. Original in words and tune; nothing borrowed.
 
 Nothing here can be done until the month's credits reset on 2 January 2027. In the order to spend
 them: 62 first (it finishes work already begun), then the test in 67, which decides 68.
+
+### 74. Record the remarks
+
+From to-do 65. The 393 lines the adventurers say after a fight are written and directed, and none
+is recorded: `scripts/voices.py plan --only remarks` counts 20,361 characters. The game already
+plays a remark's recording when there is one.
 
 ### 62. Re-record the last 87 directed lines (on or after 3 January 2027)
 
@@ -427,6 +417,41 @@ through whatever is near, as before. Whether a
 click on a monster in reach should carry the attack over is a play-test question.
 
 ## Design
+
+### 65. Remarks: the adventurers say something after a fight
+
+From to-do 61. Today each of the fourteen speaks once, in the class guide, and never again. Give
+them somewhere to be heard. Text first; recording is a later run of `scripts/voices.py`.
+
+- When a fight ends, one or two of those who were in it may say a line, shown where the summary is.
+  What can call a line: a win, a wipe, a trial lost, who fell and who did not, a level gained, a
+  drop for somebody else's class, who was left at home, a narrow win, a first time in a zone.
+- Each line is tied to a particular event and to who is present, and is retired once heard. When
+  nothing unheard fits, nobody speaks. No line twice, per save.
+- Lines between two adventurers come from the table in to-do 64.
+- A first set large enough that a play-through to level 20 does not run dry; count them and say so.
+- `simcheck` checks that every line names speakers that exist and that every event has lines.
+
+Done on 3 December 2026. When a run of a zone ends, one of those who went may say a line on the
+summary card (six times in ten when anything fits), and now and then a second from someone else;
+a wipe gets one line at most, and a run that touched a grave part of the story gets none. 313
+remarks: 250 from one voice and 63 exchanges, 393 spoken lines. Each is tied to an event (a win or
+a hunt walked out of alive, nobody down, a narrow win, a wipe, a trial lost, the speaker falling,
+somebody else falling, a level, a drop the speaker cannot use, somebody left at the hall, a first
+visit) and to who was there; twelve wait for an earlier line in the same thread (Wynne's count,
+Uthek's charm, the books, "modest", the elemental, Silas's seat, Aldous's plan). A save remembers
+what it has heard. The engine is `Sources/GameCore/Remarks.swift`, the lines
+`Sources/GameCore/RemarkLines.swift`, and their direction is in `Assets/Voice/acting.txt`.
+
+`simcheck remarks` checks every line (a direction, twenty words at most, no exclamation mark,
+nobody named, every event covered, each of the fourteen with a line of their own for whatever can
+happen to them alone), reads the facts off two real fights, and plays 200 guilds to level 20. That
+play-through is a guess at pace (four runs to a level, 80 runs): a remark after 47 of them on
+average, and at most 4 runs in any guild where everything that fitted had been heard. `simcheck
+story` runs the line checks too.
+
+Not done: nothing is recorded (to-do 74), so the lines are read, not heard. The card has not been
+looked at in the app with a remark on it.
 
 ### 64. A writers' guide for the humor, and what the fourteen think of each other
 

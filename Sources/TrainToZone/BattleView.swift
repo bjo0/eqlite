@@ -764,6 +764,17 @@ struct SummaryView: View {
                 Text("Everyone loses a little experience, and the loot stays with the corpses.").font(.callout).foregroundColor(.secondary)
             }
             ForEach(s.levels, id: \.self) { Text($0).foregroundColor(.green) }
+            if !s.remarks.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(Array(s.remarks.enumerated()), id: \.offset) { _, l in
+                        (Text(l.name + ": ").bold() + Text("\u{201C}" + l.text + "\u{201D}").italic())
+                            .font(.callout).foregroundColor(.white.opacity(0.92))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: 440, alignment: .leading)
+                .padding(.vertical, 4)
+            }
             if !s.loot.isEmpty {
                 Text("Loot sent to the stash").font(.caption).foregroundColor(.secondary)
                 ForEach(stacked(s.loot), id: \.item.id) { stack in

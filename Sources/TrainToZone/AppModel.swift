@@ -11,6 +11,8 @@ struct BattleSummary {
     let loot: [Item]
     let levels: [String]
     let kills: Int
+    /// What one or two of those who went have to say about it, each under the name the player gave them.
+    var remarks: [Spoken] = []
 }
 
 /// Something worth stopping the eye for: a quest item picked up, or a reward handed over.
@@ -244,10 +246,11 @@ final class AppModel: ObservableObject {
         victory = false
         let wiped = sim.outcome == .defeat
         var levels: [String] = []
+        var levelled = Set<ClassKind>()
         for c in sim.resultCharacters() {
             if let i = index(of: c.id) {
                 let old = before[c.id] ?? c.level
-                if c.level > old { levels.append("\(c.name) reached level \(c.level)") }
+                if c.level > old { levels.append("\(c.name) reached level \(c.level)"); levelled.insert(c.cls) }
                 save.roster[i].level = c.level
                 save.roster[i].xp = c.xp
                 save.roster[i].skills = c.skills
@@ -286,13 +289,25 @@ final class AppModel: ObservableObject {
         }
         if !wiped { save.stash.append(contentsOf: loot) }
         // What was done for a quest stays done, even on a wipe: only the loot is lost.
+        let storyBefore = save.story ?? QuestLog()
         var story = sim.quests
         story.lastParty = sim.characters.filter { $0.grouped }.compactMap { $0.character?.id }
         save.story = story
         talk = nil; note = nil; journal = false
         levels += payRewards()
+        let cleared = save.cleared.contains(sim.scenario.id)
         if won && !save.cleared.contains(sim.scenario.id) { save.cleared.append(sim.scenario.id) }
         summary = BattleSummary(outcome: won ? .victory : sim.outcome, scenario: sim.scenario.name, loot: wiped ? [] : loot, levels: levels, kills: sim.kills)
+        // What one or two of them say about it. None is said twice in a save.
+        let went = sim.resultCharacters()
+        let firstVisit = !(save.visited ?? []).contains(sim.scenario.id) && !cleared
+        let facts = Remarks.facts(of: sim, won: won, roster: save.roster, levelled: levelled, loot: loot, firstVisit: firstVisit, before: storyBefore)
+        var rng = RNG(seed: UInt64(Date().timeIntervalSince1970))
+        let said = Remarks.pick(facts, heard: Set(save.remarks ?? []), rng: &rng)
+        save.remarks = (save.remarks ?? []) + said.map { $0.id }
+        if facts.first { save.visited = (save.visited ?? []) + [sim.scenario.id] }
+        summary?.remarks = said.flatMap { r in r.said.map { s in s.spoken(name: went.first { $0.cls == s.who }?.name) } }
+        if !said.isEmpty { Voice.shared.speak(summary?.remarks.map { $0.id } ?? []) }
         persist()
     }
 
