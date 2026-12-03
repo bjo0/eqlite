@@ -143,10 +143,12 @@ final class AppModel: ObservableObject {
 
     var topLevel: Int { save.roster.map { $0.level }.max() ?? 1 }
 
-    /// A party that can sit in every seat of this trial now: each at the trial's level, and at least one
-    /// who has not won it. Those it holds back go first, then those who have not won it, then the highest.
+    /// A party that can sit in every seat of this trial now: each at the trial's level (for a duo or trio,
+    /// up to six past its lowest, since two classes seldom rise together), and at least one who has not
+    /// won it. Those it holds back go first, then those who have not won it, then the highest.
     func readyParty(_ s: Scenario) -> [Character]? {
-        let pool = save.roster.filter { s.levels.contains($0.level) }
+        let fits = s.solo ? s.levels : s.levels.lowerBound...(s.levels.lowerBound + 6)
+        let pool = save.roster.filter { fits.contains($0.level) }
             .sorted { a, b in
                 let k = { (c: Character) in (c.held?.trials.contains { $0.id == s.id } ?? false ? 0 : 1, (c.passed ?? []).contains(s.id) ? 1 : 0, -c.level) }
                 return k(a) < k(b)
@@ -167,7 +169,7 @@ final class AppModel: ObservableObject {
         return all.filter { !$0.trial.solo } + all.filter { $0.trial.solo }
     }
 
-    /// Edda's word, once at each of 10, 20 and 30, the first time the guild can field a duo or trio of that level.
+    /// Edda's word, once at each of 10 and 20 (the trios) and 25, 35 and 45 (the duos), the first time the guild can field one.
     func nudgeTrials() {
         guard sim == nil, talk == nil, note == nil else { return }
         let levels = Set(readyTrials.filter { !$0.trial.solo }.map { $0.trial.levels.lowerBound })
@@ -242,15 +244,19 @@ final class AppModel: ObservableObject {
             for c in sim.resultCharacters() {
                 guard let i = index(of: c.id) else { continue }
                 var p = save.roster[i].passed ?? []
+                // A duo or trio won for the first time is worth half a level to each who went: the
+                // nudge toward them, since nothing makes anyone take one.
+                let firstGroupWin = !sim.scenario.solo && !p.contains(sim.scenario.id)
                 if !p.contains(sim.scenario.id) { p.append(sim.scenario.id) }
                 save.roster[i].passed = p
-                if save.roster[i].addXP(0) { levels.append("\(c.name) passed the trial and reached level \(save.roster[i].level)") }
+                if firstGroupWin { levels.append("\(c.name): half a level for a first win of \(sim.scenario.name)") }
+                if save.roster[i].addXP(firstGroupWin ? save.roster[i].xpToNext / 2 : 0) { levels.append("\(c.name) passed the trial and reached level \(save.roster[i].level)") }
             }
         }
-        // A trial's class gear is given once to each adventurer: not again while they wear it or it sits in the stash.
+        // A trial's gear is given once to each adventurer: not again while they wear it or it sits in the stash.
         var loot = sim.loot
-        if let prize = sim.scenario.reward.flatMap({ Loot.items[$0] })?.name {
-            let ids = Set(sim.resultCharacters().map { $0.id })
+        let ids = Set(sim.resultCharacters().map { $0.id })
+        for prize in sim.scenario.prizes.compactMap({ Loot.items[$0]?.name }) {
             let has = save.stash.contains { $0.name == prize } || save.roster.contains { ids.contains($0.id) && $0.gear.values.contains { $0.name == prize } }
             if has { loot.removeAll { $0.name == prize } }
         }

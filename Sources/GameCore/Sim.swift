@@ -1017,7 +1017,7 @@ public final class Simulation {
             return
         }
         outcome = .victory; fx.append(.sound("victory")); say(objectiveDead ? "Victory! \(scenario.objectiveName) is dead." : "It is over. \(scenario.objectiveName) is gone.")
-        if let r = scenario.reward.flatMap({ Loot.items[$0] }) {
+        for r in scenario.prizes.compactMap({ Loot.items[$0] }) {
             let it = r.make(level: scenario.levels.lowerBound, rng: &rng)
             loot.append(it); say("Trial reward: \(it.name)")
         }

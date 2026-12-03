@@ -53,20 +53,30 @@ func makeParty(level: Int, size: Int) -> [Character] {
 }
 
 if which == "gates" {
-    // Every class's trial gates, and a warrior held at 5 until the Practice Ring is won.
+    // Every class's one gate, its Third Proving; a warrior held at the top of The Champion's Round until it is won;
+    // every duo with a reward for each seat; and a briefing for every trial.
     for cls in ClassKind.allCases {
         print(cls.info.name.padding(toLength: 14, withPad: " ", startingAt: 0), World.gates(cls).map { "\($0.top):\($0.trials.map { $0.id }.joined(separator: "/"))" }.joined(separator: "  "))
     }
     var w = Character(name: "Brakka", cls: .warrior, level: 1)
-    _ = w.addXP(1_000_000)
+    _ = w.addXP(100_000_000)
+    let heldAt = w.level
     print("warrior after a flood of xp:", w.level, w.waiting ? "held by \(w.held!.what)" : "free")
-    w.passed = ["war3"]; _ = w.addXP(0)
-    print("after The Practice Ring:", w.level, w.held.map { "held by \($0.what)" } ?? "free")
-    _ = w.addXP(10_000_000)
-    print("after another flood:", w.level, w.held.map { "held by \($0.what)" } ?? "free")
+    w.passed = ["war30"]; _ = w.addXP(0)
+    _ = w.addXP(100_000_000)
+    print("after The Champion's Round and another flood:", w.level, w.held.map { "held by \($0.what)" } ?? "free")
+    var bad: [String] = []
+    for s in World.duos.scenarios {
+        let items = s.seatRewards.compactMap { Loot.items[$0] }
+        if items.count != s.seats.count { bad.append("\(s.id): \(items.count) rewards for \(s.seats.count) seats") }
+        for (seat, it) in zip(s.seats, items) where Set(seat) != Set(it.classes ?? []) { bad.append("\(s.id): \(it.name) is for \(it.classes ?? []), seat takes \(seat)") }
+        for it in items { if let p = it.proc, Abilities.all[p] == nil { bad.append("\(it.name): no proc \(p)") }; if let c = it.click, Abilities.all[c] == nil { bad.append("\(it.name): no click \(c)") } }
+        print(s.id.padding(toLength: 9, withPad: " ", startingAt: 0), "\(s.levels.lowerBound)", s.seats.map { $0.map { $0.info.short }.joined(separator: "/") }.joined(separator: " + "), "→", items.map { $0.name }.joined(separator: ", "))
+    }
     let silent = World.trials.flatMap { $0.scenarios }.filter { s in !Story.people.contains { $0.id == "scene" && $0.topics.contains { $0.key == s.id } } }
     print(silent.isEmpty ? "every trial has a briefing" : "no briefing: " + silent.map { $0.id }.joined(separator: ", "))
-    exit(w.level == 12 && silent.isEmpty ? 0 : 1)
+    for b in bad { print("BAD", b) }
+    exit(heldAt == 25 && w.level == Character.levelCap && silent.isEmpty && bad.isEmpty ? 0 : 1)
 }
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 

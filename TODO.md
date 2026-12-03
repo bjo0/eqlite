@@ -29,17 +29,27 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   ready" button above Adventure whenever the roster can fill a trial's seats at its level and
   someone going has not won it; clicking it opens the adventure screen with that party chosen. The
   adventure list marks such trials "ready: A + B", and picking one fills the seats. Edda says a word
-  in the hall, once each, the first time a duo or trio is ready at 10, 20 and 30. Every trial has a
+  in the hall, once each, the first time a trio (10, 20) or duo (25, 35, 45) is ready. Every trial has a
   three-paragraph narrator briefing when you walk in (the place, the task, how it is done, naming
-  the abilities). Recorded: 229 lines, narrator and Edda. Listen to a few.
+  the abilities). Recorded: 229 lines, narrator and Edda (the duo and Edda lines since rewritten). Listen to a few.
   Do the briefings say the right thing for how each trial really plays?
-- **Trials before rising (49).** Each adventurer must win its class's solo trial before passing
-  the top of that trial's range (5, 12, 22, 32), and at 12, 22 and 32 also a duo or trio with a
-  seat for its class (monks have none, so only their solos hold them). Until then the XP bar fills
-  and stops; kills say "trial first", the log says which trial once, the guild screen names the
-  next trial, and the adventure list marks a trial "needed: <names>". Winning it lets the held
-  level land at once. Characters already past a gate in an old save are not sent back. Does being
-  held feel fair, or does finding a duo partner of the right class stall you too long?
+- **Trials before rising (49).** Reworked after the first play-test (gates at 5 and 12 came too
+  fast, and a duo or trio gate held the whole group). Now each class has one gate: its Third
+  Proving, played at a level of the class's own, chosen for when the spells it asks about arrive
+  (`World.proving`): wizard 21, magician 22, warrior 23, rogue and enchanter 24, cleric and druid
+  25, necromancer 26, bard and paladin 27, ranger 28, shaman 29, monk 30, shadow knight 32. You
+  must win it by the top of its range (lowest +2) to rise further. Monsters and companions move with
+  the trial's level; on stock scripts the results match what they were at 30. No other trial holds
+  anyone. Does the spread feel right, and does any class's gate come at a bad moment?
+- **Duos for the classes left at home (49).** The duos moved to 25, 35 and 45 (ids dread25,
+  leash35, ...), and each pair has at least one seat a full group leaves at home: Shadow Knight +
+  Shaman; Paladin or Cleric + Enchanter or Bard; Rogue + Magician or Necromancer; Warrior, Paladin
+  or Shadow Knight + Druid or Ranger. Each seat wins a piece of gear found nowhere else, with a proc,
+  a click, or a spellcasting focus (24 pieces; `World.seatRewards`). Never required. The nudges:
+  Edda's word at 10 and 20 (trios) and 25, 35 and 45 (duos), the Guild Hall's "Duo ready" button,
+  the "ready" tags, and half a level of experience for each adventurer's first win of each duo or
+  trio. Briefings rewritten to name the prizes; 28 lines not yet recorded. thorn45 is still hard on
+  stock scripts (one in three wins); the trios are unchanged at 10 and 20 with no gear.
 - **Choosing a class (48).** Recruit opens a full class guide: the classes grouped by role, and
   for each one a pitch, where it excels, why play one, its catch, three ratings (alone early on,
   in a full group, easy to play), its kit and its abilities by level. With the Autoplay switch on
@@ -91,7 +101,7 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   Forge, lay it on the Slack Chain in the Roost. Listen to the
   new voices too: Sela, Nix and Ysolde are new to the cast, and the chapters are long reads for
   the narrator.
-- **Older, still unplayed:** the level 3, 10 and 20 trials and the duos (2).
+- **Older, still unplayed:** the level 3, 10 and 20 trials (2).
 
 ---
 

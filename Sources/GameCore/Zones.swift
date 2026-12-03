@@ -3,7 +3,7 @@ import Foundation
 public struct MobTemplate {
     public let key: String
     public let name: String
-    public let level: Int
+    public var level: Int
     public let kind: MobKind
     public let faction: String          // monsters of one faction help each other; "" helps nobody
     public let hp: Double, dmg: Double  // multipliers on the level baseline
@@ -63,6 +63,10 @@ public struct Scenario: Identifiable {
     public var wards: [Ward] = []
     /// Loot item id of the class gear a solo trial gives for winning it. Found nowhere else.
     public var reward: String?
+    /// A duo's gear: one piece for each seat, in seat order, each for the classes that seat takes.
+    public var seatRewards: [String] = []
+    /// Everything winning gives, solo or seat by seat.
+    public var prizes: [String] { (reward.map { [$0] } ?? []) + seatRewards }
     /// Classes this place is kinder to than most, for the adventure screen. Empty: nothing out of the ordinary.
     public var suits: [ClassKind] = []
     public let build: () -> Layout

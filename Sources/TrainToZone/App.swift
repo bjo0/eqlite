@@ -108,6 +108,21 @@ struct MajorButton: ButtonStyle {
     }
 }
 
+/// A bar with its raw numbers written across it: "1240 / 1500".
+struct NumBar: View {
+    let value: Double, max: Double
+    let color: Color
+    var height: CGFloat = 10
+    var body: some View {
+        ZStack {
+            Bar(value: value / Swift.max(1, max), color: color, height: height)
+            Text("\(Int(value.rounded())) / \(Int(max.rounded()))")
+                .font(.system(size: Swift.min(9, height - 1), weight: .bold)).monospacedDigit()
+                .foregroundColor(.white).shadow(color: .black, radius: 1).lineLimit(1)
+        }
+    }
+}
+
 struct Bar: View {
     let value: Double
     let color: Color
@@ -163,10 +178,10 @@ struct AdventureView: View {
     /// Each seat and who may take it: "Cleric + Enchanter/Bard".
     func who(_ s: Scenario) -> String { s.seats.map { $0.map { $0.info.name }.joined(separator: "/") }.joined(separator: " + ") }
     func classes(_ ids: [UUID]) -> [ClassKind] { ids.compactMap { id in model.save.roster.first { $0.id == id }?.cls } }
-    /// The class gear a solo trial gives, as it would be handed over.
-    func prize(_ s: Scenario) -> Item? {
+    /// The gear a trial gives, as it would be handed over: a solo trial's one piece, or a duo's piece for each seat.
+    func prizes(_ s: Scenario) -> [Item] {
         var r = RNG(seed: 1)
-        return s.reward.flatMap { Loot.items[$0] }?.make(level: s.levels.lowerBound, rng: &r)
+        return s.prizes.compactMap { Loot.items[$0]?.make(level: s.levels.lowerBound, rng: &r) }
     }
     /// Keep whoever may go; a solo trial with nobody chosen takes your highest of its class.
     func fit(_ s: Scenario) {
@@ -230,10 +245,15 @@ struct AdventureView: View {
                     if levelCapped { capFigures } else {
                         Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
                     }
-                    if let it = prize(scenario) {
+                    if scenario.classes.count > 1 {
+                        Text("First win: half a level of experience for each who goes.").font(.caption).foregroundColor(.green)
+                    }
+                    let won = prizes(scenario)
+                    ForEach(Array(won.enumerated()), id: \.offset) { i, it in
                         HStack(alignment: .top, spacing: 6) {
                             ItemIcon(item: it, size: 26)
-                            Text("Reward: \(it.name) (\(it.summary)). Found nowhere else, and given once to each adventurer.")
+                            Text(won.count == 1 ? "Reward: \(it.name) (\(it.summary)). Found nowhere else, and given once to each adventurer."
+                                 : "\(scenario.seats[i].map { $0.info.short }.joined(separator: "/")) seat: \(it.name) (\(it.summary))." + (i == won.count - 1 ? " Found nowhere else." : ""))
                                 .font(.caption).foregroundColor(.green).fixedSize(horizontal: false, vertical: true)
                         }
                     }

@@ -101,8 +101,8 @@ public enum Loot {
         return it
     }
 
-    public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: (list + epicList + World.trialRewards).map { ($0.id, $0) })
-    public static let byName: [String: LootItem] = Dictionary((list + epicList + World.trialRewards).map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
+    public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: (list + epicList + World.trialRewards + World.seatRewards).map { ($0.id, $0) })
+    public static let byName: [String: LootItem] = Dictionary((list + epicList + World.trialRewards + World.seatRewards).map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
 
     /// The element each table item resists: that of the first place whose monsters drop it. The
     /// hill's orcs curse and frighten (magic), the mire rots (disease), the deep burns (fire).
@@ -148,6 +148,16 @@ public enum Loot {
         E("rimebite", "Rimebite", [.dmg(180, 0), .st(.slow, 30, 0.2)], "180 damage, and the monster attacks 20% slower for half a minute.")
         E("fenvenom", "Fen Venom", [.dmg(60, 0), .st(.dot, 36, 22)], "60 damage, then 132 every six seconds for 36 seconds.")
         E("soulfeast", "Soul Feast", [.lifetap(190, 0)], "Takes 190 health from the monster and gives it to you.")
+        // The duos' gear (Trials.swift). Ours.
+        E("gormhunger", "Gorm's Hunger", [.lifetap(110, 0)], "Takes 110 health from the monster and gives it to you.")
+        E("jarlrime", "Jarl's Rime", [.dmg(220, 0), .st(.slow, 30, 0.15)], "220 damage, and the monster attacks 15% slower for half a minute.")
+        E("oathfire", "Oath-Fire", [.dmg(90, 0), .dmgVs(.undead, 320, 0)], "90 damage, and 320 more to the undead.")
+        E("slagburn", "Slag Burn", [.dmg(60, 0), .st(.dot, 30, 8)], "60 damage, then 48 every six seconds for half a minute.")
+        E("forgeheart", "Forge-Heart", [.dmg(260, 0)], "260 damage.")
+        E("thornlash", "Thornlash", [.dmg(140, 0), .st(.snare, 30, 0.4)], "140 damage, and the monster is snared by 40% for half a minute.")
+        E("thaneward", "Thane's Ward", cd: 600, tgt: .me, [.st(.rune, 5400, 300)], "Absorbs the next 300 damage you take. Ten minute cooldown.")
+        E("lamplight", "Verger's Light", cast: 2, cd: 90, tgt: .ally, [.heal(500, 0)], "Heals 500. A minute and a half to come ready again.")
+        E("briarguard", "Briar Guard", cast: 2.5, cd: 0, tgt: .ally, [.st(.ds, 600, 24)], "Anything that hits the target takes 24 damage, for ten minutes.")
         // Click effects.
         E("ward", "Wyrmscale Ward", cd: 600, tgt: .me, [.st(.rune, 5400, 350)], "Absorbs the next 350 damage you take. Ten minute cooldown.")  // Rune IV
         return l

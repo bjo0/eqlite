@@ -31,7 +31,8 @@ ACT1 = ["scene/intro", "scene/tusk", "edda/", "tam/", "jory/", "pell/hail/0", "p
 ACT2 = ["scene/mire", "pell/hail/1", "pell/errands/6", "pell/bring some", "ilse/", "oolu/", "maren/hail/2", "maren/work/11", "maren/work/12",
         "maren/take it/17", "maren/take it/18", "maren/hail/3", "maren/hail/6", "maren/the drowned city/8", "maren/work/14", "pell/orlenne/3", "hint/mire"]
 TRIALS = ["scene/trials"] + [f"scene/{c}{n}" for n in (3, 10, 20, 30) for c in ("war", "clr", "pal", "rng", "shd", "dru", "mnk", "brd", "rog", "shm", "nec", "wiz", "mag", "enc")] + \
-         [f"scene/{t}{n}" for n in (10, 20, 30) for t in ("dread", "leash", "fire", "thorn", "hold", "walk")] + ["scene/leash10x3", "scene/leash20x3"]
+         [f"scene/{t}{n}" for n in (10, 20) for t in ("hold", "walk")] + ["scene/leash10x3", "scene/leash20x3"] + \
+         [f"scene/{t}{n}" for n in (25, 35, 45) for t in ("dread", "leash", "fire", "thorn")]
 GROUPS = {"trials": TRIALS, "act1": ACT1, "pre20": ACT1 + ACT2, "reach": ["hint/reach", "hint//"], "notes": ["note/"], "classes": ["class/"], "all": ACT1 + ACT2 + [""]}
 
 def script():

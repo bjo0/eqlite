@@ -49,16 +49,24 @@ private func ground(open: Bool, seed: UInt64, camps: [[String]], loners: [String
     return b.finish(start: Vec2(4.5, 13.5))
 }
 
-private func T(_ id: String, _ name: String, _ blurb: String, lv: Int, _ classes: [ClassKind], open: Bool, floor: UInt32, wall: UInt32,
+/// `lv` is the level the monsters were written for; `at`, if given, is where the trial is played, and
+/// every monster and companion moves up or down by the difference.
+private func T(_ id: String, _ name: String, _ blurb: String, lv: Int, at: Int? = nil, _ classes: [ClassKind], open: Bool, floor: UInt32, wall: UInt32,
                _ mobs: [MobTemplate], camps: [[String]], loners: [String] = [], alts: [[ClassKind]] = [], wards: [Ward] = []) -> Scenario {
     let seed = id.unicodeScalars.reduce(UInt64(7)) { $0 &* 31 &+ UInt64($1.value) }
     let key: (String) -> String = { "x." + $0 }
-    var s = Scenario(id: id, name: name, blurb: blurb, levels: lv...(lv + 2), maxParty: classes.count, objective: key(camps.last![0]),
-                     templates: table(mobs), floor: floor, wall: wall) {
+    let play = at ?? lv, shift = play - lv
+    let moved = mobs.map { m -> MobTemplate in var m = m; m.level += shift; return m }
+    var s = Scenario(id: id, name: name, blurb: blurb, levels: play...(play + 2), maxParty: classes.count, objective: key(camps.last![0]),
+                     templates: table(moved), floor: floor, wall: wall) {
         ground(open: open, seed: seed, camps: camps.map { $0.map(key) }, loners: loners.map(key))
     }
-    s.classes = classes; s.alts = alts; s.wards = wards
+    s.classes = classes; s.alts = alts; s.wards = wards.map { Ward($0.name, $0.cls, $0.level + shift) }
     if classes.count == 1 && World.trialRewards.contains(where: { $0.id == id }) { s.reward = id }
+    if classes.count > 1 {
+        let mine = World.seatRewards.filter { $0.id.hasPrefix(id + ".") }.map { $0.id }.sorted()
+        if mine.count == classes.count { s.seatRewards = mine }
+    }
     return s
 }
 
@@ -320,92 +328,112 @@ extension World {
           ], camps: [["fwar", "fwar", "fwar"], ["fwar", "fwar", "mystic"], ["boss", "fwar", "fwar"]], loners: ["cguard", "cguard", "cguard"]),
     ]
 
-    // MARK: Solo, level 30
+    // MARK: The Third Proving
 
-    static let soloThirty = Zone(id: "solo30", name: "Solo Trials: the Third Proving", blurb: "A new question for each class, and not the one the Second Proving asked. Level 30.", scenarios: [
+    /// Where each class meets its Third Proving: once the spells it asks about are in hand, and spread
+    /// out so that a guild is never held all at once. Written for 30; played here. Winning it is the one
+    /// trial an adventurer must have behind them to rise past the top of its range.
+    public static let proving: [ClassKind: Int] = [
+        .wizard: 21,        // harvest (20), whirl (17)
+        .magician: 22,      // the kit is whole by 16; the elemental carries it
+        .warrior: 23,       // bulwark (15) and bash: a test of habits, not spells
+        .rogue: 24,         // evade, and the stealth to use it
+        .enchanter: 24,     // the whole-room sleep (22)
+        .cleric: 25,        // complete heal (20), group heal (24)
+        .druid: 25,         // immolate (25), evacuation (22)
+        .necromancer: 26,   // sleep (22), and the dead to borrow
+        .bard: 27,          // binding (20), psalm (25)
+        .paladin: 27,       // symbol (24), greater heal (22)
+        .ranger: 28,        // the second strength (26), root and the bow
+        .shaman: 29,        // the spirit (24), cannibalize (23), charm animal (25)
+        .monk: 30,          // feign death, played the slow way
+        .shadowKnight: 32,  // feign (24), boil (28), the skeleton's haste (29), the rune (31)
+    ]
+
+    static let soloThirty = Zone(id: "solo30", name: "Solo Trials: the Third Proving", blurb: "Each class's own question, asked when its answer is in hand: somewhere between 21 and 32. Win it to rise past the top of its range.", scenarios: [
         T("war30", "The Champion's Round", "Four bouts, four habits to break. The berserker must fall before you do: Bulwark early. Two chanters mend each other: bash one, then the other. The third man closes his own wounds, so never stop swinging. And the Champion drags back anyone who walks off to rest.",
-          lv: 30, [.warrior], open: false, floor: stone, wall: dark, [
+          lv: 30, at: proving[.warrior], [.warrior], open: false, floor: stone, wall: dark, [
             X("legion", "Round Berserker", 23, hp: 0.75, dmg: 1.8, flees: false, color: 0xB05030),
             X("oshm", "Round Chanter", 23, hp: 0.8, ab: ["mobheal"], color: 0x7FB0A0),
             X("oleg", "Round Mender", 24, hp: 1.1, flees: false, color: 0x4F9D6C, mend: 0.3),
             X("boss", "The Standing Champion", 25, hp: 2.2, dmg: 1.3, flees: false, named: true, summons: true, color: 0xB03030, size: 0.5),
           ], camps: [["legion"], ["oshm", "oshm"], ["oleg"], ["boss", "oshm"]]),
         T("clr30", "The Last Vigil", "Ser Anwen holds the line, and each blow from a Vigil-Breaker is a quarter of her. Complete Heal is slow and total: start it before she needs it. The shades throw fire and fear from the back: banish them first. If Anwen falls, the trial is lost.",
-          lv: 30, [.cleric], open: false, floor: crypt, wall: night, [
+          lv: 30, at: proving[.cleric], [.cleric], open: false, floor: crypt, wall: night, [
             X("skel", "Vigil Bones", 23, .undead, hp: 0.85, color: 0xD8D8C8),
             X("bknight", "Vigil-Breaker", 25, .undead, hp: 1.2, dmg: 1.7, color: 0xB0B0A0, size: 0.44),
             X("shade", "Vigil Shade", 24, .undead, hp: 0.7, ab: ["mobnuke", "mobfear"], color: 0x9090C0),
             X("boss", "The Unshriven", 27, .undead, hp: 2.6, dmg: 1.5, ab: ["mobtap"], named: true, color: 0x50C050, size: 0.5),
           ], camps: [["skel", "skel"], ["bknight", "shade"], ["bknight", "skel", "skel"], ["boss", "shade"]], wards: [Ward("Ser Anwen", .warrior, 28)]),
         T("pal30", "The Unhallowed Well", "The dead here have the living behind them. Your ward does nothing to a cultist, and a cultist's chant puts a thrall back on its feet: stun the chant, then cut down the one chanting. The Well-Keeper mends himself too. Keep a stun for him and Lay on Hands for yourself.",
-          lv: 30, [.paladin], open: false, floor: crypt, wall: night, [
+          lv: 30, at: proving[.paladin], [.paladin], open: false, floor: crypt, wall: night, [
             X("skel", "Well Thrall", 23, .undead, color: 0xD8D8C8),
             X("bknight", "Drowned Knight", 24, .undead, hp: 1.15, dmg: 1.1, color: 0xB0B0A0, size: 0.42),
             X("witch", "Well Cultist", 24, hp: 0.8, ab: ["mobheal", "mobdot"], color: 0xA0D060),
             X("boss", "The Well-Keeper", 26, hp: 2.4, dmg: 1.2, ab: ["mobheal", "mobtap"], flees: false, named: true, color: 0xC0A020, size: 0.52),
           ], camps: [["skel", "witch"], ["bknight", "witch"], ["bknight", "skel", "witch"], ["boss", "bknight"]]),
         T("rng30", "The Wind Pasture", "Nothing here can be snared, and all of it outruns you. But it can be rooted. Root, walk out of reach, shoot until the roots give, and root again. The menders stand still at the back: shoot them first.",
-          lv: 30, [.ranger], open: true, floor: 0x6A7A4A, wall: 0x3A3A2A, [
+          lv: 30, at: proving[.ranger], [.ranger], open: true, floor: 0x6A7A4A, wall: 0x3A3A2A, [
             X("legion", "Plains Runner", 25, hp: 1.2, dmg: 1.7, flees: false, immune: [.snare], color: 0xC0A060, speed: 5.6),
             X("witch", "Runners' Mender", 24, hp: 0.8, ab: ["mobheal"], color: 0xA0D060),
             X("boss", "Swift Hroth", 27, hp: 2.2, dmg: 1.7, flees: false, immune: [.snare], named: true, color: 0x807050, size: 0.5, speed: 5.4),
           ], camps: [["legion"], ["legion", "witch"], ["boss", "witch"]]),
         T("shd30", "The Sunken Chapel", "The dead do not frighten, so the old trick is no use. Three to a room is two too many: lie down, let the far ones lose interest, and stand up to the one at your feet. Ward them and drink them. The Gravecaller is alive and frightens very well, but he mends himself: bash the chant.",
-          lv: 30, [.shadowKnight], open: false, floor: crypt, wall: night, [
+          lv: 30, at: proving[.shadowKnight], [.shadowKnight], open: false, floor: crypt, wall: night, [
             X("skel", "Chapel Dead", 25, .undead, dmg: 1.2, immune: [.fear], color: 0xD8D8C8),
             X("ghoul", "Chapel Rotter", 25, .undead, hp: 1.1, ab: ["mobdot"], immune: [.fear], color: 0x7A9A7A),
             X("boss", "The Gravecaller", 27, hp: 2.3, dmg: 1.2, ab: ["mobheal", "mobnuke"], flees: false, named: true, color: 0x8A3030, size: 0.5),
           ], camps: [["skel", "skel"], ["skel", "skel", "ghoul"], ["boss", "skel", "skel"]]),
         T("dru30", "What Grows Back", "Moss trolls close their own wounds, and claws barely mark them, so a borrowed bear is no answer here. Fire is. Snare one, root its friend, and lay every burning thing you know on the same troll at once: it must lose blood faster than it grows it. You can leave in a hurry if it goes wrong.",
-          lv: 30, [.druid], open: true, floor: 0x4E7040, wall: wood, [
+          lv: 30, at: proving[.druid], [.druid], open: true, floor: 0x4E7040, wall: wood, [
             X("bear", "Marsh Bear", 29, .animal, f: "", hp: 1.5, dmg: 1.3, color: 0x8B5A2B, size: 0.48),
             X("brute", "Moss Troll", 24, hp: 1.2, dmg: 1.5, flees: false, immune: [.charm], color: 0x507040, size: 0.46, speed: 3.3, weapon: 0.3, mend: 0.3),
             X("witch", "Bog Witch", 24, hp: 0.8, ab: ["mobheal"], color: 0xA0D060),
             X("boss", "Old Regrowth", 27, hp: 2.2, dmg: 1.5, flees: false, immune: [.charm], named: true, color: 0x304820, size: 0.56, speed: 3.4, weapon: 0.3, mend: 0.35),
           ], camps: [["brute"], ["brute", "brute"], ["boss", "witch"]], loners: ["bear", "bear", "bear"]),
         T("mnk30", "The Slow Wardens", "A warden at every fire, slow and far beyond you, and nothing you were sent for stands apart from one. Throw from as far off as you can and let the quick ones outrun their warden to you. Lie down. The furthest loses interest first: get up when the warden has gone home and the one at your feet has not.",
-          lv: 30, [.monk], open: true, floor: 0x6A5A4A, wall: soot, [
+          lv: 30, at: proving[.monk], [.monk], open: true, floor: 0x6A5A4A, wall: soot, [
             X("oguard", "Fire Warden", 33, hp: 1.5, dmg: 1.6, flees: false, color: 0x2F5F7F, size: 0.48, speed: 3.3),
             X("gob", "Fire Runner", 23, f: "t", color: 0xC07040, speed: 4.9),
             X("boss", "The Quick Singer", 26, hp: 2.0, dmg: 1.0, ab: ["mobheal", "mobnuke"], flees: false, named: true, color: 0xFFD040, speed: 4.9),
           ], camps: [["gob", "oguard"], ["gob", "gob", "oguard"], ["boss", "oguard", "oguard"]]),
         T("brd30", "The Drover's Hounds", "The oxen are slow enough to walk away from, as before. The hounds are not: no march outpaces them. So a hound sleeps to the lullaby, or stands bound by the chant, while the oxen follow you round the field. Kill the hounds one at a time, face to face, behind the psalm.",
-          lv: 30, [.bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
+          lv: 30, at: proving[.bard], [.bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
             X("crawler", "Drove Ox", 23, .animal, hp: 1.2, dmg: 1.5, flees: false, color: 0x6A6040, size: 0.44, speed: 3.2),
             X("wolf", "Ox-Hound", 23, .animal, hp: 0.8, dmg: 1.2, flees: false, immune: [.snare], color: 0x808088, size: 0.34, speed: 5.6),
             X("boss", "The Drover", 25, hp: 2.2, dmg: 1.5, flees: false, named: true, color: 0x405030, size: 0.5, speed: 3.3),
           ], camps: [["crawler", "wolf"], ["crawler", "crawler", "wolf"], ["boss", "wolf", "wolf"]]),
         T("rog30", "The Changing of the Guard", "Out of doors this time, and the wardens walk. Watch a round before you move. The Bursar keeps a mender at his shoulder and closes his own cuts besides: knife the mender first, then open on him from behind, and evade to get behind him again before he heals over.",
-          lv: 30, [.rogue], open: true, floor: 0x5A5A48, wall: dark, [
+          lv: 30, at: proving[.rogue], [.rogue], open: true, floor: 0x5A5A48, wall: dark, [
             X("oguard", "Walking Warden", 36, hp: 1.3, dmg: 1.1, flees: false, color: 0x2F5F7F),
             X("witch", "Bursar's Mender", 24, hp: 0.7, ab: ["mobheal"], color: 0xA0D060),
             X("boss", "Bursar Quill", 26, hp: 1.8, dmg: 0.95, named: true, color: 0xC0A020, mend: 0.25),
           ], camps: [["oguard", "oguard"], ["oguard", "witch"], ["boss", "witch"]], loners: ["oguard", "oguard", "oguard"]),
         T("shm30", "The Rival Circle", "Their witch-doctors do what you do: mend the thrall and rot you. Slow the thrall and give it to your spirit. Root one witch-doctor, poison the other past what she can mend, and feed on yourself for the mana, because this is a long night.",
-          lv: 30, [.shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
+          lv: 30, at: proving[.shaman], [.shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
             X("brute", "Circle Thrall", 24, hp: 1.4, dmg: 1.6, flees: false, color: 0x907050, size: 0.46, speed: 3.8),
             X("oshm", "Circle Witch-Doctor", 24, hp: 0.9, ab: ["mobheal", "mobdot"], color: 0x7FB0A0),
             X("boss", "Grandmother Ash", 27, hp: 2.2, dmg: 1.0, ab: ["mobheal", "mobnuke", "mobdot"], flees: false, named: true, color: 0x905040, size: 0.5),
           ], camps: [["brute", "oshm"], ["brute", "oshm", "oshm"], ["boss", "brute", "oshm"]]),
         T("nec30", "The Unafraid", "Zealots: nothing dead to borrow, and nothing here that will run from you. So the skeleton holds one, sleep holds another, and darkness and rot do the rest. The Inquisitor cannot be stilled or frightened. When he turns to you, die convincingly.",
-          lv: 30, [.necromancer], open: false, floor: stone, wall: night, [
+          lv: 30, at: proving[.necromancer], [.necromancer], open: false, floor: stone, wall: night, [
             X("legion", "Zealot", 24, hp: 1.1, flees: false, immune: [.fear, .charm], color: 0xC0C0D0),
             X("witch", "Zealot Chaplain", 24, hp: 0.8, ab: ["mobheal"], flees: false, immune: [.fear, .charm], color: 0xE0E0A0),
             X("boss", "The Inquisitor", 28, hp: 2.6, dmg: 1.3, ab: ["mobnuke"], flees: false, immune: [.fear, .charm, .mez], named: true, color: 0xD0D0E0, size: 0.5),
           ], camps: [["legion", "legion"], ["legion", "legion", "witch"], ["boss", "witch"]]),
         T("wiz30", "The Tide", "One at a time, each of them enormous, and each closing its wounds while you catch your breath. So you may not catch it. Root, burn without pause, harvest the moment it is ready, and start the next spell before the roots give. The Herald cannot be rooted. It can be snared, and you can whirl it.",
-          lv: 30, [.wizard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
+          lv: 30, at: proving[.wizard], [.wizard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
             X("giant", "Tide Giant", 25, .giant, hp: 1.3, dmg: 2.0, flees: false, immune: [.charm], color: 0x6090B0, size: 0.6, speed: 3.4, mend: 0.25),
             X("boss", "The Tide's Herald", 27, .giant, hp: 1.8, dmg: 2.2, flees: false, immune: [.root, .charm], named: true, color: 0x4070A0, size: 0.7, speed: 3.5, mend: 0.3),
           ], camps: [["giant"], ["giant"], ["boss"]]),
         T("mag30", "The Kiln-Born", "Your bolts slide off the kiln-born, and only the elemental's fists leave a mark. So it is the sword now and you are its squire: burnout, mend it, and keep it standing. The kiln-witches at the back are flesh. Those are yours.",
-          lv: 30, [.magician], open: false, floor: cave, wall: soot, [
+          lv: 30, at: proving[.magician], [.magician], open: false, floor: cave, wall: soot, [
             X("brute", "Kiln-Born", 24, f: "gob", hp: 1.1, flees: false, color: 0xD06030, size: 0.44, magic: 0.25),
             X("witch", "Kiln-Witch", 24, f: "gob", hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0xA0D060),
             X("boss", "The Kiln-Heart", 27, f: "gob", hp: 2.2, dmg: 1.25, flees: false, named: true, color: 0xFF7020, size: 0.52, magic: 0.25),
           ], camps: [["brute"], ["brute", "witch"], ["brute", "brute", "witch"], ["boss", "witch"]]),
         T("enc30", "The Sleeping Room", "Nobody here will be led: no champion to borrow. Five to a room. Put the whole room to sleep in one breath, wake one, and let your animation and the choke have it. The Dream-Warden will not sleep, and four of his will, for as long as you keep count. Wear the rune.",
-          lv: 30, [.enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
+          lv: 30, at: proving[.enchanter], [.enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
             X("fwar", "Dream-Bound", 23, f: "frog", hp: 0.8, immune: [.charm], color: 0x3F8F6A),
             X("mystic", "Dream-Mender", 24, f: "frog", hp: 0.7, ab: ["mobheal"], immune: [.charm], color: 0x8FD0C0),
             X("boss", "The Dream-Warden", 27, f: "frog", hp: 2.2, dmg: 1.2, ab: ["mobnuke"], flees: false, immune: [.charm, .mez], named: true, color: 0xC0A020, size: 0.52),
@@ -414,81 +442,81 @@ extension World {
 
     // MARK: Duos
 
-    static let duos = Zone(id: "duos", name: "Dynamic Duos", blurb: "Two adventurers and no more, at 10, 20 and 30. Each has two seats, and each seat takes the class it was built for or one of a few that can do the same job.", scenarios: [
-        T("dread10", "Slow and Dread", "Shadow Knight and Shaman. Ogres that would flatten either of you. Slowed, they are a fight; slowed and frightened, they are a meal.",
-          lv: 10, [.shadowKnight, .shaman], open: false, floor: stone, wall: dark, [
+    public static let duos = Zone(id: "duos", name: "Dynamic Duos", blurb: "Two adventurers and no more, at 25, 35 and 45, and in every pair at least one seat for a class a full group leaves at home: a knight, a ranger, a druid, a bard, a pet-caster. Each seat has gear of its own for the winning, found nowhere else.", scenarios: [
+        T("dread25", "Slow and Dread", "Shadow Knight and Shaman. Ogres that would flatten either of you. Slowed, they are a fight; slowed and frightened, they are a meal.",
+          lv: 10, at: 25, [.shadowKnight, .shaman], open: false, floor: stone, wall: dark, [
             X("brute", "Gate Ogre", 9, hp: 1.4, dmg: 1.7, color: 0x907050, size: 0.46),
             X("boss", "Gorm Twice-Fed", 11, hp: 2.6, dmg: 1.7, flees: false, named: true, color: 0x705030, size: 0.56),
           ], camps: [["brute"], ["brute", "brute"], ["boss", "brute"]]),
-        T("dread20", "Slower and Dreader", "Shadow Knight and Shaman. Giants, in pairs, who stamp. Malaise, slow, and the knight's own dead to stand beside him.",
-          lv: 20, [.shadowKnight, .shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
+        T("dread35", "Slower and Dreader", "Shadow Knight and Shaman. Giants, in pairs, who stamp. Malaise, slow, and the knight's own dead to stand beside him.",
+          lv: 20, at: 35, [.shadowKnight, .shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
             X("giant", "Gate Giant", 19, .giant, hp: 1.6, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], color: 0xB05A3A, size: 0.6),
             X("boss", "Thane Underhill", 21, .giant, hp: 3.0, dmg: 1.7, ab: ["stomp"], flees: false, immune: [.charm, .fear], named: true, color: 0x905040, size: 0.74),
           ], camps: [["giant"], ["giant", "giant"], ["boss", "giant"]]),
-        T("leash10", "The Lamp and the Lullaby", "Cleric with Enchanter or Bard. Three dead to a room. One of you sends them to sleep; the other sends them on.",
-          lv: 10, [.cleric, .enchanter], open: false, floor: crypt, wall: night, [
+        T("leash25", "The Lamp and the Lullaby", "Paladin or Cleric, with Enchanter or Bard. Three dead to a room. One of you sends them to sleep; the other sends them on.",
+          lv: 10, at: 25, [.paladin, .enchanter], open: false, floor: crypt, wall: night, [
             X("skel", "Chapel Skeleton", 8, .undead, color: 0xD8D8C8),
             X("ghoul", "Chapel Ghoul", 9, .undead, hp: 1.15, ab: ["mobdot"], color: 0x7A9A7A),
             X("boss", "The Verger", 11, .undead, hp: 2.6, dmg: 1.2, immune: [.mez, .charm], named: true, color: 0x50C050, size: 0.5),
-          ], camps: [["skel", "skel", "skel"], ["skel", "ghoul", "ghoul"], ["boss", "skel", "ghoul"]], alts: [[], [.bard]]),
-        T("leash20", "The Leash and the Lamp", "Cleric and Enchanter. A bound knight stands outside each room, worth three of what is inside. Charm it. The cleric keeps it alive, and banishes it the moment the leash slips.",
-          lv: 20, [.cleric, .enchanter], open: false, floor: crypt, wall: night, [
+          ], camps: [["skel", "skel", "skel"], ["skel", "ghoul", "ghoul"], ["boss", "skel", "ghoul"]], alts: [[.cleric], [.bard]]),
+        T("leash35", "The Leash and the Lamp", "Paladin and Enchanter. A bound knight stands outside each room, worth three of what is inside. Charm it. The paladin keeps it alive, and puts it down the moment the leash slips.",
+          lv: 20, at: 35, [.paladin, .enchanter], open: false, floor: crypt, wall: night, [
             X("bknight", "Bound Knight", 22, .undead, f: "", hp: 1.7, dmg: 1.5, color: 0xB0B0A0, size: 0.46),
             X("skel", "Crypt Skeleton", 18, .undead, color: 0xD8D8C8),
             X("shade", "Crypt Shade", 19, .undead, hp: 0.75, ab: ["mobnuke", "mobfear"], color: 0x9090C0),
             X("giant", "Chained Giant", 21, .giant, hp: 1.8, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], color: 0xB05A3A, size: 0.6),
             X("boss", "The Giant-King's Shade", 23, .undead, hp: 3.4, dmg: 1.5, ab: ["mobtap"], immune: [.mez, .charm, .fear], named: true, color: 0x7070C0, size: 0.74),
-          ], camps: [["skel", "skel", "skel"], ["giant", "shade", "skel"], ["boss", "skel", "skel"]], loners: ["bknight", "bknight", "bknight"], alts: [[], [.bard]]),
-        T("fire10", "Behind the Fire", "Rogue with Magician or Necromancer. The pet holds its attention. The rogue stands where its attention is not. Everything here has far too many hit points for anyone fighting fair.",
-          lv: 10, [.rogue, .magician], open: false, floor: cave, wall: soot, [
+          ], camps: [["skel", "skel", "skel"], ["giant", "shade", "skel"], ["boss", "skel", "skel"]], loners: ["bknight", "bknight", "bknight"], alts: [[.cleric], [.bard]]),
+        T("fire25", "Behind the Fire", "Rogue with Magician or Necromancer. The pet holds its attention. The rogue stands where its attention is not. Everything here has far too many hit points for anyone fighting fair.",
+          lv: 10, at: 25, [.rogue, .magician], open: false, floor: cave, wall: soot, [
             X("brute", "Slag Hauler", 9, f: "gob", hp: 1.5, dmg: 1.2, color: 0x905030, size: 0.44),
             X("boss", "Boss Clinker", 11, f: "gob", hp: 3.2, dmg: 1.3, flees: false, named: true, color: 0xFFD040, size: 0.52),
           ], camps: [["brute"], ["brute", "brute"], ["boss", "brute"]], alts: [[], [.necromancer]]),
-        T("fire20", "Further Behind the Fire", "Rogue and Magician. Witches mend from the back of every room: that is where a rogue goes first, unseen.",
-          lv: 20, [.rogue, .magician], open: false, floor: cave, wall: soot, [
+        T("fire35", "Further Behind the Fire", "Rogue and Magician. Witches mend from the back of every room: that is where a rogue goes first, unseen.",
+          lv: 20, at: 35, [.rogue, .magician], open: false, floor: cave, wall: soot, [
             X("brute", "Slag Breaker", 17, f: "gob", hp: 1.6, dmg: 1.2, color: 0x905030, size: 0.44),
             X("witch", "Slag Witch", 17, f: "gob", hp: 0.8, ab: ["mobheal", "mobdot"], color: 0xA0D060),
             X("boss", "Clinker's Widow", 20, f: "gob", hp: 3.5, dmg: 1.4, flees: false, named: true, color: 0xFFD040, size: 0.54),
           ], camps: [["brute", "brute"], ["brute", "brute", "witch"], ["boss", "brute", "witch"]], alts: [[], [.necromancer]]),
-        T("thorn10", "Thorns on the Wall", "A tank and a Druid. Rats: dozens, fast, feeble, and far too many to kill one at a time. So do not. Wear thorns and let them kill themselves on you.",
-          lv: 10, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
+        T("thorn25", "Thorns on the Wall", "A tank and a Druid or Ranger. Rats: dozens, fast, feeble, and far too many to kill one at a time. So do not. Wear thorns and let them kill themselves on you.",
+          lv: 10, at: 25, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
             X("snake", "Ditch Rat", 9, .animal, hp: 0.55, dmg: 0.65, flees: false, color: 0x705848, size: 0.26, speed: 4.8),
             X("boss", "The Rat-Catcher", 12, hp: 3.0, dmg: 1.25, flees: false, named: true, color: 0x504030, size: 0.5),
-          ], camps: [["snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "snake"], ["boss", "snake", "snake", "snake"]], alts: [[.paladin, .shadowKnight], []]),
-        T("thorn20", "More Thorns, Higher Wall", "Warrior and Druid. The rats have grown and brought a piper who mends them. Thorns, regrowth, bulwark, and a bash for the piper.",
-          lv: 20, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
+          ], camps: [["snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "snake"], ["boss", "snake", "snake", "snake"]], alts: [[.paladin, .shadowKnight], [.ranger]]),
+        T("thorn35", "More Thorns, Higher Wall", "Warrior and Druid. The rats have grown and brought a piper who mends them. Thorns, regrowth, bulwark, and a bash for the piper.",
+          lv: 20, at: 35, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
             X("snake", "Cellar Rat", 17, .animal, hp: 0.55, dmg: 0.65, flees: false, color: 0x705848, size: 0.28, speed: 4.8),
             X("oshm", "Rat-Piper", 17, hp: 0.8, ab: ["mobheal"], color: 0x7FB0A0),
             X("boss", "The Rat-King", 21, hp: 3.2, dmg: 1.35, flees: false, named: true, color: 0x504030, size: 0.56),
-          ], camps: [["snake", "snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "oshm"], ["boss", "snake", "snake", "snake", "oshm"]], alts: [[.paladin, .shadowKnight], []]),
-        T("dread30", "Slowest and Dreadest", "Shadow Knight and Shaman. The giants have brought a rime-singer who mends them, and their Jarl fears nothing. Silence the singer first: frighten her off, or kill her while the giants are slowed.",
-          lv: 30, [.shadowKnight, .shaman], open: false, floor: 0x4A5560, wall: 0x1A2028, [
+          ], camps: [["snake", "snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "oshm"], ["boss", "snake", "snake", "snake", "oshm"]], alts: [[.paladin, .shadowKnight], [.ranger]]),
+        T("dread45", "Slowest and Dreadest", "Shadow Knight and Shaman. The giants have brought a rime-singer who mends them, and their Jarl fears nothing. Silence the singer first: frighten her off, or kill her while the giants are slowed.",
+          lv: 30, at: 45, [.shadowKnight, .shaman], open: false, floor: 0x4A5560, wall: 0x1A2028, [
             X("giant", "Rime Giant", 28, .giant, hp: 1.6, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm], color: 0x8AA8C0, size: 0.6),
             X("oshm", "Rime-Singer", 28, hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0xB0D0E0),
             X("boss", "Jarl Hoarfrost", 31, .giant, hp: 3.0, dmg: 1.7, ab: ["stomp"], flees: false, immune: [.charm, .fear], named: true, color: 0x6080A0, size: 0.74),
           ], camps: [["giant"], ["giant", "oshm"], ["boss", "giant", "oshm"]]),
-        T("leash30", "Two Leashes, One Lamp", "Cleric and Enchanter. Two bound knights stand outside now, and the rooms hold ghouls whose rot does not wash off. Charm one knight, put the other to sleep, and keep the cures coming.",
-          lv: 30, [.cleric, .enchanter], open: false, floor: crypt, wall: night, [
+        T("leash45", "Two Leashes, One Lamp", "Paladin and Enchanter. Two bound knights stand outside now, and the rooms hold ghouls whose rot does not wash off. Charm one knight, put the other to sleep, and keep the cures coming.",
+          lv: 30, at: 45, [.paladin, .enchanter], open: false, floor: crypt, wall: night, [
             X("bknight", "Oath-Bound Knight", 32, .undead, f: "", hp: 1.7, dmg: 1.5, color: 0xB0B0A0, size: 0.46),
             X("skel", "Vault Skeleton", 28, .undead, color: 0xD8D8C8),
             X("ghoul", "Vault Ghoul", 29, .undead, hp: 1.15, ab: ["mobdot"], color: 0x7A9A7A),
             X("shade", "Vault Shade", 29, .undead, hp: 0.75, ab: ["mobnuke", "mobfear"], color: 0x9090C0),
             X("boss", "The Oath-Keeper", 33, .undead, hp: 3.4, dmg: 1.5, ab: ["mobtap"], immune: [.mez, .charm, .fear], named: true, color: 0x7070C0, size: 0.74),
-          ], camps: [["skel", "ghoul", "ghoul"], ["ghoul", "shade", "skel"], ["boss", "ghoul", "shade"]], loners: ["bknight", "bknight", "bknight", "bknight"], alts: [[], [.bard]]),
-        T("fire30", "The Whole Foundry", "Rogue and Magician. Flamecallers stand beside the witches now, and they aim at whoever is hurting them most. The pet takes the breakers; the rogue has two soft targets and must choose the order.",
-          lv: 30, [.rogue, .magician], open: false, floor: cave, wall: soot, [
+          ], camps: [["skel", "ghoul", "ghoul"], ["ghoul", "shade", "skel"], ["boss", "ghoul", "shade"]], loners: ["bknight", "bknight", "bknight", "bknight"], alts: [[.cleric], [.bard]]),
+        T("fire45", "The Whole Foundry", "Rogue and Magician. Flamecallers stand beside the witches now, and they aim at whoever is hurting them most. The pet takes the breakers; the rogue has two soft targets and must choose the order.",
+          lv: 30, at: 45, [.rogue, .magician], open: false, floor: cave, wall: soot, [
             X("brute", "Foundry Breaker", 26, f: "gob", hp: 1.6, dmg: 1.2, color: 0x905030, size: 0.44),
             X("witch", "Foundry Witch", 27, f: "gob", hp: 0.8, ab: ["mobheal", "mobdot"], color: 0xA0D060),
             X("flame", "Foundry Flamecaller", 27, f: "gob", hp: 0.75, ab: ["mobnuke"], color: 0xF09030),
             X("boss", "Forgemaster Clinker", 30, f: "gob", hp: 3.5, dmg: 1.4, flees: false, named: true, color: 0xFFD040, size: 0.54),
           ], camps: [["brute", "brute"], ["brute", "flame", "witch"], ["boss", "brute", "witch", "flame"]], alts: [[], [.necromancer]]),
-        T("thorn30", "The Wall Itself", "Warrior and Druid. The rats come with wolves that bite hard enough to matter, and a piper to mend them. Thorns will not kill a wolf: pick those off by hand while the rats break on you.",
-          lv: 30, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
+        T("thorn45", "The Wall Itself", "Warrior and Druid. The rats come with wolves that bite hard enough to matter, and a piper to mend them. Thorns will not kill a wolf: pick those off by hand while the rats break on you.",
+          lv: 30, at: 45, [.warrior, .druid], open: true, floor: 0x5A5A48, wall: wood, [
             X("snake", "Sewer Rat", 26, .animal, hp: 0.55, dmg: 0.65, flees: false, color: 0x705848, size: 0.28, speed: 4.8),
-            X("crawler", "Ratter's Wolf", 27, .animal, hp: 1.0, dmg: 1.0, flees: false, color: 0x606068, size: 0.4, speed: 4.4),
+            X("crawler", "Ratter's Wolf", 27, .animal, hp: 0.9, dmg: 0.85, flees: false, color: 0x606068, size: 0.4, speed: 4.4),
             X("oshm", "Rat-Piper", 27, hp: 0.8, ab: ["mobheal"], color: 0x7FB0A0),
             X("boss", "The Rat-Emperor", 31, hp: 3.2, dmg: 1.35, flees: false, named: true, color: 0x504030, size: 0.56),
-          ], camps: [["snake", "snake", "snake", "snake", "crawler"], ["snake", "snake", "snake", "snake", "crawler", "oshm"], ["boss", "snake", "snake", "crawler", "oshm"]], alts: [[.paladin, .shadowKnight], []]),
+          ], camps: [["snake", "snake", "snake", "snake", "crawler"], ["snake", "snake", "snake", "snake", "crawler", "oshm"], ["boss", "snake", "snake", "crawler", "oshm"]], alts: [[.paladin, .shadowKnight], [.ranger]]),
     ])
 
     // MARK: Trios
@@ -620,6 +648,47 @@ extension World {
 }
 
 extension World {
+    private static func D(_ id: String, _ name: String, _ slot: Slot, _ cls: String, ac: Double = 0, hp: Double = 0, mana: Double = 0, haste: Double = 0,
+                          _ st: [Stat: Int], w: (WeaponKind, Double, Double)? = nil, caster: Bool = false, proc: String? = nil, click: String? = nil,
+                          focus: Focus? = nil) -> LootItem {
+        Loot.I(id, name, "duo", slot, ac: ac, hp: hp, mana: mana, haste: haste, st, cls: cls, w: w, caster: caster, rare: true,
+               proc: proc, click: click, focus: focus)
+    }
+
+    /// The duos' gear: one piece for each seat, for the classes that seat takes, keyed "<duo>.<seat>".
+    /// A step above the solo trials' and the dungeons' of the same level, and each with something to
+    /// cast, a spell on the blade, or a bonus to spellcasting, because these are what bring the knights,
+    /// the ranger, the bard and the pet-casters out of the guild hall.
+    static let seatRewards: [LootItem] = [
+        D("dread25.1", "Gorm's Butchering Blade", .weapon, "SHD", hp: 40, [.str: 8, .sta: 6], w: (.great, 24, 46), proc: "gormhunger"),
+        D("dread25.2", "Twice-Fed Fetish", .offhand, "SHM", hp: 50, mana: 85, [.wis: 11, .sta: 6], caster: true, focus: .buffExtend(0.20)),
+        D("dread35.1", "Thane Underhill's Mantle", .shoulders, "SHD", ac: 16, hp: 85, [.str: 10, .sta: 10, .int: 8], click: "thaneward"),
+        D("dread35.2", "Stamp-Stopper Fetters", .wrist, "SHM", ac: 6, hp: 70, mana: 110, [.wis: 14, .sta: 9], focus: .buffHaste(0.30)),
+        D("dread45.1", "Hoarfrost, the Jarl's Axe", .weapon, "SHD", hp: 90, [.str: 14, .sta: 12], w: (.great, 28, 44), proc: "jarlrime"),
+        D("dread45.2", "Rime-Singer's Torc", .neck, "SHM", hp: 100, mana: 160, [.wis: 18, .sta: 12], focus: .castHaste(0.25)),
+
+        D("leash25.1", "Verger's Lamp-Chain", .neck, "PAL CLR", ac: 6, hp: 55, mana: 65, [.wis: 10, .sta: 7], focus: .castHaste(0.15)),
+        D("leash25.2", "Lullaby Ribbon", .waist, "ENC BRD", ac: 4, hp: 45, mana: 75, [.cha: 12, .int: 8], focus: .buffExtend(0.20)),
+        D("leash35.1", "Leash-Holder's Gauntlets", .hands, "PAL CLR", ac: 14, hp: 80, mana: 60, [.wis: 13, .sta: 10], click: "lamplight"),
+        D("leash35.2", "Giant-King's Chain", .wrist, "ENC BRD", ac: 6, hp: 65, mana: 110, [.cha: 16, .int: 10], focus: .buffExtend(0.30)),
+        D("leash45.1", "Oath-Keeper's Mace", .weapon, "PAL CLR", hp: 90, mana: 70, [.wis: 14, .sta: 12], w: (.blunt, 12, 28), proc: "oathfire"),
+        D("leash45.2", "Oath-Bound Circlet", .head, "ENC BRD", ac: 9, hp: 95, mana: 160, [.cha: 20, .int: 14], focus: .castHaste(0.25)),
+
+        D("fire25.1", "Clinker's Gutting Knife", .weapon, "ROG", hp: 35, [.dex: 8, .agi: 6], w: (.pierce, 9, 22), proc: "slagburn"),
+        D("fire25.2", "Slag-Hauler's Binding", .wrist, "MAG NEC", ac: 4, hp: 55, mana: 85, [.int: 11, .sta: 7], focus: .castHaste(0.15)),
+        D("fire35.1", "Widow's Soot-Black Cloak", .back, "ROG", ac: 12, hp: 75, haste: 0.12, [.dex: 12, .agi: 10]),
+        D("fire35.2", "Widow's Ember Earring", .ear, "MAG NEC", hp: 65, mana: 120, [.int: 15, .sta: 8], focus: .buffExtend(0.30)),
+        D("fire45.1", "Forgemaster's Last Word", .weapon, "ROG", hp: 80, [.dex: 16, .agi: 12], w: (.pierce, 11, 21), proc: "forgeheart"),
+        D("fire45.2", "Kiln-Master's Robe", .chest, "MAG NEC", ac: 12, hp: 115, mana: 185, [.int: 20, .sta: 12], focus: .castHaste(0.25)),
+
+        D("thorn25.1", "Rat-Catcher's Spiked Shield", .offhand, "WAR PAL SHD", ac: 20, hp: 70, [.sta: 10, .str: 6]),
+        D("thorn25.2", "Thornweave Leggings", .legs, "DRU RNG", ac: 10, hp: 60, mana: 70, [.wis: 10, .dex: 8], focus: .buffExtend(0.20)),
+        D("thorn35.1", "Rat-King's Crown", .head, "WAR PAL SHD", ac: 18, hp: 95, [.sta: 12, .str: 10, .agi: 8]),
+        D("thorn35.2", "Piper's Briar Cloak", .back, "DRU RNG", ac: 10, hp: 75, mana: 95, [.wis: 13, .dex: 10], click: "briarguard"),
+        D("thorn45.1", "Rat-Emperor's Warplate", .chest, "WAR PAL SHD", ac: 32, hp: 135, [.sta: 16, .str: 12]),
+        D("thorn45.2", "Wall-Warden's Maul", .weapon, "DRU RNG", hp: 90, mana: 120, [.wis: 14, .dex: 12], w: (.blunt, 12, 30), proc: "thornlash"),
+    ]
+
     /// One plain monster in an open field. For the harness: how strong a thing can this class kill alone?
     public static func duel(level: Int, hp: Double = 1, dmg: Double = 1, count: Int = 1) -> Scenario {
         T("duel", "Duel", "", lv: level, [.warrior], open: true, floor: grass, wall: wood,
@@ -629,31 +698,25 @@ extension World {
 
 // MARK: Proving before rising
 
-/// Trials an adventurer must win before rising past a level: its class's solo trial, and at 10, 20 and 30
-/// a duo or trio with a seat its class can take. Each must be won by the top of the trial's level range;
-/// until then the adventurer can fill the experience bar but not pass it.
+/// The one trial an adventurer must win before rising past a level: its class's Third Proving, met
+/// somewhere between 21 and 32 depending on the class (`World.proving`). It must be won by the top of
+/// that trial's level range; until then the adventurer can fill the experience bar but not pass it.
+/// Classes meet theirs at different levels, so a guild is never held all at once. Nothing else holds
+/// anyone back: the earlier solo trials and the duos and trios are there to be wanted, not needed.
 public struct TrialGate {
     /// The highest level reachable without it.
     public let top: Int
     /// Winning any one of these passes it.
     public let trials: [Scenario]
-    /// "The Practice Ring", or "a duo or trio at level 10".
-    public var what: String { trials.count == 1 ? trials[0].name : "a duo or trio at level \(trials[0].levels.lowerBound)" }
+    /// "The Champion's Round".
+    public var what: String { trials.map { $0.name }.joined(separator: " or ") }
 }
 
 extension World {
     static let gatesByClass: [ClassKind: [TrialGate]] = {
         var out: [ClassKind: [TrialGate]] = [:]
-        let solos = [soloThree, soloTen, soloTwenty, soloThirty].flatMap { $0.scenarios }
-        let groups = (duos.scenarios + trios.scenarios)
         for cls in ClassKind.allCases {
-            var g = solos.filter { $0.classes == [cls] }.map { TrialGate(top: $0.levels.upperBound, trials: [$0]) }
-            let mine = groups.filter { $0.seats.contains { $0.contains(cls) } }
-            for lv in Set(mine.map { $0.levels.lowerBound }).sorted() {
-                let at = mine.filter { $0.levels.lowerBound == lv }
-                g.append(TrialGate(top: at[0].levels.upperBound, trials: at))
-            }
-            out[cls] = g.sorted { $0.top < $1.top }
+            out[cls] = soloThirty.scenarios.filter { $0.classes == [cls] }.map { TrialGate(top: $0.levels.upperBound, trials: [$0]) }
         }
         return out
     }()

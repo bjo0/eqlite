@@ -210,8 +210,16 @@ struct HUD: View {
                             }
                             Text("\(a.character?.cls.info.short ?? "") \(a.level)").font(.caption2).foregroundColor(.secondary)
                         }
-                        Bar(value: a.alive ? a.hp / max(1, a.effMaxHP) : 0, color: a.alive ? .green : .gray, height: 7)
-                        if a.maxMana > 0 { Bar(value: a.mana / a.maxMana, color: .blue, height: 4) }
+                        NumBar(value: a.alive ? a.hp : 0, max: a.effMaxHP, color: a.alive ? .green : .gray, height: 11)
+                        if a.maxMana > 0 { NumBar(value: a.mana, max: a.maxMana, color: .blue, height: 10) }
+                        // Each pet, charmed or summoned, on a bar of its own beneath its owner.
+                        ForEach(sim.pets(of: a), id: \.id) { p in
+                            HStack(spacing: 3) {
+                                Image(systemName: "pawprint.fill").font(.system(size: 7)).foregroundColor(.secondary)
+                                Text(p.name).font(.system(size: 8)).foregroundColor(.secondary).lineLimit(1).frame(width: 52, alignment: .leading)
+                                NumBar(value: p.hp, max: p.effMaxHP, color: Color(red: 0.55, green: 0.8, blue: 0.3), height: 9)
+                            }
+                        }
                         if let c = a.character, c.level < Character.levelCap {
                             Bar(value: c.xp / c.xpToNext, color: .purple, height: 3)
                             if a.id == sim.controlled || sim.characters.count <= 6 {
