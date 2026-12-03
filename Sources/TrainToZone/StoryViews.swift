@@ -78,11 +78,17 @@ extension AppModel {
         note = n
     }
 
-    /// Back in town with a chapter of the account not yet read: it is put in front of the player, once.
-    func openNewChapter() {
-        guard sim == nil, note == nil, talk == nil else { return }
+    /// The next chapter of the account that has come due and not been read, if any.
+    var unreadChapter: Note? {
         let log = quests
-        if let c = Story.chapters.first(where: { Story.test($0.when, log, level: topLevel) && !log.has("read." + $0.note.id) }) { open(chapter: c.note) }
+        return Story.chapters.first { Story.test($0.when, log, level: topLevel) && !log.has("read." + $0.note.id) }?.note
+    }
+
+    /// Back in town with a chapter of the account not yet read: it is put in front of the player, once.
+    /// One that comes due while talking waits for the "Read on" button instead of interrupting.
+    func openNewChapter() {
+        guard sim == nil, note == nil, talk == nil, let n = unreadChapter else { return }
+        open(chapter: n)
     }
 
     func known(_ p: Prop) -> Bool {
@@ -359,6 +365,17 @@ struct TownView: View {
                 .font(.caption2).foregroundColor(.secondary).padding(.top, 2)
                 .help("! has work for the guild. ? is waiting to hear how it went. NEW has not been spoken to yet. More people come to Fordwatch as the guild makes its name.")
                 Spacer()
+                if let n = model.unreadChapter, model.note == nil {
+                    Button { model.open(chapter: n) } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label("Read on", systemImage: "book.fill")
+                            Text(n.title).font(.caption).lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(MajorButton(primary: true))
+                    .help("A new chapter of the account is ready to read.")
+                }
                 Button { model.talk = nil; model.screen = .guild } label: { Label("Guild Hall", systemImage: "chevron.left") }.buttonStyle(MajorButton())
             }
             .padding(14).frame(width: 250).background(Color.black.opacity(0.25))
