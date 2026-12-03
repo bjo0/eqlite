@@ -64,7 +64,9 @@ if which == "gates" {
     print("after The Practice Ring:", w.level, w.held.map { "held by \($0.what)" } ?? "free")
     _ = w.addXP(10_000_000)
     print("after another flood:", w.level, w.held.map { "held by \($0.what)" } ?? "free")
-    exit(w.level == 12 ? 0 : 1)
+    let silent = World.trials.flatMap { $0.scenarios }.filter { s in !Story.people.contains { $0.id == "scene" && $0.topics.contains { $0.key == s.id } } }
+    print(silent.isEmpty ? "every trial has a briefing" : "no briefing: " + silent.map { $0.id }.joined(separator: ", "))
+    exit(w.level == 12 && silent.isEmpty ? 0 : 1)
 }
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 

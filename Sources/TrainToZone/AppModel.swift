@@ -60,6 +60,8 @@ final class AppModel: ObservableObject {
     @Published var ticker: Conversation?
     /// A zone picked from a quest in town: the adventure screen opens on it.
     var goTo: String?
+    /// The party to set out with when goTo is a trial the guild was nudged toward.
+    var goParty: [UUID]?
 
     /// Fold the text away and get on with the game; the voice finishes what it was saying.
     func collapseTalk() {
@@ -140,6 +142,40 @@ final class AppModel: ObservableObject {
     }
 
     var topLevel: Int { save.roster.map { $0.level }.max() ?? 1 }
+
+    /// A party that can sit in every seat of this trial now: each at the trial's level, and at least one
+    /// who has not won it. Those it holds back go first, then those who have not won it, then the highest.
+    func readyParty(_ s: Scenario) -> [Character]? {
+        let pool = save.roster.filter { s.levels.contains($0.level) }
+            .sorted { a, b in
+                let k = { (c: Character) in (c.held?.trials.contains { $0.id == s.id } ?? false ? 0 : 1, (c.passed ?? []).contains(s.id) ? 1 : 0, -c.level) }
+                return k(a) < k(b)
+            }
+        func fill(_ i: Int, _ took: [Character]) -> [Character]? {
+            if i == s.seats.count { return took.contains { !($0.passed ?? []).contains(s.id) } ? took : nil }
+            for c in pool where s.seats[i].contains(c.cls) && !took.contains(where: { $0.id == c.id }) {
+                if let p = fill(i + 1, took + [c]) { return p }
+            }
+            return nil
+        }
+        return fill(0, [])
+    }
+
+    /// Trials the guild could take on right now, with who would go: duos and trios first, then solos.
+    var readyTrials: [(trial: Scenario, party: [Character])] {
+        let all = World.trials.flatMap { $0.scenarios }.compactMap { s in readyParty(s).map { (trial: s, party: $0) } }
+        return all.filter { !$0.trial.solo } + all.filter { $0.trial.solo }
+    }
+
+    /// Edda's word, once at each of 10, 20 and 30, the first time the guild can field a duo or trio of that level.
+    func nudgeTrials() {
+        guard sim == nil, talk == nil, note == nil else { return }
+        let levels = Set(readyTrials.filter { !$0.trial.solo }.map { $0.trial.levels.lowerBound })
+        for lv in levels.sorted() where Story.reply("scene", "trials\(lv)", quests, level: topLevel) != nil {
+            say("scene", "trials\(lv)")
+            return
+        }
+    }
     func partyCap(_ s: Scenario) -> Int { GroupRules.cap(for: s, topLevel: topLevel) }
 
     func index(of id: UUID?) -> Int? { save.roster.firstIndex { $0.id == id } }
@@ -241,6 +277,7 @@ final class AppModel: ObservableObject {
         sim = nil; scene = nil; summary = nil; talk = nil; note = nil; journal = false
         Voice.shared.stop()     // what was being said in the zone stays there
         screen = .guild
+        nudgeTrials()
         tune()
     }
 

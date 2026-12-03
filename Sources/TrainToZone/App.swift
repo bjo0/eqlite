@@ -188,7 +188,12 @@ struct AdventureView: View {
                                     .font(.caption2).foregroundColor(.secondary)
                             }
                             ForEach(listed(z)) { s in
-                                Button { scenarioID = s.id; fit(s) } label: {
+                                Button {
+                                    scenarioID = s.id
+                                    // A trial the guild is ready for, chosen with nobody fit to go: take who would.
+                                    if !s.classes.isEmpty, !s.admits(classes(party)) || party.count < s.seats.count, let r = model.readyParty(s) { party = r.map { $0.id } }
+                                    fit(s)
+                                } label: {
                                     HStack {
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(s.name).bold()
@@ -203,6 +208,9 @@ struct AdventureView: View {
                                             Text(s.solo ? "\(who(s)) alone" : !s.classes.isEmpty ? (s.classes.count == 2 ? "two only" : "three only") : s.maxParty > 6 ? "raid of \(s.maxParty)" : "up to \(model.partyCap(s))").font(.caption2).foregroundColor(.secondary)
                                             if s.classes.count > 1 { Text(who(s)).font(.caption2).foregroundColor(.orange) }
                                             if model.save.cleared.contains(s.id) { Text("cleared").font(.caption2).foregroundColor(.green) }
+                                            if !s.classes.isEmpty, let r = model.readyParty(s) {
+                                                Text("ready: " + r.map { $0.name }.joined(separator: " + ")).font(.caption2).bold().foregroundColor(.yellow)
+                                            }
                                             let due = model.save.roster.filter { c in c.level >= s.levels.lowerBound && (c.nextTrial?.trials.contains { $0.id == s.id } ?? false) }
                                             if !due.isEmpty { Text("needed: " + due.map { $0.name }.joined(separator: ", ")).font(.caption2).foregroundColor(.orange) }
                                         }
@@ -290,6 +298,8 @@ struct AdventureView: View {
         .onAppear {
             let dest = model.goTo.flatMap { World.scenario($0) }?.id
             model.goTo = nil
+            if let s = dest, let p = model.goParty { scenarioID = s; party = p; model.goParty = nil; fit(scenario); return }
+            model.goParty = nil
             guard party.isEmpty else { if let s = dest { scenarioID = s; fit(scenario) }; return }
             // Pick up the place and group from the last adventure, leaving out anyone no longer on the roster.
             let d = UserDefaults.standard

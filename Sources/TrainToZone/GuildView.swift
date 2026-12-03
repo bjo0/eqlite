@@ -33,6 +33,21 @@ struct GuildView: View {
                     }
                 }
                 if !model.save.roster.isEmpty { groupSize }
+                if let r = model.readyTrials.first {
+                    Button {
+                        model.goTo = r.trial.id; model.goParty = r.party.map { $0.id }; model.screen = .adventure
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label(r.trial.solo ? "Trial ready" : r.trial.seats.count == 2 ? "Duo ready" : "Trio ready", systemImage: "star.fill")
+                            Text(r.trial.name).font(.caption).bold().lineLimit(2)
+                            Text(r.party.map { $0.name }.joined(separator: " + ")).font(.caption2).lineLimit(1)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(MajorButton(primary: true))
+                    .help("Take these adventurers to \(r.trial.name). Trials are short, teach what a full group never will, and each must be won before rising past its top level."
+                          + (model.readyTrials.count > 1 ? " \(model.readyTrials.count - 1) more trial\(model.readyTrials.count == 2 ? "" : "s") ready on the adventure screen." : ""))
+                }
                 Button { model.screen = .adventure } label: { Label("Adventure", systemImage: "map.fill") }
                     .buttonStyle(MajorButton(primary: true))
                     .keyboardShortcut(.defaultAction)
@@ -88,6 +103,7 @@ struct GuildView: View {
             }
         }
         .sheet(isPresented: $recruiting) { RecruitSheet(open: $recruiting) }
+        .onAppear { model.nudgeTrials() }
     }
 
     /// "?" when someone is waiting for a report, "!" when someone has new work, nil when the town is quiet.

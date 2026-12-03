@@ -491,7 +491,7 @@ extension Story {
                 "*The Giants' Forge. Four crucibles the size of houses, and heat coming off only some of them.*",
                 "*Under the roar there is a small regular sound from somewhere near the first: like a kettle deciding.*",
             ], [.flag("seen.ember2")]),
-        ]),
+        ] + trialScenes),
     ]
 
     static let newPeople: [NPC] = [

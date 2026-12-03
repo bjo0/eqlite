@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generates the game's spoken lines with ElevenLabs.
 
-  scripts/voices.py plan  [--only act1|pre20|reach|notes|classes|all]             what would be made, and roughly what it costs
+  scripts/voices.py plan  [--only act1|pre20|reach|notes|classes|trials|all]             what would be made, and roughly what it costs
   scripts/voices.py make  --budget N [--only ...] [--who id]   make lines, stopping before N credits are spent
 
 Continuity: Assets/Voice/cast.json fixes each character's voice, model, settings and seed. A line's
@@ -30,7 +30,9 @@ ACT1 = ["scene/intro", "scene/tusk", "edda/", "tam/", "jory/", "pell/hail/0", "p
         "hint/tusk", "hint//"]
 ACT2 = ["scene/mire", "pell/hail/1", "pell/errands/6", "pell/bring some", "ilse/", "oolu/", "maren/hail/2", "maren/work/11", "maren/work/12",
         "maren/take it/17", "maren/take it/18", "maren/hail/3", "maren/hail/6", "maren/the drowned city/8", "maren/work/14", "pell/orlenne/3", "hint/mire"]
-GROUPS = {"act1": ACT1, "pre20": ACT1 + ACT2, "reach": ["hint/reach", "hint//"], "notes": ["note/"], "classes": ["class/"], "all": ACT1 + ACT2 + [""]}
+TRIALS = ["scene/trials"] + [f"scene/{c}{n}" for n in (3, 10, 20, 30) for c in ("war", "clr", "pal", "rng", "shd", "dru", "mnk", "brd", "rog", "shm", "nec", "wiz", "mag", "enc")] + \
+         [f"scene/{t}{n}" for n in (10, 20, 30) for t in ("dread", "leash", "fire", "thorn", "hold", "walk")] + ["scene/leash10x3", "scene/leash20x3"]
+GROUPS = {"trials": TRIALS, "act1": ACT1, "pre20": ACT1 + ACT2, "reach": ["hint/reach", "hint//"], "notes": ["note/"], "classes": ["class/"], "all": ACT1 + ACT2 + [""]}
 
 def script():
     tsv = os.path.join(OUT, ".script.tsv")

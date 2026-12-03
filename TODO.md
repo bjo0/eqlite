@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (50) and goes under the category it fits.
+takes the next number (51) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -25,6 +25,14 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Trial nudges and briefings (50).** The Guild Hall shows a "Duo ready" / "Trio ready" / "Trial
+  ready" button above Adventure whenever the roster can fill a trial's seats at its level and
+  someone going has not won it; clicking it opens the adventure screen with that party chosen. The
+  adventure list marks such trials "ready: A + B", and picking one fills the seats. Edda says a word
+  in the hall, once each, the first time a duo or trio is ready at 10, 20 and 30. Every trial has a
+  three-paragraph narrator briefing when you walk in (the place, the task, how it is done, naming
+  the abilities). Not yet recorded: `scripts/voices.py plan --only trials` (about 27,000 credits).
+  Do the briefings say the right thing for how each trial really plays?
 - **Trials before rising (49).** Each adventurer must win its class's solo trial before passing
   the top of that trial's range (5, 12, 22, 32), and at 12, 22 and 32 also a duo or trio with a
   seat for its class (monks have none, so only their solos hold them). Until then the XP bar fills
