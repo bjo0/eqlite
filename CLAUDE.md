@@ -11,3 +11,5 @@
   wait on) and the conversation has grown long, say that it is a good time to run `/compact` and
   give the text to feed it, unasked: what is finished, what is still running or uncommitted, what
   to do next, and any decisions of Barry's that are not yet written down in the repository.
+- When there are questions for Barry, ask them with the AskUserQuestion tool, not as prose at the
+  end of a message.
