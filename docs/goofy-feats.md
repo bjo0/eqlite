@@ -1,6 +1,7 @@
 # Goofy things players really did, and what it would take here (to-do 36)
 
-Research and a plan. Nothing here is built yet; the first piece to build is to-do 48.
+Research and a plan. Nothing here is built. Phase 1 was briefly made a to-do and dropped as not
+right; none of the phases is scheduled.
 
 ## What the research found
 
@@ -75,7 +76,7 @@ The game should make the spectacle worth watching rather than add a rule that le
 
 ## The plan
 
-### Phase 1: bind and run back (to-do 48)
+### Phase 1: bind and run back
 
 The smallest change that makes the zerg, and the "bound on the wrong side" disaster, playable.
 
