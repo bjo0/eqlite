@@ -305,7 +305,9 @@ more than a feature of its own; this item is where the thinking is written down 
 anything it turns up gets built.
 
 Where to start, from the reading in `docs/humor-and-music.md`:
-- **What the game already says.** One at a time. The healer matters more than the hero. Every
+- **What the game already says.** One at a time. The healer and the hero are parts of a
+  whole (Barry, 3 December 2026: not that the healer matters more; they are equally important and
+  each depends on the other). Every
   class is needed by some other class (commissions). Running away is allowed. A name in a ledger
   is a person. The enemy turns out to be someone who could not be understood. Write the list out
   and decide which of these are meant.
@@ -383,8 +385,13 @@ numbers are Claude's choice and none was put to Barry first):
 and the lines. Seen in the app: the ledger closing after the third time home, with both buttons,
 and the smaller count on the card. The lines are not recorded.
 
-**Still open:** the list of what the game already says and which of it is meant (Barry's to
-decide); the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
+**The list is written** (3 December 2026): `docs/what-the-game-says.md`, forty things the game
+says today, each with where it is said and how loudly, and a last part of eight that may not be
+meant (killing is how things get done, the numbers are the point, losing does cost outside a
+trial, and others). It also notes what is missing.
+
+**Still open:** Barry marking that list (meant, not meant, change), and whatever the marks ask
+for, starting with a line or two that says the healer and the one in front owe each other; the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
 know a young player is along); the story gone through for what is too heavy at seven to nine;
 everything a child needs in a fight being spoken or shown; and whether three, six and nine are the
 right numbers, which is for play with a child to say.

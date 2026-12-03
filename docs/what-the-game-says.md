@@ -1,0 +1,140 @@
+# What the game already says
+
+For to-do 72. A list of what the game tells a player as it stands on 3 December 2026, with where
+each thing is said, so that Barry can mark which are meant. Read from the story (`StoryContent`,
+`StoryWeave`, `StoryAct4`), Edda's field book (`SimHints`), the afterwords and the sitting lines,
+the remarks and Lark's songbook. It spoils the whole story.
+
+Each item says how loudly the game says it:
+
+- **Rule**: the game's rules make it true whether or not anyone says it.
+- **Said**: somebody says it in so many words.
+- **Story**: it is there for a reader who follows the story, and a child of 7 to 9 will mostly
+  miss it without a parent.
+
+To mark it: answer by number with *meant*, *not meant* or *change*. Part 5 is the one that needs
+deciding; parts 1 to 4 are mostly a check that nothing is there by accident.
+
+## 1. How to fight
+
+1. **One at a time.** *Rule and said.* Edda's one rule and the first quest ("I'm asking whether you
+   can count to one"); the Hall's second article. Underneath: do one thing, finish it, rest, then
+   the next.
+2. **Wait, and look first.** *Said.* "There is always one standing alone, if you wait." Hesk:
+   stand still, count to twenty and see what walks past.
+3. **Rest is part of the work.** *Rule and said.* Sitting mends five times faster; "Now sit down."
+4. **Running away is allowed, and is the right thing when a fight is lost.** *Rule and said.* The
+   zone line; "This one's lost, so stop trying to win it ... nobody stops to be brave."
+5. **When you run, run away from your friends, not to them.** *Said and story.* Edda at the first
+   quest, and the cairn is why: she ran to the people she trusted and they died holding. This is
+   the game's own rule turned into the story's deepest wound.
+6. **Read everything.** *Rule and said.* Most locks open with something written down nearby
+   (Maren's note; every puzzle).
+7. **Brains before strength.** *Rule.* The right class for the place beats a stronger wrong one
+   (the wolves want a woodsman, the stone wants fire, the glass wants fists).
+
+## 2. Needing each other
+
+8. **The healer and the hero are parts of a whole.** *Rule, lightly said.* Barry, 3 December 2026:
+   not that the healer matters more; they are equally important and each depends on the other.
+   What the game says today leans one way: nearly every line is about protecting the healer
+   ("every one that drops is one fewer hitting your healer", "keep the bone knights off your
+   healer") and none is about what the healer owes the one in front. Garrick's "Nothing got past.
+   That's the whole job" is the nearest. If the two-way version is meant, it wants a line or two.
+9. **Every class is needed by some other class.** *Rule and said.* Commissions; Edda's "needing
+   each other" afterwords ("Nobody's work in this hall is only their own").
+10. **There are fourteen good ways to be useful, and they are different.** *Said.* The ways named
+    after a solo trial: standing fast, looking after someone, restraint, getting ready, the long
+    view, and the rest. None is ranked above another.
+11. **A strong friend can walk beside a weak one and let them land the blows.** *Rule and said.*
+    Helpers outside the group (Edda's note on the one left behind). This is the parent-and-child
+    seat already, in a small way.
+12. **Nobody is the joke for being kind, careful or shy.** *Rule of the writing.* The remarks never
+    make Thea, Bryn, Emmet or Silas the butt.
+
+## 3. Losing, practice and stopping
+
+13. **A trial lost costs nothing, and you try again.** *Rule and said.* The monk's "Again, then";
+    the ranger's "I wasn't good enough at that yet. I will be." Edda gives a plain reason.
+14. **Trying again until it is solved is the thing praised.** *Said.* The afterword for a trial
+    won after several tries.
+15. **How you won matters more than what you got.** *Said and shown.* Words first and largest on
+    the card; numbers after, smaller.
+16. **Stopping is finishing.** *Said.* Edda closes the ledger; "It only looks like quitting from
+    the inside."
+17. **What you have put in does not oblige you to stay.** *Said.* The ninth time home; and "Enough"
+    at a top rank ("It's allowed to be finished").
+18. **A loss can be laughed at.** *Said.* Lark's "It Went Well, Considering"; most of the
+    trial-lost remarks.
+
+## 4. What the story says
+
+19. **A name in a ledger is a person.** *Story, strongly.* Edda's pencil and ink; the lines
+    through; the dead-share carried to the door; the dragons' lintel being a roll like hers.
+20. **What you count shows what you care for.** *Story.* Uggul counts spears and Oolu counts
+    voices; Edda counts people out and back; the Elder counted the valley "kindly, by our lights".
+    To-do 72 has this as "counting is not caring". The story does not quite say that: its best
+    people all keep a count. What it says is that the count must be of persons, and carried.
+21. **The enemy turns out to be someone nobody understood.** *Story, five times over.* The frogs
+    were asked to mind the city. The giant was a jailer nobody relieved. The wolf was a sheepdog.
+    The goblins' song was a mother calling her child. The dragons are a choir.
+22. **It is hard to find the villain.** *Said.* Tam, Edda, Halvard, Ysolde, Maren and Nix each did
+    harm for a reason that was true. "Every hand in this account is dirty."
+23. **Own what you did, out loud, under your own name.** *Story, strongly.* Edda's line on the
+    cairn and her name alone in the book; Maren's brass plate and "I mean me"; Tam sleeping once
+    it is known.
+24. **Ask before you take.** *Said.* The dragons' whole law. Ysolde: "She asked whether I
+    consented. It was the first time in my life that anyone had."
+25. **Give back what was taken, even when it costs.** *Story.* The egg. The game lets the player
+    refuse, and shows each cost honestly.
+26. **Every fix is paid for by somebody else, somewhere out of sight.** *Said.* Krag's death and
+    the wood; the Regent's death and the wyrm; "the bill would be presented to somebody else."
+27. **Being the strongest is a danger to you.** *Said.* "It is a short walk from there to the head
+    of the table"; "The Marranes were good people for a hundred years."
+28. **Keep at the work when nobody may be listening, and bring your doubt.** *Said.* Oolu and
+    Ilse: "It is not worship, it is work"; the verse sung loudest is "I do not know that this is
+    heard."
+29. **It is a relief not to be the last or the best.** *Said.* Ilse: "I find I am only the worst
+    at it. You cannot imagine what a relief that is."
+30. **What you know does not run out; power does.** *Said.* Sela and the stag. When the river
+    freezes, the old skills (turnip clamps, sledge runners, bellows) are what is left.
+31. **The telling is not the truth, and saying sorry is worth a song.** *Said.* Every Lark song is
+    spin with one true line; the one straight song is an apology ("I'd listened, and I lied").
+32. **Somebody is glad you are here.** *Story.* "I am here", sung north; the lamps lit "that we be
+    counted"; Edda's "all of you back. That's the whole of what I want from any day."
+
+## 5. What the game says that may not be meant
+
+These are the ones to look at hardest. Each is something a child could fairly take away.
+
+33. **Killing is how you get things done.** *Rule.* Every quest but a few ends in a death, and
+    experience and loot come only from killing. The story says the opposite, loudly (the
+    hierophant killed for the words on a wall; "they were, by this time, very good at it"), but a
+    child of 7 to 9 will hear the rule and not the story.
+34. **The numbers are the point.** *Rule.* Levels, gear and ranks still do most of the pulling.
+    To-do 72's three answers lean against it; they do not remove it.
+35. **Losing does cost, outside a trial.** *Rule.* Past level five a death takes back experience,
+    and a whole party down leaves what it carried. This sits against item 13, and against the
+    plan that a wipe a child causes keeps its loot.
+36. **Lying to good people for a good end works.** *Story.* Nix and Maren both used the guild.
+    "Both were sorry, and would do it again." Nothing punishes it.
+37. **Sometimes there is no right answer.** *Story.* The four endings; "that column is always left
+    blank." Meant for an adult, surely. For a child it may want a parent beside it.
+38. **A good person can do a terrible thing on principle.** *Story.* Ysolde told the priests, and
+    fifty people were drowned to stop one. Edda can rake out the coals under the egg. Both are
+    treated with respect.
+39. **Paying a bully to stay away works, until someone pays more.** *Story.* The lamp silver:
+    twenty quiet winters, bought with money owed to an eight-year-old.
+40. **Bravery gets people killed.** *Said.* "Nobody stops to be brave"; the druid's "I was being
+    brave. Never again"; the cairn. The game has no line yet for when standing your ground is
+    right, though the warrior's whole way is "standing fast".
+
+## What is missing
+
+Things to-do 72 wants taught that the game does not yet say anywhere a child would hear it:
+
+- That the one in front and the one behind owe each other (item 8).
+- Patience and a plan, said as praise in an ordinary fight. It is in the rules and in the trial
+  afterwords only.
+- Anything at all, in parts 1 to 3, about the story's point. A child who skips the reading gets
+  none of part 4.
