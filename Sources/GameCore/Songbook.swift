@@ -414,7 +414,7 @@ public enum Songbook {
             }
         }
         for c in [Song.Call.trialLost, .commission] where !songs.contains(where: { same($0.call, c) }) { bad.append("nothing is sung for \(c)") }
-        return bad
+        return bad + SongPictures.problems()
     }
 
     static func quests(in c: Cond) -> [String] {

@@ -18,7 +18,6 @@ takes the next number (80) and goes under the category it fits.
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
-- 76. Something to watch while Lark's songs play
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
@@ -492,6 +491,14 @@ What follows for the reading at this age: a 7-to-9-year-old reads slowly, so eve
 needs in a fight must be spoken or shown, not only written; and the story's secret will go over
 their head the first time, which is fine if the parent is there for it.
 
+---
+
+---
+
+# Done
+
+## Design
+
 ### 76. Something to watch while Lark's songs play
 
 Asked for (Barry, 3 December 2026). Once the songbook is recorded (to-do 68) a song lasts a minute
@@ -501,11 +508,43 @@ themselves while she sings. To work out together: what the scene is, whether it 
 or by mood (a win, a disaster, the one straight song), whether the words are still shown, and
 whether it can be built and judged before anything is sung.
 
----
+Done on 3 December 2026. Barry chose, the same day: the hall with pictures of the tale above it;
+the hall differing by mood, with small touches by song; the words shown one stanza at a time under
+the scene; and built now, paced in silence.
 
----
+- **The stage** is `Sources/Counted/SongScene.swift`, drawn the way the rest of the game is (no
+  image files). Below is the guild hall: hearth, lamps, the banner, the long table, the door, and
+  Lark on her rug with notes rising from the lute. The rest of the save's own roster is in the room
+  (up to eight of them). Above is a framed picture of the tale, one to a stanza.
+- **By mood.** A win: every lamp lit, the guild goes about its evening and steps in time on the
+  refrain. A disaster: the door stands open, they come in one after another and slump or lie down.
+  A lament: one lamp, and they stay where they are. For the straight song nobody stirs at all.
+- **By song**, from each song's own note: the lamps come on one at each refrain of "Light the
+  Lamps"; a coin goes in the hat at each refrain of "The Height of Krag"; she comes in late at the
+  door for "A Fair Hearing"; the guild stands in a row for "We Were Prompt" and lifts its knees on
+  the refrain; she sits, without the lute until the second verse, for "The Turning of the Tide";
+  and one of them turns about in the new piece for "Nothing for the One Who Sang".
+- **The pictures** are scripted in `Sources/GameCore/SongPictures.swift`: 38 of them, one for every
+  stanza, in fourteen places (the hill, the stockade, the ferry, the warlord's hall, the drowned
+  causeway, the shrine-house step, the Regent's court, the cinder tunnels, the trial ring, the
+  forge and so on). They show what she sings, not what happened: the warlord grows as the verse
+  says he does, and the dragon arrives when she puts it in. The guild in a picture is the roster's
+  own. In the straight song's pictures nothing hops, and the last one leaves a gap in the choir.
+- **The words** are under the scene, the stanza being sung only, with the line she is on bright,
+  the lines to come dim and the refrain in gold. "Wait", "Next verse" and "From the top" are there,
+  and "Read the sheet" puts the whole sheet back as it was. A loose verse sung for the first time
+  is watched by itself; from the journal a song is watched as far as it is known.
+- **The pace**, until there is a recording, comes from the tempo each tune is described with (two
+  bars a line: about 2.3 seconds for "The Ford Road", 1.9 for "Down the Stair" with its bar of
+  silence before the refrain, 4 for "The Lamp"), so a whole song runs 55 to 75 seconds.
+- `simcheck songs` now also fails if a stanza has no picture, a picture holds something that
+  cannot be drawn, or anything hops in the straight song. `Counted --song <id> out.png [0-1]`
+  writes every stanza of a song to one image; `Counted --songcard <id> out.png` writes the card.
 
-# Done
+Seen: stills of all 38 stanzas, and the card running in a window for one song. Not done: the
+scene is silent and does not follow a recording (to-do 68 should take its pace from the audio and
+fade the music); the "hand on her heart" of "The Lad Who Would Not Stay" is two pixels and does not
+read; nobody has watched a whole song through in the game with a real save.
 
 ## Interface
 

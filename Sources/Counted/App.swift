@@ -17,6 +17,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                                   after: i + 3 < CommandLine.arguments.count ? Double(CommandLine.arguments[i + 3]) ?? 20 : 20)
             exit(0)
         }
+        if let i = CommandLine.arguments.firstIndex(of: "--song"), i + 2 < CommandLine.arguments.count {
+            SongScene.writeShot(CommandLine.arguments[i + 1], to: CommandLine.arguments[i + 2],
+                                at: i + 3 < CommandLine.arguments.count ? Double(CommandLine.arguments[i + 3]) ?? 0.85 : 0.85)
+            exit(0)
+        }
+        if let i = CommandLine.arguments.firstIndex(of: "--songcard"), i + 2 < CommandLine.arguments.count {
+            SongStage.writeShot(CommandLine.arguments[i + 1], to: CommandLine.arguments[i + 2])
+            exit(0)
+        }
         if let i = CommandLine.arguments.firstIndex(of: "--hud"), i + 2 < CommandLine.arguments.count {
             HUD.writeShot(CommandLine.arguments[i + 1], to: CommandLine.arguments[i + 2])
             exit(0)

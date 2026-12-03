@@ -19,7 +19,7 @@ struct BattleView: View {
                     .animation(.easeOut(duration: 0.2), value: model.found.count)
                 if let t = model.ticker { SpeechTicker(talk: t).padding(.top, 58).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top) }
                 if model.storyOpen { Color.black.opacity(0.45).ignoresSafeArea() }
-                if let n = model.note { StoryCard { NoteView(note: n) } }
+                if let n = model.note { StoryCard(tall: n.id.hasPrefix("song.") ? 700 : 520) { NoteView(note: n) } }
                 else if model.journal {
                     StoryCard(width: 480) {
                         VStack(alignment: .leading) {

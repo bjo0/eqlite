@@ -91,6 +91,13 @@ final class AppModel: ObservableObject {
     /// The run just ended touched something grave, or she has sung once already this evening: Lark has
     /// no song ready until the guild has been out again.
     var hush = false
+    /// The verses Lark is singing for the first time just now, and of which song. From the journal
+    /// a song is heard as far as it is known.
+    var songNew: (id: String, verses: [Int])?
+    func verses(of s: Song) -> [Int] {
+        if let n = songNew, n.id == s.id, !n.verses.isEmpty { return n.verses }
+        return Songbook.heard(s, quests)
+    }
     /// This sitting: adventures finished, whether the last one finished a quest, what Edda has
     /// said about stopping, and whether she has closed the ledger (see `closeLedger`).
     var sittingOutings = 0, sittingBeat = false, sittingGrave = false

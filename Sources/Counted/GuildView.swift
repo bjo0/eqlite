@@ -159,7 +159,7 @@ struct GuildView: View {
                 ZStack { Color.black.opacity(0.45); StoryCard { DialogueView(talk: t).id(t.id) } }
             }
             // A song sheet, or anything else being read in the hall.
-            else if let n = model.note { ZStack { Color.black.opacity(0.5); StoryCard { NoteView(note: n) } } }
+            else if let n = model.note { ZStack { Color.black.opacity(0.5); StoryCard(tall: n.id.hasPrefix("song.") ? 700 : 520) { NoteView(note: n) } } }
         }
         .sheet(isPresented: $recruiting) { RecruitSheet(open: $recruiting) }
         .onAppear { model.nudgeTrials() }

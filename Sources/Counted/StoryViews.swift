@@ -102,12 +102,16 @@ extension AppModel {
     /// Lark sings what she has ready: the sheet is put up to read, and the song is kept in the journal.
     func open(song s: Song) {
         var log = quests
+        songNew = (s.id, Songbook.waiting(s, log, level: topLevel))
         let sheet = Songbook.sing(s, &log, level: topLevel)
         quests = log
         if sim == nil { persist() }
         note = sheet
         hush = true     // one song an evening: the next waits until the guild has been out again
     }
+
+    /// A song already heard, taken out of the journal: all of it that this save knows.
+    func read(song s: Song) { songNew = nil; note = Songbook.sheet(s, quests) }
 
     /// Home from a zone with a song ready: it is sung, once. Any others wait for the next evening.
     func openNewSong() {
@@ -210,16 +214,21 @@ struct DialogueView: View {
 struct NoteView: View {
     @EnvironmentObject var model: AppModel
     let note: Note
+    /// A song is watched unless the sheet is asked for.
+    @State var reading = false
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             let song = note.id.hasPrefix("song.") ? Songbook.song[String(note.id.dropFirst(5))] : nil
             Text(note.title).font(.title3).bold()
             if let s = song { Text(s.setting).font(.callout).italic().foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
-            ScrollView { Text(note.text).font(.system(size: 15, design: .serif)).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading) }
+            if let s = song, !reading {
+                SongStage(song: s, stanzas: model.verses(of: s), roster: model.save.roster.map { $0.cls }).id(note.text)
+            } else { ScrollView { Text(note.text).font(.system(size: 15, design: .serif)).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading) } }
             Text(song.map { "From Lark's songbook, to the tune of \"\($0.theTune.name)\". Kept in the journal." }
                  ?? (note.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : note.id.hasPrefix("ledger.") ? "Everything is saved. Stopping here is finishing." : "Kept in the journal.")).font(.caption).foregroundColor(.secondary)
             HStack {
                 Button(note.id.hasPrefix("ledger.") ? "Carry on" : "Close") { model.note = nil }.keyboardShortcut(.cancelAction)
+                if song != nil { Button { reading.toggle() } label: { Label(reading ? "Watch her sing it" : "Read the sheet", systemImage: reading ? "play.fill" : "doc.plaintext") } }
                 if note.id.hasPrefix("ledger.") { Button { model.stopForTonight() } label: { Label("Stop for tonight", systemImage: "moon.fill") } }
                 let ids = Story.lines(note).map { $0.id }
                 if !model.muted && ids.contains(where: { Voice.shared.has($0) }) {
@@ -233,12 +242,14 @@ struct NoteView: View {
 /// A parchment-dark card floating over whatever is behind it.
 struct StoryCard<Content: View>: View {
     var width: CGFloat = 560
+    /// A song is watched, and wants more room than something read.
+    var tall: CGFloat = 520
     @ViewBuilder var content: Content
     var body: some View {
         content
             .padding(18)
             .frame(width: width)
-            .frame(maxHeight: 520)
+            .frame(maxHeight: tall)
             .fixedSize(horizontal: false, vertical: true)
             .background(Color(red: 0.11, green: 0.10, blue: 0.09).opacity(0.97))
             .overlay(RoundedRectangle(cornerRadius: 10).stroke(Color(red: 0.85, green: 0.7, blue: 0.4).opacity(0.6)))
@@ -302,7 +313,7 @@ struct JournalView: View {
                 if !sung.isEmpty {
                     Panel(title: "Lark's songbook") {
                         ForEach(sung) { s in
-                            Button { model.note = Songbook.sheet(s, log) } label: { Label(s.title, systemImage: "music.note").frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle()) }
+                            Button { model.read(song: s) } label: { Label(s.title, systemImage: "music.note").frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle()) }
                                 .buttonStyle(.plain)
                         }
                     }
@@ -439,7 +450,7 @@ struct TownView: View {
             }
             .padding(14).frame(width: 340).background(Color.black.opacity(0.25))
         }
-        .overlay { if let n = model.note { Color.black.opacity(0.5).ignoresSafeArea(); StoryCard { NoteView(note: n) } } }
+        .overlay { if let n = model.note { Color.black.opacity(0.5).ignoresSafeArea(); StoryCard(tall: n.id.hasPrefix("song.") ? 700 : 520) { NoteView(note: n) } } }
         .onAppear { model.openNewChapter() }
     }
 }
