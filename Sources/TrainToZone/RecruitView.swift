@@ -4,18 +4,16 @@ import SwiftUI
 
 /// Choosing a class for a new adventurer. The list on the left is grouped by role; the page on the
 /// right explains the class: its job, where it excels, why you might want one and what it costs.
-/// The autoplay tour steps through every class by itself, reading each pitch aloud when it has a
-/// recording, and stops the moment you pick one.
+/// With autoplay on, the narrator reads each class's pitch aloud as you open it; it never moves on by itself.
 struct RecruitSheet: View {
     @EnvironmentObject var model: AppModel
     @Binding var open: Bool
     @State var name = ""
     @State var cls: ClassKind = .warrior
-    @AppStorage("recruitAutoplay") var autoplay = false
-    /// When the class on show appeared, and when its narration finished (nil while it is still being read).
-    @State var shownAt = Date()
-    @State var heardAt: Date?
-    @State var now = Date()
+    /// Read each class's pitch aloud when it is opened. Remembered between visits.
+    @AppStorage("recruitAutoplay.v2") var autoplay = true
+    /// How far through the pitch the narrator is, while it is being read.
+    @State var heard: Double?
 
     private let tick = Timer.publish(every: 0.1, on: .main, in: .common).autoconnect()
     private var order: [ClassKind] { ClassKind.byRole.flatMap { $0.1 } }
@@ -27,15 +25,16 @@ struct RecruitSheet: View {
             HStack(alignment: .top, spacing: 0) {
                 classList.frame(width: 240).background(Color.black.opacity(0.2))
                 Divider()
-                ClassPage(cls: cls, progress: autoplay ? progress : nil).id(cls)
+                ClassPage(cls: cls, progress: heard).id(cls)
             }
             Divider()
             footer
         }
         .frame(width: 960, height: 680)
-        .onReceive(tick) { t in now = t; if autoplay { step() } }
-        .onAppear { if autoplay { show(cls) } }
-        .onChange(of: autoplay) { on in if on { show(cls) } else { Voice.shared.stop() } }
+        .onReceive(tick) { _ in heard = Voice.shared.progress.flatMap { $0.id == cls.guide.pitchLine.id ? $0.part : nil } }
+        .onAppear { if autoplay { say() } }
+        .onChange(of: cls) { _ in if autoplay { say() } else { Voice.shared.stop() } }
+        .onChange(of: autoplay) { on in if on { say() } else { Voice.shared.stop() } }
         .onDisappear { Voice.shared.stop() }
     }
 
@@ -52,9 +51,12 @@ struct RecruitSheet: View {
             HStack(spacing: 8) {
                 Button { go(-1) } label: { Image(systemName: "chevron.left") }.help("Previous class")
                 Button { go(1) } label: { Image(systemName: "chevron.right") }.help("Next class")
-                Toggle(isOn: $autoplay) { Label("Autoplay tour", systemImage: autoplay ? "play.circle.fill" : "play.circle") }
+                Button { say() } label: { Image(systemName: "speaker.wave.2.fill") }
+                    .help("Hear the narrator explain this class")
+                    .disabled(!Voice.shared.has(cls.guide.pitchLine.id))
+                Toggle(isOn: $autoplay) { Label("Autoplay", systemImage: autoplay ? "play.circle.fill" : "play.circle") }
                     .toggleStyle(.switch)
-                    .help("Step through every class by itself, with each one explained. Picking a class stops the tour.")
+                    .help("Have the narrator explain each class as you open it.")
             }
         }
         .padding(.horizontal, 18).padding(.vertical, 12)
@@ -79,7 +81,7 @@ struct RecruitSheet: View {
     }
 
     func row(_ k: ClassKind) -> some View {
-        Button { autoplay = false; cls = k } label: {
+        Button { cls = k } label: {
             HStack(spacing: 8) {
                 RoundedRectangle(cornerRadius: 3).fill(color(k.info.color)).frame(width: 6, height: 28)
                 VStack(alignment: .leading, spacing: 1) {
@@ -116,44 +118,14 @@ struct RecruitSheet: View {
         .padding(.horizontal, 18).padding(.vertical, 12)
     }
 
-    // MARK: The tour
-
-    /// How far through the class on show the tour is, from 0 to 1.
-    var progress: Double {
-        if let id = recorded, heardAt == nil { return min(0.95, Voice.shared.progress.map { $0.id == id ? $0.part * 0.95 : 0 } ?? 0) }
-        return min(1, now.timeIntervalSince(heardAt ?? shownAt) / dwell)
-    }
-
-    /// The pitch's recording, if one has been made.
-    var recorded: String? { let id = cls.guide.pitchLine.id; return Voice.shared.has(id) ? id : nil }
-
-    /// Seconds to stay on a class: after its recording, a short pause; without one, time to read the page.
-    var dwell: Double {
-        if recorded != nil { return 2.5 }
-        let g = cls.guide
-        let words = ([g.pitch, g.why] + g.excels).joined(separator: " ").split(separator: " ").count
-        return min(26, max(12, Double(words) / 4.5))
-    }
-
-    func step() {
-        if recorded != nil && heardAt == nil {
-            if !Voice.shared.speaking && now.timeIntervalSince(shownAt) > 0.5 { heardAt = now }
-            return
-        }
-        if progress >= 1 { go(1) }
-    }
+    // MARK: Narration
 
     func go(_ d: Int) {
         let i = order.firstIndex(of: cls) ?? 0
-        let next = order[(i + d + order.count) % order.count]
-        if autoplay { show(next) } else { cls = next }
+        cls = order[(i + d + order.count) % order.count]
     }
 
-    func show(_ k: ClassKind) {
-        cls = k
-        shownAt = Date(); now = shownAt; heardAt = nil
-        Voice.shared.speak([k.guide.pitchLine.id])
-    }
+    func say() { Voice.shared.speak([cls.guide.pitchLine.id]) }
 
     /// A picture of the recruit screen showing one class, for looking at it without opening the game.
     static func writeShot(_ k: ClassKind, to path: String) {
@@ -187,7 +159,7 @@ struct RecruitSheet: View {
 /// One class explained.
 struct ClassPage: View {
     let cls: ClassKind
-    /// The autoplay tour's progress through this class, when the tour is on.
+    /// How far the narrator is through this class's pitch, while it is being read.
     let progress: Double?
 
     var info: ClassInfo { cls.info }
@@ -196,11 +168,9 @@ struct ClassPage: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            if let p = progress {
-                GeometryReader { g in
-                    Rectangle().fill(tint).frame(width: g.size.width * p)
-                }.frame(height: 3).background(Color.white.opacity(0.06))
-            }
+            GeometryReader { g in
+                Rectangle().fill(tint).frame(width: g.size.width * (progress ?? 0))
+            }.frame(height: 3).background(Color.white.opacity(progress == nil ? 0 : 0.06))
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     title

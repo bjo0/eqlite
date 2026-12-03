@@ -26,11 +26,11 @@ Each of these needs to be played and reported on before more is built on top of 
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
 - **Choosing a class (48).** Recruit opens a full class guide: the classes grouped by role, and
-  for each one a spoken-style pitch, where it excels, why play one, its catch, three ratings
-  (alone early on, in a full group, easy to play), its kit and its abilities by level. The
-  Autoplay tour switch steps through all fourteen by itself (it is remembered). Are the ratings
-  fair to how the classes really play? Is the tour's pace right? Each pitch is read by the
-  narrator (14 recordings; `voices.py make --only classes`): listen to them.
+  for each one a pitch, where it excels, why play one, its catch, three ratings (alone early on,
+  in a full group, easy to play), its kit and its abilities by level. With the Autoplay switch on
+  (the default, remembered), the narrator reads each class's pitch as you open it; it never moves
+  to another class by itself. The speaker button plays it again. Are the ratings fair to how the
+  classes really play? Listen to the 14 recordings.
 - **Introductions (44).** Start a new save and hail Edda, then someone out in a zone (Jory on
   Trainer's Hill). Does "Name, title." and the description before their first words read well, and
   only the once?
