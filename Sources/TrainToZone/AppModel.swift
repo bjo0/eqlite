@@ -115,7 +115,8 @@ final class AppModel: ObservableObject {
         slots = SaveSlot.readAll()
         if slots.isEmpty { let s = SaveSlot(name: "First guild"); s.write(); slots = [s] }
         let last = UserDefaults.standard.string(forKey: "currentSave")
-        let cur = slots.first { $0.id.uuidString == last } ?? slots[0]
+        if !slots.contains(where: { $0.kept == nil }) { let s = SaveSlot(name: "New guild"); s.write(); slots.insert(s, at: 0) }
+        let cur = slots.first { $0.id.uuidString == last && $0.kept == nil } ?? slots.first { $0.kept == nil }!
         slotID = cur.id
         save = SaveSlot.upgraded(cur.data)
         selected = save.roster.first?.id

@@ -8,7 +8,7 @@ takes the next number (55) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 60, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -20,7 +20,6 @@ takes the next number (55) and goes under the category it fits.
 
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
-- 60. Clone a save so play can restart from a waypoint
 - 59. One voice, name and persona per class; recruits explain themselves in the first person
 
 **Leftovers from finished items** (pick up only if wanted)
@@ -34,6 +33,9 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Waypoints (60).** The Guild Hall's "Keep a waypoint" button and the Saves screen's "Play from
+  here". Checked only as a picture of the Saves screen. Is the hall the right place for the button,
+  and is a fresh save each time you play from a waypoint what you wanted?
 - **Trial nudges and briefings (50).** The Guild Hall shows a "Duo ready" / "Trio ready" / "Trial
   ready" button above Adventure whenever the roster can fill a trial's seats at its level and
   someone going has not won it; clicking it opens the adventure screen with that party chosen. The
@@ -202,17 +204,6 @@ Proposals from the first pass, none built, for Barry to pick from:
   right sign. The play-test question for each is whether there is one clean solution a player
   can find and feel clever for.
 
-### 60. Clone a save, to restart play from a waypoint
-
-Asked for (3 December 2026): the ability to clone a save file so you can restart play from a
-specific waypoint.
-
-Partly there already: the Saves screen has a Copy button on each save (to-do 43), which makes
-"<name> copy" and opens it. To work out what is missing for this use: copying from inside play
-without going back to the Saves screen, naming the copy as you make it ("before the Roost"), a
-date or note on each save, and whether a waypoint copy should be marked so it is not played by
-mistake.
-
 ### 59. One voice, name and persona per class
 
 Asked for (3 December 2026): now that a guild holds one of each class (to-do 57), give each class
@@ -229,6 +220,22 @@ might speak (trial briefings, a death, a level).
 ---
 
 # Done
+
+## Saves
+
+### 60. Clone a save, to restart play from a waypoint
+
+Asked for (3 December 2026): the ability to clone a save file so you can restart play from a
+specific waypoint.
+
+Built. The Guild Hall has a "Keep a waypoint" button under Saves: it asks for a name (offering
+"<save>, level N"; "before the Roost" is the sort of thing to type) and sets aside a copy of the
+guild as it stands, without leaving play. A waypoint is a save file like the others with a `kept`
+date. On the Saves screen it carries a blue WAYPOINT tag and "Kept <date>", and has Rename, Delete
+and "Play from here" in place of Copy and Play. A waypoint is never played itself, so it cannot be
+spoiled by mistake: "Play from here" opens a fresh save named "From <waypoint>" holding what the
+waypoint holds, and the waypoint stays to be started from again. The game never opens into a
+waypoint, and deleting the last playable save beside waypoints leaves an empty one in its place.
 
 ## Groups
 

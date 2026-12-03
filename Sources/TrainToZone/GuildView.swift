@@ -4,6 +4,14 @@ import SwiftUI
 struct GuildView: View {
     @EnvironmentObject var model: AppModel
     @State var recruiting = false
+    @State private var keeping = false
+    @State private var waypoint = ""
+    @State private var keptAs: String?
+
+    func keep() {
+        guard keptAs == nil, let id = model.keepWaypoint(named: waypoint) else { return }
+        keptAs = model.slots.first { $0.id == id }?.name
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -76,6 +84,32 @@ struct GuildView: View {
                 Button { model.screen = .saves } label: { Label("Saves", systemImage: "tray.full.fill") }
                     .buttonStyle(MajorButton())
                     .help("Switch to another save, start a new one, or copy this one.")
+                Button { waypoint = model.waypointName; keptAs = nil; keeping = true } label: { Label("Keep a waypoint", systemImage: "bookmark.fill") }
+                    .buttonStyle(MajorButton())
+                    .disabled(model.save.roster.isEmpty)
+                    .help("Set aside a copy of the guild as it stands now, to start again from later. You keep playing this one.")
+                    .popover(isPresented: $keeping, arrowEdge: .trailing) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            if let k = keptAs {
+                                Text("Kept as \u{201C}\(k)\u{201D}").font(.headline)
+                                Text("It is on the Saves screen, marked as a waypoint. Play from it there whenever you want to start again from here.")
+                                    .font(.callout).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                                HStack { Spacer(); Button("Done") { keeping = false }.keyboardShortcut(.defaultAction) }
+                            } else {
+                                Text("Keep a waypoint").font(.headline)
+                                Text("A copy of the guild as it stands now. You keep playing this save; the copy waits on the Saves screen.")
+                                    .font(.callout).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                                TextField("Name, such as \u{201C}before the Roost\u{201D}", text: $waypoint).textFieldStyle(.roundedBorder)
+                                    .onSubmit(keep)
+                                HStack {
+                                    Spacer()
+                                    Button("Cancel") { keeping = false }.keyboardShortcut(.cancelAction)
+                                    Button("Keep", action: keep).keyboardShortcut(.defaultAction)
+                                }
+                            }
+                        }
+                        .padding(14).frame(width: 300)
+                    }
             }
             .padding(14)
             .frame(width: 210)

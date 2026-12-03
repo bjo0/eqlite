@@ -9,6 +9,9 @@ struct SaveSlot: Codable, Identifiable {
     var name: String
     var saved = Date()
     var data = SaveData()
+    /// When this was set aside as a waypoint: a copy kept as it stood, to start again from. A
+    /// waypoint is never played itself; playing from it opens a fresh copy. Nil for a save in play.
+    var kept: Date?
 
     static var folder: URL {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("TrainToZone/saves")
@@ -57,6 +60,7 @@ struct SaveSlot: Codable, Identifiable {
 extension AppModel {
     /// Leave the save being played and open another. Nothing is lost: every change is written as it is made.
     func play(_ id: UUID) {
+        if slots.first(where: { $0.id == id })?.kept != nil { return }      // a waypoint is only ever copied
         if id != slotID, let s = slots.first(where: { $0.id == id }) {
             Voice.shared.stop()
             slotID = id
@@ -93,9 +97,44 @@ extension AppModel {
         var s = slots[i]
         s.id = UUID()
         s.name = free(s.name + " copy")
+        s.kept = nil
         s.write()
         slots.insert(s, at: i + 1)
         return s.id
+    }
+
+    /// The name offered for a waypoint taken now: the save's name and how far it has come.
+    var waypointName: String {
+        save.roster.isEmpty ? "\(slotName), at the start" : "\(slotName), level \(topLevel)"
+    }
+
+    /// Sets aside a copy of the save being played, as it stands this moment, without leaving it.
+    @discardableResult
+    func keepWaypoint(named name: String) -> UUID? {
+        persist()
+        guard let i = slots.firstIndex(where: { $0.id == slotID }) else { return nil }
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        var s = slots[i]
+        s.id = UUID()
+        s.name = free(String((name.isEmpty ? waypointName : name).prefix(40)))
+        s.kept = Date()
+        s.write()
+        slots.insert(s, at: i + 1)
+        return s.id
+    }
+
+    /// Starts again from a waypoint: a fresh save holding what the waypoint holds, opened for play.
+    /// The waypoint stays as it was, to be started from again.
+    func playFrom(_ id: UUID) {
+        guard let i = slots.firstIndex(where: { $0.id == id }) else { return }
+        var s = slots[i]
+        s.id = UUID()
+        s.name = free(String("From \(s.name)".prefix(40)))
+        s.kept = nil
+        s.saved = Date()
+        s.write()
+        slots.insert(s, at: 0)
+        play(s.id)
     }
 
     func renameSlot(_ id: UUID, to name: String) {
@@ -112,9 +151,9 @@ extension AppModel {
         let url = slots[i].url
         if (try? FileManager.default.trashItem(at: url, resultingItemURL: nil)) == nil { try? FileManager.default.removeItem(at: url) }
         slots.remove(at: i)
-        if slots.isEmpty { newSlot() }
+        if !slots.contains(where: { $0.kept == nil }) { newSlot() }     // waypoints alone are nothing to play
         guard id == slotID else { return }
-        let next = slots[min(i, slots.count - 1)]
+        let next = slots[i...].first { $0.kept == nil } ?? slots.first { $0.kept == nil }!
         slotID = next.id
         save = SaveSlot.upgraded(next.data)
         selected = save.roster.first?.id
@@ -138,7 +177,7 @@ struct CardButton: ButtonStyle {
     }
 }
 
-/// The list of saves: play one, start one, copy one, name one, throw one away. The game opens on
+/// The list of saves: play one, start one, copy one, name one, throw one away, start again from a waypoint. The game opens on
 /// the save played last; the guild hall has a button that leads here.
 struct SavesView: View {
     @EnvironmentObject var model: AppModel
@@ -209,6 +248,7 @@ struct SavesView: View {
 
     @ViewBuilder func card(_ s: SaveSlot) -> some View {
         let current = s.id == model.slotID
+        let waypoint = s.kept != nil
         // The copy in the list is as it was last written; the one being played is ahead of it only in memory.
         HStack(alignment: .center, spacing: 14) {
             VStack(alignment: .leading, spacing: 5) {
@@ -225,6 +265,12 @@ struct SavesView: View {
                             .onExitCommand { renaming = nil }
                     } else {
                         Text(s.name).font(.title3).bold().lineLimit(1).layoutPriority(1)
+                    }
+                    if waypoint {
+                        Text("WAYPOINT").font(.system(size: 9, weight: .bold)).kerning(0.5).foregroundColor(.black)
+                            .padding(.horizontal, 6).padding(.vertical, 2).background(Capsule().fill(Color(red: 0.55, green: 0.8, blue: 1)))
+                            .fixedSize()
+                            .help("A copy kept as it stood. Playing from it opens a fresh save and leaves this one as it is.")
                     }
                     if current {
                         Text("LAST PLAYED").font(.system(size: 9, weight: .bold)).kerning(0.5).foregroundColor(.black)
@@ -245,7 +291,7 @@ struct SavesView: View {
                         if s.data.roster.count > 8 { Text("+\(s.data.roster.count - 8)").font(.caption).foregroundColor(.secondary) }
                     }
                 }
-                Text(SavesView.when.string(from: s.saved)).font(.caption).foregroundColor(.secondary)
+                Text((waypoint ? "Kept " : "") + SavesView.when.string(from: s.kept ?? s.saved)).font(.caption).foregroundColor(.secondary)
             }
             .layoutPriority(1)      // the name and its line take the room they need before the spacer does
             Spacer(minLength: 8)
@@ -253,16 +299,24 @@ struct SavesView: View {
                 Button("Done", action: commit).buttonStyle(CardButton())
             } else {
                 Button { begin(s.id) } label: { Label("Rename", systemImage: "pencil") }.buttonStyle(CardButton()).fixedSize()
-                Button { if let id = model.copySlot(s.id) { begin(id) } } label: { Label("Copy", systemImage: "plus.square.on.square") }
-                    .buttonStyle(CardButton()).fixedSize().help("A second save holding exactly what this one holds now.")
+                if !waypoint {
+                    Button { if let id = model.copySlot(s.id) { begin(id) } } label: { Label("Copy", systemImage: "plus.square.on.square") }
+                        .buttonStyle(CardButton()).fixedSize().help("A second save holding exactly what this one holds now.")
+                }
                 Button { deleting = s } label: { Label("Delete", systemImage: "trash") }.buttonStyle(CardButton(danger: true)).fixedSize()
-                Button { model.play(s.id) } label: { Label("Play", systemImage: "play.fill") }
-                    .buttonStyle(MajorButton(primary: current)).frame(width: 110)
-                    .keyboardShortcut(current ? .defaultAction : nil)
+                if waypoint {
+                    Button { model.playFrom(s.id) } label: { Label("Play from here", systemImage: "arrow.uturn.backward") }
+                        .buttonStyle(MajorButton()).frame(width: 180)
+                        .help("Opens a fresh save holding what this waypoint holds. The waypoint stays, to start from again.")
+                } else {
+                    Button { model.play(s.id) } label: { Label("Play", systemImage: "play.fill") }
+                        .buttonStyle(MajorButton(primary: current)).frame(width: 110)
+                        .keyboardShortcut(current ? .defaultAction : nil)
+                }
             }
         }
         .padding(14)
-        .plaque(current ? Color(red: 1, green: 0.84, blue: 0.35).opacity(0.8) : Plaque.bronze.opacity(0.45), radius: 8, fill: 0.55)
+        .plaque(current ? Color(red: 1, green: 0.84, blue: 0.35).opacity(0.8) : waypoint ? Color(red: 0.55, green: 0.8, blue: 1).opacity(0.4) : Plaque.bronze.opacity(0.45), radius: 8, fill: waypoint ? 0.35 : 0.55)
     }
 
     /// A picture of this screen as it stands, for looking at it without opening the game.
