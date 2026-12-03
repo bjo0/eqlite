@@ -176,15 +176,16 @@ Left to build, and all this number now means: the same for the other twelve clas
   Monk; Druid from Shaman, Cleric, Magician; Necromancer from Shadow Knight, Enchanter, Cleric;
   Magician from Wizard, Shaman, Enchanter; Wizard from Magician, Cleric, Bard; Rogue from Monk,
   Warrior, Bard.
-- Something that checks for the new gear, as the Sleepless King checks for the first two classes'.
+- New fights that check for the new gear, as the Sleepless King checks for the first two classes':
+  each needing a few classes' pieces, so that every class's gear is wanted somewhere.
 
 Not to start until the first slice has been played, because the answers change what gets built
 twelve more times: is the shape right (solo, pair, claim), is the Watch a good first lesson, and
 does the Sleepless King really need the gear?
 
-To settle first: to-do 58 has since made the five raids at 50 a ladder of checks. The "gear checks"
-here were written before that. Either the raids become the checks for commission gear (each raid
-wanting certain classes' pieces), or commissions keep fights of their own like the Sleepless King.
+Decided (3 December 2026): commissions keep fights of their own, like the Sleepless King, each
+made to need a few classes' commission gear. The five raids at 50 (to-do 58) stay as they are and
+are not tuned around commission gear; commissions are a separate track beside them.
 
 ### 54. Sathrene and the Hush: soft caps and the endgame again
 
