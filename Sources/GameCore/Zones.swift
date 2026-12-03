@@ -67,6 +67,8 @@ public struct Scenario: Identifiable {
     public var seatRewards: [String] = []
     /// Everything winning gives, solo or seat by seat.
     public var prizes: [String] { (reward.map { [$0] } ?? []) + seatRewards }
+    /// A scenario that must have been won (by anyone in the guild) before this one is offered.
+    public var requires: String?
     /// Classes this place is kinder to than most, for the adventure screen. Empty: nothing out of the ordinary.
     public var suits: [ClassKind] = []
     public let build: () -> Layout

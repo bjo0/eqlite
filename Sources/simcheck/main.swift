@@ -66,10 +66,38 @@ if which == "prizes" {
         for it in items { if let p = it.proc, Abilities.all[p] == nil { bad.append("\(it.name): no proc \(p)") }; if let c = it.click, Abilities.all[c] == nil { bad.append("\(it.name): no click \(c)") } }
         print(s.id.padding(toLength: 9, withPad: " ", startingAt: 0), "\(s.levels.lowerBound)", s.seats.map { $0.map { $0.info.short }.joined(separator: "/") }.joined(separator: " + "), "→", items.map { $0.name }.joined(separator: ", "))
     }
+    for s in World.commissions.scenarios where s.id != "watch" && s.id != "sleepless" {
+        guard let it = s.reward.flatMap({ Loot.items[$0] }) else { bad.append("\(s.id): no commission piece"); continue }
+        print(s.id.padding(toLength: 9, withPad: " ", startingAt: 0), s.seats.map { $0.map { $0.info.short }.joined(separator: "/") }.joined(separator: " + "), "→", it.name, "for", (it.classes ?? []).map { $0.info.short }.joined(separator: " "))
+    }
     let silent = World.trials.flatMap { $0.scenarios }.filter { s in !Story.people.contains { $0.id == "scene" && $0.topics.contains { $0.key == s.id } } }
     print(silent.isEmpty ? "every trial has a briefing" : "no briefing: " + silent.map { $0.id }.joined(separator: ", "))
     for b in bad { print("BAD", b) }
     exit(w.level == Character.levelCap && silent.isEmpty && bad.isEmpty ? 0 : 1)
+}
+// simcheck gearcheck: the Sleepless King against the stock six at 50, in plain gear and then with the
+// commissions' warrior and enchanter pieces on. It should be lost without them and won with them.
+if which == "gearcheck", let s = World.scenario("sleepless") {
+    let level = levelArg ?? 50
+    for (label, kit) in [("plain", [String]()), ("warrior's", ["cwar1", "cwar2", "cwar3"]), ("enchanter's", ["cenc1", "cenc2", "cenc3"]),
+                         ("both", ["cwar1", "cwar2", "cwar3", "cenc1", "cenc2", "cenc3"])] {
+        var line = label.padding(toLength: 12, withPad: " ", startingAt: 0)
+        var wins = 0
+        for sd in UInt64(1)...5 {
+            var party = makeParty(level: level, size: 6)
+            var r = RNG(seed: 7)
+            for id in kit { if let li = Loot.items[id], let i = party.firstIndex(where: { li.classes?.contains($0.cls) ?? false }) { party[i].equip(li.make(level: level, rng: &r)) } }
+            party[0].rules.insert(Rule(.partyRested, 60, Special.pull), at: 0)
+            let sim = Simulation(scenario: s, party: party, seed: sd)
+            sim.enqueue(.mode(.hold))
+            var steps = 0
+            while sim.outcome == nil && steps < 24000 { sim.step(0.1); steps += 1 }
+            if sim.outcome == .victory { wins += 1 }
+            line += String(format: "  %@ %d/%d %4.1fm", sim.outcome.map { "\($0)".prefix(3).description } ?? "tim", sim.kills, s.build().spawns.count, sim.time / 60)
+        }
+        print(line, " wins \(wins)/5")
+    }
+    exit(0)
 }
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 

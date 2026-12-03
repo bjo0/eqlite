@@ -172,7 +172,7 @@ struct AdventureView: View {
 
     /// Solo trials are listed only for classes you have someone to send.
     func listed(_ z: Zone) -> [Scenario] {
-        z.scenarios.filter { s in !s.solo || model.save.roster.contains { $0.cls == s.classes[0] } }
+        z.scenarios.filter { s in (!s.solo || model.save.roster.contains { $0.cls == s.classes[0] }) && model.unlocked(s) }
     }
     func allowed(_ c: Character, in s: Scenario) -> Bool { s.classes.isEmpty || s.seats.contains { $0.contains(c.cls) } }
     /// Each seat and who may take it: "Cleric + Enchanter/Bard".
@@ -198,7 +198,10 @@ struct AdventureView: View {
                     ForEach(World.zones + World.trials) { z in
                         Panel(title: z.name) {
                             Text(z.blurb).font(.callout).foregroundColor(.secondary)
-                            if listed(z).count < z.scenarios.count {
+                            if let s = z.scenarios.first(where: { !model.unlocked($0) }), let need = s.requires.flatMap({ World.scenario($0) }) {
+                                Text("\(z.scenarios.filter { !model.unlocked($0) }.count) more open once the guild has won \(need.name).")
+                                    .font(.caption2).foregroundColor(.orange)
+                            } else if listed(z).count < z.scenarios.count {
                                 Text(listed(z).isEmpty ? "A trial for every class. Recruit someone and theirs appears here." : "\(z.scenarios.count - listed(z).count) more, for classes you have not recruited.")
                                     .font(.caption2).foregroundColor(.secondary)
                             }
@@ -247,7 +250,9 @@ struct AdventureView: View {
                     ForEach(Array(won.enumerated()), id: \.offset) { i, it in
                         HStack(alignment: .top, spacing: 6) {
                             ItemIcon(item: it, size: 26)
-                            Text(won.count == 1 ? "Reward: \(it.name) (\(it.summary)). Found nowhere else, and given once to each adventurer."
+                            Text(won.count == 1 && World.commissionGear.contains(where: { $0.name == it.name })
+                                 ? "Reward: \(it.name) (\(it.summary)), for the guild's \((it.classes ?? []).map { $0.info.name }.joined(separator: " or ")). Found nowhere else, and given once."
+                                 : won.count == 1 ? "Reward: \(it.name) (\(it.summary)). Found nowhere else, and given once to each adventurer."
                                  : "\(scenario.seats[i].map { $0.info.short }.joined(separator: "/")) seat: \(it.name) (\(it.summary))." + (i == won.count - 1 ? " Found nowhere else." : ""))
                                 .font(.caption).foregroundColor(.green).fixedSize(horizontal: false, vertical: true)
                         }

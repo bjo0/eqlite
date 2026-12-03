@@ -101,8 +101,8 @@ public enum Loot {
         return it
     }
 
-    public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: (list + epicList + World.trialRewards + World.seatRewards).map { ($0.id, $0) })
-    public static let byName: [String: LootItem] = Dictionary((list + epicList + World.trialRewards + World.seatRewards).map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
+    public static let items: [String: LootItem] = Dictionary(uniqueKeysWithValues: (list + epicList + World.trialRewards + World.seatRewards + World.commissionGear).map { ($0.id, $0) })
+    public static let byName: [String: LootItem] = Dictionary((list + epicList + World.trialRewards + World.seatRewards + World.commissionGear).map { ($0.name, $0) }, uniquingKeysWith: { a, _ in a })
 
     /// The element each table item resists: that of the first place whose monsters drop it. The
     /// hill's orcs curse and frighten (magic), the mire rots (disease), the deep burns (fire).
@@ -158,6 +158,9 @@ public enum Loot {
         E("thaneward", "Thane's Ward", cd: 600, tgt: .me, [.st(.rune, 5400, 300)], "Absorbs the next 300 damage you take. Ten minute cooldown.")
         E("lamplight", "Verger's Light", cast: 2, cd: 90, tgt: .ally, [.heal(800, 0)], "Heals 800. A minute and a half to come ready again.")
         E("briarguard", "Briar Guard", cast: 2.5, cd: 0, tgt: .ally, [.st(.ds, 600, 32)], "Anything that hits the target takes 32 damage, for ten minutes.")
+        // The commissions' gear (Trials.swift). Ours.
+        E("unbroken", "Unbroken", cd: 300, tgt: .me, [.st(.rune, 5400, 700)], "Absorbs the next 700 damage you take. Five minute cooldown.")
+        E("stillmind", "Still Mind", cast: 1.5, cd: 60, [.st(.mez, 30)], "Puts the monster to sleep for half a minute, if it can sleep. A minute to come ready again.")
         // Click effects.
         E("ward", "Wyrmscale Ward", cd: 600, tgt: .me, [.st(.rune, 5400, 350)], "Absorbs the next 350 damage you take. Ten minute cooldown.")  // Rune IV
         return l

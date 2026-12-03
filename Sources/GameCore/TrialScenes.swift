@@ -3,7 +3,7 @@ import Foundation
 // What the narrator says walking into each trial: the place, what is asked, and how it is done.
 // Keyed by the trial's scenario id, said once per guild, like any other scene. Every paragraph is
 // narration. Edda's word about the duos and trios is here too, said in the Guild Hall the first
-// time the guild can field one at 10, 20 and 30 (see AppModel.nudgeTrials).
+// time the guild can field one, and her word after The Long Watch (see AppModel.nudgeTrials).
 
 private func S(_ id: String, _ paras: String...) -> Topic {
     Topic(id, .not(.flag("seen." + id)), paras.map { "*" + $0 + "*" }, [.flag("seen." + id)])
@@ -14,7 +14,7 @@ private func E(_ id: String, _ paras: String...) -> Topic {
 }
 
 extension Story {
-    static let trialScenes: [Topic] = eddaOnTrials + soloThree + soloTen + soloTwenty + soloThirty + duos + trios
+    static let trialScenes: [Topic] = eddaOnTrials + soloThree + soloTen + soloTwenty + soloThirty + duos + trios + commissions
 
     static let eddaOnTrials: [Topic] = [
         E("trials48",
@@ -347,5 +347,46 @@ extension Story {
           "The Byre. The same oxen, indoors, with nowhere to walk them and no snare that takes.",
           "So nobody walks. The Byre-Bull at the end will not sleep, but roots hold him.",
           "One ox sleeps to the Lullaby, one stands in roots, and the third is burned where it stands. The druid might ask an ox to stand in front."),
+    ]
+
+    // MARK: Commissions
+
+    static let commissions: [Topic] = [
+        S("watch",
+          "The Long Watch. A field on the edge of the Reach, six recruits in borrowed armour, and the ground beginning to move.",
+          "A burrow-swarm comes up in waves, with a Burrow-Mother behind the last of them. There are far more than one druid can kill, and the recruits cannot kill them either, not by themselves. If one recruit falls, the watch is lost.",
+          "So nobody kills them by hand. Put Thorns on every recruit, and skin on all of them at once; Regrowth on whoever is bitten worst, a quick heal for anyone who drops low. Let the swarm do the work. Each gnawer that bites a recruit in thorns is biting itself to death."),
+        E("watchdone",
+          "Six recruits came back from the Watch, and every one of them is a level or two higher than when they went. Did you see that? Nobody told them to fight. They stood in your thorns and the swarm did it for them.",
+          "You can do that with your own. Take a druid along as a helper, outside the group, with whoever is behind: thorns on them, heals when they need it, and keep your own hands off the kills. The kills are theirs, and so is the learning. It's the quickest way I know to bring someone new up to the rest of you.",
+          "And the commissions are open now. Gear for one class, won by others: a knight and a ranger fighting for a warrior's shield. Go and see who you'll need."),
+        S("cwar1",
+          "The Hollow Legion. A barracks of the dead, still keeping its watch.",
+          "A shadow knight alone, for the guild's warrior. The dead do not frighten and do not tire, and from the third room on they come in pairs. The Legate Who Stayed waits at the end.",
+          "Drink from them to stay standing: Life Tap whenever it is ready, and your own dead beside you. When two are too many, lie down, let one lose interest and wander home, and stand up to the other."),
+        S("cwar2",
+          "Thornmoor. Open moor, and trolls who close their wounds as fast as most things bleed.",
+          "A ranger and a paladin, for the guild's warrior. Wolves run with the trolls. Old Thornhide waits at the end and mends faster than any of them.",
+          "They must be held and hurt without a pause. The paladin holds the troll and keeps you both standing. The ranger roots the second troll where it stands and shoots the first, and never lets the damage stop long enough for the wounds to close."),
+        S("cwar3",
+          "The Unbroken Line. A giants' hall, and a line on the floor that has never been crossed.",
+          "A warrior and a shadow knight: the warrior's own claim. Each giant hits harder than anything you have stood before, and their thralls come with them. Kollr the Unbroken waits at the end, and his shield is the prize.",
+          "The warrior holds the giant and does not step back. The knight takes the thralls, drinks from them, and frightens off anything the warrior cannot hold. Bulwark when the giant is fresh; the stamp knocks down anyone near, so only the warrior stands close."),
+        S("cenc1",
+          "The Mirror Court. A hall of glass, and courtiers who turn a spell aside like a bad joke.",
+          "A magician alone, for the guild's enchanter. Bolts glance off them; only the elemental's fists land properly. The Glass Regent waits at the end, with a lady who mends him.",
+          "So the elemental does the killing and you keep it at it. Burnout on it, mend it when it is hurt, and if it falls, call another before anything reaches you. Send it at the mender first."),
+        S("cenc2",
+          "Sleep and Fire. An ember cult in a cave, three to a room, and nobody to stand in front of you.",
+          "A necromancer and a wizard, for the guild's enchanter. The callers throw fire at whoever hurts them most. The Ash Prophet waits at the end, and will not sleep.",
+          "The necromancer puts one to sleep, sends another running, and lets the skeleton hold the last. The wizard burns them down one at a time, and stops before the fire comes back at you."),
+        S("cenc3",
+          "The Waking Hall. Sleepers in rows, and dreamers walking between them, mending.",
+          "An enchanter and a magician: the enchanter's own claim. Four to a room. The Lady of the Waking Hall waits at the end, and her crown is the prize.",
+          "The enchanter keeps three asleep and lets the elemental kill the fourth. The magician keeps the elemental fed and whole. Wake them one at a time, dreamers first."),
+        S("sleepless",
+          "The Sleepless King. A throne room that has not been dark for a hundred years.",
+          "Six of you, and no trick to it. The King hits harder than any tank has been asked to stand, and each time he is hurt, two of his guard come.",
+          "Only a warrior in the commissions' gear will stand long enough, and only an enchanter in hers will keep the guard asleep while the rest of you work. Come dressed for it, or do not come."),
     ]
 }

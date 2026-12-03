@@ -12,9 +12,9 @@ import Foundation
 private func X(_ art: String, _ name: String, _ lv: Int, _ kind: MobKind = .humanoid, f: String = "t", hp: Double = 1, dmg: Double = 1,
                ab: [String] = [], flees: Bool = true, immune: Set<StatusKind> = [], named: Bool = false,
                summons: Bool = false, color: UInt32 = 0x808080, size: Double = 0.38, speed: Double = 4.3,
-               weapon: Double = 1, magic: Double = 1, mend: Double = 0) -> MobTemplate {
+               weapon: Double = 1, magic: Double = 1, mend: Double = 0, calls: (String, Int)? = nil) -> MobTemplate {
     M("x." + art, name, lv, kind, f: f, hp: hp, dmg: dmg, ab: ab, flees: flees, immune: immune, named: named, summons: summons, color: color, size: size, speed: speed,
-      weapon: weapon, magic: magic, mend: mend)
+      weapon: weapon, magic: magic, mend: mend, calls: calls.map { ("x." + $0.0, $0.1) })
 }
 
 /// A trial's ground. Camps stand in a line from the entrance; the last one holds the objective.
@@ -52,19 +52,21 @@ private func ground(open: Bool, seed: UInt64, camps: [[String]], loners: [String
 /// `lv` is the level the monsters were written for; `at`, if given, is where the trial is played, and
 /// every monster and companion moves up or down by the difference.
 private func T(_ id: String, _ name: String, _ blurb: String, lv: Int, at: Int? = nil, _ classes: [ClassKind], open: Bool, floor: UInt32, wall: UInt32,
-               _ mobs: [MobTemplate], camps: [[String]], loners: [String] = [], alts: [[ClassKind]] = [], wards: [Ward] = []) -> Scenario {
+               _ mobs: [MobTemplate], camps: [[String]], loners: [String] = [], alts: [[ClassKind]] = [], wards: [Ward] = [],
+               party: Int? = nil, requires: String? = nil) -> Scenario {
     let seed = id.unicodeScalars.reduce(UInt64(7)) { $0 &* 31 &+ UInt64($1.value) }
     let key: (String) -> String = { "x." + $0 }
     // At the level cap a monster's health has outgrown what an adventurer gains, so an endgame trial's
     // monsters stand four levels under it: on stock scripts the Third Proving then plays as it did at 30.
     let play = at ?? lv, shift = play - lv - (at == World.endgame ? 4 : 0)
     let moved = mobs.map { m -> MobTemplate in var m = m; m.level += shift; return m }
-    var s = Scenario(id: id, name: name, blurb: blurb, levels: play...(play + 2), maxParty: classes.count, objective: key(camps.last![0]),
+    var s = Scenario(id: id, name: name, blurb: blurb, levels: play...(play + 2), maxParty: party ?? classes.count, objective: key(camps.last![0]),
                      templates: table(moved), floor: floor, wall: wall) {
         ground(open: open, seed: seed, camps: camps.map { $0.map(key) }, loners: loners.map(key))
     }
-    s.classes = classes; s.alts = alts; s.wards = wards.map { Ward($0.name, $0.cls, $0.level + shift) }
+    s.classes = classes; s.alts = alts; s.wards = wards.map { Ward($0.name, $0.cls, $0.level + shift) }; s.requires = requires
     if classes.count == 1 && World.trialRewards.contains(where: { $0.id == id }) { s.reward = id }
+    if World.commissionGear.contains(where: { $0.id == id }) { s.reward = id }
     if classes.count > 1 {
         let mine = World.seatRewards.filter { $0.id.hasPrefix(id + ".") }.map { $0.id }.sorted()
         if mine.count == classes.count { s.seatRewards = mine }
@@ -76,7 +78,7 @@ private let grass: UInt32 = 0x5C7A3E, wood: UInt32 = 0x2F4A22, stone: UInt32 = 0
 private let crypt: UInt32 = 0x55505E, night: UInt32 = 0x1E1B24, cave: UInt32 = 0x6A4A3A, soot: UInt32 = 0x2A1814
 
 extension World {
-    public static let trials: [Zone] = [soloThree, soloTen, soloTwenty, soloThirty, duos, trios]
+    public static let trials: [Zone] = [soloThree, soloTen, soloTwenty, soloThirty, duos, trios, commissions]
 
     // MARK: Solo, level 3
 
@@ -733,4 +735,84 @@ extension World {
         T("duel", "Duel", "", lv: level, [.warrior], open: true, floor: grass, wall: wood,
           [X("boss", "Sparring Partner", level, hp: hp, dmg: dmg, flees: false, color: 0x808080)], camps: [Array(repeating: "boss", count: count)])
     }
+}
+
+// MARK: Commissions
+
+// Top-end gear for one class, won by others. Each class's chain is three: a solo by one class that
+// can do the job, an oddball duo of two more, and the claim, where the class itself comes along with
+// one of them. Every piece is locked to the class it is for, not to who won it. The Long Watch comes
+// first and opens the rest: a druid keeping a crowd of recruits alive, which is also how a guild
+// power-levels. The Sleepless King is the reason for the gear: a fight at the top that ordinary gear
+// does not survive.
+
+extension World {
+    public static let commissions = Zone(id: "commissions", name: "Commissions", blurb: "Gear for one class, won by others, at the top. Each class's chain is three: a solo, an oddball duo, and the claim, where the class itself comes along. The Long Watch opens them; the Sleepless King is what the gear is for.", scenarios: [
+        T("watch", "The Long Watch", "A Druid, and six recruits who are nowhere near ready. A burrow-swarm comes up out of the field, far too many to kill. So do not: thorns and skin on every recruit, Regrowth on whoever is bitten, and let the swarm die on them. If one recruit falls, the watch is lost.",
+          lv: 48, [.druid], open: true, floor: grass, wall: wood, [
+            X("snake", "Burrow-Gnawer", 24, .animal, hp: 0.4, dmg: 0.8, flees: false, color: 0x806040, size: 0.26, speed: 4.8),
+            X("crawler", "Burrow-Brute", 26, .animal, hp: 0.9, dmg: 1.0, flees: false, color: 0x604030, size: 0.4),
+            X("boss", "The Burrow-Mother", 28, .animal, hp: 3.0, dmg: 1.1, flees: false, immune: [.root, .snare, .charm], named: true, color: 0x503020, size: 0.6),
+          ], camps: [["snake", "snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "snake", "crawler"],
+                     ["snake", "snake", "snake", "snake", "snake", "snake", "crawler"], ["boss", "snake", "snake", "snake", "crawler"]],
+          wards: [Ward("Recruit Tam", .warrior, 14), Ward("Recruit Bel", .rogue, 14), Ward("Recruit Oss", .monk, 14),
+                  Ward("Recruit Wenna", .paladin, 14), Ward("Recruit Pip", .ranger, 14), Ward("Recruit Corra", .shadowKnight, 14)]),
+
+        // The warrior's chain: a shadow knight, a ranger and a paladin win it; the warrior claims the last.
+        T("cwar1", "The Hollow Legion", "A Shadow Knight alone, for a warrior's sake. The dead here will not frighten and do not tire, and from the third room on they come in pairs. Drink from them to stay standing, and when two are too many, lie down and let one wander home. The Legate's vambraces are a warrior's.",
+          lv: 48, [.shadowKnight], open: false, floor: crypt, wall: night, [
+            X("legion", "Hollow Legionary", 44, .undead, hp: 1.1, color: 0x7A7A6A),
+            X("shade", "Hollow Signifer", 44, .undead, hp: 0.7, ab: ["mobtap"], color: 0x9090C0),
+            X("boss", "The Legate Who Stayed", 48, .undead, hp: 3.2, dmg: 1.4, ab: ["mobtap"], immune: [.mez, .charm, .fear], named: true, color: 0xA0A090, size: 0.56),
+          ], camps: [["legion"], ["legion", "shade"], ["legion", "legion"], ["boss", "shade"]], requires: "watch"),
+        T("cwar2", "Thornmoor", "Ranger and Paladin, for a warrior's sake. Moor trolls close their wounds as fast as most things bleed, so they must be held and hurt without a pause: the paladin holds, the ranger roots the second troll and shoots the first. Old Thornhide's girdle is a warrior's.",
+          lv: 48, [.ranger, .paladin], open: true, floor: 0x4E6040, wall: wood, [
+            X("brute", "Moor Troll", 44, hp: 1.4, dmg: 1.2, flees: false, color: 0x507040, size: 0.48, mend: 0.3),
+            X("wolf", "Moor Wolf", 43, .animal, hp: 0.8, dmg: 0.9, color: 0x606068, speed: 4.6),
+            X("boss", "Old Thornhide", 48, hp: 3.4, dmg: 1.4, flees: false, immune: [.charm, .fear], named: true, color: 0x405030, size: 0.6, mend: 0.4),
+          ], camps: [["brute", "wolf"], ["brute", "wolf", "wolf"], ["boss", "brute", "wolf"]], requires: "watch"),
+        T("cwar3", "The Unbroken Line", "A Warrior and a Shadow Knight: the warrior's own claim. Giants hit harder than anything you have stood before, and the line must not move. The warrior holds the giant; the knight takes the thralls, drinks from them, and frightens off whatever the warrior cannot hold. Kollr's shield is the prize.",
+          lv: 48, [.warrior, .shadowKnight], open: false, floor: stone, wall: dark, [
+            X("giant", "Line-Breaker Giant", 45, .giant, hp: 1.6, dmg: 1.5, ab: ["stomp"], flees: false, immune: [.charm], color: 0x8A8070, size: 0.6),
+            X("legion", "Giant's Thrall", 44, hp: 0.9, color: 0x5E8C4A),
+            X("boss", "Kollr the Unbroken", 49, .giant, hp: 4.0, dmg: 1.8, ab: ["stomp"], flees: false, immune: [.charm, .fear, .mez], named: true, color: 0x6A6050, size: 0.78),
+          ], camps: [["giant"], ["giant", "legion"], ["boss", "legion", "legion"]], requires: "watch"),
+
+        // The enchanter's chain: a magician, a necromancer and a wizard win it; the enchanter claims the last.
+        T("cenc1", "The Mirror Court", "A Magician alone, for an enchanter's sake. Bolts glance off the courtiers, so the elemental does the killing and you keep it whole: burnout, mend it, and call another the moment it falls. The Regent's earring is an enchanter's.",
+          lv: 48, [.magician], open: false, floor: 0x5A6070, wall: 0x202838, [
+            X("legion", "Mirror Courtier", 44, hp: 0.85, color: 0xB0C0D0, magic: 0.5),
+            X("witch", "Mirror Lady", 44, hp: 0.7, ab: ["mobheal"], color: 0xC0D0E0, magic: 0.5),
+            X("boss", "The Glass Regent", 48, hp: 3.0, dmg: 1.3, flees: false, immune: [.charm, .fear], named: true, color: 0xE0F0FF, size: 0.54, magic: 0.3),
+          ], camps: [["legion"], ["legion", "witch"], ["legion"], ["boss", "witch"]], requires: "watch"),
+        T("cenc2", "Sleep and Fire", "Necromancer and Wizard, for an enchanter's sake. Three to a room and nobody to stand in front. The necromancer puts one to sleep, sends another running, and lets the skeleton hold the last while the wizard burns them down one at a time. The Prophet's shroud is an enchanter's.",
+          lv: 48, [.necromancer, .wizard], open: false, floor: cave, wall: soot, [
+            X("fwar", "Ember Cultist", 44, hp: 0.9, dmg: 1.1, color: 0xA04030),
+            X("flame", "Ember Caller", 44, hp: 0.7, ab: ["mobnuke"], color: 0xF09030),
+            X("boss", "The Ash Prophet", 48, hp: 3.0, dmg: 1.3, ab: ["mobnuke"], flees: false, immune: [.mez, .charm], named: true, color: 0xD06020, size: 0.54),
+          ], camps: [["fwar", "flame"], ["fwar", "fwar", "flame"], ["boss", "fwar", "flame"]], requires: "watch"),
+        T("cenc3", "The Waking Hall", "An Enchanter and a Magician: the enchanter's own claim. Four to a room. The enchanter keeps three asleep and the elemental kills the fourth; the magician keeps the elemental fed and whole. The Lady's crown is the prize.",
+          lv: 48, [.enchanter, .magician], open: false, floor: 0x4A4060, wall: 0x1E1830, [
+            X("legion", "Hall Sleeper", 45, color: 0x8070A0),
+            X("oshm", "Hall Dreamer", 45, hp: 0.8, ab: ["mobheal", "mobnuke"], color: 0xA090C0),
+            X("boss", "The Lady of the Waking Hall", 49, hp: 3.4, dmg: 1.4, ab: ["mobnuke"], flees: false, immune: [.charm, .mez, .fear], named: true, color: 0xC0A0E0, size: 0.56),
+          ], camps: [["legion", "legion", "oshm"], ["legion", "legion", "legion", "oshm"], ["boss", "legion", "oshm"]], requires: "watch"),
+
+        // What the gear is for.
+        T("sleepless", "The Sleepless King", "Six of you, at the top, and no trick to it. The King hits harder than any tank has been asked to stand, and calls two of his guard each time he is hurt. A warrior in the commissions' gear will stand long enough; an enchanter in hers will keep the guard asleep. Come dressed for it.",
+          lv: 48, [], open: false, floor: 0x3A3448, wall: 0x14101C, [
+            X("legion", "Sleepless Guard", 49, hp: 1.2, dmg: 1.3, color: 0x606080),
+            X("boss", "The Sleepless King", 54, hp: 10.0, dmg: 3.8, flees: false, immune: [.mez, .charm, .fear, .root, .stun], named: true, color: 0x8060C0, size: 0.8, calls: ("legion", 2)),
+          ], camps: [["legion", "legion"], ["boss", "legion", "legion"]], party: 6, requires: "watch"),
+    ])
+
+    /// The commissions' gear, keyed by the scenario that gives it. Each piece is for one class only.
+    public static let commissionGear: [LootItem] = [
+        D("cwar1", "Legate's Iron Vambraces", .arms, "WAR", ac: 26, hp: 140, [.sta: 18, .str: 12]),
+        D("cwar2", "Thornmoor Warden's Girdle", .waist, "WAR", ac: 16, hp: 120, haste: 0.15, [.sta: 14, .agi: 12]),
+        D("cwar3", "The Unbroken Bulwark", .offhand, "WAR", ac: 40, hp: 180, [.sta: 22, .str: 8], click: "unbroken"),
+        D("cenc1", "Mirror-Court Earring", .ear, "ENC", hp: 100, mana: 200, [.cha: 20, .int: 12], focus: .castHaste(0.30)),
+        D("cenc2", "Shroud of Still Minds", .chest, "ENC", ac: 18, hp: 130, mana: 240, [.cha: 24, .int: 16], focus: .buffExtend(0.40)),
+        D("cenc3", "Crown of the Sleeping World", .head, "ENC", ac: 14, hp: 120, mana: 220, [.cha: 28, .int: 12], click: "stillmind", focus: .buffHaste(0.35)),
+    ]
 }

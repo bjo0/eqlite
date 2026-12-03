@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (52) and goes under the category it fits.
+takes the next number (53) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -49,6 +49,22 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   gear right beside the raids'?
 - **Party cards (51).** Health and mana bars show the raw numbers; each pet has its own health bar
   under its owner. Not yet looked at in the app.
+- **Commissions (52), first slice.** Gear for one class, won by others, at 48 to 50. The Long Watch
+  (a druid keeps six level-14 recruits alive against a swarm with thorns, skin and heals) opens
+  the rest, and afterwards Edda explains power-levelling with a druid helper. Built: the Warrior's
+  chain (Shadow Knight solo, Ranger + Paladin, then Warrior + Shadow Knight to claim) and the
+  Enchanter's (Magician solo, Necromancer + Wizard, then Enchanter + Magician to claim), each piece
+  locked to the class it is for and given once to the guild. The Sleepless King is the gear check:
+  on stock scripts the stock six at 50 lose it every time in plain gear or with only one class's
+  pieces, and win three in five with both (`simcheck gearcheck`). The chain trials are a floor on
+  stock scripts as usual (most lose). Still to build, once this slice has been played: the other
+  twelve classes' chains, with every class feeding someone, and gear checks for them.
+  Agreed feeders: Cleric from Paladin, Druid, Necromancer; Shaman from Necromancer, Ranger, Rogue;
+  Bard from Ranger, Rogue, Wizard; Monk from Shadow Knight, Rogue, Paladin; Paladin from Cleric,
+  Warrior, Bard; Shadow Knight from Warrior, Shaman, Enchanter; Ranger from Druid, Bard, Monk; Druid
+  from Shaman, Cleric, Magician; Necromancer from Shadow Knight, Enchanter, Cleric; Magician from
+  Wizard, Shaman, Enchanter; Wizard from Magician, Cleric, Bard; Rogue from Monk, Warrior, Bard.
+  Is the shape right? Is the Watch a good first lesson, and does the Sleepless King need the gear?
 - **Choosing a class (48).** Recruit opens a full class guide: the classes grouped by role, and
   for each one a pitch, where it excels, why play one, its catch, three ratings (alone early on,
   in a full group, easy to play), its kit and its abilities by level. With the Autoplay switch on

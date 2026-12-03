@@ -141,12 +141,16 @@ final class AppModel: ObservableObject {
         slots[i].write()
     }
 
+    /// Whether the guild has won what this scenario asks to have been won first.
+    func unlocked(_ s: Scenario) -> Bool { s.requires.map { save.cleared.contains($0) } ?? true }
+
     var topLevel: Int { save.roster.map { $0.level }.max() ?? 1 }
 
     /// A party that can sit in every seat of this trial now: each at the trial's level (for a duo or trio,
     /// up to six past its lowest, since two classes seldom rise together), and at least one who has not
     /// won it. Those who have not won it go first, then the highest.
     func readyParty(_ s: Scenario) -> [Character]? {
+        guard unlocked(s) else { return nil }
         let fits = s.solo ? s.levels : s.levels.lowerBound...(s.levels.lowerBound + 6)
         let pool = save.roster.filter { fits.contains($0.level) }
             .sorted { a, b in
@@ -172,6 +176,7 @@ final class AppModel: ObservableObject {
     /// Edda's word, once, the first time the guild can field a duo or trio (all at the top, 48).
     func nudgeTrials() {
         guard sim == nil, talk == nil, note == nil else { return }
+        if save.cleared.contains("watch"), Story.reply("scene", "watchdone", quests, level: topLevel) != nil { say("scene", "watchdone"); return }
         let levels = Set(readyTrials.filter { !$0.trial.solo }.map { $0.trial.levels.lowerBound })
         for lv in levels.sorted() where Story.reply("scene", "trials\(lv)", quests, level: topLevel) != nil {
             say("scene", "trials\(lv)")
@@ -252,8 +257,11 @@ final class AppModel: ObservableObject {
         // A trial's gear is given once to each adventurer: not again while they wear it or it sits in the stash.
         var loot = sim.loot
         let ids = Set(sim.resultCharacters().map { $0.id })
-        for prize in sim.scenario.prizes.compactMap({ Loot.items[$0]?.name }) {
-            let has = save.stash.contains { $0.name == prize } || save.roster.contains { ids.contains($0.id) && $0.gear.values.contains { $0.name == prize } }
+        for id in sim.scenario.prizes {
+            guard let prize = Loot.items[id]?.name else { continue }
+            // A commission's piece is for a class that may not have gone: once to the guild, not to each who went.
+            let guild = World.commissionGear.contains { $0.id == id }
+            let has = save.stash.contains { $0.name == prize } || save.roster.contains { (guild || ids.contains($0.id)) && $0.gear.values.contains { $0.name == prize } }
             if has { loot.removeAll { $0.name == prize } }
         }
         if !wiped { save.stash.append(contentsOf: loot) }
