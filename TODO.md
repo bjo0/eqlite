@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (54) and goes under the category it fits.
+takes the next number (55) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -13,6 +13,10 @@ takes the next number (54) and goes under the category it fits.
 **Multiplayer**
 - 46. Local network multiplayer
 - 47. Internet multiplayer
+
+**Content**
+- 52. Commissions: the other twelve classes' chains and their gear checks (after the first slice is played)
+- 54. Canark (cap 55) and Valius (cap 60): the endgame again, harder
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -139,6 +143,20 @@ own Mac.
 ### 47. Internet multiplayer
 
 The same over the internet, for people who are not on the same network.
+
+## Content
+
+### 54. Canark and Valius: soft caps and the endgame again
+
+Level 50 becomes a soft cap. Once the guild has beaten the old world's level 50 content (the last
+Wyrmspine raids, the Sleepless King), Canark opens and the cap rises to 55. There the endgame
+repeats at higher difficulty: a Third Proving, duos, trios and commissions again, each harder and
+stranger than before, with gear a step above. Beating Canark's top opens Valius, with a cap of 60,
+and the same again, crazier still. To work out when we build it: what exactly unlocks each (which
+fights, and does the whole guild or one character need to have won them), new zones and raids for
+50 to 55 and 55 to 60, spell lists past 50 (they stop at 50 now), how experience and the
+seventh-per-capped-adventurer boost count against a cap that moves, and whether a commission's
+rank carries over or starts again.
 
 ---
 
