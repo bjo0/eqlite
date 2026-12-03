@@ -7,7 +7,8 @@ public enum GroupMode { case follow, hold }
 /// auto: following, as soon as you attack; camped, when the monster reaches camp (at once if you drive the tank).
 /// withMe: as soon as you attack, in either mode. onCall: only what you call, or what turns on one of them.
 public enum EngageRule: String, CaseIterable { case auto, withMe, onCall }
-public enum Outcome { case victory, defeat }
+/// `left`: the party ran for the zone line, and at least one of them got over it.
+public enum Outcome { case victory, defeat, left }
 
 /// How a monster "considers" against a character, by the gap in level. The same gaps set the
 /// experience it is worth (`conMult`): green is worth nothing.
@@ -87,6 +88,7 @@ public enum Command {
     case mode(GroupMode)
     case assist(ActorID)
     case engage(EngageRule)
+    case run(Bool)          // everyone runs for the zone line, or stops running and stands
 }
 
 public final class Actor {
@@ -276,6 +278,12 @@ public final class Simulation {
     public var leftBehind: Set<Int> = []
 
     public var mode: GroupMode = .follow
+    /// The party is running for the zone line (see `crossLine`), and who has got over it. Those are
+    /// out of the zone for the rest of the run: nothing can reach them and they can do nothing.
+    public internal(set) var running = false
+    public internal(set) var escaped: [Actor] = []
+    /// How near the place the party came in counts as over the line.
+    public static let lineReach = 1.6
     public var camp: Vec2
     /// Counts for the harness: steps casters took out of a monster's reach, and those that ended inside an idle monster's notice range.
     public var hops = 0, hopsIntoAdds = 0
@@ -471,6 +479,7 @@ public final class Simulation {
             a.idle += dt
         }
         if second { respawnCheck(); checkHints() }
+        if running { crossLine() }
         separate()
         checkOutcome()
     }
@@ -530,6 +539,14 @@ public final class Simulation {
                 let p = a.pos + Vec2(rng.range(-7, 7), rng.range(-7, 7))
                 if map.walk(p) { a.moveGoal = .point(p) }
             }
+            return
+        }
+        // Running for the zone line: nothing else is done on the way. A charmed monster is left to fight.
+        if running, a.baseTeam == .party {
+            if castingSpell(a) { interrupt(a) }
+            a.autoAttack = false; a.queued = nil; a.steer = nil; a.useGoal = nil; a.pull = .none
+            a.sitting = false; a.ducking = false; a.feigned = false
+            a.chase = false; a.moveGoal = .point(start)
             return
         }
         if a.baseTeam == .enemy && a.charmedBy == nil { mobThink(a) }
@@ -1003,10 +1020,42 @@ public final class Simulation {
         index = Dictionary(uniqueKeysWithValues: actors.map { ($0.id, $0) })
     }
 
+    /// Running for the zone line. Each adventurer who reaches the place the party came in is out of
+    /// the zone and safe; their pet goes with them. Whatever was after them forgets them, and so
+    /// turns on whoever it still has a grudge against, or walks home. When nobody is left inside
+    /// alive the run ends, and it is not a defeat. If the fight ends first, the running stops.
+    func crossLine() {
+        for a in actors where a.isCharacter && a.alive && a.pos.dist(start) <= Simulation.lineReach {
+            var gone: Set<ActorID> = [a.id]
+            for p in actors where p.owner == a.id { gone.insert(p.id) }
+            for m in actors {
+                m.hate = m.hate.filter { !gone.contains($0.key) }
+                if let t = m.target, gone.contains(t) { m.target = nil }
+            }
+            escaped.append(a)
+            remove(gone)
+            for c in actors where c.alive && c.charmedBy == a.id { breakCharm(c) }
+            if controlled == a.id { controlled = characters.first { $0.alive && !wardIDs.contains($0.id) }?.id }
+            say("\(a.name) is over the zone line.")
+        }
+        if !actors.contains(where: { $0.isCharacter && $0.alive }) { return }
+        if !actors.contains(where: { $0.alive && isEnemyMob($0) && !$0.hate.isEmpty }) {
+            running = false
+            say("Nothing is following. The party stops.")
+        }
+    }
+
     /// Killing the objective wins the zone, but only once the fight is over: whatever is still
     /// after the party has to be dealt with first, and a party that dies to it has lost.
     func checkOutcome() {
+        guard outcome == nil else { return }
         if !actors.contains(where: { $0.isCharacter && $0.alive }) {
+            // Somebody got out: the run is over, and what was carried goes home with them.
+            if !escaped.isEmpty {
+                outcome = .left; running = false
+                say("The party is out of \(scenario.name).")
+                return
+            }
             outcome = .defeat
             fx.append(.sound("defeat"))
             say("Your party has been wiped out.")
@@ -1292,7 +1341,7 @@ public final class Simulation {
             }
             for m in actors where isEnemyMob(m) { m.hate = [:] }
             mode = .follow; camp = start; assistOverride = nil
-            say("\(a.name) evacuates the party to the zone entrance!")
+            say("\(a.name) evacuates the party to the zone line!")
         case .charm(let dur, let only):
             guard isEnemyMob(t), t.owner == nil else { return }
             if let o = only, t.kind != o { fx.append(.text(t.id, "wrong kind")); return }
@@ -1352,6 +1401,17 @@ public final class Simulation {
                 camp = (actor(controlled) ?? mainAssist ?? characters.first)?.pos ?? start
                 say("Camp set. The party holds here.")
             } else { say("The party follows.") }
+        case .run(let on):
+            guard on != running else { return }
+            if on {
+                guard actors.contains(where: { $0.alive && isEnemyMob($0) && !$0.hate.isEmpty }) else { say("Nothing is after you. Leave when you like."); return }
+                running = true
+                say("Run for the zone line!")
+            } else {
+                running = false
+                for a in actors where a.alive && a.baseTeam == .party { a.moveGoal = nil; a.path = [] }
+                say("The party turns and stands.")
+            }
         case .engage(let r):
             engageRule = r
             if r == .onCall { assistOverride = nil }
@@ -1525,5 +1585,5 @@ public final class Simulation {
     }
 
     /// Call when leaving: copies of the characters with the experience they earned.
-    public func resultCharacters() -> [Character] { actors.compactMap { $0.character } }
+    public func resultCharacters() -> [Character] { (actors + escaped).compactMap { $0.character } }
 }

@@ -133,6 +133,7 @@ if which == "gearcheck" {
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 if which == "remarks" { remarkCheck(args) }
 if which == "songs" { songCheck(args) }
+if which == "zoneline" { zoneLineCheck() }
 
 // simcheck ladder [id]: each rung of the raid ladder, the dragon alone against the fourteen at 50, dressed
 // three ways: harness gear, with what the trials give, and with that and everything the rungs below drop.

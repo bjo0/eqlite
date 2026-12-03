@@ -295,7 +295,7 @@ final class AppModel: ObservableObject {
         // What was done for a quest stays done, even on a wipe: only the loot is lost.
         let storyBefore = save.story ?? QuestLog()
         var story = sim.quests
-        story.lastParty = sim.characters.filter { $0.grouped }.compactMap { $0.character?.id }
+        story.lastParty = (sim.characters + sim.escaped).filter { $0.grouped }.compactMap { $0.character?.id }
         save.story = story
         talk = nil; note = nil; journal = false
         levels += payRewards()
@@ -496,6 +496,7 @@ final class AppModel: ObservableObject {
         switch ch {
         case "f": sim.enqueue(.mode(.follow))
         case "h": sim.enqueue(.mode(.hold))
+        case "z": sim.enqueue(.run(!sim.running))
         case "g": if let a = controlled, let t = a.target { sim.enqueue(.assist(t)) }
         case "s": if let a = controlled { sim.enqueue(.stop(a.id)) }
         case "x": if let a = controlled { sim.enqueue(.stand(a.id)) }

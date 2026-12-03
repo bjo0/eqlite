@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (75) and goes under the category it fits.
+takes the next number (77) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -17,9 +17,10 @@ takes the next number (75) and goes under the category it fits.
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
 **Design**
-- 63. "Run for the zone line": there is no zone line to run for
 - 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
 - 72. What the game teaches a child who plays it (aims settled; nothing built)
+- 75. Rethink the game's name around the epic story
+- 76. Something to watch while Lark's songs play
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -314,21 +315,6 @@ a meter, and none of it is paid in gear.
 
 The remarks of to-do 65 are the place these are shown, so build that first or with it.
 
-### 63. "Run for the zone line": there is no zone line to run for
-
-Asked for (Barry, 3 December 2026). When Edda gives the first pull she says "If it goes wrong, run
-for the zone line, and run *away* from your friends, not to them" (`StoryContent.swift`, the
-`first_pull` quest). Nothing in a zone is a zone line. The only ways out today are the Leave button
-(`leaveBattle()` in `AppModel.swift`) and an evacuation spell, which says it takes the party "to
-the zone entrance"; no map marks an entrance, and a monster has no leash, so running does not shake
-it either.
-
-Either make it true or change the line. To make it true: a marked way out on every zone's map
-(drawn so it reads at a glance, and named in the field book), and a rule for what reaching it
-does: whether the party leaves with what it has, whether monsters following stop there, and what
-one adventurer crossing alone means for the rest. Edda's line and its recording follow whichever is
-chosen.
-
 ### 72. What the game teaches a child who plays it
 
 Asked for (Barry, 3 December 2026): he may one day play this with his kids, so as the lessons of
@@ -390,11 +376,64 @@ What follows for the reading at this age: a 7-to-9-year-old reads slowly, so eve
 needs in a fight must be spoken or shown, not only written; and the story's secret will go over
 their head the first time, which is fine if the parent is there for it.
 
+### 75. Rethink the game's name around the epic story
+
+Asked for (Barry, 3 December 2026): he is no longer sure "Train to Zone" is right. The name is an
+old players' joke about running from a fight with every monster in the place behind you; the game
+has since grown a long story (the Lamplighters, the ledger, the Open Sky) that the name says
+nothing about. To work out together: what the name should promise, candidates drawn from the story
+and the world (`docs/world.md`), and whether the old name survives somewhere inside the game (the
+zone line is real now, to-do 63). A change touches the app's name and bundle id
+(`local.traintozone`, where the saves are kept), the title screen, the icon and the repository.
+
+### 76. Something to watch while Lark's songs play
+
+Asked for (Barry, 3 December 2026). Once the songbook is recorded (to-do 68) a song lasts a minute
+or two, and a sheet of words is not much to look at for that long. His first thought, held
+loosely: a scene where the adventurers are in a room, the guild hall perhaps, and move about by
+themselves while she sings. To work out together: what the scene is, whether it differs by song
+or by mood (a win, a disaster, the one straight song), whether the words are still shown, and
+whether it can be built and judged before anything is sung.
+
 ---
 
 ---
 
 # Done
+
+## Design
+
+### 63. "Run for the zone line": there is no zone line to run for
+
+Asked for (Barry, 3 December 2026): Edda says "run for the zone line" at the first pull and nothing
+in a zone was one. Made true, so her line and its recording stand as they are.
+
+Built (the rules are Claude's choice; none was put to Barry first):
+- **Where it is.** The place the party comes in, in every zone: two white posts and a pale band
+  between them, labelled "Zone line" (`addZoneLine()` in `BattleScene.swift`).
+- **Running for it.** In a fight, where Leave zone was greyed out, the same button now reads "Run
+  for the zone line" (Z). Everyone drops what they are doing and runs for the posts
+  (`Command.run`, `Simulation.running`). Z again, "Stand and fight", calls it off for whoever is
+  still inside. With nothing after the party the order is refused, and Leave zone works as before.
+- **Crossing.** Each adventurer who reaches the posts while the party is running is out for the
+  rest of the run, with their pet (`crossLine()` in `Sim.swift`). Whatever was chasing them
+  forgets them, and so turns on whoever it still has a grudge against, or walks home: that is
+  what one crossing alone means for the rest, and why Edda says to run away from your friends.
+  Monsters are not stopped by the line itself and still have no leash. Standing on the line
+  without the order does nothing, since the party starts there and often fights there.
+- **How it ends.** When nobody is left inside alive the run ends as "Over the zone line"
+  (`Outcome.left`): not a defeat, and the party keeps what it was carrying even if some died on
+  the way. If the fight ends first, the running stops.
+- **Told once.** A new field-book note from Edda (`zoneline` in `SimHints.swift`) the first time a
+  fight is going badly: the party down to a third of its health, or one of several fallen.
+- Evacuate now says it takes the party "to the zone line".
+
+`simcheck zoneline` checks that one adventurer far from the line runs and gets out, that of three
+each one over the line is forgotten while the rest are still hunted, that the order is refused
+with nothing after the party, and that it can be called off. Seen in the app with one druid on
+the Lower Slope: the posts, the button changing in a fight, and the card at the end. Not played
+with a group in the app, and whether running is too safe or too deadly is for a play-test. Edda's
+new note is not recorded (it waits on credits with to-do 74).
 
 ## Bugs
 

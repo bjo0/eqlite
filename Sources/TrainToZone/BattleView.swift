@@ -180,6 +180,7 @@ struct HUD: View {
         ("Y / Tab", "cycle through nearby monsters"),
         ("U", "cycle through friends (for heals and buffs)"),
         ("Spells", "the yellow \"Spells\" button left of the numbered bar: every spell and buff, to cast or have kept up"),
+        ("Z", "in a fight: everyone runs for the zone line, the white posts where you came in (again to stand and fight)"),
         ("E", "use the nearest lever, chest, inscription or person (or click it)"),
         ("J", "journal: quests, and everything you have read"),
         ("Click", "target a monster, or drive a party member"),
@@ -435,9 +436,17 @@ struct HUD: View {
                 Button(model.muted ? "Sound off (M)" : "Sound on (M)") { model.muted.toggle() }
                 Button(model.fog ? "Fog of war on" : "Fog of war off") { model.fog.toggle() }
                     .help("On: you see only what someone in the party can see, and the rest of the zone as you last saw it.")
-                Button(sim.won ? "Leave zone ★" : "Leave zone") { model.finishBattle() }.disabled(sim.partyInCombat)
-                    .foregroundColor(sim.won ? .yellow : .primary)
-                    .help(sim.won ? "The zone is won. Leave whenever you are ready." : "Walk out with what you have. Not while anyone is fighting.")
+                if sim.running {
+                    Button("Stand and fight (Z)") { sim.enqueue(.run(false)) }.foregroundColor(.orange)
+                        .help("Stop running. Whoever is already over the zone line stays out.")
+                } else if sim.partyInCombat {
+                    Button("Run for the zone line (Z)") { sim.enqueue(.run(true)) }.foregroundColor(.orange)
+                        .help("Everyone drops what they are doing and runs for the white posts where you came in. Each one who gets there is out and safe, and what was chasing them turns on whoever is still inside.")
+                } else {
+                    Button(sim.won ? "Leave zone ★" : "Leave zone") { model.finishBattle() }
+                        .foregroundColor(sim.won ? .yellow : .primary)
+                        .help(sim.won ? "The zone is won. Leave whenever you are ready." : "Walk out with what you have. In a fight this becomes Run for the zone line.")
+                }
             }
             HStack {
                 Button(model.hints ? "Field book on" : "Field book off") { model.hints.toggle() }
@@ -756,10 +765,13 @@ struct SummaryView: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Text(s.outcome == .victory ? "Victory" : s.outcome == .defeat ? "Wiped out" : "You leave \(s.scenario)")
+            Text(s.outcome == .victory ? "Victory" : s.outcome == .defeat ? "Wiped out" : s.outcome == .left ? "Over the zone line" : "You leave \(s.scenario)")
                 .font(.largeTitle).bold()
                 .foregroundColor(s.outcome == .defeat ? .red : .yellow)
             Text("\(s.kills) monsters slain")
+            if s.outcome == .left {
+                Text("You ran from \(s.scenario), and kept what you were carrying.").font(.callout).foregroundColor(.secondary)
+            }
             if s.outcome == .defeat {
                 Text("Everyone loses a little experience, and the loot stays with the corpses.").font(.callout).foregroundColor(.secondary)
             }

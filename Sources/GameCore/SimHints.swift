@@ -19,6 +19,7 @@ public struct Hint: Identifiable {
         case leftBehind            // someone in the group got no experience for being too far below it
         case mending               // you have dealt something its whole health in damage and it is still nearly whole
         case held                  // a monster has hold of one of you: rooted where you stand by something that is on you
+        case losing                // a fight is going badly: the party is down to a third of its health, or one of several has fallen in it
     }
     public let id: String
     public let who: String         // npc id of the writer
@@ -61,6 +62,8 @@ extension Story {
              "If it has a name over it, it can be used: click it, or press E beside it. And read everything, please. Whatever you read goes in the journal, J, and half of what's locked out there is locked with something somebody wrote down."),
         Hint("death", "edda", "", .death,
              "So that's dying. It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. But it costs. Past your fifth level every death takes back a little of what you've learned. And if all of you fall, whatever you were carrying stays where you dropped it."),
+        Hint("zoneline", "edda", "", .losing,
+             "This one's lost, so stop trying to win it. The two white posts where you came in are the zone line. Run for the zone line, Z, and everyone runs. Each of you that passes the posts is out and safe, and keeps what they carried. Whatever was chasing them turns on whoever is still inside. So nobody stops to be brave."),
         // The druid's first trial: the narrator who briefed it, the first time a mud-lump has hold of you.
         Hint("mudgrip", "narrator", "dru3", .held, has: ["whirl"],
              "It has you. The mud will not let go while the lump is free to hold on, so walking is no use. Dizzying Blast: stun it, and the moment it lets go, step away."),
@@ -127,7 +130,7 @@ extension Simulation {
             // The pause between notes holds back everything but a note about being held, which is no use late.
             // So does the note about dying, which is raised as the death happens.
             if death { guard case .death = h.when else { continue } }
-            else if time < hintAt { guard case .held = h.when else { continue } }
+            else if time < hintAt { switch h.when { case .held, .losing: break; default: continue } }
             if !h.has.isEmpty && !partyHas(h.has) { continue }
             if !h.lacks.isEmpty && partyHas(h.lacks) { continue }
             let along = Set(characters.compactMap { $0.character?.cls })
@@ -147,6 +150,10 @@ extension Simulation {
             case .death: now = deaths > 0
             case .group(let n): now = kills >= n && !partyInCombat && characters.count > 1
             case .leftBehind: now = !leftBehind.isEmpty && !partyInCombat
+            case .losing:
+                let up = characters.filter { $0.alive }
+                now = partyInCombat && !running && !up.isEmpty
+                    && (up.reduce(0) { $0 + $1.hp } < 0.34 * up.reduce(0) { $0 + $1.effMaxHP } || (up.count < characters.count && fell.count > 0))
             case .held: now = characters.contains { c in c.alive && c.effects.contains { e in e.kind == .root && (actor(e.src).map { isEnemyMob($0) && $0.alive } ?? false) } }
             case .mending: now = engaged.contains { ($0.tmpl?.mend ?? 0) > 0 && $0.hurt >= $0.maxHP && $0.hpPct > 60 }
             case .object: now = props.contains { p in p.kind != .door && characters.contains { $0.alive && $0.pos.dist(p.pos) < 7 && map.sees($0.pos, p.pos) } }

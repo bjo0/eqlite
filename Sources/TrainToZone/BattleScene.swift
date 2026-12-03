@@ -182,6 +182,7 @@ final class BattleScene: SKScene {
         fog.anchorPoint = .zero; fog.zPosition = 50; fog.isHidden = true
         addChild(fog)
         addProps()
+        addZoneLine()
         camera = cam
         cam.position = pt(sim.start)
         cam.setScale(0.9)
@@ -620,6 +621,29 @@ final class BattleScene: SKScene {
     }
 
     // MARK: Objects in the zone
+
+    /// The way out: two white posts and a pale band between them, where the party came in.
+    func addZoneLine() {
+        let n = SKNode()
+        n.position = pt(sim.start); n.zPosition = 1.5
+        let band = SKShapeNode()
+        band.fillColor = NSColor(white: 1, alpha: 0.16); band.strokeColor = NSColor(white: 1, alpha: 0.45); band.lineWidth = 1
+        band.path = CGPath(roundedRect: CGRect(x: -T * 1.3, y: -T * 0.25, width: T * 2.6, height: T * 0.5), cornerWidth: 2, cornerHeight: 2, transform: nil)
+        n.addChild(band)
+        for x in [-T * 1.4, T * 1.4] {
+            let sh = SKShapeNode(ellipseOf: CGSize(width: T * 0.5, height: T * 0.2))
+            sh.fillColor = NSColor(white: 0, alpha: 0.35); sh.strokeColor = .clear; sh.position = CGPoint(x: x, y: -T * 0.3)
+            n.addChild(sh)
+            let post = SKShapeNode(rect: CGRect(x: x - T * 0.11, y: -T * 0.3, width: T * 0.22, height: T * 0.95), cornerRadius: 1.5)
+            post.fillColor = nsColor(0xECE8DC); post.strokeColor = nsColor(0x55524A); post.lineWidth = 1
+            n.addChild(post)
+        }
+        let l = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
+        l.text = "Zone line"; l.fontSize = 8; l.fontColor = NSColor(white: 1, alpha: 0.75)
+        l.verticalAlignmentMode = .top; l.position = CGPoint(x: 0, y: -T * 0.95)      // clear of whoever is standing on it
+        n.addChild(l)
+        addChild(n)
+    }
 
     func addProps() {
         for p in sim.props {
