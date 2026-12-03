@@ -12,7 +12,6 @@ takes the next number (55) and goes under the category it fits.
 
 **Multiplayer**
 - 46. Local network multiplayer
-- 47. Internet multiplayer
 
 **Content**
 - 52. Commissions: the other twelve classes' chains and their gear checks (after the first slice is played)
@@ -149,9 +148,8 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 Let two or more people on the same network play in one guild's adventure together, each on their
 own Mac.
 
-### 47. Internet multiplayer
-
-The same over the internet, for people who are not on the same network.
+To-do 47, the same over the internet, was dropped on 3 December 2026 (Barry's decision): the story
+pauses are too long and too important for play over the internet to work.
 
 ## Content
 

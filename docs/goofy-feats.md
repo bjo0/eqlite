@@ -53,7 +53,7 @@ Every version of the zerg rests on the same four things:
 | No limit on the crowd | **No.** A group is at most 6 (by the highest level on the roster), a raid 12, plus 6 helpers | `GroupRules`, `maxParty` |
 | A monster ignores you far below it | Yes: a monster more than 8 levels above you does not notice you, so level 1s can walk right up to the dragon | `proximity()` |
 | Charm with no level ceiling | Yes: a level 1 enchanter can charm a level 30 giant about one try in ten, and it breaks within seconds | `.charm`, `tickSecond()` |
-| Trains | Yes: social aggro every second and no leash. Nobody to dump them on until there is multiplayer (46, 47) | `callForHelp()` |
+| Trains | Yes: social aggro every second and no leash. Nobody to dump them on until there is multiplayer (46) | `callForHelp()` |
 
 Measured: six level 1 warriors sent into The Warlord's Hall (`simcheck tusk3 "" 1 10 --party
 WAR:1,...`) are all dead in 40 seconds, before reaching Krag. With a way back, every one of those
@@ -131,7 +131,7 @@ Each becomes a `simcheck` scenario that shows it works, or a decision that it sh
 - **A monster that cannot reach you** (the ledge). Find out what ours do. Recommended: one that
   has no path for 6 seconds goes home and heals.
 - **Feign splits** are already the monk's game (to-do 37).
-- **Trains onto another party** wait for multiplayer (46, 47).
+- **Trains onto another party** wait for multiplayer (46).
 - **A sleeper**: a creature meant never to be fought, with a trigger the player can reach. A content
   idea for later, not a rule.
 - **A ceiling.** Athravane (level 52) could banish anyone more than a few levels above the raid's
