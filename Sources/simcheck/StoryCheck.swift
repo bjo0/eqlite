@@ -35,7 +35,7 @@ func storyCheck(_ args: [String], party: [Character]) {
         print("wrote \(n) lines to \(args[3])")
         return
     }
-    var failures = Story.problems() + Remarks.problems() + Songbook.problems() + Afterwords.problems()
+    var failures = Story.problems() + Remarks.problems() + Songbook.problems() + Afterwords.problems() + Sitting.problems()
 
     // Every object can be walked to, and every puzzle has a way through.
     var open = QuestLog()

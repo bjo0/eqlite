@@ -13,7 +13,7 @@ struct BattleSummary {
     let kills: Int
     /// What one or two of those who went have to say about it, each under the name the player gave them.
     var remarks: [Spoken] = []
-    /// After a trial: what Edda says it taught, how it was won, or why it was lost.
+    /// After a trial, or a commission won at its top rank: what Edda says it taught, how it was won, or why it was lost.
     var afterwords: [Spoken] = []
 }
 
@@ -91,6 +91,11 @@ final class AppModel: ObservableObject {
     /// The run just ended touched something grave, or she has sung once already this evening: Lark has
     /// no song ready until the guild has been out again.
     var hush = false
+    /// This sitting: adventures finished, whether the last one finished a quest, what Edda has
+    /// said about stopping, and whether she has closed the ledger (see `closeLedger`).
+    var sittingOutings = 0, sittingBeat = false, sittingGrave = false
+    var sittingSaid: Set<Sitting.Kind> = []
+    @Published var ledgerClosed = false
     /// The field-book note the player has dismissed, so it does not come back.
     @Published var hintClosed: String?
     var storyOpen: Bool { talk != nil || note != nil || journal }
@@ -283,9 +288,12 @@ final class AppModel: ObservableObject {
         // A commission's piece is given every time, a stronger copy at each rank, and the next time is harder.
         var loot = sim.loot
         let ids = Set(sim.resultCharacters().map { $0.id })
+        var toppedOut = false
         if won && isCommission(sim.scenario) {
             var r = save.ranks ?? [:]
-            r[sim.scenario.id] = min(World.topRank, (r[sim.scenario.id] ?? 0) + 1)
+            let was = r[sim.scenario.id] ?? 0
+            r[sim.scenario.id] = min(World.topRank, was + 1)
+            toppedOut = was < World.topRank && r[sim.scenario.id] == World.topRank
             save.ranks = r
         }
         for id in sim.scenario.prizes where !isCommission(sim.scenario) {
@@ -321,9 +329,15 @@ final class AppModel: ObservableObject {
             let home = save.roster.count >= 3 && most >= 6 && went.allSatisfy { (counts[$0.id.uuidString] ?? 0) * 3 <= most }
             let af = Afterwords.facts(of: sim, won: won, lostBefore: save.tries?[sid] ?? 0, usuallyHome: home)
             words = Afterwords.said(af, scenario: sim.scenario, lost: wiped, heard: Set(save.remarks ?? []))
+            // Ranks end, and somebody says so (to-do 72).
+            if toppedOut { words.append(Afterwords.topRank()) }
             save.remarks = (save.remarks ?? []) + words.map { $0.id }
             summary?.afterwords = words
         }
+        // The sitting: how many times out, and whether this one finished a piece of the story.
+        sittingOutings += 1
+        sittingGrave = facts.grave
+        sittingBeat = !facts.grave && (save.story?.done.count ?? 0) > storyBefore.done.count
         if isTrial {
             var t = save.tries ?? [:]
             if won { t[sid] = nil } else if wiped { t[sid, default: 0] += 1 }
@@ -351,6 +365,24 @@ final class AppModel: ObservableObject {
         sim?.stay()
     }
 
+    /// A place to stop (to-do 72): after a story beat or a few adventures Edda closes the ledger for
+    /// the night, and later in a long sitting asks why the player is still going. An offer, never a
+    /// lock. If something else already has the card, the hall still shows that the ledger is closed.
+    func closeLedger() {
+        guard sim == nil, !sittingGrave else { return }
+        guard let (kind, word) = Sitting.due(outings: sittingOutings, beat: sittingBeat, said: sittingSaid, seed: sittingOutings + save.cleared.count) else { return }
+        sittingBeat = false
+        sittingSaid.insert(kind)
+        ledgerClosed = true
+        if note == nil, talk == nil { note = word }
+    }
+
+    /// Stopping is finishing: everything is saved, and the game closes.
+    func stopForTonight() {
+        persist()
+        NSApp.terminate(nil)
+    }
+
     func leaveBattle() {
         victory = false
         sim = nil; scene = nil; summary = nil; talk = nil; note = nil; journal = false
@@ -358,6 +390,7 @@ final class AppModel: ObservableObject {
         screen = .guild
         nudgeTrials()
         openNewSong()
+        closeLedger()
         tune()
     }
 

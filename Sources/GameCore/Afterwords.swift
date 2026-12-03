@@ -183,6 +183,11 @@ public enum Afterwords {
         .plain: "[plain] Lost, and nothing's taken off you for it. It's a fixed problem. It'll be the same problem tomorrow.",
     ]
 
+    /// Ranks that end (to-do 72): what Edda says when a commission is won at its top rank for the
+    /// first time. Nothing climbs past it, and somebody says so.
+    static let enough = "[flat] That's the top of it. There's no rank above this one and I'm not inventing one. Enough. It's allowed to be finished."
+    public static func topRank() -> Spoken { spoken(enough) }
+
     // MARK: What happened
 
     /// What a trial's afterword can turn on.
@@ -339,6 +344,8 @@ public enum Afterwords {
         for k in ClassKind.allCases { rows.append(("taught/later/\(k.rawValue)", soloFallback(k))) }
         for m in Manner.allCases { for l in manners[m] ?? [] { rows.append(("won/" + m.rawValue, l)) } }
         for r in Reason.allCases { if let l = reasons[r], !l.contains("%@") { rows.append(("lost/" + r.rawValue, l)) } }
+        rows.append(("won/toprank", enough))
+        rows += Sitting.script()
         return rows
     }
 
@@ -360,7 +367,7 @@ public enum Afterwords {
             let t = spoken(l).text
             if !l.hasPrefix("[") { bad.append("no direction: \(t)") }
             if t.contains("!") { bad.append("an exclamation mark: \(t)") }
-            if t.split(separator: " ").count > 28 { bad.append("more than twenty-eight words (\(tag)): \(t)") }
+            if !tag.hasPrefix("sitting/"), t.split(separator: " ").count > 28 { bad.append("more than twenty-eight words (\(tag)): \(t)") }
             if !seen.insert(t).inserted { bad.append("line twice: \(t)") }
             let words = t.lowercased().split(whereSeparator: { !$0.isLetter }).map(String.init)
             for n in people where words.contains(n) { bad.append("says the name \(n): \(t)") }

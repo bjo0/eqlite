@@ -73,6 +73,18 @@ func afterwordCheck(_ args: [String]) {
     if Afterwords.manners(f).first != .persisted { bad.append("trying again is not what is praised first") }
     f.lostBefore = 0
     if Afterwords.manners(f).first != .home { bad.append("the one who stays home is not praised") }
+    // A sitting: a story beat closes the ledger once; three outings close it; six ask why; nine say the last thing; then nothing.
+    var said = Set<Sitting.Kind>(), order: [String] = []
+    for n in 1...12 {
+        if let (k, note) = Sitting.due(outings: n, beat: n == 1, said: said, seed: n) {
+            said.insert(k); order.append("\(n):\(k.rawValue)")
+            if n == 1 || n == 6 { print("    outing \(n), \(note.title): \(note.text)") }
+        }
+    }
+    print("a sitting of twelve: \(order.joined(separator: " "))")
+    if order != ["1:beat", "3:enough", "6:why", "9:sunk"] { bad.append("a sitting did not go beat, enough, why, sunk: \(order)") }
+    if Sitting.due(outings: 2, beat: false, said: [], seed: 0) != nil { bad.append("the ledger closed after two outings and no story") }
+    bad += Sitting.problems()
     print(bad.isEmpty ? "afterwords: all good" : "afterwords: FAILED\n  " + bad.joined(separator: "\n  "))
     exit(bad.isEmpty ? 0 : 1)
 }

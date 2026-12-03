@@ -45,6 +45,14 @@ struct GuildView: View {
                     Text("Experience ×\(String(format: "%.2f", model.xpBoost)): \(model.capped) adventurer\(model.capped == 1 ? "" : "s") at level \(Character.levelCap)" + (model.capped < 7 ? ", and each one more makes everyone learn faster, up to double at seven." : ", the most there is."))
                         .font(.caption).foregroundColor(Color(red: 0.8, green: 0.6, blue: 1)).fixedSize(horizontal: false, vertical: true)
                 }
+                if model.ledgerClosed {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Label("Edda has closed the ledger for tonight", systemImage: "moon.fill").font(.caption).bold()
+                        Text("A good place to stop. It will all be here tomorrow.").font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                        Button("Stop for tonight") { model.stopForTonight() }.font(.caption)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
                 if let s = model.dueSong, model.note == nil {
                     Button { model.open(song: s) } label: {
                         VStack(alignment: .leading, spacing: 2) {

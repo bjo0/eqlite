@@ -217,9 +217,10 @@ struct NoteView: View {
             if let s = song { Text(s.setting).font(.callout).italic().foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
             ScrollView { Text(note.text).font(.system(size: 15, design: .serif)).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading) }
             Text(song.map { "From Lark's songbook, to the tune of \"\($0.theTune.name)\". Kept in the journal." }
-                 ?? (note.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : "Kept in the journal.")).font(.caption).foregroundColor(.secondary)
+                 ?? (note.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : note.id.hasPrefix("ledger.") ? "Everything is saved. Stopping here is finishing." : "Kept in the journal.")).font(.caption).foregroundColor(.secondary)
             HStack {
-                Button("Close") { model.note = nil }.keyboardShortcut(.cancelAction)
+                Button(note.id.hasPrefix("ledger.") ? "Carry on" : "Close") { model.note = nil }.keyboardShortcut(.cancelAction)
+                if note.id.hasPrefix("ledger.") { Button { model.stopForTonight() } label: { Label("Stop for tonight", systemImage: "moon.fill") } }
                 let ids = Story.lines(note).map { $0.id }
                 if !model.muted && ids.contains(where: { Voice.shared.has($0) }) {
                     Button { Voice.shared.speak(ids) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }

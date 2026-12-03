@@ -17,7 +17,7 @@ takes the next number (78) and goes under the category it fits.
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
 **Design**
-- 72. What the game teaches a child who plays it (aims settled; nothing built)
+- 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
 - 75. Rethink the game's name around the epic story
 - 76. Something to watch while Lark's songs play
 - 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn
@@ -360,6 +360,34 @@ Where to start, from the reading in `docs/humor-and-music.md`:
   cost fallacy for real: what has been put into the game is no reason not to leave it behind.
   This goes with the place to stop and the ranks that end, and it applies to the whole game as
   well as to one evening of it.
+
+**Built on 3 December 2026** (the parts that do not need a second player; the wording and the
+numbers are Claude's choice and none was put to Barry first):
+- *A place to stop* (`Sitting.swift`, `closeLedger()` in `AppModel.swift`). Coming home from an
+  adventure that finished a quest, or from the third adventure of a sitting, Edda closes the
+  ledger for the night: a card with her line and two buttons, "Carry on" and "Stop for tonight"
+  (which saves and closes the game), and a note in the hall for the rest of the sitting. It is an
+  offer and never a lock. A sitting is one run of the app. Nothing is said after something grave.
+- *Asking why, and sunk cost.* On the sixth time home in one sitting she asks, once, whether the
+  player is going out again because they want to or because they were already going; on the
+  ninth she says that what has been put in obliges nobody to stay. After that she says nothing.
+- *Ranks that end.* Commission ranks already stopped at five (`World.topRank`) and the experience
+  boost at seven capped adventurers; nothing else climbs for ever. Now somebody says so: the first
+  time a commission is won at its top rank Edda says "Enough", on the card.
+- *Praise in words.* On the card that ends a fight, what Edda and the adventurers say comes first
+  and largest; levels gained, the count of monsters and the loot come after it, smaller.
+- *Losing* and *putting in the work* are to-do 70's: a plain reason for a trial lost, and praise
+  for a trial won after several tries.
+
+`simcheck afterwords` checks the order of a sitting (story beat, three, six, nine, then silence)
+and the lines. Seen in the app: the ledger closing after the third time home, with both buttons,
+and the smaller count on the card. The lines are not recorded.
+
+**Still open:** the list of what the game already says and which of it is meant (Barry's to
+decide); the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
+know a young player is along); the story gone through for what is too heavy at seven to nine;
+everything a child needs in a fight being spoken or shown; and whether three, six and nine are the
+right numbers, which is for play with a child to say.
 
 What follows for the reading at this age: a 7-to-9-year-old reads slowly, so everything a child
 needs in a fight must be spoken or shown, not only written; and the story's secret will go over

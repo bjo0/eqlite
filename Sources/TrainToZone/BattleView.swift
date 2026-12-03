@@ -768,25 +768,26 @@ struct SummaryView: View {
             Text(s.outcome == .victory ? "Victory" : s.outcome == .defeat ? "Wiped out" : s.outcome == .left ? "Over the zone line" : "You leave \(s.scenario)")
                 .font(.largeTitle).bold()
                 .foregroundColor(s.outcome == .defeat ? .red : .yellow)
-            Text("\(s.kills) monsters slain")
             if s.outcome == .left {
                 Text("You ran from \(s.scenario), and kept what you were carrying.").font(.callout).foregroundColor(.secondary)
             }
             if s.outcome == .defeat {
                 Text("Everyone loses a little experience, and the loot stays with the corpses.").font(.callout).foregroundColor(.secondary)
             }
-            ForEach(s.levels, id: \.self) { Text($0).foregroundColor(.green) }
+            // What was said comes first and largest; the counts come after it, smaller (to-do 72).
             if !s.afterwords.isEmpty || !s.remarks.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
                     ForEach(Array((s.afterwords + s.remarks).enumerated()), id: \.offset) { _, l in
                         (Text(l.name + ": ").bold() + Text("\u{201C}" + l.text + "\u{201D}").italic())
-                            .font(.callout).foregroundColor(.white.opacity(0.92))
+                            .font(.body).foregroundColor(.white.opacity(0.95))
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
                 .frame(maxWidth: 440, alignment: .leading)
                 .padding(.vertical, 4)
             }
+            ForEach(s.levels, id: \.self) { Text($0).font(.callout).foregroundColor(.green) }
+            Text("\(s.kills) monsters slain").font(.caption).foregroundColor(.secondary)
             if !s.loot.isEmpty {
                 Text("Loot sent to the stash").font(.caption).foregroundColor(.secondary)
                 ForEach(stacked(s.loot), id: \.item.id) { stack in
