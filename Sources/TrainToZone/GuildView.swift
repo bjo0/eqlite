@@ -114,43 +114,6 @@ struct GuildView: View {
     }
 }
 
-struct RecruitSheet: View {
-    @EnvironmentObject var model: AppModel
-    @Binding var open: Bool
-    @State var name = ""
-    @State var cls: ClassKind = .warrior
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Recruit an adventurer").font(.title3).bold()
-            TextField("Name", text: $name).textFieldStyle(.roundedBorder)
-            HStack(spacing: 10) {
-                ForEach(Stat.allCases) { s in Text("\(s.label) \(cls.start[s])").font(.caption).monospacedDigit() }
-            }
-            Picker("Class", selection: $cls) { ForEach(ClassKind.allCases) { Text($0.info.name).tag($0) } }
-            Text(cls.info.blurb).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
-            Text(model.save.roster.isEmpty ? "Starts at level 1." :
-                 "Joins at level 1. To bring them up quickly, take a veteran along as a helper (on the adventure screen) to buff and heal them: thorns, regeneration, run speed. Experience goes to whoever does most of the direct damage, and thorns count for nobody.")
-                .font(.caption).fixedSize(horizontal: false, vertical: true)
-            HStack {
-                Button("Cancel") { open = false }
-                Spacer()
-                Button("Recruit") {
-                    let c = Character(name: name.trimmingCharacters(in: .whitespaces), cls: cls)
-                    model.save.roster.append(c)
-                    model.selected = c.id
-                    model.persist()
-                    open = false
-                }
-                .keyboardShortcut(.defaultAction)
-                .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
-            }
-        }
-        .padding(18)
-        .frame(width: 520)
-    }
-}
-
 struct CharacterDetail: View {
     @EnvironmentObject var model: AppModel
     @Binding var c: Character

@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (48) and goes under the category it fits.
+takes the next number (49) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -25,6 +25,13 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Choosing a class (48).** Recruit opens a full class guide: the classes grouped by role, and
+  for each one a spoken-style pitch, where it excels, why play one, its catch, three ratings
+  (alone early on, in a full group, easy to play), its kit and its abilities by level. The
+  Autoplay tour switch steps through all fourteen by itself (it is remembered). Are the ratings
+  fair to how the classes really play? Is the tour's pace right? The pitches are in the voice
+  script for the narrator but not yet recorded; until they are, the tour is silent and waits
+  long enough to read each page.
 - **Introductions (44).** Start a new save and hail Edda, then someone out in a zone (Jory on
   Trainer's Hill). Does "Name, title." and the description before their first words read well, and
   only the once?

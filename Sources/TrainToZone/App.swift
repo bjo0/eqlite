@@ -25,6 +25,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             AdventureView.writeShot(to: CommandLine.arguments[i + 1])
             exit(0)
         }
+        if let i = CommandLine.arguments.firstIndex(of: "--recruit"), i + 2 < CommandLine.arguments.count {
+            RecruitSheet.writeShot(ClassKind(rawValue: CommandLine.arguments[i + 1]) ?? .warrior, to: CommandLine.arguments[i + 2])
+            exit(0)
+        }
         if let i = CommandLine.arguments.firstIndex(of: "--saves"), i + 1 < CommandLine.arguments.count {
             SavesView.writeShot(to: CommandLine.arguments[i + 1])
             exit(0)

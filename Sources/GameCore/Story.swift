@@ -371,6 +371,7 @@ public enum Story {
         for h in hints { out.append(Spoken(id: lineID(h.who, h.text), speaker: h.who, name: npc[h.who]?.name ?? "", text: h.text)) }
         for n in notes { out += lines(n) }
         for c in chapters { out += lines(c.note) }
+        for k in ClassKind.allCases { out.append(k.guide.pitchLine) }
         return out
     }
 
