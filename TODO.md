@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (78) and goes under the category it fits.
+takes the next number (79) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -21,6 +21,9 @@ takes the next number (78) and goes under the category it fits.
 - 75. Rethink the game's name around the epic story
 - 76. Something to watch while Lark's songs play
 - 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn
+
+**Interface**
+- 78. Group items of the same name even when they are of different levels, and show the best one
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -226,6 +229,20 @@ rank carries over or starts again. The story for both is designed in `docs/world
 
 ---
 
+## Interface
+
+### 78. Group items of the same name, and show the best one
+
+Asked for (Barry, 3 December 2026): group identically named items even when the guild holds
+several levels of them, and show the best one.
+
+Today `stacked()` (the loot on the card that ends a fight, `BattleView.swift`) and the stacks in
+the guild's store (`GuildView.swift`) group by the item's id, so the same name at two levels
+shows as two rows. To do: group by name instead; the row shows the best of the group, with a
+count; and decide what a click on the row does when the copies differ (equip the best, and a way
+to reach the others). To settle when building: what "best" means where levels tie or the item is
+for different classes.
+
 ## Waiting on ElevenLabs credits
 
 Nothing here can be done until the month's credits reset on 2 January 2027. In the order to spend
@@ -429,8 +446,27 @@ For 33 Barry also settled (3 December 2026) that the story keeps its own turns: 
 frogs' singers, the Regent and the wyrm are still killed and still turn out to have been
 misunderstood. Edda's line sets the standard and the story shows the Hall failing it.
 
-**Still open:** one thing the marks leave. For 36, whether the cost to Maren and Nix should reach the rules (her work coming
-through Edda) or a song. Then: the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
+**Item 36, settled further by Barry the same day:** the cost to Maren and Nix is that they are
+shunned, and their world becomes very small and sad. "Trust is lost in buckets and gained in
+drips and drops." But they can redeem themselves: he does not want to teach his kids that their
+life is over if they get something badly wrong. The player should be made to like them before
+the fall, and see them come back into the flock. Written as three stretches:
+- *Liked first.* Tam on Maren before anything is known (half his loaf goes to the archive; on wet
+  days she has the town's children reading old complaints about drains in voices). Hesk on his
+  sister as she was (she taught him his letters; she carried the small ones' coal).
+- *Shunned.* Edda's notice; the town crossing the square; the bare benches at the shrine; Maren
+  with nobody to eat supper with; Nix's bowl left at the turn of the passage; Hesk not looking
+  up. Pell says the saying: out by the bucket, back by the drop, "It does fill, mind."
+- *Back in.* The drops are shown: Sela's one line, Ilse moving her chair one bench, and at the
+  end of the main story Tam's six-year-old asking "are you still sorry?" and going in. After the
+  first quest of Act IV Edda takes the notice down, pastes it in the back of the book and writes
+  Maren into the ledger in pencil ("It isn't the end of anybody, if they'll do the walking
+  back"); Hesk looks up, and Nix mends beside him on market days.
+The shunning lines are not heard once the return has happened. It is all words: nothing in the
+rules changes, and Maren gives work throughout. Two of Hesk's recorded lines have new words.
+None of this was seen in the app.
+
+**Still open:** the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
 know a young player is along); the story gone through for what is too heavy at seven to nine;
 everything a child needs in a fight being spoken or shown; and whether three, six and nine are the
 right numbers, which is for play with a child to say.

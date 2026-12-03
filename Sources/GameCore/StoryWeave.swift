@@ -221,7 +221,7 @@ extension Story {
                 "The tinker's sister sent a goblin up to ask for a lamp. One of ours, for the forge door. So the little one would see a light kept, she said.",
                 "I gave it. I don't know what I think. I notice I gave it.",
             ]),
-            news("edda.maren", .done("restless"), [
+            news("edda.maren", .all([.done("restless"), .fresh("ashore")]), [
                 "*There is a sheet nailed to the Hall door. The nail has been driven by somebody angry.*",
                 "Read it on your way out. Anything the archive asks of you comes past me first and is read twice. She knew what that clause said, and she sent you under the drowned city not knowing. I don't care that it was mercy. You weren't told.",
                 "She came across the square and asked to sign under it. I let her. It's the one right thing she's done this week and it doesn't buy the rest back. Nobody here will take her bare word again, and she'll be an old woman before that mends, if it does.",
@@ -238,6 +238,16 @@ extension Story {
         ]),
 
         "tam": (front: [
+            news("tam.archive", .all([.done("strongbox"), .fresh("restless"), .level(5)]), [
+                "*He is cutting a loaf in two, and wrapping half.*",
+                "That's for the archive. She forgets to eat. I've seen her answer the door with the pen still in her mouth. Wet days she has every child in Fordwatch in there, reading out three-hundred-year-old complaints about drains, in voices. Mine come home doing the Regent's Master of Sewers.",
+                "Eleven years she's been here and she still thinks nobody's noticed her. Best thing to come up this river since I've had the stall. Don't tell her I said. She'd index it.",
+            ]),
+            news("tam.youngest", over, [
+                "My youngest walked across the square on her own yesterday. Six years old. Straight up the archive step, where not a grown soul in this town has set foot since the notice.",
+                "She says: are you still sorry? And the lass says, yes. And mine says: are you going to do it again? And the lass thinks about it, properly, the way she does, and says no. And mine says, all right then, and goes in under the table to find the drains.",
+                "*The laugh comes, and is a bit wet.* I've been waiting on a wiser head than mine to say when. Turned out to be hers. I took the bread over myself this morning. Handed it in at the door.",
+            ]),
             T("hail", deciding, [
                 "*He has shut the stall. You have never seen it shut. There is a notched stick on the counter, cut from end to end.*",
                 "River-stick. I've cut the height of the water every week since that winter. Do you know when it rose? When you lit those crucibles for the tinker. To the day. The forge is warm, the spring's warm, the Orl runs.",
@@ -293,10 +303,10 @@ extension Story {
             T("go and hear her", gLetter, ask: "We'll hear what she has to say.", [
                 "Then hear all of it, and hear the archive lass too, and don't let either of them tell you it's simple. I've carried both sorts over. The ones who are sure sit in the bow.",
             ], [.start("firstfire")]),
-            news("pell.maren", .done("restless"), [
+            news("pell.maren", .all([.done("restless"), .fresh("ashore")]), [
                 "The archive lass came down to the stage and told me her right name. Nobody'd asked her. She's going door to door with it.",
                 "Forty years I've carried liars over and never minded one. I minded her. She'd sat in my boat and had my grandson's name off me for her index, and all the while her own was a different one.",
-                "I'll still take her across. But I count the fare now, and she holds it out to be counted before I've put my hand up. *He nods at the water.* That's a long road back, that is. Longer than the one down.",
+                "I'll still take her across. But I count the fare now, and she holds it out to be counted before I've put my hand up. *He nods at the water.* Trust goes out of a boat by the bucket and comes back in by the drop. I've bailed enough to know. She'll be at it a good while, a drop at a time, and some of us will be slow to hold the cup out. It does fill, mind. I've seen it fill. You just can't pour.",
             ]),
             news("pell.roll", .flag("used.mire3.roll"), [
                 "*He is quiet for a while after you tell him what is scratched under the court roll.*",
@@ -342,6 +352,11 @@ extension Story {
                 "*A long pause.* I do not think I am entitled to an opinion of her. I notice I have several.",
                 "My order wrote her down as the informant. The valley, when it hears, will write her down as a murderess or a saint, whichever is quicker. One word is less work than not knowing. A whole person is a great deal to hold in the mind, so most of us set her down and keep the word. I am trying to keep her whole. I do not recommend it for comfort. I recommend it because it is true.",
             ]),
+            news("ilse.maren", .all([.done("glass"), .flag("said.ilse.ysolde"), .fresh("ashore")]), [
+                "The archivist comes to the shrine now, at dusk, when it is empty. It is always open. That is rather the difficulty with it.",
+                "She sits at the back. When others come in, they sit at the front, and the benches between stay bare. Nobody has said a word to her. It is the quietest cruelty I know, and I am not sure it is cruelty. They were lied to. They are being careful.",
+                "*A long pause.* I moved my chair one bench nearer on Sunday. One. I shall see how that sits before I move it again. I believe that is how it is done.",
+            ]),
             news("ilse.returned", ended("returned"), [
                 "The court is still. I went down to the lowest stair at the turn, and there was nothing under the water but water.",
                 "Oolu sang Slack anyway, and so did I. He says a thing kept three hundred years is a habit, and a habit may be kept for gladness as well as for need. We are still a quarter-tone apart.",
@@ -372,10 +387,21 @@ extension Story {
                 "And the fire is an egg. *She laughs once, the way she did over the ingot.* Three hundred years of tithe-rolls. I have indexed every sack. I never asked what a wyrm wants with barley.",
                 "I need to think, and I am going to do it badly. Before you go, there is [something else] you should hear.",
             ], [.advance("glass"), .flag("know.firstfire")]),
-            news("maren.cost", .done("restless"), [
+            news("maren.cost", .all([.done("restless"), .fresh("ashore")]), [
                 "*There is bread on the archive step, gone hard. Tam still sends it. He has the boy leave it outside now.*",
                 "They cross the square rather than pass my door. Edda has put up a notice, and I have signed it. I should like to tell you it is unjust.",
                 "It isn't. I have read for eleven years what becomes of people who were lied to for their own good. I'd have nailed it up myself. I was believed, and I spent the whole of it in one afternoon, on you, and it does not come back for being sorry. Check what I tell you. I mean that. I shall think better of you for it.",
+            ]),
+            news("maren.alone", .all([.done("glass"), .fresh("firstfire")]), [
+                "*The archive is very tidy. It is the tidiness of a room nobody comes into.*",
+                "You're the first through that door this month. I had forty a week, once. Questions about drains, mostly. They take them to Sister Ilse now, who doesn't know, and says so, and they would rather that.",
+                "Nobody is unkind. Tam nods. Pell takes my fare. Edda reads what I send across and sends it back initialled. It turns out a town can be perfectly civil to you and leave you no one to eat supper with.",
+                "I did that, not they. Pell says it goes out by the bucket and comes back by the drop. So: drops. I copied the dead-share roll fair for Sela Alder and left it at the oak, and she sent back one line, correcting a date. *She has the line pinned over the table.* That is one. I am keeping count, which you will say is like me.",
+            ]),
+            news("maren.drops", over, [
+                "*There is a child's slate on the long table, and somebody small has been at the tithe rolls. Nothing is in its order. She has not put it back.*",
+                "Tam's youngest came in. She asked me two questions and I answered them, and she believed me. Just like that! I had forgotten what it is like to say a thing and have it simply land.",
+                "Then Tam brought the bread to the door himself. He didn't come in. He will, or he won't. I find I can wait. I told everyone everything this winter, door to door, and not one of them thanked me, and that was right. You don't get it back by asking for it. You get it back by being the same on a Tuesday as you said you'd be on the Monday, for a very long time.",
             ]),
             T("something else", .done("glass"), ask: "What else?", [
                 "I sent you to end him and it woke her. Then I found the fifth clause and I was so pleased with myself. Ring the bells, name the debt, kill it. A remedy. I do love a remedy.",
@@ -442,6 +468,11 @@ extension Story {
                 "I'll take the word down myself. First time I'll have gone home in nine years. She'll say I've got fat. I'll say she got me used. We'll neither of us be wrong.",
                 "This is the fetish. The one with her knot. It never hummed, did you know? I held it to my ear every night. It was only ever a letter saying where she was, and it took me a year to read a knot. You have it.",
             ], [.flag("end.given"), .advance("firstfire"), .loot("q.hitch")]),
+            news("hesk.sister", .all([.done("singing"), .not(.flag("met.nix"))]), [
+                "*He has the knotted fetish out of his coat again, and puts it away when he sees you.*",
+                "She taught me my letters, did I say? Scratched them in forge-rust on the kettle I was meant to be mending. Our mother clouted the pair of us and kept the kettle.",
+                "She'd carry the small ones' coal up the long stair and tell the overseer she'd dropped her own. Every child in the under-forge followed her about like ducks. She laughed with her whole face. *Flat and slow.* You'd have liked her. Everybody did.",
+            ]),
             news("hesk.nix", .all([.flag("met.nix"), .stage("firstfire", 1)]), [
                 "You've seen her, then. Sat there with her hands open.",
                 "Nine years I mourned her at this stall, out loud, to anyone who'd stop. She let me. She needed a brother who'd say lost and mean it, so that you'd believe it when you heard. I was a line in her letter.",
@@ -457,8 +488,9 @@ extension Story {
                 "We used to dare each other to creep up and hear the first crucible tick. It ticks, you know. Like a kettle that's thinking about it. I never asked what's in a fire that ticks. Nobody under that mountain asks anything. It's how you get old there.",
             ]),
             news("hesk.returned", ended("returned"), [
-                "Nix came up to the market. In daylight, hood down. Bought a pan off me and told me it was badly riveted.",
-                "Half the mountain's woken up angry and the other half's woken up ashamed, and the King's woken up not a king. She has work. She says the forges are cold and the old ones are showing the young how to draw a bloom with bellows and charcoal, the way it was done before there was a dragon to do it for us. Slower. She says the steel's better. She would.",
+                "Nix came up to the market. In daylight, hood down, because nobody under the mountain will sell her so much as a rivet. Bought a pan off me and told me it was badly riveted. I took her nail. I didn't look up.",
+                "Half the mountain's woken up angry and the other half's woken up ashamed, and both halves know who held the King's pen. They leave her bowl in the passage and go. She hears the rest through a wall, same as she heard everything. She says the forges are cold and the old ones are showing the young how to draw a bloom with bellows and charcoal, the way it was done before there was a dragon to do it for us. Slower. She says the steel's better. She would.",
+                "*He turns the kettle over.* I'll look up next time. Maybe. It took her nine years to spend what I thought of her, and I'm not a quick man either.",
             ]),
             news("hesk.kept", ended("kept"), [
                 "They've set Lamplighters at the forge door. Your Hall, guarding the egg from my people.",
@@ -467,6 +499,7 @@ extension Story {
             news("hesk.given", ended("given"), [
                 "She let me hold it. Weighs like a child asleep. It turned to me, and then it turned away again, which Nix says is manners.",
                 "I'm to make it a kettle. For when it's hatched. I said, what does a dragon want with a kettle, and she said, what did you? I've no answer. I'm making the kettle.",
+                "Nobody else comes. They leave what the little one needs at the door and don't stay to be thanked. A mountain full of her own people, and I'm the only one who sits down. I sit a bit longer each time. That's all I've got to give her yet.",
             ]),
             news("hesk.cold", ended("cold"), [
                 "It went quiet twice. Once for her and once for the little one.",
@@ -617,6 +650,7 @@ extension Story {
                 T("hail", .flag("end.returned"), [
                     "*She is standing, for once, with her face turned up toward a roof she cannot see through.*",
                     "It hatched in her mouth. Did you see? She carried it out like a cat. I am the only one of my people who is glad today. Give them a year.",
+                    "They know now whose hand wrote the King's orders, and who let them sing nine years to a thing that was not singing to them. Nobody sits by me. They set my bowl down at the turn of the passage and go. I counted that in before I began. It is heavier than the count.",
                 ]),
                 T("hail", .all([.flag("slain.vaskyr"), .not(.flag("met.nix"))]), [
                     "*She is sitting where the letter said she would be. Her hands are open. She does not look up.*",

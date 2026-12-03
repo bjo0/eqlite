@@ -75,6 +75,12 @@ extension Story {
     /// What Act IV adds to people who were already there, laid over the weave as the weave was laid over the first.
     static let act4: [String: (front: [Topic], late: [Topic])] = [
         "edda": (front: [
+            news("edda.pencil", .done("ashore"), [
+                "*The Hall door is bare. There are four nail holes in it, and somebody has rubbed tallow into them.*",
+                "I took the notice down this morning. I've not burned it. It's pasted in the back of the book, because it happened, and I don't keep a book that says otherwise.",
+                "She went door to door with the truth and took what came. Then she did small right things for a year and never once asked me how long. That's how you know. The ones who ask how long are still thinking about themselves.",
+                "*She turns the ledger round. A new line, in pencil: M. Marrane, archivist to the Hall.* Pencil, mind. Same as you were. She's at my table tonight, and Tam's sent a loaf that's far too big. People get things wrong. Some get them badly wrong. It isn't the end of anybody, if they'll do the walking back.",
+            ]),
             T("hail", .all([.stage("opensky", 2), .flag("sky.asked")]), [
                 "*You give her all of it: the link, the woman in it, the choir, the count, the asking. She does not write. When you come to the lamps she takes her hand off the ledger.*",
                 "Ford to stone, at dusk. *She opens the book from the front, at the sheet gone brown.* First article. The lamps to be lit, that we be counted. I told you once that nobody living knew what the counting was. I had it for a clerk's word. The toll, counting heads.",
@@ -154,6 +160,12 @@ extension Story {
         ]),
 
         "maren": (front: [
+            news("maren.back", .done("ashore"), [
+                "*There are children under the long table again. One of them is doing the Master of Sewers.*",
+                "I have been asked to supper at the Hall. Edda said it exactly as if she were reading out a fine. I've been four nights. Pell didn't count my fare on Thursday. He looked rather cross with himself, and then he didn't count it on Friday either.",
+                "I'm in the ledger. In pencil! *She is laughing, and it is the first time you have heard it since the lamps went over.* I asked her when it goes to ink and she said, when I stop asking.",
+                "I kept count of the drops, you know. Every one. And at some point I lost the count, and didn't go back for it. I think that may be what full is.",
+            ]),
             T("hail", .stage("ashore", 1), [
                 "*She has the rubbing of the Toll Stone flat under both hands before you have finished speaking.*",
                 "Sleeps of its own will. That is a term of art. Orlenne put it on a boundary: we attest that what is past this stone has agreed to nothing. Somebody was honest for the length of one sentence, three hundred years ago, and then went back down and forged a link for her anyway.",
@@ -182,6 +194,11 @@ extension Story {
         ]),
 
         "hesk": (front: [
+            news("hesk.lookedup", .done("ashore"), [
+                "I looked up. *He says it to the kettle.* Took me long enough.",
+                "She's done the work nobody under that mountain wanted, every day since, and asked nothing for it. Same as when she was small and said she'd dropped her own coal. A year of that. Then one of the young ones sat down by her bowl. Then two. Last month the old ones sent to ask if she'd read them a thing, her being the one with letters. She came up to tell me and didn't know what to do with her hands.",
+                "So I gave her the kettle to hold. She mends beside me on market days now. Badly. Folk here stare; let them, they'll get used to it. I did. She's my sister. She did a wrong thing, a big one, and she's still my sister, and it turns out both of those can be true on the same day.",
+            ]),
             news("hesk.sleeper", .done("opensky"), [
                 "A choir of them, is it, up the mountain. All saying it north. *The kettle in his lap has stopped.*",
                 "Skrit said the Sleeper. King's word, old word; my grandmother's grandmother had it. Nix never did. Nix said she. I took it they were the one thing. We're not a people who keep two words where one will do. You carry nails by the weight.",

@@ -149,8 +149,17 @@ it the same day. The wording is Claude's and none of it is recorded.
       sister: "I'll carry her word down the mountain. I'll not take her word." The account says
       it twice (chapters VIII and XII): the Lamplighters took neither woman at her bare word
       again.
-    - *Not built.* Nothing in the rules changes: Maren still gives work. If "a big deal" should
-      mean more than words (her work coming through Edda, a song from Lark), that is still to do.
+    - *Barry, further:* they should be shunned, their world very small and sad: "trust is lost
+      in buckets and gained in drips and drops". But they can redeem themselves; a child must not
+      learn that life is over after a bad mistake. We should like them before the fall and see
+      them come back into the flock.
+    - *Written.* Liked first: Tam on Maren and the town's children, Hesk on his sister as she
+      was. Shunned: bare benches, no one to eat supper with, a bowl left in the passage; Pell
+      says "Trust goes out of a boat by the bucket and comes back in by the drop ... It does
+      fill, mind." Back in: Tam's six-year-old asks "are you still sorry?" and goes in; in Act IV
+      Edda takes the notice down and writes Maren into the ledger in pencil ("It isn't the end
+      of anybody, if they'll do the walking back"), and Hesk looks up.
+    - *Not built.* Nothing in the rules changes: Maren gives work throughout.
 37. **Sometimes there is no right answer.** *Story.* The four endings; "that column is always left
     blank." Meant for an adult, surely. For a child it may want a parent beside it.
     - *Barry: meant.* It reminds him of Anthropic's sitting with light and shade. No change.
