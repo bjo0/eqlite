@@ -182,8 +182,14 @@ at their next team bonding session, so this is what "done" means for a first ver
   at the start, and asking more of the group as it levels.
 - **Catching up.** Somebody who misses a session must not be left behind. Barry's first thought:
   they gain the levels the group gained while they were away, but none of the gear.
+- **Playing alone stays.** A playthrough by one player has to go on working as it does now.
+  Whether one playthrough can be both, played alone on some days and together on others, is open:
+  Barry is flexible but leans toward fixing each playthrough as one or the other when it is begun.
 
 To work out before building:
+- Whether a playthrough is fixed as solo or multiplayer when it starts (Barry's leaning), or can
+  move between the two. Fixing it means the group rule, the zone scaling and catching up only ever
+  have to be right for one kind of guild at a time.
 - How a zone scales: more monsters, tougher ones, or more to do at once (several pulls, a puzzle
   that needs hands in different places). Only the last makes every player necessary.
 - What "needed" means for fourteen at level 1, when each class has two or three abilities.
