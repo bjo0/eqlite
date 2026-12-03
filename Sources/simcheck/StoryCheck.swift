@@ -22,6 +22,9 @@ func storyCheck(_ args: [String], party: [Character]) {
         for nt in Story.notes + Story.chapters.map({ $0.note }) { for l in Story.lines(nt) {
             out += "\(l.id)\t\(l.speaker)\tnote/\(nt.id)\t\(clean(l.text))\n"; n += 1
         } }
+        for k in ClassKind.allCases { let l = k.guide.pitchLine
+            out += "\(l.id)\t\(l.speaker)\tclass/\(k.rawValue)\t\(clean(l.text))\n"; n += 1
+        }
         try? out.write(toFile: args[3], atomically: true, encoding: .utf8)
         print("wrote \(n) lines to \(args[3])")
         return

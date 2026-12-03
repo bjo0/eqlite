@@ -1,5 +1,5 @@
 {
- "spent": 53195,
+ "spent": 54185,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -4508,6 +4508,104 @@
    "sig": "9dbf90640e49",
    "cost": 188,
    "text": "[plain, a little regretful] One of you learned nothing from that, and won't from the next. They're too far under the rest: the others do the work and the lesson goes clean over their head. [level, instructing] Two THIRDS of the group's level is the least that keeps up. Take them somewhere gentler with company their own size. [drier] Or bring the strong ones as helpers, outside the group, and let the green one land the blows."
+  },
+  "narrator-1c6b3c3b860e2b0d": {
+   "speaker": "narrator",
+   "scene": "class/warrior",
+   "sig": "5833860b7b51",
+   "cost": 75,
+   "text": "The warrior is the wall the rest of the group stands behind. More hit points and better armor than anyone, and a taunt that drags a monster's eyes back where they belong."
+  },
+  "narrator-9fa37dcb24b10173": {
+   "speaker": "narrator",
+   "scene": "class/cleric",
+   "sig": "679a3ecffe1e",
+   "cost": 77,
+   "text": "The cleric is the best healer there is. From a quick mend to Complete Restoration, which refills anyone after ten seconds of prayer, a cleric decides whether the group lives."
+  },
+  "narrator-a395b37527491a40": {
+   "speaker": "narrator",
+   "scene": "class/paladin",
+   "sig": "d9e8c955dd59",
+   "cost": 75,
+   "text": "The paladin is a holy knight: a tank who can heal. Plate armor, stuns to hold a monster's attention, a few cleric spells, and Lay on Hands to save a life when it matters."
+  },
+  "narrator-3ea7b2340ccc6b82": {
+   "speaker": "narrator",
+   "scene": "class/ranger",
+   "sig": "9a1c70b33f3f",
+   "cost": 68,
+   "text": "The ranger is a woodland fighter with a bow, a blade and a little druid magic: snare, root, a small heal. Animals leave rangers alone unless they start it."
+  },
+  "narrator-b160830935664a5c": {
+   "speaker": "narrator",
+   "scene": "class/shadowKnight",
+   "sig": "92f2bfca9ada",
+   "cost": 77,
+   "text": "The shadow knight is a tank with a necromancer's tricks. Life taps that heal as they hurt, fear, a skeleton at its side, and Harm Touch: one enormous blow on a very long timer."
+  },
+  "narrator-d0533bc10b812f3b": {
+   "speaker": "narrator",
+   "scene": "class/druid",
+   "sig": "bd64d342081c",
+   "cost": 80,
+   "text": "The druid is nature's priest. Snares, roots and burning swarms wear a monster down from a distance, decent heals keep the group going, and run speed and evacuation get everyone home."
+  },
+  "narrator-508b03aeafb5e403": {
+   "speaker": "narrator",
+   "scene": "class/monk",
+   "sig": "58abd1696979",
+   "cost": 69,
+   "text": "The monk fights with bare fists and hits harder than anyone up close. Feign Death lets a monk drop to the floor and split a camp of monsters, one at a time."
+  },
+  "narrator-7d7180d1416e1f65": {
+   "speaker": "narrator",
+   "scene": "class/bard",
+   "sig": "9e2608d26c60",
+   "cost": 77,
+   "text": "The bard is a jack of all trades. Songs cost no mana but fade in seconds, so a bard is always weaving several at once: haste, regeneration, mana, speed, lullabies and snares."
+  },
+  "narrator-bdd211db47a0f8b": {
+   "speaker": "narrator",
+   "scene": "class/rogue",
+   "sig": "d6b2015e122a",
+   "cost": 64,
+   "text": "The rogue strikes from behind. A piercing weapon in a monster's back does enormous damage, and Hide with Sneak takes a rogue past anything unseen."
+  },
+  "narrator-b0d0b3a1d40cf9b1": {
+   "speaker": "narrator",
+   "scene": "class/shaman",
+   "sig": "e10f83b89df8",
+   "cost": 71,
+   "text": "The shaman is the tribal priest whose slow is worth more than any heal. A slowed monster hits half as often, and a shaman's poisons, buffs and heals do the rest."
+  },
+  "narrator-5efc6b47332b81ff": {
+   "speaker": "narrator",
+   "scene": "class/necromancer",
+   "sig": "ea652591bad2",
+   "cost": 70,
+   "text": "The necromancer is the master of slow death. Stacked damage over time, drained life, fear, snares, a skeleton servant, and feign death when it all goes wrong."
+  },
+  "narrator-ee4af27553c0239b": {
+   "speaker": "narrator",
+   "scene": "class/wizard",
+   "sig": "7f3f64c64008",
+   "cost": 65,
+   "text": "The wizard is pure burst damage. The biggest nukes in the game, spells that hit a whole crowd, a stun, root, and evacuation when it all goes wrong."
+  },
+  "narrator-61739db9833249c6": {
+   "speaker": "narrator",
+   "scene": "class/magician",
+   "sig": "fea412e121f5",
+   "cost": 52,
+   "text": "The magician summons a sturdy elemental that does half the work. Fire bolts, damage shields and pet haste do the rest."
+  },
+  "narrator-7093b445734b35ae": {
+   "speaker": "narrator",
+   "scene": "class/enchanter",
+   "sig": "c5e7b4b93245",
+   "cost": 70,
+   "text": "The enchanter is crowd control. Mesmerize takes extra monsters out of the fight until someone hits them, and charm makes any monster your pet, until it isn't."
   }
  }
 }
