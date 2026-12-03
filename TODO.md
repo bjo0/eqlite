@@ -8,7 +8,7 @@ takes the next number (74) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 73, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -19,7 +19,6 @@ takes the next number (74) and goes under the category it fits.
 **Design**
 - 63. "Run for the zone line": there is no zone line to run for
 - 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
-- 71. Changing target with attack on sends you running across the zone
 - 72. What the game teaches a child who plays it (aims settled; nothing built)
 
 **Humor and music**
@@ -48,6 +47,10 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 - **The first death (73).** Die for the first time in a new guild, alone, so that the death ends
   the run. Edda's page about dying should be up above the "Wiped out" card and spoken. Checked only
   by the test script, which sees that the note is raised, not that it is shown or heard.
+- **A new target stops the attack (71).** With attack on, any target you pick yourself (Y, Tab, T,
+  F8, a click, Escape) now turns attack off, and A starts it again. Is that right for every way of
+  picking, or should a click on a monster already in reach carry the attack over? And should Y
+  prefer what is near or already in the fight?
 - **Waypoints (60).** The Guild Hall's "Keep a waypoint" button and the Saves screen's "Play from
   here". Checked only as a picture of the Saves screen. Is the hall the right place for the button,
   and is a fresh save each time you play from a waypoint what you wanted?
@@ -350,18 +353,6 @@ does: whether the party leaves with what it has, whether monsters following stop
 one adventurer crossing alone means for the rest. Edda's line and its recording follow whichever is
 chosen.
 
-### 71. Changing target with attack on sends you running across the zone
-
-Asked for (Barry, 3 December 2026). With auto-attack on, pressing Y (or Tab) to cycle targets can
-land on a monster a long way off, and the adventurer runs to it: a new target while attack is on
-sets the chase (`Sim.swift`, "attack is on: go after the new target"; `nextTarget()` in
-`AppModel.swift`).
-
-Barry's suggestion: changing target turns auto-attack off. To settle when it is built: whether
-that holds for every change of target or only one made by cycling (a click on a monster in reach
-may still want to carry the attack over), and whether cycling should also prefer what is near or
-already in the fight.
-
 ### 72. What the game teaches a child who plays it
 
 Asked for (Barry, 3 December 2026): he may one day play this with his kids, so as the lessons of
@@ -443,6 +434,18 @@ of the pause between notes. When that death ends the run, the page stays up abov
 card and is spoken there (`BattleView.swift`). A trial lost works the same way. `simcheck fixes`
 walks a lone level 1 wizard into the Tuskhold and a lone druid into the Briar Patch and checks the
 note is raised in both. Not yet seen or heard in the app.
+
+### 71. Changing target with attack on sends you running across the zone
+
+Asked for (Barry, 3 December 2026). With auto-attack on, pressing Y (or Tab) to step through
+targets could land on a monster a long way off, and the adventurer ran to it. His suggestion:
+changing target turns auto-attack off.
+
+Built as suggested, for every target the player picks: a `.target` command that came from the
+player and names a different target turns attack off and stops the walk towards the old one
+(`Sim.swift`). Picking the same target again changes nothing, and A starts the attack on the new
+one. A script's `/target` and `/assist` are left as they were and keep attacking. `simcheck fixes`
+checks it. The two questions left open when it was written are now play-test questions.
 
 ## Design
 

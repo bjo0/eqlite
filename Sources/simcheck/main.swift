@@ -375,6 +375,49 @@ if which == "queue", let s = World.scenario("tusk1") {
                  firedAt.map { String(format: "thrown at t=%.1fs from %.1f away (range 11), queued now %@", $0, firedDist, monk.queued == nil ? "clear" : "STILL SET") } ?? "NEVER FIRED"))
 }
 
+// simcheck fixes: two small things checked by hand. A first death that ends the fight still raises
+// the note about dying (to-do 73), and picking a new target with attack on stops the attack rather
+// than sending the adventurer after it (to-do 71).
+if which == "fixes" {
+    func fresh(_ id: String, _ cls: ClassKind, _ lv: Int) -> (Simulation, Actor) {
+        var c = Character(name: "Test", cls: cls, level: lv)
+        var g = RNG(seed: 99)
+        c.outfit(level: lv, rng: &g); c.autoSpend(); c.ensureSkills(); c.rules = []
+        let sim = Simulation(scenario: World.scenario(id)!, party: [c], seed: 1)
+        let me = sim.characters[0]
+        sim.enqueue(.control(me.id)); sim.step(0.1)
+        return (sim, me)
+    }
+    for (id, cls, lv) in [("tusk1", ClassKind.wizard, 1), ("dru3", ClassKind.druid, 3)] {
+        let (sim, me) = fresh(id, cls, lv)
+        // Walk at the nearest monster and do nothing else until it is over.
+        while sim.outcome == nil && sim.time < 600 {
+            if let m = sim.actors.filter({ $0.alive && sim.isEnemyMob($0) }).min(by: { $0.pos.dist(me.pos) < $1.pos.dist(me.pos) }), me.alive { sim.enqueue(.move(me.id, m.pos)) }
+            sim.step(0.1)
+        }
+        let ok = sim.outcome == .defeat && sim.hint == "death" && sim.quests.has("hint.death")
+        print("first death in \(id): outcome \(sim.outcome.map { "\($0)" } ?? "none") at \(Int(sim.time))s, note showing \(sim.hint ?? "none") -> \(ok ? "ok" : "FAILED")")
+    }
+    let (sim, me) = fresh("tusk1", .warrior, 5)
+    let foes = sim.actors.filter { $0.alive && sim.isEnemyMob($0) }.sorted { $0.pos.dist(me.pos) < $1.pos.dist(me.pos) }
+    let near = foes[0], far = foes[foes.count - 1]
+    sim.enqueue(.target(me.id, near.id)); sim.step(0.1)
+    sim.enqueue(.autoAttack(me.id)); sim.step(0.1)
+    let on = me.autoAttack && me.chase
+    sim.enqueue(.target(me.id, near.id)); sim.step(0.1)
+    let same = me.autoAttack
+    let at = me.pos
+    sim.enqueue(.target(me.id, far.id)); sim.step(0.1)
+    let off = !me.autoAttack && !me.chase && me.target == far.id
+    for _ in 0..<30 { sim.step(0.1) }
+    let stayed = me.pos.dist(at) < 0.5
+    if args.contains("-v") { print(String(format: "  moved %.2f in 3s; near was %.1f away, far %.1f; in combat %@", me.pos.dist(at), near.pos.dist(at), far.pos.dist(at), "\(sim.partyInCombat)")) }
+    sim.enqueue(.autoAttack(me.id)); sim.step(0.1)
+    let again = me.autoAttack && me.target == far.id
+    let ok = on && same && off && stayed && again
+    print("new target with attack on: attack on first \(on), same target keeps it \(same), new target stops it \(off), stood still \(stayed), A starts it again \(again) -> \(ok ? "ok" : "FAILED")")
+}
+
 // simcheck briar: the druid's level 3 trial played by hand three ways, over ten seeds each. "kite" is
 // what the briefing teaches (Barkskin, Ensnare, burn, step back, the Dizzying Blast on one that
 // arrives). "nostun" is the same without the blast: once a lump has hold of it, it can only burn. "walk" never snares: it burns and backs off, which wins only if a lump is slower than a

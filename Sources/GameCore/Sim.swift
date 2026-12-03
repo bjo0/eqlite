@@ -295,6 +295,8 @@ public final class Simulation {
     public var partyInCombat: Bool { !engaged.isEmpty }
 
     var pending: [Command] = []
+    /// True while the commands the player queued are being applied, as against a script's.
+    var byPlayer = false
     var macroRuns: [ActorID: MacroRun] = [:]
     var trigActor: ActorID?
     var trigState: [MacroTrigger: Bool] = [:]
@@ -436,7 +438,9 @@ public final class Simulation {
     public func enqueue(_ c: Command) { pending.append(c) }
 
     public func step(_ dt: Double) {
+        byPlayer = true
         for c in pending { apply(c) }
+        byPlayer = false
         pending.removeAll()
         guard outcome == nil else { return }
         time += dt
@@ -1359,8 +1363,15 @@ public final class Simulation {
             if mode == .follow && engageRule != .onCall { assistOverride = tid }
         case .target(let id, let tid):
             guard let a = actor(id) else { return }
+            // A new target picked by the player stops the swinging: stepping through targets with
+            // attack on would otherwise send the adventurer running at whatever the step landed on.
+            // A script that changes target keeps attacking, and goes after the new one.
+            if byPlayer && tid != a.target {
+                if a.chase { a.moveGoal = nil; a.path = [] }     // and stops walking at the old one
+                a.autoAttack = false; a.chase = false
+            }
             a.target = tid
-            if a.autoAttack { a.chase = true }      // attack is on: go after the new target
+            if a.autoAttack { a.chase = true }
         case .autoAttack(let id):
             // Auto-attack is only ever switched on by the player asking for it.
             guard let a = actor(id), a.alive else { return }
