@@ -721,3 +721,150 @@
 
 ## silas
 [soft, gentle, perfectly polite] I'm in no hurry. A disease, a poison, a little fire in the blood, all at once, and I take some of its life for myself while we wait. Fear and snares keep it away from me. [mildly] A skeleton does the fetching. And if it all goes wrong, I simply feign death. [a small, pleased smile in the voice] Nothing dies quite like I do.
+
+# The commissions' briefings (to-do 52): the place, then the danger, then what to do about it.
+## narrator
+[easy, open, looking out over it] The Long Watch. ... A field on the edge of the Reach, six recruits in borrowed armour, and the ground beginning to move.
+[level, a plain warning, a little dry] A burrow-swarm comes up in waves, with a Burrow-Mother behind the last of them. There are far more than one druid can kill, and the recruits cannot kill them either, not by themselves. If one recruit falls, the watch is lost.
+[brisk, practical, instructing] So nobody kills them by hand. Put Thorns on every recruit, and skin on all of them at once; Regrowth on whoever is bitten worst, a quick heal for anyone who drops low. Let the swarm do the work. Each gnawer that bites a recruit in thorns is biting itself to death.
+[hushed, close, as if not to wake anything] The Hollow Legion. ... A barracks of the dead, still keeping its watch.
+[low, level, a plain warning] A shadow knight alone, for the guild's warrior. The dead do not frighten and do not tire, and from the third room on they come in pairs. The Legate Who Stayed waits at the end.
+[brisk but quiet, practical, instructing] Drink from them to stay standing: Life Tap whenever it is ready, and your own dead beside you. When two are too many, lie down, let one lose interest and wander home, and stand up to the other.
+[easy, open, looking out over it] Thornmoor. ... Open moor, and trolls who close their wounds as fast as most things bleed.
+[level, a plain warning, a little dry] A ranger and a paladin, for the guild's warrior. Wolves run with the trolls. Old Thornhide waits at the end and mends faster than any of them.
+[brisk, practical, instructing] They must be held and hurt without a pause. The paladin holds the troll and keeps you both standing. The ranger roots the second troll where it stands and shoots the first, and never lets the damage stop long enough for the wounds to close.
+[low, unhurried, setting the scene] The Unbroken Line. ... A giants' hall, and a line on the floor that has never been crossed.
+[level, a plain warning, warming at the prize] A warrior and a shadow knight: the warrior's own claim. Each giant hits harder than anything you have stood before, and their thralls come with them. Kollr the Unbroken waits at the end, and his shield is the prize.
+[brisk, practical, instructing] The warrior holds the giant and does not step back. The knight takes the thralls, drinks from them, and frightens off anything the warrior cannot hold. Bulwark when the giant is fresh; the stamp knocks down anyone near, so only the warrior stands close.
+[low, unhurried, setting the scene] The Mirror Court. ... A hall of glass, and courtiers who turn a spell aside like a bad joke.
+[level, a plain warning] A magician alone, for the guild's enchanter. Bolts glance off them; only the elemental's fists land properly. The Glass Regent waits at the end, with a lady who mends him.
+[brisk, practical, instructing] So the elemental does the killing and you keep it at it. Burnout on it, mend it when it is hurt, and if it falls, call another before anything reaches you. Send it at the mender first.
+[low, unhurried, setting the scene] Sleep and Fire. ... An ember cult in a cave, three to a room, and nobody to stand in front of you.
+[level, a plain warning] A necromancer and a wizard, for the guild's enchanter. The callers throw fire at whoever hurts them most. The Ash Prophet waits at the end, and will not sleep.
+[brisk, practical, instructing] The necromancer puts one to sleep, sends another running, and lets the skeleton hold the last. The wizard burns them down one at a time, and stops before the fire comes back at you.
+[low, unhurried, setting the scene] The Waking Hall. ... Sleepers in rows, and dreamers walking between them, mending.
+[level, a plain warning, warming at the prize] An enchanter and a magician: the enchanter's own claim. Four to a room. The Lady of the Waking Hall waits at the end, and her crown is the prize.
+[brisk, practical, instructing] The enchanter keeps three asleep and lets the elemental kill the fourth. The magician keeps the elemental fed and whole. Wake them one at a time, dreamers first.
+[hushed, close, as if not to wake anything] The Thirsting Crypt. ... Dry stone, and dead things that have been thirsty a long time.
+[low, level, a plain warning] A paladin alone, for the guild's cleric. Everything here drinks what it takes from you, so a slow fight is a lost one. The Parched Prior waits at the end.
+[brisk but quiet, practical, instructing] Ward them, because nothing else you know hits the dead as hard. Stun the drinkers when their hands come up. Keep Lay on Hands for the Prior, and sit down between rooms.
+[easy, open, looking out over it] The Unlit Road. ... Zealots walking it in the dark, and they do not carry lamps because they do not need them.
+[level, a plain warning, a little dry] A druid and a necromancer, for the guild's cleric. Neither of you can stand in front of a zealot, and none of them will be led or frightened. The Road-Warden waits at the end with a chaplain.
+[brisk, practical, instructing] The skeleton holds the first and roots hold the second. Burn and rot the one the skeleton has. When a chaplain starts mending, she is the next to die.
+[hushed, close, as if not to wake anything] The Heavy Bell. ... A belfry, and the ringers never left their ropes.
+[low, level, a plain warning, warming at the prize] A cleric and a paladin: the cleric's own claim. One ringer to a room, and each blow is a fifth of the paladin. The Bell-Warden waits at the end, and his mace is the prize.
+[brisk but quiet, practical, instructing] The paladin holds and never lets go. The cleric starts the great heal before it is needed, not after, and banishes the shades that throw fire from the back.
+[easy, open, looking out over it] The Patient Fen. ... Black water, and things in it that have never once hurried.
+[level, a plain warning, a little dry] A necromancer alone, for the guild's shaman. Fen-lurkers are slow and enormous, and a blade barely marks them, so the skeleton is only a wall. The Old Lurker waits at the end.
+[brisk, practical, instructing] Rot is what kills them. Lay every sickness you know on one, keep out of its reach, and wait. Drink from it when you are low. Nothing here needs to die quickly.
+[easy, open, looking out over it] The Herb-Garden. ... Neat beds, a brute at every gate, and herbwives behind him.
+[level, a plain warning, a little dry] A ranger and a rogue, for the guild's shaman. The herbwives mend whatever you hurt. The Gardener waits at the end.
+[brisk, practical, instructing] The ranger roots the brute where he stands and keeps arrows in him. The rogue goes round to the herbwives first, unseen, and comes back for the brute when the mending has stopped.
+[low, unhurried, setting the scene] The Long Winter. ... A hall of ice, and giants who have not been warm in living memory.
+[level, a plain warning, warming at the prize] A shaman and a necromancer: the shaman's own claim. One giant to a room, and unslowed each would finish either of you in a breath. The Winter-Mother waits at the end, and her mask is the prize.
+[brisk, practical, instructing] Slow first, always, before anything else is cast. The skeleton and the spirit stand in front. Rot and poison do the killing, and the shaman mends whichever of the two in front is losing.
+[easy, open, looking out over it] Hare-Country. ... A plain with no cover on it, and coursers who run it for pleasure.
+[level, a plain warning, a little dry] A ranger alone, for the guild's bard. Nothing here can be snared and all of it outruns you. Fleet Annic waits at the end.
+[brisk, practical, instructing] They can be rooted. Root, walk out of reach, shoot until the roots give, and root again. Never let one reach you with its legs free.
+[low, unhurried, setting the scene] The Silent Gallery. ... Long rooms, one doorman each, and a row of reciters behind him.
+[level, a plain warning] A rogue and a wizard, for the guild's bard. The reciters throw fire and the restorers mend. The Curator waits at the end.
+[brisk, practical, instructing] The wizard roots the doorman and burns him where he stands. The rogue is already among the casters, restorers first. Meet in the middle.
+[easy, open, looking out over it] The Long March. ... A drove road, and oxen on it that nothing has ever turned.
+[level, a plain warning, a little dry, warming at the prize] A bard and a ranger: the bard's own claim. Drove-oxen are far too strong to stand before and too slow to catch a marching song. The Drove-Mother waits at the end, and her horn is the prize.
+[brisk, practical, instructing] The bard keeps both of you walking and slows their hooves with the dirge. The ranger snares and shoots. The Drove-Mother cannot be rooted, so keep walking.
+[low, unhurried, setting the scene] The Night Bursary. ... A counting-house after dark, and wardens who are paid not to sleep.
+[level, a plain warning] A rogue alone, for the guild's monk. Any warden would end you in a breath, and you are not asked to fight one. Under-Bursar Tally waits at the end with a clerk who mends him.
+[brisk, practical, instructing] Hide, sneak, and go round. Knife the clerk first. Tally closes his own cuts, so open on him from behind, poison the blade, and evade to get behind him again.
+[hushed, close, as if not to wake anything] Two Oaths. ... A chapel where the dead were sworn in, and the living who swore them stayed on.
+[low, level, a plain warning] A shadow knight and a paladin, for the guild's monk. The keepers put the dead back on their feet. The Twice-Sworn Abbot waits at the end, and mends himself.
+[brisk but quiet, practical, instructing] The paladin's ward burns the dead. The knight frightens the keepers and drinks from them. Between you there is a stun for every chant, so use both.
+[easy, open, looking out over it] The Crowded Fire. ... Four at every fire, and all of them brothers.
+[level, a plain warning, a little dry, warming at the prize] A monk and a rogue: the monk's own claim. The two of you can manage two at a time. Master Coal waits at the end, and his headband is the prize.
+[brisk, practical, instructing] The monk walks in, falls down, and gets up when half of them have gone home. The rogue is behind whatever is left.
+[hushed, close, as if not to wake anything] The Knight's Wake. ... A dead knight lying in state, and mourners who will not let the wake end.
+[low, level, a plain warning] A cleric alone, for the guild's paladin. Ser Dunmar fights and you keep him standing. The shades burn him from the back. If Dunmar falls, the trial is lost. The Chief Mourner waits at the end.
+[brisk but quiet, practical, instructing] Banish the shades first. Root whatever Dunmar is not fighting. Start the great heal early, because a mourner hits harder than a small heal mends.
+[low, unhurried, setting the scene] No Chaplain. ... A long barracks, and a garrison that buried its last healer years ago.
+[level, a plain warning] A warrior and a bard, for the guild's paladin. Nobody will heal you. Provost Harl waits at the end.
+[brisk, practical, instructing] The bard's hymn is all the mending there is, so make every fight short and take every rest. The warrior holds. The bard slows their hands, and lulls the one that would make it three.
+[hushed, close, as if not to wake anything] The Twice-Raised. ... A crypt where nothing stays down while a raiser is chanting.
+[low, level, a plain warning, warming at the prize] A paladin and a cleric: the paladin's own claim. The raisers mend their thralls and rot you. The Raiser-King waits at the end, calls more dead as he weakens, and his blade is the prize.
+[brisk but quiet, practical, instructing] The paladin stuns the chant and holds the thralls. The cleric banishes what is down and keeps the paladin standing. Kill the raisers before their dead.
+[low, unhurried, setting the scene] The Duelling Ground. ... A yard of raked sand, and one man waiting at each mark.
+[level, a plain warning] A warrior alone, for the guild's shadow knight. One duellist at a time, and each closes his own wounds whenever your arm rests. The Master of Arms waits at the end, and drags back anyone who walks away.
+[brisk, practical, instructing] So your arm may not rest. Every kick, every bash, no pause until he is down. Then sit, because nobody is going to heal you.
+[low, unhurried, setting the scene] The Borrowed Champion. ... A fighting pit, with its best man standing alone outside each door.
+[level, a plain warning] A shaman and an enchanter, for the guild's shadow knight. The champion is worth three of what is inside. The Pit-Lord waits at the end, and will not be led.
+[brisk, practical, instructing] The enchanter makes the champion hers and sends him in. The shaman slows whatever he fights and mends him. Both of you watch the leash, and sleep the menders.
+[low, unhurried, setting the scene] Two Shields. ... A giants' gate, and they keep it in pairs.
+[level, a plain warning, warming at the prize] A shadow knight and a warrior: the knight's own claim. Two giants to a room and a tank for each. Hrodd Two-Shields waits at the end, and his blade is the prize.
+[brisk, practical, instructing] The warrior holds his giant and does not look round. The knight holds the other by drinking from it. Kill the warrior's first, then turn together.
+[easy, open, looking out over it] The Lent Stag. ... Trappers' country, and great stags the trappers have never managed to hold.
+[level, a plain warning, a little dry] A druid alone, for the guild's ranger. The trappers are too many for you, and the stags are too much for the trappers. The Trapper-Queen waits at the end, and she will not be led.
+[brisk, practical, instructing] Borrow a stag and send it in. Burn whatever it holds, and mend it between fights. Be somewhere else when it remembers itself.
+[easy, open, looking out over it] One at a Time. ... A war-camp, five to a fire.
+[level, a plain warning, a little dry] A bard and a monk, for the guild's ranger. The pair of you are good for two. The Camp-Master waits at the end.
+[brisk, practical, instructing] The monk brings them and lies down until most have gone home. The bard sings whatever came anyway to sleep. Then kill what is awake, and wake the next.
+[easy, open, looking out over it] The Far Hedge. ... An open field with a hedge at the far side, and the hedge is walking.
+[level, a plain warning, a little dry, warming at the prize] A ranger and a druid: the ranger's own claim. One blow from a hedge-giant is most of either of you. Old Bramble-Crown waits at the end, and his bow is the prize.
+[brisk, practical, instructing] They must never arrive. Snare, root, burn, shoot, and give ground. When one of you has no root ready, the other has.
+[low, unhurried, setting the scene] The Other Circle. ... Standing stones, and a circle that was here before yours.
+[level, a plain warning] A shaman alone, for the guild's druid. Their hedge-witches do what you do: mend the thrall and rot you. Grandmother Rue waits at the end.
+[brisk, practical, instructing] Slow the thrall and give it to your spirit. Root one witch, and poison the other past what she can mend. Feed on yourself for the mana. It is a long night.
+[low, unhurried, setting the scene] The Tended Flame. ... A kiln-chapel, and brothers who took their vows in front of the fire.
+[level, a plain warning] A cleric and a magician, for the guild's druid. Nobody here wears armour but the elemental. The Kiln-Abbot waits at the end.
+[brisk, practical, instructing] The elemental stands in front. The cleric keeps it standing as if it were a knight. The magician burns what it holds. If it falls, root everything and call another.
+[easy, open, looking out over it] The Second Watch. ... The same field as the first, and the ground is moving again.
+[level, a plain warning, a little dry, warming at the prize] A druid and a shaman: the druid's own claim. No recruits this time: the two of you stand in the swarm yourselves. The Burrow-Queen waits at the end, and her crown is the prize.
+[brisk, practical, instructing] Thorns and skin on both of you, and on the spirit too. Slow the burrow-bulls, because they are the danger. Let the gnawers die on the thorns.
+[low, unhurried, setting the scene] The Dormitory. ... Rows of cots, five novices to a room.
+[level, a plain warning] An enchanter alone, for the guild's necromancer. None of them will be led. The Dormitory-Mother waits at the end, and she does not sleep.
+[brisk, practical, instructing] Put the whole room to sleep in one breath. Wake one, and let your animation and the choke have it. Keep count of the others, and wear the rune.
+[hushed, close, as if not to wake anything] The Hard Dead. ... A vault, and wardens who hit harder dead than they did alive.
+[low, level, a plain warning] A shadow knight and a cleric, for the guild's necromancer. The wailers frighten and burn. The Vault-Warden waits at the end and drinks what he takes.
+[brisk but quiet, practical, instructing] The knight holds, wards them and drinks. The cleric keeps him standing and banishes the wailers first, before their fear sends him running into the next room.
+[hushed, close, as if not to wake anything] Two Leashes. ... A crypt with a dead knight and a living champion standing guard before each room.
+[low, level, a plain warning, warming at the prize] A necromancer and an enchanter: the necromancer's own claim. Each guard is worth three of what is inside. The Leash-Mistress waits at the end, and her skull is the prize.
+[brisk but quiet, practical, instructing] One of you asks the dead and the other asks the living. Send them in together. Mind both leashes: either one, loose, is the end of you.
+[easy, open, looking out over it] The Breakwater. ... A sea wall, and giants wading in over it one at a time.
+[level, a plain warning, a little dry] A wizard alone, for the guild's magician. Each sea-giant is enormous and closes its wounds while you catch your breath. The Breaker waits at the end.
+[brisk, practical, instructing] So you may not catch it. Root, burn without pause, harvest the moment it is ready, and cast again before the roots give.
+[low, unhurried, setting the scene] The Proofed Hall. ... A goblin works where everything has been proofed against spells, the workers included.
+[level, a plain warning] A shaman and an enchanter, for the guild's magician. Spells slide off the haulers, so neither of you will kill one. The Proof-Master waits at the end.
+[brisk, practical, instructing] The animation and the spirit do the killing. Quicken them, strengthen them, slow what they fight and mend them while they work. The clerks behind are flesh: sleep those.
+[low, unhurried, setting the scene] The Smokehouse. ... Rafters, hooks, and smoke that gets down and walks about.
+[level, a plain warning, warming at the prize] A magician and a wizard: the magician's own claim. A fist goes through a smoke-thing, so the elemental is only a wall. The Smoke-Father waits at the end, and his robe is the prize.
+[brisk, practical, instructing] All the killing is fire, and all of it is yours. The magician keeps the wall standing. The wizard burns, and stops before the smoke turns round.
+[easy, open, looking out over it] Four Behind. ... A bog, and oxen in it that go everywhere in fours.
+[level, a plain warning, a little dry] A bard alone, for the guild's wizard. Bog-oxen are far too strong to stand before and too slow to catch a marching song. The Lead-Ox waits at the end.
+[brisk, practical, instructing] Four behind you is an audience. Slow their hooves with the dirge, keep the chant on all four, and never stop walking.
+[low, unhurried, setting the scene] The Aimed Fire. ... An ash-pit, with flamecallers on the ledges above it.
+[level, a plain warning] A magician and a cleric, for the guild's wizard. The flamecallers aim at whoever hurts them most, and the rotters' touch does not wash off. The Fire-Marshal waits at the end.
+[brisk, practical, instructing] The elemental takes the front and the blame. The cleric cures the rot and mends whoever the fire finds. Kill the flamecallers before the rotters.
+[easy, open, looking out over it] The Pillar. ... Standing stones on a moor, and glass hounds running between them in fours.
+[level, a plain warning, a little dry, warming at the prize] A wizard and a bard: the wizard's own claim. The hounds are slow and brittle. The Glass Emperor waits at the end, and his staff is the prize.
+[brisk, practical, instructing] The bard gathers them and walks them round. When all four are in one place, the wizard brings the pillar down on them together. The Emperor cannot be rooted. He can be outwalked.
+[easy, open, looking out over it] The Banked Fires. ... A night camp, with a warden sitting at every fire.
+[level, a plain warning, a little dry] A monk alone, for the guild's rogue. The wardens are slow and far beyond you, and the runners you were sent for never stand apart from one. The Night-Singer waits at the end.
+[brisk, practical, instructing] Throw from far off and let the runners outpace their warden. Lie down. Get up when the warden has gone home and the runner has not.
+[low, unhurried, setting the scene] The Watchful Lord. ... A great hall, a high seat, and chanters standing either side of it.
+[level, a plain warning] A warrior and a bard, for the guild's rogue. The lord has far more blood in him than two of you can spill quickly, and the chanters put it back. He drags back anyone who walks off to rest.
+[brisk, practical, instructing] The warrior holds him and bashes the chant. The bard lulls the second chanter and slows the lord's hand. Kill the chanters first, or nothing else counts.
+[low, unhurried, setting the scene] Front and Back. ... A quarry, and slab-backs working it.
+[level, a plain warning, warming at the prize] A rogue and a monk: the rogue's own claim. A slab-back is thick as a wall from the front and no quicker. The Slab-King waits at the end, and his cloak is the prize.
+[brisk, practical, instructing] The monk stands in front and is the only thing they look at. The rogue stands behind and does the killing. If one turns round, evade, and let the monk take it back.
+[low, grave, slow] The Sleepless King. ... A throne room that has not been dark for a hundred years.
+[grave, level, each fact set down like a stone] Six of you, and no trick to it. The King hits harder than any tank has been asked to stand, and each time he is hurt, two of his guard come.
+[quiet, certain, no comfort in it] Only a warrior in the commissions' gear will stand long enough, and only an enchanter in hers will keep the guard asleep while the rest of you work. Come dressed for it, or do not come.
+[low, grave, slow] The Lightless Choir. ... A hall with no lamps in it, and singing.
+[grave, level, each fact set down like a stone] Six of you. The Choirmaster's song hurts everyone in the hall at once, again and again, for as long as he stands. Past half his health he mends himself while he sings.
+[quiet, certain, no comfort in it] The cleric's, the paladin's and the druid's commissions were made against him: in that gear they hurt him more and the song hurts them less. Bring all three dressed, or the song outlasts you.
+[low, grave, slow] The Tithe-Taker. ... A counting-room, and a thing in it that is owed.
+[grave, level, each fact set down like a stone] Six of you. He takes a tithe of blood from whoever stands in front of him. Past half his health he closes his wounds nearly as fast as six of you can open them.
+[quiet, certain, no comfort in it] The shadow knight's, the necromancer's and the shaman's commissions were made against him. Slow him, rot him, and when he is at half, do not let up for a breath. Without that gear he does not go below it.
+[low, grave, slow] The Glass Colossus. ... One figure in an empty hall, and you can see through it.
+[grave, level, each fact set down like a stone] Six of you. Spells slide off it like rain off a window. Past half its health the cracks start closing, faster than plain steel can make them.
+[quiet, certain, no comfort in it] The monk's, the rogue's and the ranger's commissions were made against it. Edges, fists and arrows, all at once, and nobody stops at half. Casters keep the three of them alive and quick.
+[low, grave, slow] The Smoke That Walks. ... A burnt hall, and the smoke has not left it.
+[grave, level, each fact set down like a stone] Six of you. A blade goes through the Smoke and comes out clean. Fire does not. Past half its health it gathers itself again whenever the burning slackens.
+[quiet, certain, no comfort in it] The wizard's, the magician's and the bard's commissions were made against it. The bard's horn quickens every spell in the party. Burn it to half, and then burn harder.

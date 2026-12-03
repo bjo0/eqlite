@@ -66,7 +66,7 @@ if which == "prizes" {
         for it in items { if let p = it.proc, Abilities.all[p] == nil { bad.append("\(it.name): no proc \(p)") }; if let c = it.click, Abilities.all[c] == nil { bad.append("\(it.name): no click \(c)") } }
         print(s.id.padding(toLength: 9, withPad: " ", startingAt: 0), "\(s.levels.lowerBound)", s.seats.map { $0.map { $0.info.short }.joined(separator: "/") }.joined(separator: " + "), "→", items.map { $0.name }.joined(separator: ", "))
     }
-    for s in World.commissions.scenarios where s.id != "watch" && s.id != "sleepless" {
+    for s in World.commissions.scenarios where s.id != "watch" && !World.gearChecks.contains(where: { $0.id == s.id }) {
         guard let it = s.reward.flatMap({ Loot.items[$0] }) else { bad.append("\(s.id): no commission piece"); continue }
         print(s.id.padding(toLength: 9, withPad: " ", startingAt: 0), s.seats.map { $0.map { $0.info.short }.joined(separator: "/") }.joined(separator: " + "), "→", it.name, "for", (it.classes ?? []).map { $0.info.short }.joined(separator: " "))
     }
@@ -75,29 +75,60 @@ if which == "prizes" {
     for b in bad { print("BAD", b) }
     exit(w.level == Character.levelCap && silent.isEmpty && bad.isEmpty ? 0 : 1)
 }
-// simcheck gearcheck: the Sleepless King against the stock six at 50, in plain gear and then with the
-// commissions' warrior and enchanter pieces on. It should be lost without them and won with them.
-if which == "gearcheck", let s = World.scenario("sleepless") {
-    let level = levelArg ?? 50
-    for (label, kit) in [("plain", [String]()), ("warrior's", ["cwar1", "cwar2", "cwar3"]), ("enchanter's", ["cenc1", "cenc2", "cenc3"]),
-                         ("both", ["cwar1", "cwar2", "cwar3", "cenc1", "cenc2", "cenc3"])] {
-        var line = label.padding(toLength: 12, withPad: " ", startingAt: 0)
-        var wins = 0
-        for sd in UInt64(1)...5 {
-            var party = makeParty(level: level, size: 6)
-            var r = RNG(seed: 7)
-            for id in kit { if let li = Loot.items[id], let i = party.firstIndex(where: { li.classes?.contains($0.cls) ?? false }) { party[i].equip(li.make(level: level, rng: &r)) } }
-            party[0].rules.insert(Rule(.partyRested, 60, Special.pull), at: 0)
-            let sim = Simulation(scenario: s, party: party, seed: sd)
-            sim.enqueue(.mode(.hold))
-            var steps = 0
-            while sim.outcome == nil && steps < 24000 { sim.step(0.1); steps += 1 }
-            if sim.outcome == .victory { wins += 1 }
-            line += String(format: "  %@ %d/%d %4.1fm", sim.outcome.map { "\($0)".prefix(3).description } ?? "tim", sim.kills, s.build().spawns.count, sim.time / 60)
+// simcheck gearcheck [id]: each fight the commissions' gear is for, at 50, by a six that holds the classes
+// it wants: in plain gear, with each one class's pieces alone, and with all of them. It should be lost
+// without them and won with them. --hp, --dmg, --mend, --rally try a different boss without rebuilding the game.
+if which == "gearcheck" {
+    let only = args.count > 2 && Int(args[2]) == nil && !args[2].isEmpty && !args[2].hasPrefix("-") ? args[2] : nil
+    let stock: [ClassKind] = [.warrior, .cleric, .enchanter, .monk, .wizard, .druid]
+    let names = ["Brakka", "Sister Ione", "Vell", "Tam", "Oriss", "Fern"]
+    func num(_ f: String) -> Double? { args.firstIndex(of: f).flatMap { $0 + 1 < args.count ? Double(args[$0 + 1]) : nil } }
+    var failed = false
+    for check in World.gearChecks where only == nil || only == check.id {
+        guard var s = World.scenario(check.id) else { continue }
+        if var m = s.templates[s.objective] {
+            m.hp = num("--hp") ?? m.hp; m.dmg = num("--dmg") ?? m.dmg; m.mend = num("--mend") ?? m.mend; m.rally = num("--rally") ?? m.rally
+            s.templates[s.objective] = m
         }
-        print(line, " wins \(wins)/5")
+        // The stock six, with each class the fight wants taking the place of the stock one most like it.
+        var six = stock
+        let swaps: [ClassKind: ClassKind] = [.paladin: .warrior, .shadowKnight: .warrior, .shaman: .druid, .necromancer: .wizard, .rogue: .wizard, .ranger: .druid,
+                                             .magician: .monk, .bard: .enchanter]
+        for c in check.classes where !six.contains(c) { if let out = swaps[c], let i = six.firstIndex(of: out) { six[i] = c } }
+        func pieces(_ c: ClassKind) -> [String] { World.commissionGear.filter { $0.classes == [c] }.map { $0.id } }
+        var kits: [(String, [String])] = [("plain", [])]
+        kits += check.classes.map { ($0.info.name + "'s", pieces($0)) }
+        kits.append(("all", check.classes.flatMap(pieces)))
+        print("\(s.name): " + six.map { $0.info.short }.joined(separator: " "))
+        for (n, (label, kit)) in kits.enumerated() {
+            var line = "  " + label.padding(toLength: 16, withPad: " ", startingAt: 0)
+            var wins = 0
+            for sd in UInt64(1)...5 {
+                var rng = RNG(seed: 99)
+                var party = six.enumerated().map { i, c -> Character in
+                    var ch = Character(name: stock[i] == c ? names[i] : c.info.name, cls: c, level: levelArg ?? 50)
+                    ch.outfit(level: ch.level, rng: &rng); ch.autoSpend(); ch.ensureSkills()
+                    let seasoned = (ch.skillCap * 0.85).rounded()
+                    ch.skills = (ch.skills ?? [:]).mapValues { _ in seasoned }
+                    return ch
+                }
+                var r = RNG(seed: 7)
+                for id in kit { if let li = Loot.items[id], let i = party.firstIndex(where: { li.classes?.contains($0.cls) ?? false }) { party[i].equip(li.make(level: party[i].level, rng: &r)) } }
+                party[0].rules.insert(Rule(.partyRested, 60, Special.pull), at: 0)
+                let sim = Simulation(scenario: s, party: party, seed: sd)
+                sim.enqueue(.mode(.hold))
+                var steps = 0
+                while sim.outcome == nil && steps < 24000 { sim.step(0.1); steps += 1 }
+                if sim.outcome == .victory { wins += 1 }
+                let boss = sim.actors.first { $0.tmpl?.key == s.objective }
+                line += String(format: "  %@ %4.1fm %3.0f%%", sim.outcome.map { "\($0)".prefix(3).description } ?? "tim", sim.time / 60, boss.map { $0.alive ? 100 * $0.hp / $0.maxHP : 0 } ?? 0)
+            }
+            print(line, " wins \(wins)/5")
+            if n == kits.count - 1 ? wins < 3 : wins > 2 { failed = true }
+        }
     }
-    exit(0)
+    print(failed ? "gearcheck: a fight is won without its gear, or lost with it" : "gearcheck: every fight is lost without its gear and won with it")
+    exit(failed ? 1 : 0)
 }
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 

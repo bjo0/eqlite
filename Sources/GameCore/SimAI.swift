@@ -606,7 +606,7 @@ extension Simulation {
     }
 
     /// What the gear lets a scripted character do that no rule of theirs mentions: a click effect
-    /// that protects them is kept up, one that hurts goes on the party's target, and a bow or
+    /// that protects them is kept up (one for the whole party is saved for a fight), one that hurts goes on the party's target, and a bow or
     /// thrown weapon is used on the party's target while it is still out of reach.
     func runGear(_ a: Actor) -> Bool {
         guard let c = a.character else { return false }
@@ -618,7 +618,7 @@ extension Simulation {
                 // In reach of a blade, the blade is better.
                 if id == "shoot" && (a.stance != .melee || d < meleeRange(a, t) + 3 || d > ab.range) { continue }
                 if case .ok = tryCast(a, ab, t) { return true }
-            } else if ab.target == .me, case .status(let k, _, _, _)? = ab.effects.first, !a.has(k) {
+            } else if ab.target == .me || ab.target == .group, case .status(let k, _, _, _)? = ab.effects.first, !a.has(k), ab.target == .me || partyInCombat {
                 if case .ok = tryCast(a, ab, a) { return true }
             }
         }

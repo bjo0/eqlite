@@ -46,6 +46,7 @@ public struct Item: Codable, Identifiable, Equatable {
     /// Levels here are compressed against the source, so a proc never asks for more than the level of the monster that dropped the weapon.
     public var procLevel: Int { min(source?.procLevel ?? 1, level) }
     public var focus: Focus? { source?.focus }
+    public var bane: Bane? { source?.bane }
     /// A spell you can cast from the item while wearing it, at no mana.
     public var click: Ability? { source?.click.flatMap { Abilities.all[$0] } }
 
@@ -91,6 +92,7 @@ public struct Item: Codable, Identifiable, Equatable {
         if let pr = proc { p.append("procs \(pr.name)" + (procLevel > 1 ? " (level \(procLevel))" : "")) }
         if let cl = click { p.append("click: \(cl.name)") }
         if let f = focus { p.append(f.label) }
+        if let b = bane { p.append(b.label) }
         if let a = armor, slot != .offhand { p.append(a.label) }
         if let only = classes { p.append(only.map { $0.info.short }.joined(separator: " ")) }
         if requiredLevel > 1 { p.append("requires level \(requiredLevel)") }

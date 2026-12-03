@@ -103,6 +103,7 @@ public final class Actor {
     public var rdmg = 0.0, rdelay = 0.0     // the bow or thrown weapon in the ranged slot, if any
     public var ammo = 0                     // shots left for it on this outing
     public var proc: Ability?
+    public var bane: [String: (deal: Double, take: Double)] = [:]   // worn bonuses against one enemy
     public var castHaste = 0.0, buffHaste = 0.0, buffExtend = 0.0   // worn spellcasting bonuses
     public var dex = 75.0, agi = 75.0, meleeFactor = 0.0, dbl = 0.0, hateMult = 1.0
     public var color: UInt32 = 0xFFFFFF
@@ -213,6 +214,7 @@ public final class Actor {
         ammo = rdmg > 0 ? Simulation.quiver : 0
         proc = c.proc
         (castHaste, buffHaste, buffExtend) = c.focus
+        bane = c.bane
         rules = c.rules
         stance = c.stance
     }
@@ -494,6 +496,7 @@ public final class Simulation {
         }
         // Stone and glass close their own wounds: hurt them faster than that, or not at all.
         if let m = a.tmpl, m.mend > 0, a.charmedBy == nil { regen += m.mend * Double(a.level) }
+        if let m = a.tmpl, m.rally > 0, a.charmedBy == nil, a.hp < a.maxHP * 0.5 { regen += m.rally * Double(a.level) }
         if regen > 0 && a.hp < a.effMaxHP { a.hp = min(a.effMaxHP, a.hp + regen) }
         // Charm is never safe.
         if let cid = a.charmedBy, let c = index[cid] {
@@ -677,6 +680,9 @@ public final class Simulation {
         // Some monsters are made of the wrong stuff for a blade, or for a spell.
         if let m = t.tmpl, src !== t { amt *= kind == .melee ? m.weapon : m.magic }
         if let e = element, src !== t { amt *= 1 - resistShare(t, e) }
+        // Gear made against this enemy: its wearer (and their pet) hurts it more, and is hurt less by it.
+        if let tag = t.tmpl?.bane, let s = src, s !== t, let b = (s.isCharacter ? s : actor(s.owner ?? s.charmedBy))?.bane[tag] { amt *= 1 + b.deal }
+        if let tag = src?.tmpl?.bane, let b = t.bane[tag] { amt *= 1 - b.take }
         if amt > 0, let i = t.effects.firstIndex(where: { $0.kind == .rune }) {
             let ab = min(amt, t.effects[i].mag)
             t.effects[i].mag -= ab; amt -= ab

@@ -12,9 +12,11 @@ import Foundation
 private func X(_ art: String, _ name: String, _ lv: Int, _ kind: MobKind = .humanoid, f: String = "t", hp: Double = 1, dmg: Double = 1,
                ab: [String] = [], flees: Bool = true, immune: Set<StatusKind> = [], named: Bool = false,
                summons: Bool = false, color: UInt32 = 0x808080, size: Double = 0.38, speed: Double = 4.3,
-               weapon: Double = 1, magic: Double = 1, mend: Double = 0, calls: (String, Int)? = nil) -> MobTemplate {
-    M("x." + art, name, lv, kind, f: f, hp: hp, dmg: dmg, ab: ab, flees: flees, immune: immune, named: named, summons: summons, color: color, size: size, speed: speed,
+               weapon: Double = 1, magic: Double = 1, mend: Double = 0, rally: Double = 0, calls: (String, Int)? = nil) -> MobTemplate {
+    var m = M("x." + art, name, lv, kind, f: f, hp: hp, dmg: dmg, ab: ab, flees: flees, immune: immune, named: named, summons: summons, color: color, size: size, speed: speed,
       weapon: weapon, magic: magic, mend: mend, calls: calls.map { ("x." + $0.0, $0.1) })
+    m.rally = rally
+    return m
 }
 
 /// A trial's ground. Camps stand in a line from the entrance; the last one holds the objective.
@@ -53,13 +55,14 @@ private func ground(open: Bool, seed: UInt64, camps: [[String]], loners: [String
 /// every monster and companion moves up or down by the difference.
 private func T(_ id: String, _ name: String, _ blurb: String, lv: Int, at: Int? = nil, _ classes: [ClassKind], open: Bool, floor: UInt32, wall: UInt32,
                _ mobs: [MobTemplate], camps: [[String]], loners: [String] = [], alts: [[ClassKind]] = [], wards: [Ward] = [],
-               party: Int? = nil, requires: String? = nil) -> Scenario {
+               party: Int? = nil, requires: String? = nil, bane: Bool = false) -> Scenario {
     let seed = id.unicodeScalars.reduce(UInt64(7)) { $0 &* 31 &+ UInt64($1.value) }
     let key: (String) -> String = { "x." + $0 }
     // At the level cap a monster's health has outgrown what an adventurer gains, so an endgame trial's
     // monsters stand four levels under it: on stock scripts the Third Proving then plays as it did at 30.
     let play = at ?? lv, shift = play - lv - (at == World.endgame ? 4 : 0)
-    let moved = mobs.map { m -> MobTemplate in var m = m; m.level += shift; return m }
+    // A fight the commissions' gear is made against marks every monster in it as that enemy's.
+    let moved = mobs.map { m -> MobTemplate in var m = m; m.level += shift; if bane { m.bane = id }; return m }
     var s = Scenario(id: id, name: name, blurb: blurb, levels: play...(play + 2), maxParty: party ?? classes.count, objective: key(camps.last![0]),
                      templates: table(moved), floor: floor, wall: wall) {
         ground(open: open, seed: seed, camps: camps.map { $0.map(key) }, loners: loners.map(key))
@@ -648,9 +651,9 @@ extension World {
 extension World {
     private static func D(_ id: String, _ name: String, _ slot: Slot, _ cls: String, ac: Double = 0, hp: Double = 0, mana: Double = 0, haste: Double = 0,
                           _ st: [Stat: Int], w: (WeaponKind, Double, Double)? = nil, caster: Bool = false, proc: String? = nil, click: String? = nil,
-                          focus: Focus? = nil) -> LootItem {
+                          bow: (Double, Double)? = nil, focus: Focus? = nil) -> LootItem {
         Loot.I(id, name, "trial", slot, ac: ac, hp: hp, mana: mana, haste: haste, st, cls: cls, w: w, caster: caster, rare: true,
-               proc: proc, click: click, focus: focus)
+               proc: proc, click: click, bow: bow, focus: focus)
     }
 
     /// All the duos are won at the top now, so the first two of each pair, written for 25 and 35,
@@ -747,7 +750,7 @@ extension World {
 // does not survive.
 
 extension World {
-    public static let commissions = Zone(id: "commissions", name: "Commissions", blurb: "Gear for one class, won by others, at the top. Each class's chain is three: a solo, an oddball duo, and the claim, where the class itself comes along. The Long Watch opens them; the Sleepless King is what the gear is for.", scenarios: [
+    public static let commissions = Zone(id: "commissions", name: "Commissions", blurb: "Gear for one class, won by others, at the top. Each class's chain is three: a solo, an oddball duo, and the claim, where the class itself comes along. The Long Watch opens them; the Sleepless King and four fights like him are what the gear is for.", scenarios: [
         T("watch", "The Long Watch", "A Druid, and six recruits who are nowhere near ready. A burrow-swarm comes up out of the field, far too many to kill. So do not: thorns and skin on every recruit, Regrowth on whoever is bitten, and let the swarm die on them. If one recruit falls, the watch is lost.",
           lv: 48, [.druid], open: true, floor: grass, wall: wood, [
             X("snake", "Burrow-Gnawer", 24, .animal, hp: 0.4, dmg: 0.8, flees: false, color: 0x806040, size: 0.26, speed: 4.8),
@@ -798,27 +801,336 @@ extension World {
             X("boss", "The Lady of the Waking Hall", 49, hp: 3.4, dmg: 1.4, ab: ["mobnuke"], flees: false, immune: [.charm, .mez, .fear], named: true, color: 0xC0A0E0, size: 0.56),
           ], camps: [["legion", "legion", "oshm"], ["legion", "legion", "legion", "oshm"], ["boss", "legion", "oshm"]], requires: "watch"),
 
-        // What the gear is for.
+        // The cleric's chain: a paladin, a druid and a necromancer win it; the cleric claims the last.
+        T("cclr1", "The Thirsting Crypt", "A Paladin alone, for a cleric's sake. Everything in this crypt drinks what it takes from you, so a slow fight is a lost one. Ward them, stun the drinking, and keep Lay on Hands for the Prior. His censer is a cleric's.",
+          lv: 48, [.paladin], open: false, floor: crypt, wall: night, [
+            X("skel", "Thirsting Bones", 43, .undead, hp: 0.9, color: 0xD8D8C8),
+            X("ghoul", "Crypt Drinker", 44, .undead, hp: 0.9, ab: ["mobtap"], color: 0x7A9A7A),
+            X("boss", "The Parched Prior", 47, .undead, hp: 2.8, dmg: 1.2, ab: ["mobtap"], immune: [.mez, .charm, .fear], named: true, color: 0x50C050, size: 0.54),
+          ], camps: [["skel"], ["ghoul"], ["skel", "ghoul"], ["boss"]], requires: "watch"),
+        T("cclr2", "The Unlit Road", "Druid and Necromancer, for a cleric's sake. Zealots on an open road, and neither of you can stand in front of one. The skeleton holds the first, roots hold the second, and nothing here will be led or frightened. The Road-Warden's mantle is a cleric's.",
+          lv: 48, [.druid, .necromancer], open: true, floor: 0x5A5A48, wall: wood, [
+            X("legion", "Road Zealot", 44, hp: 1.0, flees: false, immune: [.fear, .charm], color: 0xC0C0D0),
+            X("witch", "Road Chaplain", 44, hp: 0.7, ab: ["mobheal"], flees: false, immune: [.fear, .charm], color: 0xE0E0A0),
+            X("boss", "The Road-Warden", 48, hp: 3.0, dmg: 1.3, flees: false, immune: [.fear, .charm, .mez], named: true, color: 0xD0D0E0, size: 0.54),
+          ], camps: [["legion"], ["legion", "legion"], ["legion", "witch"], ["boss", "witch"]], requires: "watch"),
+        T("cclr3", "The Heavy Bell", "A Cleric and a Paladin: the cleric's own claim. One ringer to a room, and each blow is a fifth of the paladin. The paladin holds and never lets go; the cleric starts the great heal before it is needed, and banishes the shades that throw fire from the back. The Bell-Warden's mace is the prize.",
+          lv: 48, [.cleric, .paladin], open: false, floor: crypt, wall: night, [
+            X("bknight", "Bell-Ringer", 45, .undead, hp: 1.4, dmg: 1.6, color: 0xB0B0A0, size: 0.46),
+            X("shade", "Belfry Shade", 44, .undead, hp: 0.7, ab: ["mobnuke"], color: 0x9090C0),
+            X("boss", "The Bell-Warden", 49, .undead, hp: 3.6, dmg: 1.7, immune: [.mez, .charm, .fear], named: true, color: 0xC0A020, size: 0.6),
+          ], camps: [["bknight"], ["bknight", "shade"], ["boss", "shade"]], requires: "watch"),
+
+        // The shaman's chain: a necromancer, a ranger and a rogue win it; the shaman claims the last.
+        T("cshm1", "The Patient Fen", "A Necromancer alone, for a shaman's sake. Fen-lurkers are slow, enormous, and a blade barely marks them, so the skeleton is only a wall. Rot is what kills them: lay every sickness you know, keep out of reach, and wait. The Old Lurker's fetish is a shaman's.",
+          lv: 48, [.necromancer], open: true, floor: 0x505848, wall: wood, [
+            X("crawler", "Fen-Lurker", 44, .animal, hp: 1.5, dmg: 1.3, flees: false, color: 0x506048, size: 0.46, speed: 3.1, weapon: 0.35),
+            X("boss", "The Old Lurker", 48, .animal, hp: 3.0, dmg: 1.4, flees: false, immune: [.charm, .fear], named: true, color: 0x304030, size: 0.6, speed: 3.2, weapon: 0.35),
+          ], camps: [["crawler"], ["crawler"], ["crawler", "crawler"], ["boss"]], requires: "watch"),
+        T("cshm2", "The Herb-Garden", "Ranger and Rogue, for a shaman's sake. A brute at the gate of every bed and herbwives mending behind him. The ranger roots the brute where he stands; the rogue goes round to the herbwives first. The Gardener's kilt is a shaman's.",
+          lv: 48, [.ranger, .rogue], open: true, floor: 0x4E7040, wall: wood, [
+            X("brute", "Garden Brute", 44, hp: 1.3, dmg: 1.2, flees: false, color: 0x905030, size: 0.46, speed: 3.6),
+            X("witch", "Herbwife", 43, hp: 0.7, ab: ["mobheal"], color: 0xA0D060),
+            X("boss", "The Gardener", 48, hp: 3.0, dmg: 1.3, flees: false, immune: [.charm, .fear], named: true, color: 0x507030, size: 0.56),
+          ], camps: [["brute", "witch"], ["brute", "witch", "witch"], ["boss", "witch"]], requires: "watch"),
+        T("cshm3", "The Long Winter", "A Shaman and a Necromancer: the shaman's own claim. Winter giants, one to a room, and unslowed each would finish either of you in a breath. Slow first, always. The skeleton and the spirit stand in front; rot and poison do the killing. The Winter-Mother's mask is the prize.",
+          lv: 48, [.shaman, .necromancer], open: false, floor: 0x4A5560, wall: 0x1A2028, [
+            X("giant", "Winter Giant", 45, .giant, hp: 1.5, dmg: 1.7, flees: false, immune: [.charm], color: 0x8AA8C0, size: 0.6, speed: 3.8),
+            X("boss", "The Winter-Mother", 49, .giant, hp: 3.4, dmg: 1.8, ab: ["stomp"], flees: false, immune: [.charm, .fear, .mez], named: true, color: 0x6080A0, size: 0.76, speed: 3.8),
+          ], camps: [["giant"], ["giant"], ["boss"]], requires: "watch"),
+
+        // The bard's chain: a ranger, a rogue and a wizard win it; the bard claims the last.
+        T("cbrd1", "Hare-Country", "A Ranger alone, for a bard's sake. Nothing on this plain can be snared and all of it outruns you, but it can be rooted. Root, walk off, shoot until the roots give, and root again. Fleet Annic's bracers are a bard's.",
+          lv: 48, [.ranger], open: true, floor: 0x6A7A4A, wall: 0x3A3A2A, [
+            X("legion", "Plain-Courser", 44, hp: 1.1, dmg: 1.5, flees: false, immune: [.snare], color: 0xC0A060, speed: 5.6),
+            X("boss", "Fleet Annic", 47, hp: 2.6, dmg: 1.5, flees: false, immune: [.snare, .charm, .fear], named: true, color: 0x807050, size: 0.5, speed: 5.4),
+          ], camps: [["legion"], ["legion"], ["legion"], ["boss"]], requires: "watch"),
+        T("cbrd2", "The Silent Gallery", "Rogue and Wizard, for a bard's sake. Each room has one doorman and a row of casters behind him. The wizard roots the doorman and burns him where he stands; the rogue is already among the casters. The Curator's cloak is a bard's.",
+          lv: 48, [.rogue, .wizard], open: false, floor: 0x5A6070, wall: 0x202838, [
+            X("oguard", "Gallery Doorman", 44, hp: 1.3, dmg: 1.2, flees: false, color: 0x2F5F7F, size: 0.44, speed: 3.6),
+            X("flame", "Gallery Reciter", 43, hp: 0.65, ab: ["mobnuke"], color: 0xF09030),
+            X("witch", "Gallery Restorer", 43, hp: 0.65, ab: ["mobheal"], color: 0xA0D060),
+            X("boss", "The Curator", 48, hp: 2.8, dmg: 1.2, ab: ["mobnuke"], flees: false, immune: [.charm, .fear, .mez], named: true, color: 0xE0C080, size: 0.54),
+          ], camps: [["oguard", "flame"], ["oguard", "flame", "witch"], ["boss", "witch"]], requires: "watch"),
+        T("cbrd3", "The Long March", "A Bard and a Ranger: the bard's own claim. Drove-oxen, far too strong to stand before and too slow to catch a marching song. The bard keeps both of you walking and slows their hooves with the dirge; the ranger snares and shoots. The Drove-Mother's horn is the prize.",
+          lv: 48, [.bard, .ranger], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
+            X("crawler", "Drove-Ox", 44, .animal, hp: 1.3, dmg: 1.6, flees: false, color: 0x6A6040, size: 0.46, speed: 3.2),
+            X("boss", "The Drove-Mother", 48, .animal, hp: 3.0, dmg: 1.7, flees: false, immune: [.root, .charm, .fear], named: true, color: 0x405030, size: 0.6, speed: 3.3),
+          ], camps: [["crawler"], ["crawler", "crawler"], ["boss", "crawler"]], requires: "watch"),
+
+        // The monk's chain: a rogue, a shadow knight and a paladin win it; the monk claims the last.
+        T("cmnk1", "The Night Bursary", "A Rogue alone, for a monk's sake. Wardens who would end you in a breath, and you are not asked to fight one. The Under-Bursar closes his own cuts: open on him from behind, poison the blade, and evade to get behind him again. His wraps are a monk's.",
+          lv: 48, [.rogue], open: false, floor: stone, wall: dark, [
+            X("oguard", "Night Warden", 56, hp: 1.3, dmg: 1.1, flees: false, color: 0x2F5F7F),
+            X("witch", "Bursary Clerk", 43, hp: 0.65, ab: ["mobheal"], color: 0xA0D060),
+            X("boss", "Under-Bursar Tally", 46, hp: 1.9, dmg: 0.95, named: true, color: 0xC0A020, mend: 0.2),
+          ], camps: [["oguard", "oguard"], ["oguard", "witch"], ["oguard", "oguard"], ["boss", "witch"]], requires: "watch"),
+        T("cmnk2", "Two Oaths", "Shadow Knight and Paladin, for a monk's sake. The dead in this chapel have living keepers who put them back on their feet. The paladin's ward burns the dead; the knight frightens and drinks the living. Between you, a stun for every chant. The Abbot's sash is a monk's.",
+          lv: 48, [.shadowKnight, .paladin], open: false, floor: crypt, wall: night, [
+            X("skel", "Oath-Dead", 44, .undead, color: 0xD8D8C8),
+            X("witch", "Oath-Keeper", 44, hp: 0.8, ab: ["mobheal", "mobdot"], color: 0xA0D060),
+            X("bknight", "Sworn Knight", 45, .undead, hp: 1.2, dmg: 1.2, color: 0xB0B0A0, size: 0.44),
+            X("boss", "The Twice-Sworn Abbot", 48, hp: 3.4, dmg: 1.3, ab: ["mobheal", "mobtap"], flees: false, immune: [.charm, .fear, .mez], named: true, color: 0xC0A020, size: 0.56),
+          ], camps: [["skel", "witch"], ["bknight", "skel", "witch"], ["boss", "bknight"]], requires: "watch"),
+        T("cmnk3", "The Crowded Fire", "A Monk and a Rogue: the monk's own claim. Four at every fire, and the two of you can manage two. The monk walks in, falls down, and gets up when half of them have gone home; the rogue is behind whatever is left. Master Coal's headband is the prize.",
+          lv: 48, [.monk, .rogue], open: true, floor: 0x6A5A4A, wall: soot, [
+            X("pawn", "Fire-Brother", 43, hp: 0.9, color: 0x5E8C4A),
+            X("legion", "Fire-Elder", 44, hp: 1.1, dmg: 1.1, color: 0x4F7D3C),
+            X("boss", "Master Coal", 48, hp: 3.0, dmg: 1.3, flees: false, immune: [.charm, .fear, .mez], named: true, color: 0xB03030, size: 0.52),
+          ], camps: [["pawn", "pawn", "pawn"], ["pawn", "pawn", "legion", "legion"], ["boss", "legion", "pawn"]], requires: "watch"),
+
+        // The paladin's chain: a cleric, a warrior and a bard win it; the paladin claims the last.
+        T("cpal1", "The Knight's Wake", "A Cleric alone, for a paladin's sake. Ser Dunmar keeps the wake and you keep Ser Dunmar. The mourners hit hard and the shades burn him from the back: banish the shades, root what he is not fighting, and start the great heal early. If Dunmar falls, the trial is lost. The Chief Mourner's helm is a paladin's.",
+          lv: 48, [.cleric], open: false, floor: crypt, wall: night, [
+            X("skel", "Wake-Bones", 43, .undead, hp: 0.85, color: 0xD8D8C8),
+            X("bknight", "Grim Mourner", 44, .undead, hp: 1.1, dmg: 1.5, color: 0xB0B0A0, size: 0.44),
+            X("shade", "Wake Shade", 44, .undead, hp: 0.7, ab: ["mobnuke"], color: 0x9090C0),
+            X("boss", "The Chief Mourner", 47, .undead, hp: 2.6, dmg: 1.4, ab: ["mobtap"], named: true, color: 0x50C050, size: 0.52),
+          ], camps: [["skel", "skel"], ["bknight", "shade"], ["bknight", "skel"], ["boss", "shade"]], wards: [Ward("Ser Dunmar", .paladin, 48)], requires: "watch"),
+        T("cpal2", "No Chaplain", "Warrior and Bard, for a paladin's sake. A long barracks and nobody to heal you. The bard's hymn is all the mending there is, so every fight must be short and every rest taken. The warrior holds; the bard slows their hands, and lulls the one that would make it three. The Provost's breastplate is a paladin's.",
+          lv: 48, [.warrior, .bard], open: false, floor: stone, wall: dark, [
+            X("legion", "Barracks Regular", 44, hp: 0.95, color: 0x5E8C4A),
+            X("oleg", "Barracks Veteran", 45, hp: 1.1, dmg: 1.15, color: 0x4F7D3C),
+            X("boss", "Provost Harl", 48, hp: 3.0, dmg: 1.4, flees: false, immune: [.charm, .fear, .mez], named: true, color: 0xB03030, size: 0.54),
+          ], camps: [["legion"], ["legion", "legion"], ["oleg", "legion"], ["boss", "legion"]], requires: "watch"),
+        T("cpal3", "The Twice-Raised", "A Paladin and a Cleric: the paladin's own claim. A thrall cut down here gets up again while a raiser still chants. The paladin stuns the chant and holds the thralls; the cleric banishes what stays down and keeps the paladin standing. The Raiser-King's blade is the prize.",
+          lv: 48, [.paladin, .cleric], open: false, floor: crypt, wall: night, [
+            X("skel", "Raised Thrall", 44, .undead, color: 0xD8D8C8),
+            X("witch", "Raiser", 44, hp: 0.8, ab: ["mobheal", "mobdot"], color: 0xA0D060),
+            X("boss", "The Raiser-King", 49, hp: 3.4, dmg: 1.4, ab: ["mobheal", "mobtap"], flees: false, immune: [.charm, .fear, .mez], named: true, color: 0x80C060, size: 0.56, calls: ("skel", 1)),
+          ], camps: [["skel", "witch"], ["skel", "skel", "witch"], ["boss", "skel"]], requires: "watch"),
+
+        // The shadow knight's chain: a warrior, a shaman and an enchanter win it; the knight claims the last.
+        T("cshd1", "The Duelling Ground", "A Warrior alone, for a shadow knight's sake. One duellist at a time, and each closes his own wounds whenever your arm rests. So it may not rest: every kick, every bash, no pause. Sit between bouts; nobody will heal you. The Master of Arms' greaves are a knight's.",
+          lv: 48, [.warrior], open: false, floor: stone, wall: dark, [
+            X("oleg", "Ground Duellist", 43, hp: 1.0, flees: false, color: 0x4F9D6C, mend: 0.25),
+            X("legion", "Duellist's Second", 43, hp: 0.8, dmg: 1.3, flees: false, color: 0xB05030),
+            X("boss", "The Master of Arms", 46, hp: 2.4, dmg: 1.3, flees: false, named: true, summons: true, color: 0xB03030, size: 0.52, mend: 0.25),
+          ], camps: [["oleg"], ["legion"], ["oleg"], ["boss"]], requires: "watch"),
+        T("cshd2", "The Borrowed Champion", "Shaman and Enchanter, for a shadow knight's sake. A champion stands alone before each room, worth three of what is inside. The enchanter makes him hers; the shaman slows whatever he fights, mends him, and watches the leash. The Pit-Lord will not be led. The Pit-Lord's gorget is a knight's.",
+          lv: 48, [.shaman, .enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
+            X("cguard", "Lone Champion", 46, f: "", hp: 1.6, dmg: 1.4, flees: false, color: 0x2F5F7F, size: 0.46),
+            X("fwar", "Pit Hand", 44, f: "frog", color: 0x3F8F6A),
+            X("mystic", "Pit Mender", 44, f: "frog", hp: 0.75, ab: ["mobheal"], color: 0x8FD0C0),
+            X("boss", "The Pit-Lord", 48, f: "frog", hp: 3.2, dmg: 1.4, flees: false, immune: [.charm, .mez, .fear], named: true, color: 0xC0A020, size: 0.56),
+          ], camps: [["fwar", "fwar"], ["fwar", "fwar", "mystic"], ["boss", "fwar", "mystic"]], loners: ["cguard", "cguard", "cguard"], requires: "watch"),
+        T("cshd3", "Two Shields", "A Shadow Knight and a Warrior: the knight's own claim. Two giants to a room and a tank for each. The warrior holds his and does not look round; the knight holds the other by drinking from it. Kill the warrior's first. Hrodd's blade is the prize.",
+          lv: 48, [.shadowKnight, .warrior], open: false, floor: 0x5A4040, wall: 0x241414, [
+            X("giant", "Gate-Twin", 45, .giant, hp: 1.3, dmg: 1.4, flees: false, immune: [.charm, .fear], color: 0xB05A3A, size: 0.6),
+            X("boss", "Hrodd Two-Shields", 49, .giant, hp: 3.6, dmg: 1.6, ab: ["stomp"], flees: false, immune: [.charm, .fear, .mez], named: true, color: 0x905040, size: 0.76),
+          ], camps: [["giant"], ["giant", "giant"], ["boss", "giant"]], requires: "watch"),
+
+        // The ranger's chain: a druid, a bard and a monk win it; the ranger claims the last.
+        T("crng1", "The Lent Stag", "A Druid alone, for a ranger's sake. The trappers are too many for you and the great stags are too much for the trappers. Borrow a stag, burn whatever it holds, and be somewhere else when it remembers itself. The Trapper-Queen's quiver-strap is a ranger's.",
+          lv: 48, [.druid], open: true, floor: 0x4E7040, wall: wood, [
+            X("bear", "Great Stag", 46, .animal, f: "", hp: 1.5, dmg: 1.3, color: 0x8B6A3B, size: 0.48),
+            X("brute", "Trapper", 44, hp: 1.0, color: 0x905030),
+            X("witch", "Trappers' Herbwife", 43, hp: 0.7, ab: ["mobheal"], color: 0xA0D060),
+            X("boss", "The Trapper-Queen", 48, hp: 2.8, dmg: 1.3, flees: false, immune: [.charm, .fear], named: true, color: 0x704020, size: 0.52),
+          ], camps: [["brute"], ["brute", "brute"], ["brute", "witch"], ["boss", "brute"]], loners: ["bear", "bear", "bear", "bear"], requires: "watch"),
+        T("crng2", "One at a Time", "Bard and Monk, for a ranger's sake. Five to a camp and the pair of you are good for two. The monk brings them and lies down until most have gone home; the bard sings whatever came anyway to sleep. The Camp-Master's cloak is a ranger's.",
+          lv: 48, [.bard, .monk], open: true, floor: grass, wall: wood, [
+            X("pawn", "Camp Follower", 43, hp: 0.9, color: 0x5E8C4A),
+            X("legion", "Camp Sergeant", 44, hp: 1.1, dmg: 1.1, color: 0x4F7D3C),
+            X("boss", "The Camp-Master", 48, hp: 3.0, dmg: 1.3, flees: false, immune: [.charm, .fear, .mez], named: true, color: 0x2E6B2E, size: 0.52),
+          ], camps: [["pawn", "pawn", "pawn", "pawn"], ["pawn", "pawn", "pawn", "legion", "legion"], ["boss", "legion", "pawn", "pawn"]], requires: "watch"),
+        T("crng3", "The Far Hedge", "A Ranger and a Druid: the ranger's own claim. Hedge-giants cross an open field toward you, and one blow from any of them is most of either of you. They must never arrive. Snare, root, burn, shoot, and give ground; between you there is always one more root. Old Bramble-Crown's bow is the prize.",
+          lv: 48, [.ranger, .druid], open: true, floor: grass, wall: wood, [
+            X("giant", "Hedge-Giant", 45, .giant, hp: 1.3, dmg: 2.0, flees: false, immune: [.charm], color: 0x708050, size: 0.6, speed: 3.3),
+            X("boss", "Old Bramble-Crown", 49, .giant, hp: 3.0, dmg: 2.2, flees: false, immune: [.charm, .fear, .mez], named: true, color: 0x506030, size: 0.76, speed: 3.4),
+          ], camps: [["giant"], ["giant", "giant"], ["boss", "giant"]], requires: "watch"),
+
+        // The druid's chain: a shaman, a cleric and a magician win it; the druid claims the last.
+        T("cdru1", "The Other Circle", "A Shaman alone, for a druid's sake. Their hedge-witches do what you do: mend the thrall and rot you. Slow the thrall and give it to your spirit, root one witch, poison the other past what she can mend, and feed on yourself for the mana. Grandmother Rue's sickle is a druid's.",
+          lv: 48, [.shaman], open: false, floor: 0x5A4040, wall: 0x241414, [
+            X("brute", "Circle Thrall", 44, hp: 1.3, dmg: 1.4, flees: false, color: 0x907050, size: 0.46, speed: 3.8),
+            X("oshm", "Hedge-Witch", 43, hp: 0.8, ab: ["mobheal", "mobdot"], color: 0x7FB0A0),
+            X("boss", "Grandmother Rue", 47, hp: 2.4, dmg: 1.0, ab: ["mobheal", "mobnuke", "mobdot"], flees: false, named: true, color: 0x905040, size: 0.5),
+          ], camps: [["brute"], ["brute", "oshm"], ["brute", "oshm"], ["boss", "brute"]], requires: "watch"),
+        T("cdru2", "The Tended Flame", "Cleric and Magician, for a druid's sake. Nobody here wears armour but the elemental. It stands in front, the cleric keeps it standing as if it were a knight, and the magician burns what it holds. If it falls, root everything and call another. The Kiln-Abbot's sandals are a druid's.",
+          lv: 48, [.cleric, .magician], open: false, floor: cave, wall: soot, [
+            X("brute", "Kiln-Brother", 44, f: "gob", hp: 1.1, dmg: 1.2, color: 0x905030, size: 0.44),
+            X("flame", "Kiln-Cantor", 44, f: "gob", hp: 0.7, ab: ["mobnuke"], color: 0xF09030),
+            X("boss", "The Kiln-Abbot", 48, f: "gob", hp: 3.0, dmg: 1.4, flees: false, immune: [.charm, .fear, .mez], named: true, color: 0xFFD040, size: 0.54),
+          ], camps: [["brute"], ["brute", "flame"], ["brute", "brute"], ["boss", "flame"]], requires: "watch"),
+        T("cdru3", "The Second Watch", "A Druid and a Shaman: the druid's own claim. The swarm again, and no recruits: the two of you stand in it yourselves. Thorns and skin on both, and the spirit in thorns too. The burrow-bulls are the danger: slow them, and let the gnawers die on you. The Burrow-Queen's crown is the prize.",
+          lv: 48, [.druid, .shaman], open: true, floor: grass, wall: wood, [
+            X("snake", "Deep Gnawer", 42, .animal, hp: 0.4, dmg: 0.55, flees: false, color: 0x806040, size: 0.26, speed: 4.8),
+            X("crawler", "Burrow-Bull", 44, .animal, hp: 1.1, dmg: 1.3, flees: false, color: 0x604030, size: 0.44),
+            X("boss", "The Burrow-Queen", 48, .animal, hp: 3.0, dmg: 1.3, flees: false, immune: [.root, .snare, .charm, .fear], named: true, color: 0x503020, size: 0.62),
+          ], camps: [["snake", "snake", "snake", "snake"], ["snake", "snake", "snake", "snake", "crawler"], ["boss", "snake", "snake", "snake", "crawler"]], requires: "watch"),
+
+        // The necromancer's chain: an enchanter, a shadow knight and a cleric win it; the necromancer claims the last.
+        T("cnec1", "The Dormitory", "An Enchanter alone, for a necromancer's sake. Five novices to a room and none will be led. Put the whole room to sleep in one breath, wake one, and let your animation and the choke have it. The Dormitory-Mother does not sleep; her novices do, for as long as you keep count. Her ring is a necromancer's.",
+          lv: 48, [.enchanter], open: false, floor: 0x4A6A6A, wall: 0x1F2E33, [
+            X("fwar", "Novice", 42, f: "frog", hp: 0.75, immune: [.charm], color: 0x3F8F6A),
+            X("mystic", "Novice-Mender", 43, f: "frog", hp: 0.65, ab: ["mobheal"], immune: [.charm], color: 0x8FD0C0),
+            X("boss", "The Dormitory-Mother", 46, f: "frog", hp: 2.0, dmg: 1.1, ab: ["mobnuke"], flees: false, immune: [.charm, .mez], named: true, color: 0xC0A020, size: 0.52),
+          ], camps: [["fwar", "fwar", "fwar"], ["fwar", "fwar", "fwar", "mystic"], ["boss", "fwar", "fwar", "fwar"]], requires: "watch"),
+        T("cnec2", "The Hard Dead", "Shadow Knight and Cleric, for a necromancer's sake. The wardens of this vault hit harder dead than they did alive. The knight holds, wards them and drinks; the cleric keeps him standing and banishes the shades, whose fear would send him running into the next room. The Vault-Warden's robe is a necromancer's.",
+          lv: 48, [.shadowKnight, .cleric], open: false, floor: crypt, wall: night, [
+            X("bknight", "Vault Warden", 45, .undead, hp: 1.2, dmg: 1.5, color: 0xB0B0A0, size: 0.44),
+            X("shade", "Vault Wailer", 44, .undead, hp: 0.7, ab: ["mobfear", "mobnuke"], color: 0x9090C0),
+            X("boss", "The Vault-Warden", 49, .undead, hp: 3.4, dmg: 1.6, ab: ["mobtap"], immune: [.mez, .charm, .fear], named: true, color: 0x7070C0, size: 0.6),
+          ], camps: [["bknight"], ["bknight", "shade"], ["bknight", "bknight"], ["boss", "shade"]], requires: "watch"),
+        T("cnec3", "Two Leashes", "A Necromancer and an Enchanter: the necromancer's own claim. Before each room stands a dead knight and a living champion, each worth three of what is inside. One of you asks the dead, the other the living. Send them in together, and mind both leashes: either one, loose, is the end of you. The Leash-Mistress's skull is the prize.",
+          lv: 48, [.necromancer, .enchanter], open: false, floor: crypt, wall: night, [
+            X("bknight", "Standing Dead", 46, .undead, f: "", hp: 1.6, dmg: 1.4, color: 0xB0B0A0, size: 0.46),
+            X("cguard", "Standing Champion", 46, f: "", hp: 1.6, dmg: 1.4, flees: false, color: 0x2F5F7F, size: 0.46),
+            X("skel", "Leashed Bones", 44, .undead, color: 0xD8D8C8),
+            X("shade", "Leashed Shade", 44, .undead, hp: 0.75, ab: ["mobnuke"], color: 0x9090C0),
+            X("boss", "The Leash-Mistress", 49, .undead, hp: 3.6, dmg: 1.5, ab: ["mobtap"], immune: [.mez, .charm, .fear], named: true, color: 0x50C050, size: 0.58),
+          ], camps: [["skel", "skel", "skel"], ["skel", "skel", "shade"], ["boss", "skel", "shade"]], loners: ["bknight", "cguard", "bknight"], requires: "watch"),
+
+        // The magician's chain: a wizard, a shaman and an enchanter win it; the magician claims the last.
+        T("cmag1", "The Breakwater", "A Wizard alone, for a magician's sake. One sea-giant at a time, each enormous, each closing its wounds while you catch your breath. So you may not catch it. Root, burn without pause, harvest the moment it is ready, and cast again before the roots give. The Breaker's rod is a magician's.",
+          lv: 48, [.wizard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
+            X("giant", "Sea-Giant", 44, .giant, hp: 1.2, dmg: 1.8, flees: false, immune: [.charm], color: 0x6090B0, size: 0.6, speed: 3.4, mend: 0.2),
+            X("boss", "The Breaker", 47, .giant, hp: 1.8, dmg: 2.0, flees: false, immune: [.charm, .fear], named: true, color: 0x4070A0, size: 0.72, speed: 3.5, mend: 0.25),
+          ], camps: [["giant"], ["giant"], ["boss"]], requires: "watch"),
+        T("cmag2", "The Proofed Hall", "Shaman and Enchanter, for a magician's sake. Spells slide off the haulers here, so neither of you will kill one. The animation and the spirit will: quicken them, strengthen them, slow what they fight and mend them while they work. The clerks behind are flesh. Sleep those. The Proof-Master's bracelet is a magician's.",
+          lv: 48, [.shaman, .enchanter], open: false, floor: cave, wall: soot, [
+            X("brute", "Proofed Hauler", 44, f: "gob", hp: 1.1, dmg: 1.2, flees: false, color: 0x705040, size: 0.44, magic: 0.3),
+            X("witch", "Hall Clerk", 43, f: "gob", hp: 0.7, ab: ["mobheal"], color: 0xA0D060),
+            X("boss", "The Proof-Master", 48, f: "gob", hp: 2.8, dmg: 1.3, flees: false, immune: [.charm, .fear, .mez], named: true, color: 0xFFD040, size: 0.54, magic: 0.3),
+          ], camps: [["brute"], ["brute", "witch"], ["brute", "brute"], ["boss", "witch"]], requires: "watch"),
+        T("cmag3", "The Smokehouse", "A Magician and a Wizard: the magician's own claim. Smoke-things, and a fist goes through them, so the elemental is only a wall. All the killing is fire and all of it is yours. The magician keeps the wall standing; the wizard burns, and stops before the smoke turns round. The Smoke-Father's robe is the prize.",
+          lv: 48, [.magician, .wizard], open: false, floor: 0x505058, wall: 0x202024, [
+            X("shade", "Smoke-Thing", 44, hp: 1.0, dmg: 1.2, flees: false, immune: [.charm], color: 0x8890A0, weapon: 0.25),
+            X("flame", "Smoke-Caller", 44, hp: 0.7, ab: ["mobnuke"], color: 0xF09030),
+            X("boss", "The Smoke-Father", 49, hp: 3.0, dmg: 1.4, flees: false, immune: [.charm, .fear, .mez], named: true, color: 0x606878, size: 0.6, weapon: 0.25),
+          ], camps: [["shade"], ["shade", "flame"], ["shade", "shade"], ["boss", "flame"]], requires: "watch"),
+
+        // The wizard's chain: a bard, a magician and a cleric win it; the wizard claims the last.
+        T("cwiz1", "Four Behind", "A Bard alone, for a wizard's sake. Bog-oxen, four at a time, far too strong to stand before and too slow to catch a marching song. Slow their hooves with the dirge, keep the chant on all four, and never stop walking. The Lead-Ox's bell is a wizard's.",
+          lv: 48, [.bard], open: true, floor: 0x4A6A5A, wall: 0x1F2E33, [
+            X("crawler", "Bog-Ox", 43, .animal, hp: 1.0, dmg: 1.5, flees: false, color: 0x6A6040, size: 0.44, speed: 3.2),
+            X("boss", "The Lead-Ox", 46, .animal, hp: 2.4, dmg: 1.6, flees: false, named: true, color: 0x405030, size: 0.58, speed: 3.3),
+          ], camps: [["crawler", "crawler"], ["crawler", "crawler", "crawler"], ["boss", "crawler", "crawler"]], requires: "watch"),
+        T("cwiz2", "The Aimed Fire", "Magician and Cleric, for a wizard's sake. Flamecallers who aim at whoever hurts them most, and rotters whose touch does not wash off. The elemental takes the front and the blame; the cleric cures the rot and mends whoever the fire finds. The Fire-Marshal's sash is a wizard's.",
+          lv: 48, [.magician, .cleric], open: false, floor: cave, wall: soot, [
+            X("ghoul", "Ash-Rotter", 44, .undead, hp: 1.1, ab: ["mobdot"], color: 0x7A9A7A),
+            X("flame", "Aimed Flamecaller", 44, hp: 0.7, ab: ["mobnuke"], color: 0xF09030),
+            X("boss", "The Fire-Marshal", 48, hp: 3.0, dmg: 1.3, ab: ["mobnuke"], flees: false, immune: [.charm, .fear, .mez], named: true, color: 0xD06020, size: 0.54),
+          ], camps: [["ghoul"], ["ghoul", "flame"], ["ghoul", "flame", "flame"], ["boss", "flame"]], requires: "watch"),
+        T("cwiz3", "The Pillar", "A Wizard and a Bard: the wizard's own claim. Glass hounds in fours, slow and brittle. The bard gathers them and walks them round; when all four are in one place the wizard brings the pillar down on them together. The Glass Emperor cannot be rooted. He can be outwalked. His staff is the prize.",
+          lv: 48, [.wizard, .bard], open: true, floor: 0x60685A, wall: 0x3A3A2A, [
+            X("wolf", "Glass Hound", 43, hp: 0.6, dmg: 1.2, flees: false, color: 0xA0D0E0, size: 0.34, speed: 3.3),
+            X("boss", "The Glass Emperor", 48, hp: 2.4, dmg: 1.9, flees: false, immune: [.root, .charm, .fear, .mez], named: true, color: 0x6090B0, size: 0.56, speed: 3.5),
+          ], camps: [["wolf", "wolf", "wolf", "wolf"], ["wolf", "wolf", "wolf", "wolf"], ["boss", "wolf", "wolf"]], requires: "watch"),
+
+        // The rogue's chain: a monk, a warrior and a bard win it; the rogue claims the last.
+        T("crog1", "The Banked Fires", "A Monk alone, for a rogue's sake. A warden at every fire, slow and far beyond you, and the runners you were sent for never stand apart from one. Throw from far off, let the runners outpace their warden, and lie down. Get up when the warden has gone home. The Night-Singer's mask is a rogue's.",
+          lv: 48, [.monk], open: true, floor: 0x6A5A4A, wall: soot, [
+            X("oguard", "Banked Warden", 56, hp: 1.5, dmg: 1.6, flees: false, color: 0x2F5F7F, size: 0.48, speed: 3.3),
+            X("gob", "Ember Runner", 43, color: 0xC07040, speed: 4.9),
+            X("boss", "The Night-Singer", 46, hp: 2.0, dmg: 1.0, ab: ["mobheal", "mobnuke"], flees: false, named: true, color: 0xFFD040, speed: 4.9),
+          ], camps: [["gob", "oguard"], ["gob", "gob", "oguard"], ["boss", "gob", "oguard"]], requires: "watch"),
+        T("crog2", "The Watchful Lord", "Warrior and Bard, for a rogue's sake. A lord with far more blood in him than two of you can spill quickly, and chanters who put it back. The warrior holds him and bashes the chant; the bard lulls the second chanter and slows the lord's hand. He drags back anyone who walks off to rest. His dirk is a rogue's.",
+          lv: 48, [.warrior, .bard], open: false, floor: stone, wall: dark, [
+            X("legion", "Lord's Man", 44, hp: 0.95, color: 0x6A6A5A),
+            X("oshm", "Lord's Chanter", 43, hp: 0.75, ab: ["mobheal"], color: 0x7FB0A0),
+            X("boss", "The Watchful Lord", 48, hp: 3.8, dmg: 1.3, flees: false, immune: [.charm, .fear, .mez], named: true, summons: true, color: 0x8A3030, size: 0.54),
+          ], camps: [["legion"], ["legion", "oshm"], ["boss", "oshm", "oshm"]], requires: "watch"),
+        T("crog3", "Front and Back", "A Rogue and a Monk: the rogue's own claim. Slab-backs: thick as a wall from the front and no quicker. The monk stands in front and is the only thing they look at; the rogue stands behind and does the killing. If one turns round, evade, and let the monk take it back. The Slab-King's cloak is the prize.",
+          lv: 48, [.rogue, .monk], open: false, floor: stone, wall: dark, [
+            X("brute", "Slab-Back", 44, hp: 1.6, dmg: 1.0, flees: false, color: 0x807870, size: 0.48, speed: 3.6),
+            X("boss", "The Slab-King", 49, hp: 3.8, dmg: 1.2, flees: false, immune: [.charm, .fear, .mez], named: true, color: 0x605850, size: 0.62, speed: 3.6),
+          ], camps: [["brute"], ["brute", "brute"], ["boss", "brute"]], requires: "watch"),
+
+        // What the gear is for: the Sleepless King for the warrior's and the enchanter's, and four more
+        // fights that each want three classes' pieces, so every class's gear is wanted somewhere.
         T("sleepless", "The Sleepless King", "Six of you, at the top, and no trick to it. The King hits harder than any tank has been asked to stand, and calls two of his guard each time he is hurt. A warrior in the commissions' gear will stand long enough; an enchanter in hers will keep the guard asleep. Come dressed for it.",
           lv: 48, [], open: false, floor: 0x3A3448, wall: 0x14101C, [
             X("legion", "Sleepless Guard", 49, hp: 1.2, dmg: 1.3, color: 0x606080),
             X("boss", "The Sleepless King", 54, hp: 10.0, dmg: 3.8, flees: false, immune: [.mez, .charm, .fear, .root, .stun], named: true, color: 0x8060C0, size: 0.8, calls: ("legion", 2)),
           ], camps: [["legion", "legion"], ["boss", "legion", "legion"]], party: 6, requires: "watch"),
+        T("choir", "The Lightless Choir", "Six of you, at the top. The Choirmaster sings, and the song hurts everyone in the hall at once, again and again. Under half his health he mends himself while he sings, faster than six in plain gear can hurt him. The cleric's, the paladin's and the druid's commissions were made against him. Come dressed for it.",
+          lv: 48, [], open: false, floor: 0x2A2838, wall: 0x0E0C16, [
+            X("shade", "Chorister", 49, .undead, hp: 1.0, dmg: 1.1, color: 0x7070A0),
+            X("boss", "The Choirmaster", 54, hp: 9.0, dmg: 2.2, ab: ["dirge"], flees: false, immune: [.mez, .charm, .fear, .root, .stun], named: true, color: 0x9080D0, size: 0.8, rally: 3.5),
+          ], camps: [["shade", "shade"], ["boss", "shade", "shade"]], party: 6, requires: "watch", bane: true),
+        T("tithe", "The Tithe-Taker", "Six of you, at the top. The Tithe-Taker takes a tithe of blood from whoever stands in front. Under half his health he closes his wounds faster than six in plain gear can open them. The shadow knight's, the necromancer's and the shaman's commissions were made against him. Come dressed for it.",
+          lv: 48, [], open: false, floor: 0x403030, wall: 0x180E0E, [
+            X("legion", "Tithe-Collector", 49, hp: 1.1, dmg: 1.2, color: 0x806060),
+            X("boss", "The Tithe-Taker", 54, hp: 8.0, dmg: 2.6, ab: ["mobtap"], flees: false, immune: [.mez, .charm, .fear, .root, .stun], named: true, color: 0xA04040, size: 0.8, rally: 5),
+          ], camps: [["legion", "legion"], ["boss", "legion"]], party: 6, requires: "watch", bane: true),
+        T("colossus", "The Glass Colossus", "Six of you, at the top. Spells slide off the Colossus like rain off a window. Under half its health the cracks close faster than plain steel can make them. Only edges, fists and arrows mark it, and the monk's, the rogue's and the ranger's commissions were made against it. Come dressed for it.",
+          lv: 48, [], open: false, floor: 0x506070, wall: 0x182028, [
+            X("legion", "Glass Attendant", 49, hp: 1.1, dmg: 1.2, color: 0xA0C0D0, magic: 0.3),
+            X("boss", "The Glass Colossus", 54, .giant, hp: 8.0, dmg: 2.4, flees: false, immune: [.mez, .charm, .fear, .root, .stun, .snare], named: true, color: 0xC0E0F0, size: 0.84, magic: 0.1, rally: 7),
+          ], camps: [["legion", "legion"], ["boss", "legion"]], party: 6, requires: "watch", bane: true),
+        T("smoke", "The Smoke That Walks", "Six of you, at the top. A blade goes through the Smoke and comes out clean. Fire does not. Under half its health it gathers itself again faster than plain fire can burn it. The wizard's, the magician's and the bard's commissions were made against it, and the bard's horn quickens every spell. Come dressed for it.",
+          lv: 48, [], open: false, floor: 0x383840, wall: 0x101014, [
+            X("shade", "Wisp of the Smoke", 49, hp: 1.0, dmg: 1.1, color: 0x8890A0, weapon: 0.3),
+            X("boss", "The Smoke That Walks", 54, hp: 8.0, dmg: 2.4, flees: false, immune: [.mez, .charm, .fear, .root, .stun, .snare], named: true, color: 0x505868, size: 0.84, weapon: 0.1, rally: 2),
+          ], camps: [["shade", "shade"], ["boss", "shade"]], party: 6, requires: "watch", bane: true),
     ])
 
     /// Endgame fights a guild must take on with the group alone: no helpers outside it.
-    public static let noHelpers: Set<String> = ["sleepless", "spine2", "spine3"]
+    public static let noHelpers: Set<String> = ["sleepless", "choir", "tithe", "colossus", "smoke", "spine2", "spine3"]
     /// A commission can be won again and again, each time harder, each time for a stronger copy of its
     /// piece; this is the last rank it climbs to.
     public static let topRank = 5
 
+    /// The fights the commissions' gear is for, and the three classes whose pieces each one wants.
+    public static let gearChecks: [(id: String, classes: [ClassKind])] = [
+        ("sleepless", [.warrior, .enchanter]), ("choir", [.cleric, .paladin, .druid]), ("tithe", [.shadowKnight, .necromancer, .shaman]),
+        ("colossus", [.monk, .rogue, .ranger]), ("smoke", [.wizard, .magician, .bard]),
+    ]
+
     /// The commissions' gear, keyed by the scenario that gives it. Each piece is for one class only.
-    public static let commissionGear: [LootItem] = [
+    /// Every piece but the warrior's and the enchanter's is also made against the fight that wants it:
+    /// a third more damage dealt there and a tenth less taken, for each piece worn.
+    public static let commissionGear: [LootItem] = commissionPieces.map { it in
+        guard let check = gearChecks.first(where: { $0.id != "sleepless" && $0.classes.contains { c in it.classes == [c] } }) else { return it }
+        var it = it
+        it.bane = Bane(tag: check.id, deal: 0.3, take: 0.1)
+        return it
+    }
+    private static let commissionPieces: [LootItem] = [
         D("cwar1", "Legate's Iron Vambraces", .arms, "WAR", ac: 26, hp: 140, [.sta: 18, .str: 12]),
         D("cwar2", "Thornmoor Warden's Girdle", .waist, "WAR", ac: 16, hp: 120, haste: 0.15, [.sta: 14, .agi: 12]),
         D("cwar3", "The Unbroken Bulwark", .offhand, "WAR", ac: 40, hp: 180, [.sta: 22, .str: 8], click: "unbroken"),
         D("cenc1", "Mirror-Court Earring", .ear, "ENC", hp: 100, mana: 200, [.cha: 20, .int: 12], focus: .castHaste(0.30)),
         D("cenc2", "Shroud of Still Minds", .chest, "ENC", ac: 18, hp: 130, mana: 240, [.cha: 24, .int: 16], focus: .buffExtend(0.40)),
         D("cenc3", "Crown of the Sleeping World", .head, "ENC", ac: 14, hp: 120, mana: 220, [.cha: 28, .int: 12], click: "stillmind", focus: .buffHaste(0.35)),
+
+        D("cclr1", "Parched Prior's Censer", .offhand, "CLR", hp: 100, mana: 220, [.wis: 22, .sta: 10], caster: true, focus: .castHaste(0.30)),
+        D("cclr2", "Road-Warden's Mantle", .shoulders, "CLR", ac: 18, hp: 130, mana: 200, [.wis: 20, .sta: 12], focus: .buffExtend(0.40)),
+        D("cclr3", "The Bell-Warden's Mace", .weapon, "CLR", hp: 120, mana: 220, [.wis: 26, .sta: 12], w: (.blunt, 14, 28), click: "tolling", focus: .buffHaste(0.35)),
+        D("cshm1", "Old Lurker's Fetish", .offhand, "SHM", hp: 100, mana: 210, [.wis: 22, .sta: 10], caster: true, focus: .castHaste(0.30)),
+        D("cshm2", "Gardener's Kilt", .legs, "SHM", ac: 20, hp: 140, mana: 200, [.wis: 20, .sta: 14], focus: .buffExtend(0.40)),
+        D("cshm3", "Mask of the Long Winter", .face, "SHM", ac: 10, hp: 120, mana: 220, [.wis: 26, .sta: 12], click: "longwinter"),
+        D("cbrd1", "Fleet Annic's Bracers", .wrist, "BRD", ac: 14, hp: 120, haste: 0.15, [.dex: 16, .cha: 14]),
+        D("cbrd2", "Curator's Cloak", .back, "BRD", ac: 14, hp: 130, mana: 120, [.cha: 22, .sta: 12]),
+        D("cbrd3", "The Drove-Mother's Horn", .neck, "BRD", hp: 140, mana: 100, [.cha: 28, .dex: 12], click: "drovehorn"),
+        D("cmnk1", "Under-Bursar's Wraps", .weapon, "MNK", hp: 100, [.str: 14, .dex: 16], w: (.fist, 11, 22), proc: "tallystrike"),
+        D("cmnk2", "Twice-Sworn Sash", .waist, "MNK", ac: 14, hp: 150, haste: 0.15, [.sta: 18, .agi: 14]),
+        D("cmnk3", "Master Coal's Headband", .head, "MNK", ac: 16, hp: 150, [.str: 18, .agi: 16], click: "coalfist"),
+        D("cpal1", "Chief Mourner's Helm", .head, "PAL", ac: 24, hp: 150, mana: 80, [.sta: 18, .wis: 12]),
+        D("cpal2", "Provost's Breastplate", .chest, "PAL", ac: 38, hp: 190, mana: 80, [.sta: 22, .str: 10]),
+        D("cpal3", "The Raiser-King's Blade", .weapon, "PAL", hp: 120, mana: 80, [.str: 14, .sta: 14, .wis: 10], w: (.blade, 14, 26), proc: "raiserbane", click: "kingsrest"),
+        D("cshd1", "Master of Arms' Greaves", .legs, "SHD", ac: 28, hp: 160, [.sta: 20, .str: 12]),
+        D("cshd2", "Pit-Lord's Gorget", .neck, "SHD", ac: 12, hp: 140, mana: 90, [.sta: 16, .int: 14]),
+        D("cshd3", "Hrodd's Edge", .weapon, "SHD", hp: 120, [.str: 18, .sta: 14], w: (.great, 30, 42), proc: "hroddthirst", click: "twoshields"),
+        D("crng1", "Trapper-Queen's Quiver-Strap", .shoulders, "RNG", ac: 16, hp: 120, mana: 80, haste: 0.15, [.dex: 20, .str: 10]),
+        D("crng2", "Camp-Master's Cloak", .back, "RNG", ac: 14, hp: 130, mana: 90, [.dex: 16, .agi: 14, .sta: 10]),
+        D("crng3", "Old Bramble-Crown's Bow", .ranged, "RNG", hp: 100, [.dex: 22, .str: 12], click: "bramblecrown", bow: (24, 40)),
+        D("cdru1", "Grandmother Rue's Sickle", .weapon, "DRU", hp: 100, mana: 200, [.wis: 22, .sta: 10], w: (.blade, 10, 28), focus: .castHaste(0.30)),
+        D("cdru2", "Kiln-Abbot's Sandals", .feet, "DRU", ac: 12, hp: 120, mana: 190, [.wis: 20, .sta: 12], focus: .buffExtend(0.40)),
+        D("cdru3", "Crown of the Second Watch", .head, "DRU", ac: 14, hp: 130, mana: 220, [.wis: 26, .sta: 12], click: "secondwatch"),
+        D("cnec1", "Dormitory-Mother's Ring", .ring, "NEC", hp: 110, mana: 200, [.int: 22, .sta: 10], focus: .castHaste(0.30)),
+        D("cnec2", "Vault-Warden's Robe", .chest, "NEC", ac: 16, hp: 140, mana: 240, [.int: 24, .sta: 14], focus: .buffExtend(0.40)),
+        D("cnec3", "The Leash-Mistress's Skull", .offhand, "NEC", hp: 120, mana: 220, [.int: 26, .sta: 12], caster: true, click: "leashrot"),
+        D("cmag1", "The Breaker's Rod", .weapon, "MAG", hp: 110, mana: 200, [.int: 22, .sta: 10], w: (.staff, 26, 44), proc: "breakerfire"),
+        D("cmag2", "Proof-Master's Bracelet", .wrist, "MAG", ac: 8, hp: 110, mana: 190, [.int: 20, .sta: 12], focus: .castHaste(0.30)),
+        D("cmag3", "Robe of the Smoke-Father", .chest, "MAG", ac: 16, hp: 140, mana: 240, [.int: 26, .sta: 14], click: "smokefire"),
+        D("cwiz1", "The Lead-Ox's Bell", .neck, "WIZ", hp: 110, mana: 210, [.int: 22, .sta: 10], focus: .castHaste(0.30)),
+        D("cwiz2", "Fire-Marshal's Sash", .waist, "WIZ", ac: 8, hp: 120, mana: 220, [.int: 24, .sta: 12]),
+        D("cwiz3", "The Glass Emperor's Staff", .weapon, "WIZ", hp: 110, mana: 240, [.int: 28, .sta: 10], w: (.staff, 26, 44), click: "glassfall"),
+        D("crog1", "Night-Singer's Mask", .face, "ROG", ac: 10, hp: 120, haste: 0.15, [.dex: 18, .agi: 14]),
+        D("crog2", "The Watchful Lord's Dirk", .weapon, "ROG", hp: 100, [.dex: 18, .agi: 14], w: (.pierce, 12, 21), proc: "watchfulbite"),
+        D("crog3", "Slab-King's Cloak", .back, "ROG", ac: 16, hp: 150, [.dex: 20, .agi: 16, .sta: 12], click: "slabshadow"),
     ]
 }

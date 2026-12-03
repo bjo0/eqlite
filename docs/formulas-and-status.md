@@ -38,6 +38,8 @@ druid 9, cloth casters 7. A level-30 caster with 100 in the casting stat has 660
 | Double attack | 5%, named 20% |
 | Damage taken | × `weapon` for blows, × `magic` for spells and lingering damage (both 1 unless the template says otherwise) |
 | Mending | `mend` × L health a second, fighting or not (0 unless the template says otherwise) |
+| Rally | `rally` × L health a second, only while under half health (the commissions' gear-check fights) |
+| Made against it | gear with a bane for this enemy: its wearer and their pet deal 30% more for each piece worn, and the wearer takes 10% less (never more than 60% less) |
 | Pack animals | kin of an animal join at once, with no notice delay; never against a druid or ranger |
 
 The Sundered Reach uses these: stone takes 8% from weapons and mends 1.1 × L; glass takes 20% from

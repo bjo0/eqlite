@@ -22,11 +22,16 @@ public struct MobTemplate {
     public var weapon = 1.0, magic = 1.0
     /// Health it gets back every second, fighting or not, for each of its levels.
     public var mend = 0.0
+    /// Health it gets back every second for each of its levels, but only while under half its health:
+    /// a wall in the middle of the fight that only enough damage at once breaks through.
+    public var rally = 0.0
     /// The share of a spell's damage it shrugs off, by element. Below zero it is hurt more. A
     /// status spell of that element is also resisted more (or less) often: see `Simulation.resisted`.
     public var resist: [Element: Double] = [:]
     /// Others it calls to its side each time it loses another quarter of its health: which kind, and how many.
     public var calls: (key: String, count: Int)?
+    /// The enemy it belongs to, for gear made against that enemy (see `Bane`).
+    public var bane: String?
 
     /// What the one looking at it should know before choosing who to bring, in plain words.
     public var traits: [String] {
@@ -34,7 +39,9 @@ public struct MobTemplate {
         if weapon < 0.75 { t.append("weapons barely mark it") }
         if magic < 0.75 { t.append("spells slide off it") }
         if mend > 0 { t.append("closes its own wounds") }
+        if rally > 0 { t.append("heals itself fast once under half its health") }
         if calls != nil { t.append("calls others to it as it weakens") }
+        if bane != nil { t.append("commission gear is made against it") }
         let shrugs = Element.allCases.filter { (resist[$0] ?? 0) >= 0.2 }.map { $0.label }
         if !shrugs.isEmpty { t.append("shrugs off " + shrugs.joined(separator: " and ")) }
         let weak = Element.allCases.filter { (resist[$0] ?? 0) < 0 }.map { $0.label }

@@ -20,6 +20,8 @@ public struct LootItem {
     public var proc: String?, procLevel = 1, click: String?
     /// A standing bonus to the wearer's spellcasting.
     public var focus: Focus?
+    /// A bonus that only counts against one enemy (see `Bane`).
+    public var bane: Bane?
 
     /// Plain weapons of the source game, in damage per second, by kind. Unique weapons keep their
     /// advantage over these when converted to this game's damage scale.
@@ -48,6 +50,16 @@ public struct LootItem {
 }
 
 /// Worn bonuses to spellcasting. Only the best of each kind counts.
+/// Gear made against one enemy: while fighting that enemy and its own, the wearer deals this much
+/// more damage (their pets too) and takes this much less. Pieces add up. Worth nothing anywhere else.
+public struct Bane {
+    public let tag: String      // the scenario whose monsters it is made against
+    public let deal: Double, take: Double
+    public var label: String {
+        "against \(World.scenario(tag)?.name ?? tag): \(Int((deal * 100).rounded()))% more damage dealt, \(Int((take * 100).rounded()))% less taken"
+    }
+}
+
 public enum Focus {
     case castHaste(Double)     // spells of two seconds or more are cast this much faster
     case buffHaste(Double)     // lasting beneficial spells are cast this much faster
@@ -161,6 +173,23 @@ public enum Loot {
         // The commissions' gear (Trials.swift). Ours.
         E("unbroken", "Unbroken", cd: 300, tgt: .me, [.st(.rune, 5400, 700)], "Absorbs the next 700 damage you take. Five minute cooldown.")
         E("stillmind", "Still Mind", cast: 1.5, cd: 60, [.st(.mez, 30)], "Puts the monster to sleep for half a minute, if it can sleep. A minute to come ready again.")
+        E("tolling", "The Tolling", cd: 300, tgt: .me, [.st(.rune, 5400, 500)], "Absorbs the next 500 damage you take. Five minute cooldown.")
+        E("longwinter", "Long Winter", cast: 1.5, cd: 40, [.dmg(150, 0), .st(.dot, 36, 30)], "150 damage, then 180 every six seconds for 36 seconds. Forty seconds to come ready again.")
+        E("drovehorn", "The Drove-Mother's Call", cd: 90, tgt: .group, [.st(.castHaste, 60, 0.25)], "The party's spells of three seconds or more are cast 25% faster for a minute. A minute and a half to come ready again.")
+        E("tallystrike", "Tally-Strike", [.dmg(240, 0)], "240 damage.")
+        E("coalfist", "Coal-Fist", cd: 120, tgt: .me, [.st(.atk, 45, 0.3)], "You hit 30% harder for 45 seconds. Two minutes to come ready again.")
+        E("raiserbane", "Raiser's Bane", [.dmg(120, 0), .dmgVs(.undead, 300, 0)], "120 damage, and 300 more to the undead.")
+        E("kingsrest", "King's Rest", cd: 120, tgt: .group, [.st(.rune, 5400, 400)], "Absorbs the next 400 damage each of the party takes. Two minutes to come ready again.")
+        E("hroddthirst", "Hrodd's Thirst", [.lifetap(280, 0)], "Takes 280 health from the monster and gives it to you.")
+        E("twoshields", "Second Shield", cast: 1, cd: 75, [.st(.atk, 60, -0.15)], "The monster hits 15% less hard for a minute. Seventy-five seconds to come ready again.")
+        E("bramblecrown", "Bramble-Crown's Draw", cd: 120, tgt: .me, [.st(.atk, 45, 0.3)], "You hit 30% harder for 45 seconds. Two minutes to come ready again.")
+        E("secondwatch", "The Second Watch", cast: 2, cd: 90, tgt: .group, [.st(.regen, 60, 25)], "The party regains 25 health a second for a minute. A minute and a half to come ready again.")
+        E("leashrot", "Leash-Rot", cast: 1.5, cd: 40, [.st(.dot, 48, 45)], "270 damage every six seconds for 48 seconds. Forty seconds to come ready again.")
+        E("breakerfire", "Breaker's Fire", [.dmg(300, 0)], "300 damage.")
+        E("smokefire", "Smoke-Father's Fire", cast: 1.5, cd: 30, [.dmg(650, 0)], "650 damage. Half a minute to come ready again.")
+        E("glassfall", "Glassfall", cast: 2, cd: 45, [.dmg(900, 0)], "900 damage. Forty-five seconds to come ready again.")
+        E("watchfulbite", "The Lord's Bite", [.dmg(260, 0)], "260 damage.")
+        E("slabshadow", "Slab-King's Shadow", cd: 120, tgt: .me, [.st(.haste, 45, 0.3)], "You attack 30% faster for 45 seconds. Two minutes to come ready again.")
         // Click effects.
         E("ward", "Wyrmscale Ward", cd: 600, tgt: .me, [.st(.rune, 5400, 350)], "Absorbs the next 350 damage you take. Ten minute cooldown.")  // Rune IV
         return l

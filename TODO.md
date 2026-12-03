@@ -14,7 +14,6 @@ takes the next number (62) and goes under the category it fits.
 - 46. Local network multiplayer
 
 **Content**
-- 52. Commissions: the other twelve classes' chains and their gear checks (after the first slice is played)
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
 **Design**
@@ -62,22 +61,20 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   gear right beside the raids'?
 - **Party cards (51).** Health and mana bars show the raw numbers; each pet has its own health bar
   under its owner. Not yet looked at in the app.
-- **Commissions (52), first slice.** Gear for one class, won by others, at 48 to 50. The Long Watch
-  (a druid keeps six level-14 recruits alive against a swarm with thorns, skin and heals) opens
-  the rest, and afterwards Edda explains power-levelling with a druid helper. Built: the Warrior's
-  chain (Shadow Knight solo, Ranger + Paladin, then Warrior + Shadow Knight to claim) and the
-  Enchanter's (Magician solo, Necromancer + Wizard, then Enchanter + Magician to claim), each piece
-  locked to the class it is for and given once to the guild. The Sleepless King is the gear check:
-  on stock scripts the stock six at 50 lose it every time in plain gear or with only one class's
-  pieces, and win three in five with both (`simcheck gearcheck`). The chain trials are a floor on
-  stock scripts as usual (most lose). Still to build, once this slice has been played: the other
-  twelve classes' chains, with every class feeding someone, and gear checks for them.
-  Agreed feeders: Cleric from Paladin, Druid, Necromancer; Shaman from Necromancer, Ranger, Rogue;
-  Bard from Ranger, Rogue, Wizard; Monk from Shadow Knight, Rogue, Paladin; Paladin from Cleric,
-  Warrior, Bard; Shadow Knight from Warrior, Shaman, Enchanter; Ranger from Druid, Bard, Monk; Druid
-  from Shaman, Cleric, Magician; Necromancer from Shadow Knight, Enchanter, Cleric; Magician from
-  Wizard, Shaman, Enchanter; Wizard from Magician, Cleric, Bard; Rogue from Monk, Warrior, Bard.
-  Is the shape right? Is the Watch a good first lesson, and does the Sleepless King need the gear?
+- **Commissions (52).** Gear for one class, won by others, at 48 to 50. The Long Watch (a druid
+  keeps six level-14 recruits alive against a swarm with thorns, skin and heals) opens the rest,
+  and afterwards Edda explains power-levelling with a druid helper. All fourteen classes have a
+  chain of three now (solo, pair, claim), each piece locked to the class it is for, and every class
+  solos once for somebody else. Five fights are what the gear is for: the Sleepless King (warrior,
+  enchanter), the Lightless Choir (cleric, paladin, druid), the Tithe-Taker (shadow knight,
+  necromancer, shaman), the Glass Colossus (monk, rogue, ranger) and the Smoke That Walks (wizard,
+  magician, bard). The four new ones heal themselves fast under half their health, and the twelve
+  new classes' pieces are made against their fight (30% more damage dealt there and 10% less taken,
+  for each piece). On stock scripts each is lost in plain gear or with one class's pieces and won
+  with all three (`simcheck gearcheck`). The chain trials are a floor on stock scripts as usual
+  (most lose). None of it has been played. Is the shape right (solo, pair, claim)? Is the Watch a
+  good first lesson? Do the fights read as needing the gear, and is "made against one enemy" a
+  bonus you want on gear, or does it feel like a key for a lock?
 - **Endgame pacing (53).** Three things. (1) The Sleepless King and the last two Wyrmspine raids
   (The Hall of the Brood, The Open Sky) take the group alone: no helpers; the adventure list marks
   them "no helpers". (2) Once anyone reaches 50, everyone learns faster: a seventh more experience
@@ -160,38 +157,6 @@ pauses are too long and too important for play over the internet to work.
 
 ## Content
 
-### 52. Commissions: the other twelve classes
-
-What a commission is: gear made for one class and won by others. At 48 to 50 a class's three best
-pieces come from a chain of three short trials that the class itself cannot do alone: one of its
-feeder classes wins the first piece solo, the other two win the second as a pair, and the class
-claims the third beside a feeder. Each piece is locked to the class it is for. The point is to
-give every class a reason to be levelled for somebody else's sake, and a guild a reason to hold
-all fourteen. The Long Watch opens the chains; the Sleepless King is the fight that cannot be won
-without the gear. Since to-do 53 a chain can be won again at a higher rank for a stronger piece.
-
-Built (the first slice, waiting on a play-test): the Long Watch, the Warrior's chain, the
-Enchanter's chain, and the Sleepless King as their gear check.
-
-Left to build, and all this number now means: the same for the other twelve classes.
-- Twelve chains of three trials each (36 trials, 36 pieces of gear, a briefing for each), using the
-  feeders already agreed: Cleric from Paladin, Druid, Necromancer; Shaman from Necromancer, Ranger,
-  Rogue; Bard from Ranger, Rogue, Wizard; Monk from Shadow Knight, Rogue, Paladin; Paladin from
-  Cleric, Warrior, Bard; Shadow Knight from Warrior, Shaman, Enchanter; Ranger from Druid, Bard,
-  Monk; Druid from Shaman, Cleric, Magician; Necromancer from Shadow Knight, Enchanter, Cleric;
-  Magician from Wizard, Shaman, Enchanter; Wizard from Magician, Cleric, Bard; Rogue from Monk,
-  Warrior, Bard.
-- New fights that check for the new gear, as the Sleepless King checks for the first two classes':
-  each needing a few classes' pieces, so that every class's gear is wanted somewhere.
-
-Not to start until the first slice has been played, because the answers change what gets built
-twelve more times: is the shape right (solo, pair, claim), is the Watch a good first lesson, and
-does the Sleepless King really need the gear?
-
-Decided (3 December 2026): commissions keep fights of their own, like the Sleepless King, each
-made to need a few classes' commission gear. The five raids at 50 (to-do 58) stay as they are and
-are not tuned around commission gear; commissions are a separate track beside them.
-
 ### 54. Sathrene and the Hush: soft caps and the endgame again
 
 **Postponed.** Barry's decision, 3 December 2026: no work on the game past level 50 until he has
@@ -267,6 +232,55 @@ Proposals from the first pass, none built, for Barry to pick from:
 ---
 
 # Done
+
+## Content
+
+### 52. Commissions: the other twelve classes
+
+What a commission is: gear made for one class and won by others. At 48 to 50 a class's three best
+pieces come from a chain of three short trials that the class itself cannot do alone: one of its
+feeder classes wins the first piece solo, the other two win the second as a pair, and the class
+claims the third beside its soloist. Each piece is locked to the class it is for. The point is to
+give every class a reason to be levelled for somebody else's sake, and a guild a reason to hold
+all fourteen. The Long Watch opens the chains. Since to-do 53 a chain can be won again at a higher
+rank for a stronger piece.
+
+Done on 3 December 2026, before the first slice was played (Barry's call). Waiting on a play-test.
+- Twelve more chains (36 trials, 36 pieces, a briefing each) in `Trials.swift`, on the agreed
+  feeders. Who solos was chosen so that each of the fourteen classes solos exactly once: Cleric's
+  chain is Paladin, then Druid + Necromancer; Shaman's is Necromancer, then Ranger + Rogue; Bard's
+  is Ranger, then Rogue + Wizard; Monk's is Rogue, then Shadow Knight + Paladin; Paladin's is
+  Cleric, then Warrior + Bard; Shadow Knight's is Warrior, then Shaman + Enchanter; Ranger's is
+  Druid, then Bard + Monk; Druid's is Shaman, then Cleric + Magician; Necromancer's is Enchanter,
+  then Shadow Knight + Cleric; Magician's is Wizard, then Shaman + Enchanter; Wizard's is Bard,
+  then Magician + Cleric; Rogue's is Monk, then Warrior + Bard. The claim is the class with its
+  soloist. Every claim piece has a click.
+- Four more gear-check fights for six, no helpers, beside the Sleepless King (decided 3 December:
+  commissions keep fights of their own, and the five raids at 50 are not tuned around this gear):
+  the Lightless Choir (cleric, paladin, druid), the Tithe-Taker (shadow knight, necromancer,
+  shaman), the Glass Colossus (monk, rogue, ranger; spells slide off it) and the Smoke That Walks
+  (wizard, magician, bard; weapons pass through it). With the King, every class's gear is wanted
+  somewhere (`World.gearChecks`).
+- How the four are tuned, from Barry's suggestions while it was being built. Each boss rallies: it
+  heals itself fast once under half its health (`rally` on a monster), so a group without enough
+  damage sticks at half. And each of the 36 new pieces is made against its fight (`Bane`): the
+  wearer and their pet deal 30% more there for each piece worn and the wearer takes 10% less,
+  worth nothing anywhere else. The Warrior's and Enchanter's pieces and the Sleepless King are as
+  they were. Resist gear was the other idea for a check and is not used here.
+- Scripted adventurers now use a click that helps the whole party, in a fight (the bard's horn, the
+  paladin's and druid's claim pieces).
+- `simcheck gearcheck` runs all five fights with a six that holds the classes each wants: plain,
+  each one class's pieces alone, and all. Every fight is lost without its gear and won with it
+  (the King three in five, the other four five in five; the paladin's pieces alone win the Choir
+  one time in five). `--hp`, `--dmg`, `--mend`, `--rally` try a different boss. `simcheck prizes`
+  checks every chain has its piece and its briefing.
+- On stock scripts most chain trials are lost, as the first six are: stock scripts do not hide,
+  kite, charm or feign. Won there: the Shaman's pair every time, the Magician's pair two times in three, and the
+  Druid's claim one time in three. Not judged by the harness, so not known to be winnable by hand: the solos
+  that depend on sneaking, feigning, kiting or charming (Monk's, Rogue's, Wizard's, Necromancer's,
+  Magician's, Bard's, Ranger's first trials) and the Necromancer's claim.
+- Briefings recorded with acting directions in `Assets/Voice/acting.txt`, the first slice's
+  re-recorded to match: 144 lines for 10,823 credits.
 
 ## Characters
 

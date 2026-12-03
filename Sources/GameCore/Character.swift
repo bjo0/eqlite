@@ -295,6 +295,16 @@ public struct Character: Codable, Identifiable {
         }
         return f
     }
+    /// Worn bonuses against one enemy, by that enemy's tag: every piece adds, and no more than
+    /// three fifths of a blow is ever turned aside.
+    public var bane: [String: (deal: Double, take: Double)] {
+        var out: [String: (deal: Double, take: Double)] = [:]
+        for b in gear.values.compactMap({ $0.bane }) {
+            let was = out[b.tag] ?? (0, 0)
+            out[b.tag] = (was.deal + b.deal, min(0.6, was.take + b.take))
+        }
+        return out
+    }
     /// The weapon's proc, if this character is high enough for it to work.
     public var proc: Ability? { self[.weapon].flatMap { level >= $0.procLevel ? $0.proc : nil } }
     public func learnedAt(_ id: String) -> Int { cls.info.abilities.first { $0.0 == id }?.1 ?? 1 }
