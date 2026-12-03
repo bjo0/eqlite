@@ -114,6 +114,7 @@ Examples, free to be used. Direction is in brackets as in `Assets/Voice/acting.t
   both were. Early guilds are small, so lines for one speaker matter most.
 - **The elemental, the skeletons and a charmed monster** never speak. They are talked about.
 - **One guild.** There is one of each class, so "the wizard" is always the same man.
+- **Sable is a woman** ("she"). The world has no races, and its days of the week are ours.
 - **Voices.** Each line gets its direction in `acting.txt` when it is written, not later.
 
 ## The fourteen
@@ -165,7 +166,7 @@ exchange is.
 - Wynne: a sister in the work. Wishes she would pray less briskly.
 - Rowan: has explained to him, kindly, twice, that one does not leave.
 - Uthek: listens to every proverb and writes some down.
-- Sable: took the feigning for a death the first time and said the words over them.
+- Sable: took the feigning for a death the first time and said the words over her.
 - Fitch: believes he can be reformed. He lets her believe it.
 - Bryn: sees nothing to correct, which is rare.
 - Lark: asks her not to embroider. Is embroidered.
@@ -236,13 +237,13 @@ exchange is.
 
 ### Sable
 - Garrick: solid.
-- Thea: prayed over them once. It was a nice prayer. Stayed down for it.
+- Thea: prayed over her once. It was a nice prayer. Stayed down for it.
 - Corvane: watches too closely.
-- Wynne: stepped on their hand. On purpose.
+- Wynne: stepped on her hand. On purpose.
 - Rowan: loud.
 - Uthek: good company. Neither has said so.
 - Fitch: tried the robe's pockets. There are no pockets.
-- Bryn: the only one who can find them when they are still.
+- Bryn: the only one who can find her when she is still.
 - Lark: wrote a song about the lying down. It is long.
 - Lucan: mesmerized things also lie still. Not the same.
 - Aldous: wakes what Sable put to rest.
@@ -271,7 +272,7 @@ exchange is.
 - Wynne: stays out of her way and carries her own bandages for that reason.
 - Rowan: a woodsman who misses people. She is one who does not, much.
 - Uthek: the proverbs are sound about weather.
-- Sable: knows where they are. Has never said.
+- Sable: knows where she is. Has never said.
 - Fitch: knows where he is too. And what is in his left boot.
 - Lark: went red when the song had her name in it.
 - Lucan: the animals do not like him, and she goes by that.

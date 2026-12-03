@@ -22,9 +22,8 @@ takes the next number (74) and goes under the category it fits.
 - 72. What the game teaches a child who plays it (aims settled; nothing built)
 
 **Humor and music**
-- 64. A writers' guide for the humor, and what the fourteen think of each other (written; waiting on Barry's read)
-- 65. Remarks: the adventurers say something after a fight (after 64)
-- 66. Lark's songbook: the words (after 64)
+- 65. Remarks: the adventurers say something after a fight (64 is done; free to start)
+- 66. Lark's songbook: the words (64 is done; free to start)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -199,29 +198,6 @@ rank carries over or starts again. The story for both is designed in `docs/world
 
 ## Humor and music
 
-### 64. A writers' guide for the humor, and what the fourteen think of each other
-
-From to-do 61. No credits needed. Everything funny written after this is written against it.
-
-- The guide: the ten rules and the seven kinds of two-height joke from `docs/humor-and-music.md`,
-  made into a short working document with two or three examples of each kind in this game's own
-  voices, and the places humor may not go (a death in the story, a loss that matters, a
-  revelation).
-- A table of the fourteen adventurers against each other: what each thinks of every other one and
-  what the two of them would talk about (Aldous and anyone whose plan it was; Emmet's elemental;
-  Wynne, who has buried enough of them). Banter is written from the table, not invented line by
-  line.
-- The townspeople and the narrator: a line each on how far their register bends toward a joke.
-
-Written on 3 December 2026: `docs/writers-guide.md`. Ten rules, the seven kinds of joke with two
-examples each in the game's voices, where humor does not go, how far each of the story's people
-bends, things to know before writing a line (a spoken line never says another adventurer's name,
-since the player can rename them), a table of what each of the fourteen wants and where they are
-sore, all 182 opinions of one another, and eight threads that can run through a play-through.
-Sable is written without "he" or "she"; say if that should change.
-
-Waiting on Barry's read. It moves to Done when he has read it and said what is wrong.
-
 ### 65. Remarks: the adventurers say something after a fight
 
 From to-do 61. Today each of the fourteen speaks once, in the class guide, and never again. Give
@@ -236,7 +212,7 @@ them somewhere to be heard. Text first; recording is a later run of `scripts/voi
 - A first set large enough that a play-through to level 20 does not run dry; count them and say so.
 - `simcheck` checks that every line names speakers that exist and that every event has lines.
 
-Needs to-do 64 first.
+Needs to-do 64, which is done.
 
 ### 66. Lark's songbook: the words
 
@@ -253,7 +229,7 @@ recording.
   is the first place; a camp between fights if it fits).
 - Until there are recordings the words can be read in the game as a song sheet, the way notes are.
 
-Needs to-do 64 first. Original in words and tune; nothing borrowed.
+Needs to-do 64, which is done. Original in words and tune; nothing borrowed.
 
 ## Waiting on ElevenLabs credits
 
@@ -451,6 +427,29 @@ through whatever is near, as before. Whether a
 click on a monster in reach should carry the attack over is a play-test question.
 
 ## Design
+
+### 64. A writers' guide for the humor, and what the fourteen think of each other
+
+From to-do 61. No credits needed. Everything funny written after this is written against it.
+
+- The guide: the ten rules and the seven kinds of two-height joke from `docs/humor-and-music.md`,
+  made into a short working document with two or three examples of each kind in this game's own
+  voices, and the places humor may not go (a death in the story, a loss that matters, a
+  revelation).
+- A table of the fourteen adventurers against each other: what each thinks of every other one and
+  what the two of them would talk about (Aldous and anyone whose plan it was; Emmet's elemental;
+  Wynne, who has buried enough of them). Banter is written from the table, not invented line by
+  line.
+- The townspeople and the narrator: a line each on how far their register bends toward a joke.
+
+Written on 3 December 2026: `docs/writers-guide.md`. Ten rules, the seven kinds of joke with two
+examples each in the game's voices, where humor does not go, how far each of the story's people
+bends, things to know before writing a line (a spoken line never says another adventurer's name,
+since the player can rename them), a table of what each of the fourteen wants and where they are
+sore, all 182 opinions of one another, and eight threads that can run through a play-through.
+Barry read it on 3 December 2026 and passed it. Two things settled then: Sable is a woman ("she";
+there are no races, so nothing calls for anything else, and it makes five women in the fourteen
+instead of four), and the world has our days of the week (Sundays, Thursdays).
 
 ### 61. Humor and music woven into the game (researched and split)
 
