@@ -38,9 +38,15 @@ public struct Topic {
     public let ask: String?        // the player's own line, if it should be more than the word
     public let say: [String]       // paragraphs. "*like this*" is narration; "@id text" is someone else speaking
     public let deeds: [Deed]
+    /// What the listener was meant to take away, in plain words: shown when the player asks for it
+    /// (to-do 80). Never spoken. Written with `.plain("…")` straight after the topic.
+    public var gist: String?
     public init(_ key: String, _ when: Cond = .always, ask: String? = nil, _ say: [String], _ deeds: [Deed] = []) {
         self.key = key; self.when = when; self.ask = ask; self.say = say; self.deeds = deeds
     }
+    public func plain(_ gist: String) -> Topic { var t = self; t.gist = gist; return t }
+    /// Long enough that it must have its plain words: a line or two said in passing explains itself.
+    public var wantsPlain: Bool { say.joined(separator: " ").split(separator: " ").count > 25 }
 }
 
 public struct NPC: Identifiable {
@@ -95,7 +101,10 @@ public struct Note {
     /// Who is heard reading each paragraph (they are parted by a blank line): the narrator for what
     /// the thing looks like, and whoever wrote the words for the words themselves.
     public let by: [String]
+    /// What the reader was meant to take away, in plain words (see `Topic.gist`).
+    public var gist: String?
     public init(id: String, title: String, text: String, by: [String] = []) { self.id = id; self.title = title; self.text = text; self.by = by }
+    public func plain(_ gist: String) -> Note { var n = self; n.gist = gist; return n }
     public var paragraphs: [String] { text.components(separatedBy: "\n\n") }
 }
 
@@ -379,6 +388,12 @@ public enum Story {
     public static func problems() -> [String] {
         var bad: [String] = []
         for n in notes + chapters.map({ $0.note }) where n.by.count != n.paragraphs.count { bad.append("note \(n.id): \(n.paragraphs.count) paragraphs, \(n.by.count) voices") }
+        for n in notes + chapters.map({ $0.note }) where n.gist == nil { bad.append("note \(n.id): no plain words") }
+        for p in people where p.id != "scene" { for t in p.topics where t.gist == nil && t.wantsPlain { bad.append("\(p.id)/\(t.key): no plain words for \"\(t.say[0].prefix(40))\"") } }
+        for g in people.flatMap({ $0.topics.compactMap { $0.gist } }) + (notes + chapters.map { $0.note }).compactMap({ $0.gist }) {
+            if g.contains("[") || g.contains("*") { bad.append("plain words with markup: \(g.prefix(40))") }
+            if g.split(separator: " ").count > 90 { bad.append("plain words too long: \(g.prefix(40))") }
+        }
         for n in notes + chapters.map({ $0.note }) { for who in n.by where who != "narrator" && npc[who] == nil && !writers.contains(who) { bad.append("note \(n.id): unknown writer \(who)") } }
         for (_, q) in voids where quest[q] == nil { bad.append("void: no quest \(q)") }
         let mobs = Set(World.zones.flatMap { $0.scenarios.flatMap { $0.templates.keys } })

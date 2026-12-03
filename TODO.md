@@ -4,17 +4,20 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (80) and goes under the category it fits.
+takes the next number (82) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
 
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
+
+**Characters**
+- 81. Spend the creation stat points for the player and leave that step out of the game
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
@@ -42,6 +45,10 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **In plain words (80).** Click "In plain words" under what someone in Fordwatch says, on a scene
+  in the Guild Hall, and on a note or a chapter of the account. Do the explanations say what you
+  would have wanted said, at the right reading age? The ones on puzzle clues say what the clue
+  means (the order of the bells, for one): is that too much help?
 - **The first death (73).** Die for the first time in a new guild, alone, so that the death ends
   the run. Edda's page about dying should be up above the "Wiped out" card and spoken. Checked only
   by the test script, which sees that the note is raised, not that it is shown or heard.
@@ -546,7 +553,39 @@ scene is silent and does not follow a recording (to-do 68 should take its pace f
 fade the music); the "hand on her heart" of "The Lad Who Would Not Stay" is two pixels and does not
 read; nobody has watched a whole song through in the game with a real save.
 
+## Characters
+
+### 81. Spend the creation stat points for the player
+
+Barry, 3 December 2026, looking at the stats card on a new character (STR to CHA, each with "+"
+and "+5" buttons): "I think we should just pre-apply these and leave this step out of the game."
+Put the creation points where the class wants them when the character is made, and take the
+buttons away; the card then only shows the numbers and what each is for.
+
 ## Interface
+
+### 80. In plain words: what a card was getting at
+
+Barry: "a thing you can click in case you didn't understand something in a dialog, especially in
+the guildhall or fordwatch. Just like a plain english explainer for what you were supposed to take
+away from the card."
+
+Done: every reply of more than a line or two from anyone you can talk to, every scene of the story,
+Edda's two words in the Guild Hall, every note and every chapter of the account has its plain words
+(254 of them), written beside it in the source with `.plain("…")`. A card that has them shows
+"In plain words" beside "Hear it again"; clicking it opens a box under the card's own words, and
+the next reply starts with it shut. They are short sentences for a young reader: who this is, what
+they just told you, what it means, and what to do next. They say only what the card itself gives
+away, never what the story reveals later. They are not spoken and have no recording.
+
+`simcheck story` fails if a reply of more than 25 words, a note or a chapter has none, or if one
+runs past 90 words. `Counted --plain <person> out.png` writes a picture of a reply and a note with
+theirs open.
+
+Not done: the walk-in briefings for the trials (they are instructions already), Edda's closing of
+the ledger, Lark's songs, the remarks and the field-book hints have none. On a puzzle clue the plain
+words say what the clue means, which is most of the answer; nobody has yet said whether that is too
+much.
 
 ### 78. Group items of the same name, and show the best one
 

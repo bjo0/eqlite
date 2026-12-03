@@ -10,6 +10,8 @@ struct Conversation {
     var lines: [Spoken]
     var options: [String]
     var news: [String]
+    /// What this reply was meant to tell you, in plain words, if it has been written.
+    var gist: String?
 }
 
 extension AppModel {
@@ -39,7 +41,7 @@ extension AppModel {
         let fresh = key == "hail" || talk?.npc != who
         for k in Story.keywords(in: t.say) where !options.contains(k) && k != key { options.append(k) }
         talk = Conversation(id: fresh ? UUID() : talk?.id ?? UUID(), npc: who, said: key == "hail" || who == "scene" ? nil : (t.ask ?? "What about \(key)?"),
-                            lines: intro + Story.lines(who, t), options: options.filter { Story.reply(who, $0, log, level: topLevel) != nil }, news: news)
+                            lines: intro + Story.lines(who, t), options: options.filter { Story.reply(who, $0, log, level: topLevel) != nil }, news: news, gist: t.gist)
     }
 
     /// Hands over what finished quests earned: experience to the group that last went out, equipment to the stash.
@@ -156,6 +158,8 @@ struct DialogueView: View {
     @EnvironmentObject var model: AppModel
     let talk: Conversation
     var farewell = "Farewell"
+    /// The plain words the player asked to see. Held as the text itself, so the next reply starts shut.
+    @State var plain: String?
 
     var body: some View {
         let who = Story.npc[talk.npc]
@@ -185,6 +189,7 @@ struct DialogueView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
             }
+            if let g = talk.gist, plain == g { PlainWords(text: g) }
             Divider()
             VStack(alignment: .leading, spacing: 4) {
                 ForEach(Array(talk.options.enumerated()), id: \.element) { i, k in
@@ -197,6 +202,7 @@ struct DialogueView: View {
                     Text(talk.npc == "scene" ? "Continue" : farewell).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                 }.buttonStyle(.plain).foregroundColor(.secondary).keyboardShortcut(.cancelAction)
                 HStack(spacing: 16) {
+                    if let g = talk.gist { PlainWordsButton(open: plain == g) { plain = plain == g ? nil : g }.font(.callout) }
                     if model.sim != nil && Voice.shared.speaking && !model.muted {
                         Button { model.collapseTalk() } label: { Label("Play on while they talk", systemImage: "arrow.up.right.and.arrow.down.left") }
                             .help("Folds the text away to one moving line at the top. The voice carries on.")
@@ -216,6 +222,7 @@ struct NoteView: View {
     let note: Note
     /// A song is watched unless the sheet is asked for.
     @State var reading = false
+    @State var plain = false
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             let song = note.id.hasPrefix("song.") ? Songbook.song[String(note.id.dropFirst(5))] : nil
@@ -224,6 +231,7 @@ struct NoteView: View {
             if let s = song, !reading {
                 SongStage(song: s, stanzas: model.verses(of: s), roster: model.save.roster.map { $0.cls }).id(note.text)
             } else { ScrollView { Text(note.text).font(.system(size: 15, design: .serif)).lineSpacing(4).frame(maxWidth: .infinity, alignment: .leading) } }
+            if plain, let g = note.gist { PlainWords(text: g) }
             Text(song.map { "From Lark's songbook, to the tune of \"\($0.theTune.name)\". Kept in the journal." }
                  ?? (note.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : note.id.hasPrefix("ledger.") ? "Everything is saved. Stopping here is finishing." : "Kept in the journal.")).font(.caption).foregroundColor(.secondary)
             HStack {
@@ -234,8 +242,33 @@ struct NoteView: View {
                 if !model.muted && ids.contains(where: { Voice.shared.has($0) }) {
                     Button { Voice.shared.speak(ids) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }
                 }
+                if note.gist != nil { Spacer(); PlainWordsButton(open: plain) { plain.toggle() }.buttonStyle(.plain).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4)) }
             }
         }
+    }
+}
+
+/// The thing to click when a card went over your head (to-do 80).
+struct PlainWordsButton: View {
+    let open: Bool
+    let act: () -> Void
+    var body: some View {
+        Button(action: act) { Label(open ? "Hide the plain words" : "In plain words", systemImage: "questionmark.circle") }
+            .help("What you were meant to take away from this, said simply.")
+    }
+}
+
+/// What a card was getting at, set apart from the card's own words: no voice, no flourish.
+struct PlainWords: View {
+    let text: String
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label("In plain words", systemImage: "questionmark.circle").font(.caption).bold().foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4))
+            Text(text).font(.system(size: 14)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(10).frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.07)))
+        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(red: 0.85, green: 0.7, blue: 0.4).opacity(0.35)))
     }
 }
 
@@ -559,5 +592,29 @@ struct SpeechTicker: View {
         .background(Color(red: 0.11, green: 0.10, blue: 0.09).opacity(0.93))
         .overlay(RoundedRectangle(cornerRadius: 7).stroke(Color(red: 0.85, green: 0.7, blue: 0.4).opacity(0.5)))
         .cornerRadius(7)
+    }
+}
+
+extension DialogueView {
+    /// `Counted --plain <person> out.png`: a reply of theirs and a thing to read, each with its
+    /// plain words open, to look at without playing. Nothing is said and nothing is saved.
+    static func writeShot(_ who: String, to path: String) {
+        let model = AppModel()
+        guard let t = Story.npc[who]?.topics.first(where: { $0.gist != nil && $0.say.count > 2 }), let n = Story.note["confession"] else { print("Nobody called \(who) with plain words"); return }
+        let talk = Conversation(npc: who, said: nil, lines: Story.lines(who, t), options: Story.keywords(in: t.say), news: [], gist: t.gist)
+        let size = CGSize(width: 1240, height: 760)
+        let host = NSHostingView(rootView: ZStack { Color(white: 0.12); HStack(alignment: .top, spacing: 20) {
+            StoryCard(tall: 720) { DialogueView(talk: talk, plain: t.gist) }
+            StoryCard(tall: 720) { NoteView(note: n, plain: true) }
+        } }.frame(width: size.width, height: size.height).environmentObject(model).preferredColorScheme(.dark))
+        host.frame = CGRect(origin: .zero, size: size)
+        let win = NSWindow(contentRect: host.frame, styleMask: [.borderless], backing: .buffered, defer: false)
+        win.contentView = host
+        host.layoutSubtreeIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.5))
+        host.layoutSubtreeIfNeeded()
+        guard let rep = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { print("Could not render"); return }
+        host.cacheDisplay(in: host.bounds, to: rep)
+        try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
     }
 }

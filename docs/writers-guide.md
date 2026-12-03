@@ -370,3 +370,17 @@ Runs of exchanges that can pay off over a play-through, each retired when it end
 - **Silas is invited.** Small invitations accumulate: a nod, tea, a seat. This one turns sincere.
 - **Aldous's plan.** He blames it every time. Once, late, the plan is his, it works, and Bryn
   leaves it alone.
+
+## Plain words
+
+Every reply, scene, note and chapter that is more than a line or two carries its plain words: what
+the player was meant to take away, for someone who did not follow it. They go straight after the
+thing itself, as `.plain("…")`, and the player sees them only on asking.
+
+- Short sentences, common words, no figures of speech. Say who is speaking if it is not obvious,
+  what they told you, what it means, and what to do next ("Say you will take it").
+- Only what this card gives away. Nothing the story reveals later.
+- A hard word the card turns on gets its meaning in passing: "a cairn (a pile of stones)".
+- Where a character is lying or hiding something and the card shows it, say so.
+- No brackets, asterisks or quotation marks, and no more than 90 words. `simcheck story` checks.
+- Rewrite the line, and its plain words want reading again.

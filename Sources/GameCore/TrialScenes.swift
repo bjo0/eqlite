@@ -20,7 +20,8 @@ extension Story {
         E("trials48",
           "A word before you go out again. The duos and trios are open to you now. Two or three of you, the right two or three, and nobody else in the room.",
           "Every seat comes home with something of its own, and nobody else in the land is giving it away. A blade that drinks. Plate a tank would kill for. That's what you'll be wearing when you go up against what's waiting at the top.",
-          "Each pair has someone in it a full group leaves at home: a knight, a ranger, a druid, a bard, one with a pet. Bring them. I've marked the ones you can field."),
+          "Each pair has someone in it a full group leaves at home: a knight, a ranger, a druid, a bard, one with a pet. Bring them. I've marked the ones you can field.")
+            .plain("New challenges are open: duos and trios, for two or three chosen adventurers with no one else. Each one gives a special reward you cannot get anywhere else, and you will want that gear for the hardest fights. Each needs a class you may not usually bring. Edda has marked the ones you can do now."),
     ]
 
     // MARK: Solo, level 3
@@ -359,7 +360,8 @@ extension Story {
         E("watchdone",
           "Six recruits came back from the Watch, and every one of them is a level or two higher than when they went. Did you see that? Nobody told them to fight. They stood in your thorns and the swarm did it for them.",
           "You can do that with your own. Take a druid along as a helper, outside the group, with whoever is behind: thorns on them, heals when they need it, and keep your own hands off the kills. The kills are theirs, and so is the learning. It's the quickest way I know to bring someone new up to the rest of you.",
-          "And the commissions are open now. Gear for one class, won by others: a knight and a ranger fighting for a warrior's shield. Go and see who you'll need."),
+          "And the commissions are open now. Gear for one class, won by others: a knight and a ranger fighting for a warrior's shield. Go and see who you'll need.")
+            .plain("The recruits gained levels without fighting, because your druid's thorns hurt whatever hit them. You can use this trick yourself: bring a druid as a helper outside the group to put thorns on and heal your lower-level adventurers, and let them get the kills. It is the fastest way to catch someone up. Commissions are open now too: trials where some classes win gear for another class."),
         S("cwar1",
           "The Hollow Legion. A barracks of the dead, still keeping its watch.",
           "A shadow knight alone, for the guild's warrior. The dead do not frighten and do not tire, and from the third room on they come in pairs. The Legate Who Stayed waits at the end.",

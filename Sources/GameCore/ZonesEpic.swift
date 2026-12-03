@@ -211,17 +211,23 @@ extension World {
 extension Story {
     static let epicNotes: [Note] = [
         Note(id: "tollstone", title: "The Toll Stone", text: "A standing stone at the foot of the road, cut in the square letters of Orlenne and half buried in drift:\n\nHERE THE COMPACT ENDS. BEYOND THIS STONE NO FIRE IS OWED AND NONE IS KEPT. WHAT SLEEPS ABOVE SLEEPS OF ITS OWN WILL.\n\nUnder it, scratched much later with a knife: She sang for three hundred years and they all heard her. Now she has stopped. Ask yourself what they do next.",
-             by: ["narrator", "orlenne", "narrator"]),
+             by: ["narrator", "orlenne", "narrator"])
+            .plain("The old bargain ends at this stone. Past it, nothing is owed, and whatever sleeps up there never agreed to anything. Someone added later: the dragon under the mountain sang for three hundred years and the others all heard her. Now she is silent. What will they do?"),
         Note(id: "threewinds", title: "Scratched Ice", text: "Somebody lost in the maze kept a tally on the wall, and under the tally wrote the only thing they had learned:\n\nThe hollow below has three horns. She was hatched in a north wind, she hunts on a west wind, and the east wind is the one that brings her home. Sound them as her life goes and she has nothing left to tell you.",
-             by: ["narrator", "narrator"]),
+             by: ["narrator", "narrator"])
+            .plain("A clue for the three horns in the hollow below. Sound them in the order of her life: north wind (hatched), then west wind (hunting), then east wind (coming home)."),
         Note(id: "litany", title: "The Tenders' Litany", text: "Painted on the wall in green that has not faded, the words the scaled people say over the garden:\n\nSEED BEFORE ROOT. ROOT BEFORE LEAF. LEAF BEFORE FRUIT. HE WHO IS THE GARDEN BREATHES WHAT WE BURN, AND IS THE GENTLER FOR IT.\n\nBelow, a row of handprints, small ones among them.",
-             by: ["narrator", "narrator", "narrator"]),
+             by: ["narrator", "narrator", "narrator"])
+            .plain("The scaled people's chant goes in order: seed, root, leaf, fruit. They burn something whose smoke keeps the one they call the garden calm. Children take part too."),
         Note(id: "cairnspine", title: "The Climbers' Cairn", text: "A cairn of flat stones, and under the top stone a page in oilcloth:\n\nWe came up to see whether the old one was truly dead. She is. She does not know it. When we hurt her she called, and what answered were the ones we had already buried on the way up. Bring priests.",
-             by: ["narrator", "narrator"]),
+             by: ["narrator", "narrator"])
+            .plain("A warning from climbers who came before you. The old dragon on this mountain is dead but still moving. When she is hurt she calls, and the dead rise to help her. Bring priests, who are good against the undead."),
         Note(id: "broodhall", title: "The Lintel", text: "Four names are cut over the door, in a script made for claws and not for chisels. Somebody has chalked the common tongue beside each:\n\nCINDREL, WHO IS WARM. HOARFEL, WHO IS PATIENT. VENNATH, WHO IS HUNGRY. ORROWYN, WHO REMEMBERS THEIR SISTER UNDER THE MOUNTAIN, AND WHO TOOK HER.",
-             by: ["narrator", "narrator"]),
+             by: ["narrator", "narrator"])
+            .plain("The names of the four dragons in this hall and what each is like. The last, Orrowyn, remembers their sister under the mountain and who took her. The dragons know what was done."),
         Note(id: "openlink", title: "A Link Never Closed", text: "One link of a chain as long as a man, lying on the floor of the cave with its ends a hand apart. It was forged, and carried up here, and never shut.\n\nCast into it: FOR THE ELDER, WHEN SHE CONSENTS.\n\nShe did not.",
-             by: ["narrator", "orlenne", "narrator"]),
+             by: ["narrator", "orlenne", "narrator"])
+            .plain("Orlenne made one link of a chain for the Elder dragon too, and left it open for the day she agreed to be chained. She never agreed."),
     ]
 }
 
