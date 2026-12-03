@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (72) and goes under the category it fits.
+takes the next number (73) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -20,9 +20,10 @@ takes the next number (72) and goes under the category it fits.
 - 63. "Run for the zone line": there is no zone line to run for
 - 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
 - 71. Changing target with attack on sends you running across the zone
+- 72. What the game teaches a child who plays it
 
 **Humor and music**
-- 64. A writers' guide for the humor, and what the fourteen think of each other
+- 64. A writers' guide for the humor, and what the fourteen think of each other (written; waiting on Barry's read)
 - 65. Remarks: the adventurers say something after a fight (after 64)
 - 66. Lark's songbook: the words (after 64)
 - 67. The singing test, on or after 2 January 2027 (about 3,000 credits)
@@ -223,7 +224,14 @@ From to-do 61. No credits needed. Everything funny written after this is written
   line.
 - The townspeople and the narrator: a line each on how far their register bends toward a joke.
 
-Done when the guide and the table are in `docs/` and Barry has read them.
+Written on 3 December 2026: `docs/writers-guide.md`. Ten rules, the seven kinds of joke with two
+examples each in the game's voices, where humor does not go, how far each of the story's people
+bends, things to know before writing a line (a spoken line never says another adventurer's name,
+since the player can rename them), a table of what each of the fourteen wants and where they are
+sore, all 182 opinions of one another, and eight threads that can run through a play-through.
+Sable is written without "he" or "she"; say if that should change.
+
+Waiting on Barry's read. It moves to Done when he has read it and said what is wrong.
 
 ### 65. Remarks: the adventurers say something after a fight
 
@@ -344,6 +352,36 @@ Barry's suggestion: changing target turns auto-attack off. To settle when it is 
 that holds for every change of target or only one made by cycling (a click on a monster in reach
 may still want to carry the attack over), and whether cycling should also prefer what is near or
 already in the fight.
+
+### 72. What the game teaches a child who plays it
+
+Asked for (Barry, 3 December 2026): he may one day play this with his kids, so as the lessons of
+to-do 55 are built in, ask of each what it teaches a child. A lens for the other design to-dos
+more than a feature of its own; this item is where the thinking is written down and where
+anything it turns up gets built.
+
+Where to start, from the reading in `docs/humor-and-music.md`:
+- **What the game already says.** One at a time. The healer matters more than the hero. Every
+  class is needed by some other class (commissions). Running away is allowed. A name in a ledger
+  is a person. The enemy turns out to be someone who could not be understood. Write the list out
+  and decide which of these are meant.
+- **What the scores say.** Levels, gear and ranks pull harder on a child than on an adult, and a
+  child is less able to step back and ask whether it is still fun. Nguyen's test for a game is
+  that you can put it down. Look for anything that tells a child to keep going after it has
+  stopped being fun (ranks without end, the experience boost), and for natural places to stop.
+- **Losing.** A trial lost costs nothing and gets a plain line on why (to-do 70) and sometimes a
+  joke. That is the lesson most worth teaching and it should be checked from a child's seat: is
+  the reason one a ten-year-old can act on?
+- **Ways of acting.** Each class is a different way to be useful: patience, holding still,
+  keeping others up, going first. Naming them (to-do 70) is a vocabulary a child can take away.
+- **Playing together.** With to-do 46, a parent and a child in one guild: which pairs of classes
+  let a less able player matter, and does the game ever make one player the other's helper only?
+- **What a child should not have to carry.** Go through the story for what is too heavy or too
+  frightening at ten (the cairn, the Regent, the dead), and decide whether that is the story's
+  business or a setting.
+- **The humor** already aims here (to-do 61, `docs/writers-guide.md`).
+
+To settle first: how old, and whether they would play their own guild, share one, or sit beside.
 
 ---
 
