@@ -257,9 +257,11 @@ public struct Character: Codable, Identifiable {
         let i = cls.info
         guard let cs = i.castStat, i.mpl > 0 else { return 0 }
         let g = gear.values.reduce(0) { $0 + $1.mana }
-        // EverQuest's own rule: (casting stat / 5 + 2) mana per level. Hybrids get 70% of it.
-        let per = (Double(stats[cs]) / 5 + 2) * (i.mpl >= 10 ? 1 : 0.7)
-        return (Double(level) * per + g).rounded()
+        // EverQuest's own rule: (casting stat / 5 + 2) mana per level. Hybrids get 70% of it, and
+        // only for the levels from 9 on, where their first spells come.
+        let hybrid = i.mpl < 10
+        let per = (Double(stats[cs]) / 5 + 2) * (hybrid ? 0.7 : 1)
+        return (Double(hybrid ? max(0, level - 8) : level) * per + g).rounded()
     }
     public var ac: Double {
         let g = gear.values.reduce(0) { $0 + $1.ac }

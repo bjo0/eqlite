@@ -17,7 +17,7 @@ disagrees with the code, the code is right.
 | | Formula |
 |---|---|
 | Hit points | 25 + level × hpPerLevel × (1 + STA/150) + gear |
-| Mana | (level × (castStat/5 + 2) × (hybrid ? 0.7 : 1) + gear) × racial multiplier. EverQuest's formula |
+| Mana | (level × (castStat/5 + 2) × (hybrid ? 0.7 : 1) + gear) × racial multiplier, where a hybrid (paladin, ranger, shadow knight) counts only levels above 8. EverQuest's formula; hybrids get no spells before 9 |
 | Armor class | level × acPerLevel + AGI/8 + gear + racial bonus |
 | Experience to next level | 15 × level² × (0.8 + 0.35 × (level − 1)). Cap 35 |
 | Stat points | 20 at creation, none on level-up (as in EverQuest). After that only gear and buffs change stats |

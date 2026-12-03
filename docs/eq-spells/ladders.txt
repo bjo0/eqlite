@@ -26,6 +26,7 @@
 #   charm secs [animal|undead], pet LEVEL, rez, evac, blur, max N (highest monster level affected)
 #
 # Class codes: CLR PAL RNG SHD DRU SHM NEC WIZ MAG ENC BRD
+# PAL, RNG and SHD levels below 9 are lifted to 9 by the generator, as in 1999 EverQuest.
 
 # ---- Heals
 minorheal | Minor Healing | CLR:1 DRU:1 SHM:1 PAL:1 RNG:1 | 10 | 1.5 | 0 | heal 12-20@1-5

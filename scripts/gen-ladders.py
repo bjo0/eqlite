@@ -11,6 +11,11 @@ STATUS = {"dot": "dot", "regen": "regen", "mana": "manaRegen", "snare": "snare",
 TIMED = {"stun": "stun", "root": "root", "mez": "mez", "lull": "lull", "fear": "fear", "invuln": "invuln"}
 INSTANT = {"dmg": "dmg", "heal": "heal", "tap": "lifetap", "managain": "manaGain", "selfdmg": "selfDmg"}
 
+# In 1999 EverQuest paladins, rangers and shadow knights cast nothing before level 9. The source
+# server hands them spells earlier, so their levels are lifted to 9 here.
+HYBRIDS, HYBRID_FIRST = {"PAL", "RNG", "SHD"}, 9
+last = {}
+
 def val(s):
     """'lo-hi@a-b' or 'v' -> (lo, hi, a, b); a is None when fixed."""
     m = re.fullmatch(r"([\d.]+)-([\d.]+)@(\d+)-(\d+)", s)
@@ -28,7 +33,11 @@ for n, raw in enumerate(open(os.path.join(root, "docs/eq-spells/ladders.txt")), 
     lid, name, classes, mana, cast, cd, fx = p
     levels = {}
     for c in classes.split():
-        k, l = c.split(":"); levels[CLS[k]] = int(l)
+        k, l = c.split(":"); l = int(l)
+        if k in HYBRIDS:
+            # Lifted ranks keep their order: never on or before the class's previous rank in the line.
+            l = max(l, HYBRID_FIRST, last.get((lid, k), 0) + 1); last[(lid, k)] = l
+        levels[CLS[k]] = l
     effs = [e.strip().split() for e in fx.split(",")]
     # The rank grows over the caster levels of its first scaling effect.
     frm = to = min(levels.values())

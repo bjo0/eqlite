@@ -3,7 +3,7 @@
 extension Abilities {
     static let ladders: [String: [Rank]] = [
         "minorheal": [
-            Rank("Minor Healing", [.cleric: 1, .druid: 1, .paladin: 1, .ranger: 1, .shaman: 1], 1, 5, mana: 10, cast: 1.5, cd: 0, [.heal(10, 2)], max: nil, pet: nil),
+            Rank("Minor Healing", [.cleric: 1, .druid: 1, .paladin: 9, .ranger: 9, .shaman: 1], 1, 5, mana: 10, cast: 1.5, cd: 0, [.heal(10, 2)], max: nil, pet: nil),
             Rank("Light Healing", [.cleric: 4, .druid: 9, .paladin: 10, .ranger: 16, .shaman: 9], 4, 10, mana: 28, cast: 2, cd: 0, [.heal(35, 3)], max: nil, pet: nil),
             Rank("Healing", [.cleric: 10, .druid: 19, .paladin: 20, .ranger: 28, .shaman: 19], 10, 20, mana: 65, cast: 2.5, cd: 0, [.heal(95, 4)], max: nil, pet: nil),
         ],
@@ -22,14 +22,14 @@ extension Abilities {
             Rank("Chloroplast", [.druid: 42, .shaman: 39], 39, 50, mana: 200, cast: 6, cd: 0, [.status(.regen, 1230, -1.8788, 0.0909)], max: nil, pet: nil),
         ],
         "smite": [
-            Rank("Strike", [.cleric: 1, .paladin: 1], 1, 4, mana: 7, cast: 1.5, cd: 0, [.dmg(7.3333, 0.6667)], max: nil, pet: nil),
-            Rank("Furor", [.cleric: 5, .paladin: 8], 5, 13, mana: 19, cast: 2, cd: 0, [.dmg(20, 1)], max: nil, pet: nil),
+            Rank("Strike", [.cleric: 1, .paladin: 9], 1, 4, mana: 7, cast: 1.5, cd: 0, [.dmg(7.3333, 0.6667)], max: nil, pet: nil),
+            Rank("Furor", [.cleric: 5, .paladin: 10], 5, 13, mana: 19, cast: 2, cd: 0, [.dmg(20, 1)], max: nil, pet: nil),
             Rank("Smite", [.cleric: 14, .paladin: 19], 14, 28, mana: 43, cast: 2.45, cd: 0, [.dmg(60, 1)], max: nil, pet: nil),
             Rank("Wrath", [.cleric: 29, .paladin: 34], 29, 43, mana: 77, cast: 3, cd: 0, [.dmg(90, 2)], max: nil, pet: nil),
             Rank("Retribution", [.cleric: 44, .paladin: 49], 44, 50, mana: 144, cast: 4, cd: 0, [.dmg(240, 3)], max: nil, pet: nil),
         ],
         "fortitude": [
-            Rank("Courage", [.cleric: 1, .paladin: 8], 1, 10, mana: 12, cast: 2, cd: 0, [.status(.hpBuff, 1620, 10, 1), .status(.acBuff, 1620, 1.8889, 0.1111)], max: nil, pet: nil),
+            Rank("Courage", [.cleric: 1, .paladin: 9], 1, 10, mana: 12, cast: 2, cd: 0, [.status(.hpBuff, 1620, 10, 1), .status(.acBuff, 1620, 1.8889, 0.1111)], max: nil, pet: nil),
             Rank("Center", [.cleric: 7, .paladin: 20], 7, 50, mana: 40, cast: 2.25, cd: 0, [.status(.hpBuff, 1620, 35, 1), .status(.acBuff, 1620, 3.8372, 0.0233)], max: nil, pet: nil),
             Rank("Daring", [.cleric: 17, .paladin: 37], 17, 50, mana: 60, cast: 2.5, cd: 0, [.status(.hpBuff, 2160, 65, 1), .status(.acBuff, 2160, 5.4848, 0.0303)], max: nil, pet: nil),
             Rank("Bravery", [.cleric: 22], 22, 50, mana: 70, cast: 2.75, cd: 0, [.status(.hpBuff, 2700, 90, 1), .status(.acBuff, 2700, 6.2143, 0.0357)], max: nil, pet: nil),
@@ -45,7 +45,7 @@ extension Abilities {
             Rank("Pacify", [.cleric: 36, .enchanter: 35, .paladin: 49], 35, 35, mana: 100, cast: 3, cd: 6, [.status(.lull, 42, 1, 0)], max: 55, pet: nil),
         ],
         "holymight": [
-            Rank("Cease", [.paladin: 7], 7, 7, mana: 15, cast: 1.5, cd: 9, [.status(.stun, 1, 1, 0)], max: nil, pet: nil),
+            Rank("Cease", [.paladin: 9], 9, 9, mana: 15, cast: 1.5, cd: 9, [.status(.stun, 1, 1, 0)], max: nil, pet: nil),
             Rank("Desist", [.paladin: 13], 13, 13, mana: 25, cast: 1.75, cd: 10, [.status(.stun, 2.5, 1, 0)], max: nil, pet: nil),
             Rank("Stun", [.cleric: 2, .paladin: 28], 2, 2, mana: 35, cast: 1.5, cd: 12, [.status(.stun, 4, 1, 0)], max: nil, pet: nil),
             Rank("Holy Might", [.cleric: 16, .paladin: 42], 16, 50, mana: 60, cast: 2, cd: 18, [.dmg(10, 1), .status(.stun, 6, 1, 0)], max: nil, pet: nil),
@@ -75,7 +75,7 @@ extension Abilities {
             Rank("Enveloping Roots", [.druid: 36], 36, 50, mana: 80, cast: 1.75, cd: 0, [.dmg(10, 2), .status(.root, 60, 1, 0)], max: nil, pet: nil),
         ],
         "snare": [
-            Rank("Snare", [.druid: 1, .ranger: 6], 1, 15, mana: 15, cast: 2, cd: 4, [.status(.snare, 234, 0.4, 0.01)], max: nil, pet: nil),
+            Rank("Snare", [.druid: 1, .ranger: 9], 1, 15, mana: 15, cast: 2, cd: 4, [.status(.snare, 234, 0.4, 0.01)], max: nil, pet: nil),
             Rank("Ensnare", [.druid: 26], 26, 26, mana: 35, cast: 1.75, cd: 4, [.status(.snare, 840, 0.56, 0)], max: nil, pet: nil),
             Rank("Bonds of Force", [.wizard: 27], 27, 27, mana: 75, cast: 2.5, cd: 0, [.status(.snare, 120, 0.55, 0)], max: nil, pet: nil),
         ],
@@ -268,7 +268,7 @@ extension Abilities {
             Rank("Lesser Succor / Lesser Evacuate", [.druid: 18, .wizard: 18], 18, 18, mana: 150, cast: 10.5, cd: 0, [.evac], max: nil, pet: nil),
         ],
         "swarm": [
-            Rank("Flame Lick", [.druid: 1, .ranger: 3], 1, 32, mana: 12, cast: 1.5, cd: 0, [.status(.dot, 36, 0.0806, 0.086)], max: nil, pet: nil),
+            Rank("Flame Lick", [.druid: 1, .ranger: 9], 1, 32, mana: 12, cast: 1.5, cd: 0, [.status(.dot, 36, 0.0806, 0.086)], max: nil, pet: nil),
             Rank("Stinging Swarm", [.druid: 10, .ranger: 25], 10, 25, mana: 71, cast: 3, cd: 0, [.status(.dot, 54, 2.8333, 0.1667)], max: nil, pet: nil),
             Rank("Creeping Crud", [.druid: 24], 24, 32, mana: 167, cast: 3, cd: 0, [.status(.dot, 48, 8.8333, 0.1667)], max: nil, pet: nil),
             Rank("Drones of Doom", [.druid: 32], 32, 40, mana: 287, cast: 3, cd: 0, [.status(.dot, 48, 19.3333, 0.1667)], max: nil, pet: nil),
@@ -281,7 +281,7 @@ extension Abilities {
             Rank("Venom of the Snake", [.shaman: 37], 34, 49, mana: 203, cast: 3, cd: 0, [.dmg(33, 0), .status(.dot, 36, 28.5, 0.1667)], max: nil, pet: nil),
         ],
         "plague": [
-            Rank("Disease Cloud", [.necromancer: 1, .shadowKnight: 5], 1, 1, mana: 10, cast: 1.5, cd: 6, [.dmg(5, 0), .status(.dot, 360, 0.1667, 0)], max: nil, pet: nil),
+            Rank("Disease Cloud", [.necromancer: 1, .shadowKnight: 9], 1, 1, mana: 10, cast: 1.5, cd: 6, [.dmg(5, 0), .status(.dot, 360, 0.1667, 0)], max: nil, pet: nil),
             Rank("Heart Flutter", [.necromancer: 13, .shadowKnight: 36], 13, 13, mana: 41, cast: 3, cd: 7, [.status(.dot, 36, 4, 0)], max: nil, pet: nil),
             Rank("Scourge", [.necromancer: 35], 31, 50, mana: 199, cast: 3, cd: 0, [.dmg(58, 0), .status(.dot, 72, 11.9474, 0.0877)], max: nil, pet: nil),
         ],
@@ -303,9 +303,9 @@ extension Abilities {
             Rank("Cascading Darkness", [.necromancer: 47], 47, 47, mana: 300, cast: 3, cd: 0, [.status(.snare, 96, 0.6, 0), .status(.dot, 96, 12, 0)], max: nil, pet: nil),
         ],
         "lifetap": [
-            Rank("Lifetap", [.necromancer: 1, .shadowKnight: 1], 1, 8, mana: 8, cast: 1.5, cd: 0, [.lifetap(3.4286, 0.5714)], max: nil, pet: nil),
-            Rank("Lifespike", [.necromancer: 3, .shadowKnight: 5], 3, 18, mana: 13, cast: 1.5, cd: 0, [.lifetap(6.4, 0.5333)], max: nil, pet: nil),
-            Rank("Lifebite", [.necromancer: 8, .shadowKnight: 10], 8, 8, mana: 35, cast: 1.75, cd: 0, [.lifetap(42, 0)], max: nil, pet: nil),
+            Rank("Lifetap", [.necromancer: 1, .shadowKnight: 9], 1, 8, mana: 8, cast: 1.5, cd: 0, [.lifetap(3.4286, 0.5714)], max: nil, pet: nil),
+            Rank("Lifespike", [.necromancer: 3, .shadowKnight: 10], 3, 18, mana: 13, cast: 1.5, cd: 0, [.lifetap(6.4, 0.5333)], max: nil, pet: nil),
+            Rank("Lifebite", [.necromancer: 8, .shadowKnight: 11], 8, 8, mana: 35, cast: 1.75, cd: 0, [.lifetap(42, 0)], max: nil, pet: nil),
             Rank("Lifedraw", [.necromancer: 12, .shadowKnight: 15], 12, 15, mana: 86, cast: 2, cd: 0, [.lifetap(90, 1)], max: nil, pet: nil),
             Rank("Siphon Life", [.necromancer: 20, .shadowKnight: 30], 20, 25, mana: 115, cast: 2.75, cd: 0, [.lifetap(100, 2)], max: nil, pet: nil),
             Rank("Spirit Tap", [.necromancer: 26, .shadowKnight: 36], 26, 30, mana: 152, cast: 3, cd: 0, [.lifetap(150, 2)], max: nil, pet: nil),
@@ -314,7 +314,7 @@ extension Abilities {
         ],
         "skeleton": [
             Rank("Cavorting Bones", [.necromancer: 1], 1, 1, mana: 15, cast: 5, cd: 4, [.pet("skeleton")], max: nil, pet: 1),
-            Rank("Leering Corpse", [.necromancer: 4, .shadowKnight: 7], 4, 4, mana: 40, cast: 6, cd: 9.5, [.pet("skeleton")], max: nil, pet: 5),
+            Rank("Leering Corpse", [.necromancer: 4, .shadowKnight: 9], 4, 4, mana: 40, cast: 6, cd: 9.5, [.pet("skeleton")], max: nil, pet: 5),
             Rank("Bone Walk", [.necromancer: 8, .shadowKnight: 14], 8, 8, mana: 80, cast: 7, cd: 9.5, [.pet("skeleton")], max: nil, pet: 9),
             Rank("Convoke Shadow", [.necromancer: 12, .shadowKnight: 22], 12, 12, mana: 120, cast: 8, cd: 11, [.pet("skeleton")], max: nil, pet: 11),
             Rank("Restless Bones", [.necromancer: 16, .shadowKnight: 30], 16, 16, mana: 160, cast: 9, cd: 0, [.pet("skeleton")], max: nil, pet: 16),
@@ -387,7 +387,7 @@ extension Abilities {
             Rank("Selo's Consonant Chain", [.bard: 23], 23, 50, mana: 0, cast: 3, cd: 0, [.status(.snare, 12, 0.3, 0.01), .status(.slow, 12, 0.0407, 0.0052)], max: nil, pet: nil),
         ],
         "skin": [
-            Rank("Skin like Wood", [.druid: 1, .ranger: 7], 1, 10, mana: 10, cast: 3, cd: 6, [.status(.hpBuff, 1620, 10, 1), .status(.acBuff, 1620, 1.8889, 0.1111)], max: nil, pet: nil),
+            Rank("Skin like Wood", [.druid: 1, .ranger: 9], 1, 10, mana: 10, cast: 3, cd: 6, [.status(.hpBuff, 1620, 10, 1), .status(.acBuff, 1620, 1.8889, 0.1111)], max: nil, pet: nil),
             Rank("Inner Fire", [.shaman: 1], 1, 10, mana: 10, cast: 3, cd: 0, [.status(.hpBuff, 1620, 10, 1), .status(.acBuff, 1620, 0.8889, 0.1111)], max: nil, pet: nil),
             Rank("Skin like Rock", [.druid: 14, .ranger: 21], 14, 50, mana: 60, cast: 5, cd: 8, [.status(.hpBuff, 1620, 40, 1), .status(.acBuff, 1620, 4.6111, 0.0278)], max: nil, pet: nil),
             Rank("Skin like Steel", [.druid: 24, .ranger: 38], 24, 50, mana: 100, cast: 6, cd: 9, [.status(.hpBuff, 2160, 50, 1), .status(.acBuff, 2160, 8, 0)], max: nil, pet: nil),
@@ -511,7 +511,7 @@ extension Abilities {
             Rank("Earthquake", [.druid: 31], 31, 39, mana: 375, cast: 4.5, cd: 24, [.dmg(90, 4)], max: nil, pet: nil),
         ],
         "blight": [
-            Rank("Spike of Disease", [.shadowKnight: 1], 1, 1, mana: 9, cast: 0.5, cd: 45, [.dmg(15, 0)], max: nil, pet: nil),
+            Rank("Spike of Disease", [.shadowKnight: 9], 9, 9, mana: 9, cast: 0.5, cd: 45, [.dmg(15, 0)], max: nil, pet: nil),
             Rank("Shock of Poison", [.necromancer: 21], 21, 50, mana: 99, cast: 3, cd: 0, [.dmg(150, 1)], max: nil, pet: nil),
             Rank("Torbas' Acid Blast", [.necromancer: 32], 32, 41, mana: 147, cast: 3.5, cd: 0, [.dmg(250, 2)], max: nil, pet: nil),
             Rank("Spear of Disease", [.shadowKnight: 34], 34, 34, mana: 118, cast: 0.5, cd: 45, [.dmg(251, 0)], max: nil, pet: nil),
@@ -523,7 +523,7 @@ extension Abilities {
             Rank("Burning Arrow", [.ranger: 36], 36, 36, mana: 85, cast: 0.5, cd: 10, [.dmg(155, 0), .status(.dot, 6, 13, 0)], max: nil, pet: nil),
         ],
         "wardundead": [
-            Rank("Ward Undead", [.cleric: 4, .necromancer: 6, .paladin: 1, .shadowKnight: 18], 1, 10, mana: 5, cast: 1.5, cd: 0, [.dmgVs(.undead, 6.4444, 0.5556)], max: nil, pet: nil),
+            Rank("Ward Undead", [.cleric: 4, .necromancer: 6, .paladin: 9, .shadowKnight: 18], 1, 10, mana: 5, cast: 1.5, cd: 0, [.dmgVs(.undead, 6.4444, 0.5556)], max: nil, pet: nil),
             Rank("Expulse Undead", [.cleric: 13, .necromancer: 19, .paladin: 30], 13, 20, mana: 36, cast: 2, cd: 0, [.dmgVs(.undead, 86, 1)], max: nil, pet: nil),
             Rank("Dismiss Undead", [.cleric: 23, .necromancer: 28], 23, 31, mana: 63, cast: 2.5, cd: 0, [.dmgVs(.undead, 152.875, 1.875)], max: nil, pet: nil),
             Rank("Expel Undead", [.cleric: 33], 33, 45, mana: 93, cast: 3, cd: 0, [.dmgVs(.undead, 205.5, 2.8333)], max: nil, pet: nil),
