@@ -273,6 +273,13 @@ public final class Simulation {
     /// what is said afterwards (see `Remarks`).
     public var fell: Set<UUID> = []
     public var closeCall = false
+    /// For what is said after a trial (see `Afterwords`): how often the party used each ability, the
+    /// least health each adventurer or companion was left with (as a fraction), the most monsters
+    /// that were on the party at once, and how much health monsters gave back to one another.
+    public internal(set) var used: [String: Int] = [:]
+    public internal(set) var lowest: [ActorID: Double] = [:]
+    public internal(set) var mostAtOnce = 0
+    public internal(set) var foeHealing = 0.0
     /// Experience multiplier the guild has earned: faster with each adventurer at the level cap (see AppModel.xpBoost).
     public var xpBoost = 1.0
     /// Group members who have been told they are too far below the group to gain experience.
@@ -482,6 +489,8 @@ public final class Simulation {
         }
         if second { respawnCheck(); checkHints() }
         crossLine()
+        mostAtOnce = max(mostAtOnce, engaged.count)
+        for a in actors where a.isCharacter && a.effMaxHP > 0 { lowest[a.id] = min(lowest[a.id] ?? 1, a.alive ? a.hp / a.effMaxHP : 0) }
         separate()
         checkOutcome()
     }
@@ -759,6 +768,7 @@ public final class Simulation {
         if team(src) == .party && src !== t || src.isCharacter { healTried += amount; healLanded += max(0, healed) }
         guard healed > 0 else { return }
         t.hp += healed
+        if isEnemyMob(src) { foeHealing += healed }
         fx.append(.heal(t.id, healed))
         guard team(src) == .party else { return }
         // Healing someone makes everything fighting them hate the healer.
@@ -1208,6 +1218,7 @@ public final class Simulation {
     }
 
     public func resolve(_ a: Actor, _ ab: Ability, _ tgt: Actor) {
+        if a.isCharacter, !wardIDs.contains(a.id) { used[ab.id, default: 0] += 1 }
         let targets: [Actor]
         switch ab.target {
         case .enemy, .ally, .corpse: targets = [tgt]

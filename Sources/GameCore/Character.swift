@@ -475,5 +475,10 @@ public struct SaveData: Codable {
     public var remarks: [String]?
     /// Scenarios the guild has set foot in, for the remark on a first visit. Optional for old saves.
     public var visited: [String]?
+    /// Trials lost, by scenario id, since each was last won: trying again is what gets praised.
+    public var tries: [String: Int]?
+    /// How many times each adventurer has gone out to a place that is not a trial, by id, to know
+    /// who is usually left at home.
+    public var outings: [String: Int]?
     public init() {}
 }

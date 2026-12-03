@@ -28,11 +28,14 @@ func storyCheck(_ args: [String], party: [Character]) {
         for r in Remarks.all { for s in r.said { let l = s.spoken()
             out += "\(l.id)\t\(l.speaker)\tremark/\(r.event.rawValue)/\(r.id)\t\(clean(l.text))\n"; n += 1
         } }
+        for r in Afterwords.script() { let l = Afterwords.spoken(r.directed)
+            out += "\(l.id)\t\(l.speaker)\tafterword/\(r.tag)\t\(clean(l.text))\n"; n += 1
+        }
         try? out.write(toFile: args[3], atomically: true, encoding: .utf8)
         print("wrote \(n) lines to \(args[3])")
         return
     }
-    var failures = Story.problems() + Remarks.problems() + Songbook.problems()
+    var failures = Story.problems() + Remarks.problems() + Songbook.problems() + Afterwords.problems()
 
     // Every object can be walked to, and every puzzle has a way through.
     var open = QuestLog()

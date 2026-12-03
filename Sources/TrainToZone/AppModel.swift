@@ -13,6 +13,8 @@ struct BattleSummary {
     let kills: Int
     /// What one or two of those who went have to say about it, each under the name the player gave them.
     var remarks: [Spoken] = []
+    /// After a trial: what Edda says it taught, how it was won, or why it was lost.
+    var afterwords: [Spoken] = []
 }
 
 /// Something worth stopping the eye for: a quest item picked up, or a reward handed over.
@@ -311,7 +313,28 @@ final class AppModel: ObservableObject {
         save.remarks = (save.remarks ?? []) + said.map { $0.id }
         if facts.first { save.visited = (save.visited ?? []) + [sim.scenario.id] }
         summary?.remarks = said.flatMap { r in r.said.map { s in s.spoken(name: went.first { $0.cls == s.who }?.name) } }
-        if !said.isEmpty { Voice.shared.speak(summary?.remarks.map { $0.id } ?? []) }
+        // After a trial, Edda first: what it taught and how it was won, or why it was lost (to-do 70).
+        let sid = sim.scenario.id, isTrial = !sim.scenario.classes.isEmpty
+        var words: [Spoken] = []
+        if isTrial, !facts.grave {
+            let counts = save.outings ?? [:], most = counts.values.max() ?? 0
+            let home = save.roster.count >= 3 && most >= 6 && went.allSatisfy { (counts[$0.id.uuidString] ?? 0) * 3 <= most }
+            let af = Afterwords.facts(of: sim, won: won, lostBefore: save.tries?[sid] ?? 0, usuallyHome: home)
+            words = Afterwords.said(af, scenario: sim.scenario, lost: wiped, heard: Set(save.remarks ?? []))
+            save.remarks = (save.remarks ?? []) + words.map { $0.id }
+            summary?.afterwords = words
+        }
+        if isTrial {
+            var t = save.tries ?? [:]
+            if won { t[sid] = nil } else if wiped { t[sid, default: 0] += 1 }
+            save.tries = t
+        } else {
+            var o = save.outings ?? [:]
+            for c in went { o[c.id.uuidString, default: 0] += 1 }
+            save.outings = o
+        }
+        let aloud = words.map { $0.id } + (summary?.remarks.map { $0.id } ?? [])
+        if !aloud.isEmpty { Voice.shared.speak(aloud) }
         // What Lark will sing about it, once home (to-do 66). After something grave she keeps quiet.
         hush = facts.grave
         if save.roster.contains(where: { $0.cls == .bard }), var log = save.story {

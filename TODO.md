@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (77) and goes under the category it fits.
+takes the next number (78) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -17,10 +17,10 @@ takes the next number (77) and goes under the category it fits.
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
 **Design**
-- 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
 - 72. What the game teaches a child who plays it (aims settled; nothing built)
 - 75. Rethink the game's name around the epic story
 - 76. Something to watch while Lark's songs play
+- 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -297,24 +297,6 @@ Needs to-dos 66 and 67.
 
 ## Design
 
-### 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
-
-From to-do 55, as changed by the proper read of Nguyen (`docs/humor-and-music.md`, part 3). All of
-it is said in words after the fight, by somebody in the guild; none of it is a number, a total or
-a meter, and none of it is paid in gear.
-
-- **On a win, the agency.** One line naming the way of acting the trial taught (the puller's
-  patience, the enchanter's control). First write the fourteen down side by side and check that no
-  two teach the same one.
-- **On a win, the manner.** Several kinds of praise that cannot be ranked against one another:
-  nobody fell; done with the fewest spells; won by the one who usually stays home; won the way the
-  briefing never mentioned. The sim reports which were true; one is said. Never "the fastest".
-- **On a loss.** One plain line on why it was lost (`SimHints.swift` may already know), and
-  nothing taken away. A trial lost in a ridiculous way is where a joke belongs, and where one of
-  Lark's verses (to-do 66) can be called.
-
-The remarks of to-do 65 are the place these are shown, so build that first or with it.
-
 ### 72. What the game teaches a child who plays it
 
 Asked for (Barry, 3 December 2026): he may one day play this with his kids, so as the lessons of
@@ -402,6 +384,16 @@ themselves while she sings. To work out together: what the scene is, whether it 
 or by mood (a win, a disaster, the one straight song), whether the words are still shown, and
 whether it can be built and judged before anything is sung.
 
+### 77. A one-minute narrated pitch
+
+Asked for (Barry, 3 December 2026): a pitch of about a minute, narrated, that explains the game,
+what it aims to teach, and what else a player might learn along the way. To work out: who it is
+for (a parent, a colleague at the play-test of to-do 46, a child), where it is heard (the title
+screen, the start of a new playthrough, outside the game), and whether it is spoken over pictures.
+What it has to draw on is written down: the aims in to-do 72, the fourteen ways of acting in to-do
+70 (`simcheck afterwords ways`), and the story in `docs/world.md`. About 150 words at the
+narrator's pace; recording it waits on credits like the rest.
+
 ---
 
 ---
@@ -409,6 +401,46 @@ whether it can be built and judged before anything is sung.
 # Done
 
 ## Design
+
+### 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
+
+From to-do 55. After a trial Edda says something on the card that sums up the fight, above what
+the adventurers say (`Afterwords.swift`). All of it is words: no number, total or meter, and
+nothing is paid in gear.
+
+- **What it taught.** The fourteen ways of acting are written side by side
+  (`Afterwords.ways`, printed by `simcheck afterwords ways`) and no two are the same: standing
+  fast (warrior), looking after someone (cleric), holding in reserve (paladin), keeping your
+  distance (ranger), fighting unfair (shadow knight), using what's there (druid), restraint
+  (monk), keeping time (bard), choosing the moment (rogue), getting ready (shaman), the long view
+  (necromancer), doing the sums (wizard), trusting your second (magician), deciding who fights
+  (enchanter). Each of the 56 solo trials has a line of Edda's own that says what was done and
+  names the class's way; duos, trios and commissions name "needing each other" (seven lines by
+  kind of duo or trio, three for the commissions, one for the Long Watch). A line is said once in
+  a save.
+- **How it was won.** Seven kinds of praise that cannot be ranked against one another, and never
+  speed: it took several tries; won by one who is usually left at home; won without anything the
+  briefing named; won with half the mana unspent; the companion never below half; alone and never
+  below half; nobody fell. The sim reports which are true (`Afterwords.manners`) and the rarest is
+  said, in a wording not yet heard while there is one.
+- **Why it was lost.** One plain line, and nothing taken away: the companion fell; the objective
+  was nearly down; nothing the briefing named was used (it names the first such ability); too many
+  at once; ran dry; they mended what was broken; nothing was killed; or none of these.
+
+The sim now counts what the party used, the least health each was left with, the most monsters on
+the party at once and how much monsters healed one another. A save remembers losses at each trial
+since it was last won, and how often each adventurer has gone out, for the first two kinds of
+praise. `simcheck afterwords` checks every line (a direction, no exclamation mark, no adventurer
+named, nothing about speed, each lesson named) and plays a few trials to print what is said;
+`simcheck afterwords book` prints all 101 lines, and `scripts/voices.py plan --only afterwords`
+counts them for recording.
+
+Not done: none of it is recorded (it waits on credits with to-do 74), and the card with Edda's
+line on it was not seen in the app (the trial tried there did not end quickly; the card itself
+is the one the remarks already use). The reasons for a loss are the sim's best guess and want a
+play-test: "the briefing asked for X" is only said when nothing the briefing named was used at
+all. No joke is made on a loss here; a ridiculous loss is still Lark's (to-do 66) and the
+adventurers' (to-do 65).
 
 ### 63. "Run for the zone line": there is no zone line to run for
 
