@@ -879,7 +879,7 @@ public final class Simulation {
         let need = living.count > 1 ? Simulation.keepUpLevel(living.map { $0.level }) : 0
         for a in living {
             guard var c = a.character else { continue }
-            // Half plus five: too far under the middle of the group, and the lesson goes over your head.
+            // Two thirds: too far under the middle of the group, and the lesson goes over your head.
             if a.level < need && c.level < Character.levelCap {
                 if !leftBehind.contains(a.id) {
                     leftBehind.insert(a.id)
@@ -950,14 +950,15 @@ public final class Simulation {
     /// nearer one `feignEach` later, and the nearest of all `feignNearest` after that.
     public static var feignFirst = 3.0, feignEach = 3.0, feignNearest = 9.0
     static let runtGap = 4
-    /// The "French dating rule". A member of a group learns from its kills only at or above half
-    /// the group's median level plus `keepUpAdd`; anyone within `keepUpNear` of the median always does.
-    public static var keepUpAdd = 5, keepUpNear = 4
+    /// The "French dating rule". A member of a group learns from its kills only at or above
+    /// `keepUpShare` of the group's median level; anyone within `keepUpNear` of the median always does.
+    /// One proportion keeps the slack growing with level: four levels low down, a third of the median above 12.
+    public static var keepUpShare = 2.0 / 3, keepUpNear = 4
     public static func keepUpLevel(_ levels: [Int]) -> Int {
         guard levels.count > 1 else { return 0 }
         let s = levels.sorted()
         let median = Double(s[(s.count - 1) / 2] + s[s.count / 2]) / 2
-        return max(1, min(Int((median / 2).rounded(.up)) + keepUpAdd, Int(median) - keepUpNear))
+        return max(1, min(Int((median * keepUpShare - 1e-9).rounded(.up)), Int((median - Double(keepUpNear)).rounded(.down))))
     }
     static let runtHateMult = 0.5
     static let runtHateCap = 6.0

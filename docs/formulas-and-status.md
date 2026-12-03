@@ -676,15 +676,16 @@ If nobody has any credited damage, nobody gets experience. Inside the group, eac
 multiplier is judged against the highest-level group member who damaged the monster
 (`topHitter`), so grouping a veteran who fights does not work either.
 
-**Keeping up ("half plus five").** A member of a group of two or more gains experience from the
+**Keeping up ("two thirds").** A member of a group of two or more gains experience from the
 group's kills only at or above a level worked out from the group's median level (of the living
-members sharing the kill; helpers are not in it): half the median, rounded up, plus 5, but never
-more than 4 below the median. So a group whose middle is 35 asks for 23, 30 asks 20, 20 asks 15,
-13 asks 9, 12 asks 8, 6 asks 2. (It was 3 below until low groups proved too strict: a 9 could
-not keep up with a group of 13s.) Anyone under it gets nothing, whoever struck the blows, is told so once in
+members sharing the kill; helpers are not in it): two thirds of the median, rounded up, but never
+more than 4 below the median. So the room grows with level: a group whose middle is 35 asks for
+24, 30 asks 20, 20 asks 14, 15 asks 10, 13 asks 9, 12 asks 8, 9 asks 5, 6 asks 2. (It was "half
+plus five", never more than 3 below, until the fixed five proved too strict for low groups: a 9
+could not keep up with a group of 13s.) Anyone under it gets nothing, whoever struck the blows, is told so once in
 the log, and Edda's field-book note `leftbehind` explains it the first time. The adventure screen
 warns before you go in, names a place nearer their level, and suggests making the higher ones
-helpers. Constants: `keepUpAdd`, `keepUpNear`, `Simulation.keepUpLevel` in Sim.swift. Test:
+helpers. Constants: `keepUpShare`, `keepUpNear`, `Simulation.keepUpLevel` in Sim.swift. Test:
 `simcheck tusk2 "" 1 6 --party WAR:12,CLR:12,SHM:12,ENC:5,BRD:7` (a level after a colon) reports
 who was left behind: the enchanter and the bard.
 

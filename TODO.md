@@ -45,7 +45,7 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 - **The Sundered Reach (23).** Are the three places hard enough with the usual group and fair
   with the right one? Do the "Bring:" line, the yellow traits under a target and the field-book
   notes make it clear why? Listen to the nine new recordings.
-- **Half plus five (35).** Is the level it asks for right (23 in a group whose middle is 35, 9 at
+- **Two thirds (35).** Is the level it asks for right (24 in a group whose middle is 35, 8 at
   12)? Is the warning on the adventure screen clear, and does it send you somewhere sensible?
   Listen to Edda's recording of the note for it.
 - **Feign death (37).** Does lying down and watching them leave furthest-first feel right? Are 3
@@ -261,9 +261,10 @@ and you have split the camp. See "Feign death" in docs/formulas-and-status.md. T
 
 Whether you gain experience in a group depends on how your level compares with the group's.
 
-Done: "half plus five". You need half the group's median level plus 5 (never more than 3 under the
-median) to learn from its kills; see "Keeping up" in docs/formulas-and-status.md. Later loosened
-to never more than 4 under the median, so a 9 keeps up with a group of 12s or 13s. The log says so
+Done: "two thirds". You need two thirds of the group's median level (never more than 4 under the
+median) to learn from its kills; see "Keeping up" in docs/formulas-and-status.md. It began as
+"half plus five", never more than 3 under, but the fixed five counted for more than the half in
+low groups and left almost no room: a 9 could not keep up with a group of 13s. The log says so
 the first time it happens to someone, Edda has a field-book note for it (`leftbehind`, recorded
 in her voice), and the adventure screen warns before you enter, names a lower place, and
 suggests bringing the higher characters as helpers. Seven proved too tight for a level cap of 35.

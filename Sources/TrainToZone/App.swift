@@ -316,7 +316,7 @@ struct AdventureView: View {
         let lowest = low.map { $0.level }.min() ?? 1
         let place = World.zones.flatMap { $0.scenarios }.last { $0.levels.lowerBound <= lowest }
         let go = place.map { $0.id == scenario.id ? "" : " \($0.name) (\($0.levels.lowerBound)–\($0.levels.upperBound)) is nearer their size." } ?? ""
-        return "\(names) will gain no experience in this group: it takes level \(need) to keep up (half the group's middle level plus \(Simulation.keepUpAdd)).\(go) Or make the higher ones helpers, and they will."
+        return "\(names) will gain no experience in this group: it takes level \(need) to keep up (two thirds of the group's middle level).\(go) Or make the higher ones helpers, and they will."
     }
 
     /// A picture of the choose-a-place screen for the last save played, for looking at it without opening the game.
