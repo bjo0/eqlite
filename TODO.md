@@ -11,7 +11,7 @@ takes the next number (75) and goes under the category it fits.
 **Waiting on a play-test** (see the section below): 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
-- 46. Local network multiplayer
+- 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
 
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
@@ -167,6 +167,32 @@ A single Mac is the speaker for the narration and the story, and every player's 
 synchronized to it, so the story pauses happen for everyone at once and are heard together rather
 than each player sitting through their own. To work out: which Mac is the speaker, what the others
 show while it speaks, and who may move the story on.
+
+**What it has to do** (Barry, 3 December 2026). The aim is a play-test with Barry's team at work,
+at their next team bonding session, so this is what "done" means for a first version:
+
+- **Many players from level 1.** Everyone starts together and levels up together. Today a guild
+  sends one adventurer out at level 1 and only reaches six at level 40 (`GroupRules.tiers`), so
+  the game as it stands gives a room of people nothing to do together for a long time. With
+  several players that rule has to give way: each player brings an adventurer from the start.
+- **Up to fourteen at once in the beginner zones.** The first zones scale to however many are
+  playing, from two to fourteen (one of each class is fourteen, which is the size of a raid today).
+- **Everyone is needed.** At any size the zone can only be beaten if all the players who are there
+  work together; it must not be something the strongest three can carry while the rest watch. Mild
+  at the start, and asking more of the group as it levels.
+- **Catching up.** Somebody who misses a session must not be left behind. Barry's first thought:
+  they gain the levels the group gained while they were away, but none of the gear.
+
+To work out before building:
+- How a zone scales: more monsters, tougher ones, or more to do at once (several pulls, a puzzle
+  that needs hands in different places). Only the last makes every player necessary.
+- What "needed" means for fourteen at level 1, when each class has two or three abilities.
+- Whether a player is one adventurer or may bring more, and what fills the seats when fewer than
+  the zone wants turn up.
+- How loot is shared, and whether the absent player's missing gear is enough of a difference or
+  too much of one.
+- The story with fourteen in the room: one speaker Mac (below) and who may move it on.
+- How long a session is, and how far a team should get in one.
 
 To-do 47, the same over the internet, was dropped on 3 December 2026 (Barry's decision): the story
 pauses are too long and too important for play over the internet to work.
