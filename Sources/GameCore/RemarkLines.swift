@@ -30,6 +30,8 @@ extension Remarks {
         r(.narrow, .warrior, "[low] I held the front. Somebody behind held me. Take either away and that's a different day."),
         r(.narrow, .warrior, "[a long breath] I've had closer. I can't think when."),
         r(.wipe, .warrior, "[low, rueful] Eleven years, and I never once lost the gate."),
+        r(.win, .warrior, "[gruff] Eleven years on a gate. You don't go looking. You stand where they come."),
+        r(.narrow, .warrior, "[gruff] I'd have stayed to the end. Habit. Somebody ask me next time what staying buys."),
         r(.trialLost, .warrior, "[gruff] Good. I'd rather get it wrong here."),
         r(.level, .warrior, "[grudging] The shield's lighter than it was. I don't trust it."),
         r(.level, .warrior, "[plain] Still learning the job. Don't tell the gate."),
@@ -47,6 +49,8 @@ extension Remarks {
         r(.win, .paladin, "[steady] I thanked it for a fair fight. It was not listening by then."),
         r(.narrow, .paladin, "[quietly] I nearly used the Lay on Hands. I am still not sure whether that was the time."),
         r(.wipe, .paladin, "[low, plain] I stood in front. It was not enough, and I am sorry."),
+        r(.wipe, .paladin, "[low, troubled] I was taught a knight does not leave. I begin to ask who taught me, and what it cost them."),
+        r(.win, .paladin, "[earnest] I take no joy in it. I stand in front of people who cannot. That is all it is."),
         r(.trialLost, .paladin, "[sincere] The trial asked what I could not do yet. That seems fair of it."),
         r(.level, .paladin, "[earnest] The oath says to grow in strength. I had thought that part was optional."),
         r(.level, .paladin, "[pleased, plain] The armor fits better. I have not changed it, so it must be me."),
@@ -133,6 +137,7 @@ extension Remarks {
         r(.win, .monk, "[flat] One at a time. As I said."),
         r(.narrow, .monk, "[flat] Close."),
         r(.wipe, .monk, "[flat, quiet] That time I was not pretending."),
+        r(.wipe, .monk, "[flat] Good. Nothing teaches faster. I have been taught a great deal."),
         r(.trialLost, .monk, "[even] Again, then."),
         r(.level, .monk, "[flat] Stronger. A little."),
         r(.level, .monk, "[even] The floor is getting softer. Or I am getting harder."),
@@ -167,6 +172,7 @@ extension Remarks {
         r(.win, .ranger, "[plain] The tracks said there'd be more. I'm glad they were wrong."),
         r(.narrow, .ranger, "[quiet] I had two arrows left. I didn't like to say."),
         r(.wipe, .ranger, "[low] I saw it going wrong. I should have said so louder."),
+        r(.wipe, .ranger, "[mild] Well. We know something now that we didn't this morning. That's worth the walk back."),
         r(.trialLost, .ranger, "[plain] I wasn't good enough at that yet. I will be."),
         r(.level, .ranger, "[modest] The bow draws easier. It might be the weather."),
         r(.level, .ranger, "[mild] A bit better at all of it. Still not the best at any."),
@@ -333,6 +339,12 @@ extension Remarks {
     // Written from the two cells where a pair meets in the guide's table. Nobody is named: they
     // call one another by trade.
     static let exchanges: [Remark] = [
+        // Barry's marks on the list (to-do 72): standing up for ourselves, a loss as a step back that
+        // teaches, nobody being one word, and bravery that asks what it buys.
+        x(.win, [(.rogue, "[idle] Was that a bad one, d'you reckon?"),
+                 (.shaman, "[slow] It was in our way, and we were in its way. ... Bad is a short word.")]),
+        x(.fell, [(.warrior, "[low] That set us back."), (.cleric, "[dry] A step. And we know why, which we didn't this morning.")]),
+        x(.narrow, [(.druid, "[soft] I nearly said run."), (.warrior, "[gruff] Say it. I'd sooner be called off than buried brave.")]),
         // Parts of a whole (to-do 72): the one in front and the one behind owe each other, said both ways.
         x(.win, [(.cleric, "[brisk] You took the lot again."), (.warrior, "[plain] You put it back again."),
                  (.cleric, "[dry] Then we're square. We're always square.")]),

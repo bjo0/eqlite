@@ -772,7 +772,7 @@ struct SummaryView: View {
                 Text("You ran from \(s.scenario), and kept what you were carrying.").font(.callout).foregroundColor(.secondary)
             }
             if s.outcome == .defeat {
-                Text("Everyone loses a little experience, and the loot stays with the corpses.").font(.callout).foregroundColor(.secondary)
+                Text("A small step back: a little experience, and what you carried stays where it fell. You know more than you did an hour ago.").font(.callout).foregroundColor(.secondary)
             }
             // What was said comes first and largest; the counts come after it, smaller (to-do 72).
             if !s.afterwords.isEmpty || !s.remarks.isEmpty {

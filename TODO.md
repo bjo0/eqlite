@@ -252,6 +252,10 @@ recordings, so nothing is silent in the meantime. The credits reset on 2 January
 - One line more than the 87 has been written since and has never been recorded: the narrator's
   word the first time a mud-lump takes hold in the druid's first trial (`hint/dru3/mudgrip`, directed
   in `acting.txt`). The same run makes it; until then it is shown and not spoken.
+- Five recorded lines were reworded on 3 December 2026 for to-do 72 and are silent until this
+  run makes them again, with fourteen new story lines beside them (Edda, Maren, Pell, Hesk, Ilse,
+  the narrator). All are directed in `acting.txt`. The counts above are therefore low: run `plan`
+  for the real ones.
 - Listen to a handful of the directed lines against their old versions before moving this to Done;
   if a direction made a line worse, change it in `acting.txt` and the line is made again.
 
@@ -397,8 +401,35 @@ warrior and the cleric; and six exchanges (cleric and warrior three times, druid
 paladin and shaman, shadow knight and cleric) at the head of `exchanges` in `RemarkLines.swift`.
 The wording is Claude's. None is recorded; they go with to-do 74.
 
-**Still open:** Barry marking that list (meant, not meant, change), and whatever the marks ask
-for; the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
+**Barry's marks on part 5** (3 December 2026), written into the list under each item, and what
+was written for them the same day:
+- 33, killing: *change*. We stand up for ourselves; it should not feel like going out to kill
+  innocents. Edda says why before the first quest; two remarks.
+- 34, the numbers: not sure what can be done. Nothing changed.
+- 35, losing costs: *change*. A small setback, and failure is the best teacher. The rule stays;
+  Edda's note on dying, the card for a wipe and three remarks now say so.
+- 36, lying for a good end: *not meant*. Major consequences to reputation, made much of. Edda's
+  notice on the Hall door and what a lie costs; Maren, Pell and Hesk on it; chapters VIII and XII.
+- 37, no right answer: *meant*.
+- 38, terrible things on principle: the lesson is that nobody is simply good or bad, and that
+  writing someone off is easier than not being sure. Sister Ilse on Ysolde; one exchange.
+- 39, paying a bully: *change*. It backfires because the bully sees an income. Krag's reckoning,
+  Edda twice, chapter VII.
+- 40, bravery: *change*. Blind bravery is not a virtue; think for yourself; a life or a limb is
+  too much to pay when retreat is the obvious choice. Edda's zone-line note and her word on the
+  cairn; four remarks.
+
+All of it is in `StoryContent.swift`, `StoryWeave.swift`, `SimHints.swift`, `RemarkLines.swift`
+and `Assets/Voice/acting.txt`; `simcheck remarks`, `story`, `afterwords` and `songs` pass. Not
+seen in the app. Five lines that were recorded have new words and are silent until made again
+(Edda on dying, Edda on paying a thing on a hill, Krag's reckoning, the last paragraphs of
+chapters VII and XII); the new lines have never been recorded. They go with to-do 62.
+
+**Still open:** two things the marks leave. For 33, whether the story's own turns (the fold dog,
+the frogs' singers, the Regent, the wyrm: people killed who turn out to have been misunderstood)
+should be softened, since they are the story's point for an adult and are exactly "we killed
+innocents". For 36, whether the cost to Maren and Nix should reach the rules (her work coming
+through Edda) or a song. Then: the child's seat that grows and a wipe a child causes (both need to-do 46 and a way to
 know a young player is along); the story gone through for what is too heavy at seven to nine;
 everything a child needs in a fight being spoken or shown; and whether three, six and nine are the
 right numbers, which is for play with a child to say.

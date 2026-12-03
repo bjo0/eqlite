@@ -24,7 +24,7 @@ deciding; parts 1 to 4 are mostly a check that nothing is there by accident.
    stand still, count to twenty and see what walks past.
 3. **Rest is part of the work.** *Rule and said.* Sitting mends five times faster; "Now sit down."
 4. **Running away is allowed, and is the right thing when a fight is lost.** *Rule and said.* The
-   zone line; "This one's lost, so stop trying to win it ... nobody stops to be brave."
+   zone line; "This one's lost, so stop trying to win it ... nobody stays behind to be brave."
 5. **When you run, run away from your friends, not to them.** *Said and story.* Edda at the first
    quest, and the cairn is why: she ran to the people she trusted and they died holding. This is
    the game's own rule turned into the story's deepest wound.
@@ -111,27 +111,79 @@ deciding; parts 1 to 4 are mostly a check that nothing is there by accident.
 
 These are the ones to look at hardest. Each is something a child could fairly take away.
 
+**Barry marked all eight on 3 December 2026.** His mark is under each, then what was written for
+it the same day. The wording is Claude's and none of it is recorded.
+
 33. **Killing is how you get things done.** *Rule.* Every quest but a few ends in a death, and
     experience and loot come only from killing. The story says the opposite, loudly (the
     hierophant killed for the words on a wall; "they were, by this time, very good at it"), but a
     child of 7 to 9 will hear the rule and not the story.
+    - *Barry: change.* The point should be that we are willing to stand up for ourselves. It
+      should not feel like going out to kill innocents.
+    - *Written.* Edda says why before the first quest ("We're not hunters and it isn't sport.
+      We're the ones who stand up when the valley is pushed"). Two remarks (Garrick: "You don't go
+      looking. You stand where they come"; Thea: "I stand in front of people who cannot").
+    - *Not settled.* The story is built on the Lamplighters killing people who turn out to have
+      been misunderstood: the fold dog, the frogs' singers, the Regent, the wyrm. That is its
+      point for an adult, and it is exactly "we killed innocents". Edda's line now sets the Hall's
+      own standard, so the story reads as the Hall failing it. Whether those turns should be
+      softened is Barry's to say.
 34. **The numbers are the point.** *Rule.* Levels, gear and ranks still do most of the pulling.
     To-do 72's three answers lean against it; they do not remove it.
+    - *Barry: not sure what we can do.* Nothing changed. The three answers stay as they are.
 35. **Losing does cost, outside a trial.** *Rule.* Past level five a death takes back experience,
     and a whole party down leaves what it carried. This sits against item 13, and against the
     plan that a wipe a child causes keeps its loot.
+    - *Barry: change.* A small setback, and encouragement that failure is the best teacher.
+    - *Written.* The rule is unchanged. Edda's note on the first death now calls it a step back
+      and no more, and ends "What you keep is knowing how it went wrong. Nothing teaches like
+      that. I'd know." The card for a wipe says "A small step back ... You know more than you did
+      an hour ago." Two remarks after a wipe (Sable, Bryn) and one exchange.
 36. **Lying to good people for a good end works.** *Story.* Nix and Maren both used the guild.
-    "Both were sorry, and would do it again." Nothing punishes it.
+    "Both were sorry, and would do it again." Nothing punished it.
+    - *Barry: not meant.* There should be major consequences to their reputation, and the game
+      should make a big deal of it.
+    - *Written.* The morning after Maren owns up, Edda nails a notice to the Hall door (anything
+      the archive asks is read twice and comes past her), and says what a lie costs: "It isn't
+      the one thing you lied about. It's everything you say afterwards." Maren signs under it
+      and says it is just. Pell counts her fare now. The town crosses the square. Hesk, of his
+      sister: "I'll carry her word down the mountain. I'll not take her word." The account says
+      it twice (chapters VIII and XII): the Lamplighters took neither woman at her bare word
+      again.
+    - *Not built.* Nothing in the rules changes: Maren still gives work. If "a big deal" should
+      mean more than words (her work coming through Edda, a song from Lark), that is still to do.
 37. **Sometimes there is no right answer.** *Story.* The four endings; "that column is always left
     blank." Meant for an adult, surely. For a child it may want a parent beside it.
+    - *Barry: meant.* It reminds him of Anthropic's sitting with light and shade. No change.
 38. **A good person can do a terrible thing on principle.** *Story.* Ysolde told the priests, and
     fifty people were drowned to stop one. Edda can rake out the coals under the egg. Both are
     treated with respect.
+    - *Barry: change the lesson.* A person is not simply good or bad. People simplify to cope
+      with how much there is to know, and it is easier to write someone off as bad than to live
+      with not being sure of their intent and character.
+    - *Written.* Sister Ilse says it of Ysolde ("One word is less work than not knowing ... I am
+      trying to keep her whole"). One exchange after a fight ("Was that a bad one?" "Bad is a
+      short word").
 39. **Paying a bully to stay away works, until someone pays more.** *Story.* The lamp silver:
     twenty quiet winters, bought with money owed to an eight-year-old.
+    - *Barry: change.* It should be clear that it backfires, because the bully sees it as a
+      revenue stream.
+    - *Written.* Krag's reckoning now carries his father's rule ("WHAT PAYS ONCE TO BE LEFT ALONE
+      WILL PAY AGAIN. THE VALLEY IS A FIELD"). Edda says it of herself ("I was teaching a hill
+      that this valley pays ... A bully with a regular income, who knows where it comes from"),
+      and no longer says "It works." Chapter VII calls the silver rent.
 40. **Bravery gets people killed.** *Said.* "Nobody stops to be brave"; the druid's "I was being
-    brave. Never again"; the cairn. The game has no line yet for when standing your ground is
+    brave. Never again"; the cairn. The game had no line for when standing your ground is
     right, though the warrior's whole way is "standing fast".
+    - *Barry: change.* A more careful line. Blind bravery is not a virtue. Think for yourself
+      instead of living up to an ideal you were raised to believe. Your life, or being crippled,
+      can be too high a price when retreat is the obvious choice.
+    - *Written.* Edda's zone-line note: "Staying only counts when it buys somebody else the time
+      to get out. Otherwise it's a thing you were taught to admire." Edda on the cairn, once it
+      has been read: "Brave is a word somebody handed you. Before you spend a life on it, or a
+      leg, ask what it buys." Remarks: Thea ("I was taught a knight does not leave. I begin to
+      ask who taught me"), Garrick, and Rowan with Garrick ("I'd sooner be called off than
+      buried brave").
 
 ## What is missing
 

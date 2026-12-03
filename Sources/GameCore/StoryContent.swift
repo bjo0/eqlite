@@ -205,6 +205,7 @@ extension Story {
                 ]),
                 T("work", c1, [
                     "Tuskhold. Orc fort on the hill above the farms. The Lower Slope is all pawns and wolves, and every one of them will come if you let them.",
+                    "And know why you're going. Krag burned the lower folds two winters back, and he is looking downhill again. We're not hunters and it isn't sport. We're the ones who stand up when the valley is pushed, and I'd sooner do it on his slope than at somebody's door.",
                     "So don't let them. Bring me five pawns, taken one at a time. Not five in a heap. One, and then you sit down and get your breath, and then one.",
                     "I'm not asking whether you can fight. I'm asking whether you can count to one. Will you [take it]?",
                 ]),
@@ -231,7 +232,10 @@ extension Story {
                     "Forty years of names in this ledger. Most of them have a line through. Not all the lines are deaths. Some just went home, got fat. I like those lines.",
                     "I teach one thing. You pull one, you fight one. Everything else you can learn from anybody. Ask me about [the hill] if you want to know why I teach it.",
                 ]),
-                T("the hill", .done("cairn"), ["You've read it. There's no more to it than what's cut there. Thank you for going. I mean that as much as I've meant anything."]),
+                T("the hill", .done("cairn"), [
+                    "You've read it. There's no more to it than what's cut there. Thank you for going. I mean that as much as I've meant anything.",
+                    "One thing more, since you've stood there. They stood up because they'd been told all their lives that it's what a Lamplighter does. Nobody had ever told them they could think first. So I'm telling you. Brave is a word somebody handed you. Before you spend a life on it, or a leg, ask what it buys. If running does the same job, run.",
+                ]),
                 T("the hill", cCairn, [
                     "*Her hand goes flat on the ledger.*",
                     "Trainer's Hill. There's a cairn up there, east side, past the first big rock. I've not been up in twenty years and I'm not going now.",
