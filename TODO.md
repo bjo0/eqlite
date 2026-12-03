@@ -20,7 +20,7 @@ takes the next number (73) and goes under the category it fits.
 - 63. "Run for the zone line": there is no zone line to run for
 - 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
 - 71. Changing target with attack on sends you running across the zone
-- 72. What the game teaches a child who plays it
+- 72. What the game teaches a child who plays it (aims settled; nothing built)
 
 **Humor and music**
 - 64. A writers' guide for the humor, and what the fourteen think of each other (written; waiting on Barry's read)
@@ -381,7 +381,29 @@ Where to start, from the reading in `docs/humor-and-music.md`:
   business or a setting.
 - **The humor** already aims here (to-do 61, `docs/writers-guide.md`).
 
-To settle first: how old, and whether they would play their own guild, share one, or sit beside.
+**Settled with Barry on 3 December 2026:**
+- **Who and how.** A child of 7 to 9, in the same guild as a parent, each on their own Mac. So this
+  rests on to-do 46 and is the best reason to build it.
+- **What it should teach:** all four. Losing well; needing each other; patience and a plan; and
+  the story's point (a name in a ledger is a person, the enemy was someone nobody understood,
+  counting is not caring).
+- **The worry** is the pull of the numbers, not darkness, difficulty or the fighting. Three
+  answers, all wanted:
+  - *A place to stop.* The game offers an end to the sitting: after a story beat or a few
+    adventures Edda closes the ledger for the night, and stopping is finishing, not quitting.
+  - *Ranks that end.* Commission ranks and anything else that climbs for ever get a top, and
+    somebody says "enough" when it is reached.
+  - *Praise in words.* After a fight, how it was won and who mattered is the thing made much of
+    (to-do 70), with experience and loot shown smaller beside it.
+- **The child's seat grows.** They start on a class that is easy and whose mistakes are small, and
+  the game opens harder seats as they show they are ready, the way trials open.
+- **A wipe a child causes** keeps its loot, and the cost is that Lark may sing about it (to-do
+  66): the loss becomes the story of the evening. To work out: whether that holds only with a
+  young player along or for everybody, and how the game knows.
+
+What follows for the reading at this age: a 7-to-9-year-old reads slowly, so everything a child
+needs in a fight must be spoken or shown, not only written; and the story's secret will go over
+their head the first time, which is fine if the parent is there for it.
 
 ---
 
