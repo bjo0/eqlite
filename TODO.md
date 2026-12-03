@@ -223,6 +223,9 @@ The aim for the humor (Barry, 3 December 2026) is what Bluey often manages: vari
 landing for a ten-year-old and some for a forty-year-old, often in the same scene. So more than one
 kind of joke, and none that needs the other audience to leave the room.
 
+Researched on 3 December 2026: `docs/humor-and-music.md` (what ElevenLabs can do for singing, how
+the songs and jokes should be written, where the game stands). Not yet split into tasks.
+
 ### 63. "Run for the zone line": there is no zone line to run for
 
 Asked for (Barry, 3 December 2026). When Edda gives the first pull she says "If it goes wrong, run
@@ -249,6 +252,10 @@ counted). The first pass is written up in `docs/world.md` under "Act IV and afte
 to write Act IV (to-do 56). Tchaikovsky was read from interviews; Nguyen only from summaries of
 *Games: Agency as Art*, so the proper read is still owed: the book, "Value Capture", and the
 essays on gamification.
+
+The proper read and the research for to-do 61 were done together on 3 December 2026 and are
+written up in `docs/humor-and-music.md`, with a verdict on each proposal below. Not yet split into
+tasks.
 
 Proposals from the first pass, none built, for Barry to pick from:
 - **Name the agency.** Each class trial teaches one way of being an agent (the puller's
