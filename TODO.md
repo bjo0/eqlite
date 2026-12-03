@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (63) and goes under the category it fits.
+takes the next number (64) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -19,6 +19,7 @@ takes the next number (63) and goes under the category it fits.
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
 - 61. Humor and music: Lark the bard really sings, and the game is funnier
+- 63. "Run for the zone line": there is no zone line to run for
 
 **Voice**
 - 62. Re-record the last 87 directed lines, on or after 3 January 2027 (ElevenLabs credits ran out)
@@ -221,6 +222,21 @@ To work out:
 The aim for the humor (Barry, 3 December 2026) is what Bluey often manages: varied, with some of it
 landing for a ten-year-old and some for a forty-year-old, often in the same scene. So more than one
 kind of joke, and none that needs the other audience to leave the room.
+
+### 63. "Run for the zone line": there is no zone line to run for
+
+Asked for (Barry, 3 December 2026). When Edda gives the first pull she says "If it goes wrong, run
+for the zone line, and run *away* from your friends, not to them" (`StoryContent.swift`, the
+`first_pull` quest). Nothing in a zone is a zone line. The only ways out today are the Leave button
+(`leaveBattle()` in `AppModel.swift`) and an evacuation spell, which says it takes the party "to
+the zone entrance"; no map marks an entrance, and a monster has no leash, so running does not shake
+it either.
+
+Either make it true or change the line. To make it true: a marked way out on every zone's map
+(drawn so it reads at a glance, and named in the field book), and a rule for what reaching it
+does: whether the party leaves with what it has, whether monsters following stop there, and what
+one adventurer crossing alone means for the rest. Edda's line and its recording follow whichever is
+chosen.
 
 ### 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game
 
