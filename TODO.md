@@ -18,7 +18,6 @@ takes the next number (80) and goes under the category it fits.
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
-- 75. The game's name: it is Counted now, renamed throughout, with the road icon; Barry still to say whether the old name lives on anywhere
 - 76. Something to watch while Lark's songs play
 - 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn
 
@@ -500,37 +499,6 @@ What follows for the reading at this age: a 7-to-9-year-old reads slowly, so eve
 needs in a fight must be spoken or shown, not only written; and the story's secret will go over
 their head the first time, which is fine if the parent is there for it.
 
-### 75. Rethink the game's name around the epic story
-
-Asked for (Barry, 3 December 2026): he is no longer sure "Train to Zone" is right. The name is an
-old players' joke about running from a fight with every monster in the place behind you; the game
-has since grown a long story (the Lamplighters, the ledger, the Open Sky) that the name says
-nothing about. To work out together: what the name should promise, candidates drawn from the story
-and the world (`docs/world.md`), and whether the old name survives somewhere inside the game (the
-zone line is real now, to-do 63). A change touches the app's name and bundle id
-(`local.traintozone`, where the saves are kept), the title screen, the icon and the repository.
-
-**Settled (3 December 2026): the game is called Counted.** Barry was offered Lamplighters, A Lamp
-in Daylight, That We Be Counted and Ford to Stone. He liked That We Be Counted (the Hall's first
-article: the lamps are lit at dusk "that we be counted") but "there's no way to say let's play that
-we be counted", and from four sayable forms of it (Lamplighters with the line beneath, The Count,
-Counted, I Am Here) chose Counted.
-
-Built: the app is `dist/Counted.app` with bundle id `local.counted`; the package, the target and
-its folder are `Counted` (`Sources/Counted`); the window, the saves screen and the guild screen say
-Counted. Saves live in `~/Library/Application Support/Counted`: the first run under the new name
-copies the old `TrainToZone` folder across (leaving it where it was as a backup) and carries the
-settings over from `local.traintozone`. Left as they were: the keychain entry for ElevenLabs
-(`traintozone-elevenlabs`) and the repository's folder.
-
-The icon: `scripts/icon.py` now holds three pictures and `scripts/icon.py --options out.png` draws
-them side by side (`docs/icon-options.png`). `road`: dusk on the ford road, five lamps from the
-ford to the stone and the fourth one dark. `noon`: the lamp over the Hall door burning in full sun.
-`tally`: four lamps standing and a stroke of light across them, a tally of five. Barry chose
-`road` (3 December 2026); it is the icon (`PICK` in the script). **Still Barry's to say:** whether "Train
-to Zone" survives anywhere (asked, not answered: as the Hall's shout at the zone line and the name
-of that page in the field book, as a subtitle, or not at all). Nothing in the game says it today.
-
 ### 76. Something to watch while Lark's songs play
 
 Asked for (Barry, 3 December 2026). Once the songbook is recorded (to-do 68) a song lasts a minute
@@ -557,6 +525,37 @@ narrator's pace; recording it waits on credits like the rest.
 # Done
 
 ## Design
+
+### 75. The game's name: Counted
+
+Done on 3 December 2026. Asked for (Barry, 3 December 2026): he is no longer sure "Train to Zone" is right. The name is an
+old players' joke about running from a fight with every monster in the place behind you; the game
+has since grown a long story (the Lamplighters, the ledger, the Open Sky) that the name says
+nothing about. To work out together: what the name should promise, candidates drawn from the story
+and the world (`docs/world.md`), and whether the old name survives somewhere inside the game (the
+zone line is real now, to-do 63). A change touches the app's name and bundle id
+(`local.traintozone`, where the saves are kept), the title screen, the icon and the repository.
+
+**Settled (3 December 2026): the game is called Counted.** Barry was offered Lamplighters, A Lamp
+in Daylight, That We Be Counted and Ford to Stone. He liked That We Be Counted (the Hall's first
+article: the lamps are lit at dusk "that we be counted") but "there's no way to say let's play that
+we be counted", and from four sayable forms of it (Lamplighters with the line beneath, The Count,
+Counted, I Am Here) chose Counted.
+
+Built: the app is `dist/Counted.app` with bundle id `local.counted`; the package, the target and
+its folder are `Counted` (`Sources/Counted`); the window, the saves screen and the guild screen say
+Counted. Saves live in `~/Library/Application Support/Counted`: the first run under the new name
+copies the old `TrainToZone` folder across (leaving it where it was as a backup) and carries the
+settings over from `local.traintozone`. Left as they were: the keychain entry for ElevenLabs
+(`traintozone-elevenlabs`) and the repository's folder.
+
+The icon: `scripts/icon.py` now holds three pictures and `scripts/icon.py --options out.png` draws
+them side by side (`docs/icon-options.png`). `road`: dusk on the ford road, five lamps from the
+ford to the stone and the fourth one dark. `noon`: the lamp over the Hall door burning in full sun.
+`tally`: four lamps standing and a stroke of light across them, a tally of five. Barry chose
+`road` (3 December 2026); it is the icon (`PICK` in the script). "Train to Zone" is dropped
+entirely (Barry, 3 December 2026): the zone line keeps its rule and nobody calls it by the old
+name. Nothing in the game says it.
 
 ### 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
 
