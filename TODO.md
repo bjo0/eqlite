@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (73) and goes under the category it fits.
+takes the next number (74) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -26,12 +26,15 @@ takes the next number (73) and goes under the category it fits.
 - 64. A writers' guide for the humor, and what the fourteen think of each other (written; waiting on Barry's read)
 - 65. Remarks: the adventurers say something after a fight (after 64)
 - 66. Lark's songbook: the words (after 64)
-- 67. The singing test, on or after 2 January 2027 (about 3,000 credits)
-- 68. Record the songbook and play it in the game (after 66 and 67; 50,000 to 60,000 credits)
-- 69. A lute figure for each bard song in a fight (a few hundred credits)
 
-**Voice**
-- 62. Re-record the last 87 directed lines, on or after 3 January 2027 (ElevenLabs credits ran out)
+**Bugs**
+- 73. The first death is never explained when it is the whole party's
+
+**Waiting on ElevenLabs credits** (they reset on 2 January 2027)
+- 62. Re-record the last 87 directed lines (about 9,900 credits)
+- 67. The singing test (about 3,000 credits)
+- 69. A lute figure for each bard song in a fight (a few hundred credits)
+- 68. Record the songbook and play it in the game (after 66 and 67; 50,000 to 60,000 credits)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -191,23 +194,6 @@ rank carries over or starts again. The story for both is designed in `docs/world
 
 ---
 
-## Voice
-
-### 62. Re-record the last 87 directed lines (on or after 3 January 2027)
-
-On 3 December 2026 every spoken line that had no acting direction was given one in
-`Assets/Voice/acting.txt` (400 lines), and the re-recording ran until the month's ElevenLabs
-credits were gone: 313 lines were made, 87 are left. The 87 still play their old, undirected
-recordings, so nothing is silent in the meantime. The credits reset on 2 January 2027.
-
-- Run `python3 scripts/voices.py plan --only all` first; it should show 87 lines, 22,451 characters
-  (narrator 13,575, Ysolde 4,189, Maren 3,042, Pell 809, Hesk 594, Orlenne 242). At the rate of the
-  first run that is about 9,900 credits.
-- Then `python3 scripts/voices.py make --budget 23000 --only all`, commit the new recordings and
-  `manifest.json`, and rebuild the app.
-- Listen to a handful of the directed lines against their old versions before moving this to Done;
-  if a direction made a line worse, change it in `acting.txt` and the line is made again.
-
 ## Humor and music
 
 ### 64. A writers' guide for the humor, and what the fourteen think of each other
@@ -266,6 +252,26 @@ recording.
 
 Needs to-do 64 first. Original in words and tune; nothing borrowed.
 
+## Waiting on ElevenLabs credits
+
+Nothing here can be done until the month's credits reset on 2 January 2027. In the order to spend
+them: 62 first (it finishes work already begun), then the test in 67, which decides 68.
+
+### 62. Re-record the last 87 directed lines (on or after 3 January 2027)
+
+On 3 December 2026 every spoken line that had no acting direction was given one in
+`Assets/Voice/acting.txt` (400 lines), and the re-recording ran until the month's ElevenLabs
+credits were gone: 313 lines were made, 87 are left. The 87 still play their old, undirected
+recordings, so nothing is silent in the meantime. The credits reset on 2 January 2027.
+
+- Run `python3 scripts/voices.py plan --only all` first; it should show 87 lines, 22,451 characters
+  (narrator 13,575, Ysolde 4,189, Maren 3,042, Pell 809, Hesk 594, Orlenne 242). At the rate of the
+  first run that is about 9,900 credits.
+- Then `python3 scripts/voices.py make --budget 23000 --only all`, commit the new recordings and
+  `manifest.json`, and rebuild the app.
+- Listen to a handful of the directed lines against their old versions before moving this to Done;
+  if a direction made a line worse, change it in `acting.txt` and the line is made again.
+
 ### 67. The singing test (on or after 2 January 2027)
 
 From to-do 61. About 3,000 credits. Decides how to-do 68 is done, or whether it can be.
@@ -285,6 +291,15 @@ cost, and choose.
 
 Competes with to-do 62 for January's credits (62 needs about 9,900).
 
+### 69. A lute figure for each bard song in a fight
+
+From to-do 61. A few hundred credits (Sound Effects, 40 a second).
+
+A bard's song is a 3-second cast repeated all fight, so it cannot be sung each time. Give each
+kind of song (march, hymn, anthem, lullaby, chant, chain, binding, psalm, discord) a short lute
+phrase of its own, played quietly when Lark begins it, so a player can hear what she is weaving
+without looking. Decide by ear whether every cast plays it or only a change of song.
+
 ### 68. Record the songbook and play it in the game
 
 From to-do 61. Roughly 50,000 to 60,000 credits for ten songs of 45 seconds with retakes, by
@@ -297,14 +312,23 @@ route B; more than a month's credits may hold, so it can be done a few songs at 
 
 Needs to-dos 66 and 67.
 
-### 69. A lute figure for each bard song in a fight
+## Bugs
 
-From to-do 61. A few hundred credits (Sound Effects, 40 a second).
+### 73. The first death is never explained when it is the whole party's
 
-A bard's song is a 3-second cast repeated all fight, so it cannot be sung each time. Give each
-kind of song (march, hymn, anthem, lullaby, chant, chain, binding, psalm, discord) a short lute
-phrase of its own, played quietly when Lark begins it, so a player can hear what she is weaving
-without looking. Decide by ear whether every cast plays it or only a change of song.
+Reported (Barry, 3 December 2026): the first time he died, nothing was said about it. To-do 13
+gave Edda a field-book note for the first death ("So that's dying. ..."), and it is recorded.
+
+Why it does not play, from reading the code (not yet reproduced): the note is raised by
+`checkHints()` in `SimHints.swift`, which runs once a second and only while the fight is going.
+When the one who dies is the last one standing, which a first death nearly always is,
+`checkOutcome()` ends the fight in the same step, so the check never comes round; and the summary
+card goes up over the battle in any case. A note raised in the 25 seconds before would also hold
+it back.
+
+To fix: raise the death note at the moment of the first death, ahead of any wait, and when that
+death ends the fight, show and speak it on the defeat card (or first thing back in the Guild
+Hall). Then check the same for a trial lost.
 
 ## Design
 
