@@ -8,7 +8,7 @@ takes the next number (74) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 73, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -26,9 +26,6 @@ takes the next number (74) and goes under the category it fits.
 - 64. A writers' guide for the humor, and what the fourteen think of each other (written; waiting on Barry's read)
 - 65. Remarks: the adventurers say something after a fight (after 64)
 - 66. Lark's songbook: the words (after 64)
-
-**Bugs**
-- 73. The first death is never explained when it is the whole party's
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -48,6 +45,9 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **The first death (73).** Die for the first time in a new guild, alone, so that the death ends
+  the run. Edda's page about dying should be up above the "Wiped out" card and spoken. Checked only
+  by the test script, which sees that the note is raised, not that it is shown or heard.
 - **Waypoints (60).** The Guild Hall's "Keep a waypoint" button and the Saves screen's "Play from
   here". Checked only as a picture of the Saves screen. Is the hall the right place for the button,
   and is a fresh save each time you play from a waypoint what you wanted?
@@ -315,24 +315,6 @@ route B; more than a month's credits may hold, so it can be done a few songs at 
 
 Needs to-dos 66 and 67.
 
-## Bugs
-
-### 73. The first death is never explained when it is the whole party's
-
-Reported (Barry, 3 December 2026): the first time he died, nothing was said about it. To-do 13
-gave Edda a field-book note for the first death ("So that's dying. ..."), and it is recorded.
-
-Why it does not play, from reading the code (not yet reproduced): the note is raised by
-`checkHints()` in `SimHints.swift`, which runs once a second and only while the fight is going.
-When the one who dies is the last one standing, which a first death nearly always is,
-`checkOutcome()` ends the fight in the same step, so the check never comes round; and the summary
-card goes up over the battle in any case. A note raised in the 25 seconds before would also hold
-it back.
-
-To fix: raise the death note at the moment of the first death, ahead of any wait, and when that
-death ends the fight, show and speak it on the defeat card (or first thing back in the Guild
-Hall). Then check the same for a trial lost.
-
 ## Design
 
 ### 70. Trial afterwords: what a win taught, how it was won, why a loss was lost
@@ -446,6 +428,21 @@ their head the first time, which is fine if the parent is there for it.
 ---
 
 # Done
+
+## Bugs
+
+### 73. The first death is never explained when it is the whole party's
+
+Reported (Barry, 3 December 2026): the first time he died, nothing was said about it. Edda's
+field-book note for the first death (to-do 13) was raised by `checkHints()`, which runs once a
+second while the fight is going. A first death is nearly always the last one standing, the fight
+ended in the same step, and the check never came round.
+
+Built: `kill()` raises the note about dying as the death happens (`checkHints(death: true)`), ahead
+of the pause between notes. When that death ends the run, the page stays up above the "Wiped out"
+card and is spoken there (`BattleView.swift`). A trial lost works the same way. `simcheck fixes`
+walks a lone level 1 wizard into the Tuskhold and a lone druid into the Briar Patch and checks the
+note is raised in both. Not yet seen or heard in the app.
 
 ## Design
 

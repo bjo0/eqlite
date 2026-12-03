@@ -833,6 +833,7 @@ public final class Simulation {
         for c in actors where c.alive && c.charmedBy == t.id { breakCharm(c) }
         if t.isCharacter {
             deaths += 1
+            checkHints(death: true)
             // Dying takes back a little of what was learned, once past the first few levels. It
             // never takes a level: the loss stops at the start of the one you are in.
             if var c = t.character, c.level > Simulation.deathFreeLevel {

@@ -118,12 +118,16 @@ extension Simulation {
     func partyHas(_ ids: [String]) -> Bool { characters.contains { c in ids.contains { c.abilities.contains($0) } } }
 
     /// Once a second: the first note whose moment has come, with a pause between notes so they do not pile up.
-    func checkHints() {
+    /// A death calls it on the spot with `death` set, for the note about dying alone: the death may
+    /// end the fight in the same step, and then the once-a-second check never comes round.
+    func checkHints(death: Bool = false) {
         guard Simulation.hintsOn else { return }
         let seen = actors.filter { m in m.alive && isEnemyMob(m) && characters.contains { $0.alive && $0.pos.dist(m.pos) < 22 && map.sees($0.pos, m.pos) } }
         for h in Story.hints where !quests.has("hint." + h.id) && scenario.id.hasPrefix(h.place) {
             // The pause between notes holds back everything but a note about being held, which is no use late.
-            if time < hintAt { guard case .held = h.when else { continue } }
+            // So does the note about dying, which is raised as the death happens.
+            if death { guard case .death = h.when else { continue } }
+            else if time < hintAt { guard case .held = h.when else { continue } }
             if !h.has.isEmpty && !partyHas(h.has) { continue }
             if !h.lacks.isEmpty && partyHas(h.lacks) { continue }
             let along = Set(characters.compactMap { $0.character?.cls })

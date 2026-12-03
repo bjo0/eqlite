@@ -30,7 +30,13 @@ struct BattleView: View {
                     }
                 } else if let t = model.talk { StoryCard { DialogueView(talk: t).id(t.id) } }
             }
-            if let s = model.summary { SummaryView(s: s) }
+            if let s = model.summary {
+                SummaryView(s: s)
+                // A first death that ended the run: the page about dying stays up over the card.
+                if let id = model.sim?.hint, let h = Story.hint[id], case .death = h.when, model.hints, model.hintClosed != id {
+                    FieldNote(hint: h).padding(.top, 86).frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                }
+            }
             else if model.victory, let sim = model.sim { VictoryView(sim: sim) }
         }
     }
