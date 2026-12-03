@@ -62,7 +62,17 @@ enum PropArt {
 
     private static var cache: [String: SKTexture] = [:]
 
-    static func texture(_ k: PropKind, lit: Bool) -> SKTexture {
+    /// The people met out in the world who are not human, drawn as their own kind in their own colour.
+    static let personArt: [String: [String]] = ["oolu": Sprites.frog, "nix": Sprites.goblin]
+
+    static func texture(_ k: PropKind, lit: Bool, talk: String? = nil) -> SKTexture {
+        if k == .person, let id = talk, let art = personArt[id] {
+            let key = "person-\(id)"
+            if let t = cache[key] { return t }
+            let t = Sprites.make(Sprites.grid(art), color: Story.npc[id]?.color ?? 0x4A8A7A, skin: 0xE8B88A)
+            cache[key] = t
+            return t
+        }
         let key = "\(k.rawValue)-\(lit)"
         if let t = cache[key] { return t }
         var g: Sprites.Grid

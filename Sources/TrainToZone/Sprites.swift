@@ -580,6 +580,9 @@ enum Sprites {
         for k in [PropKind.lever, .stone, .brazier, .bell, .banner, .idol, .candle, .plate, .chest, .sign, .cage, .person] {
             for lit in [false, true] { if let cg = PropArt.texture(k, lit: lit).cgImage() as CGImage? { cells.append(("\(k.rawValue)\(lit ? " on" : "")", cg)) } }
         }
+        for id in PropArt.personArt.keys.sorted() {
+            if let cg = PropArt.texture(.person, lit: false, talk: id).cgImage() as CGImage? { cells.append((id, cg)) }
+        }
         for (name, it) in ItemArt.samples { cells.append((name, ItemArt.image(it))) }
         var seen = Set<String>()
         for z in World.zones { for s in z.scenarios { for t in s.templates.values.sorted(by: { $0.level < $1.level }) where seen.insert(t.key).inserted {

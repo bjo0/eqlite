@@ -652,7 +652,7 @@ final class BattleScene: SKScene {
                 let sh = SKShapeNode(ellipseOf: CGSize(width: T * 0.75, height: T * 0.25))
                 sh.fillColor = NSColor(white: 0, alpha: 0.3); sh.strokeColor = .clear; sh.position = CGPoint(x: 0, y: -T * 0.36); sh.zPosition = -0.5
                 if p.kind != .plate { n.addChild(sh) }
-                let art = SKSpriteNode(texture: PropArt.texture(p.kind, lit: false))
+                let art = SKSpriteNode(texture: PropArt.texture(p.kind, lit: false, talk: p.talk))
                 art.size = CGSize(width: T * 1.15, height: T * 1.15); art.name = "art"
                 n.addChild(art)
             }
@@ -671,7 +671,7 @@ final class BattleScene: SKScene {
             if p.kind == .door { n.isHidden = p.on; continue }
             // Things that are part of a puzzle glow while they are set; a chest or sign only dims once used.
             let lit = (p.on || allLit) && ![.chest, .sign, .person, .cage].contains(p.kind)
-            (n.childNode(withName: "art") as? SKSpriteNode)?.texture = PropArt.texture(p.kind, lit: lit)
+            (n.childNode(withName: "art") as? SKSpriteNode)?.texture = PropArt.texture(p.kind, lit: lit, talk: p.talk)
             n.childNode(withName: "glow")?.isHidden = !lit
             n.alpha = p.on && p.kind == .chest ? 0.5 : 1
         }
