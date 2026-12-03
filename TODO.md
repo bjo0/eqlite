@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (55) and goes under the category it fits.
+takes the next number (62) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -19,6 +19,7 @@ takes the next number (55) and goes under the category it fits.
 
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
+- 61. Humor and music: Lark the bard really sings, and the game is funnier
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -212,6 +213,25 @@ rank carries over or starts again. The story for both is designed in `docs/world
 ---
 
 ## Design
+
+### 61. Humor and music woven into the game
+
+Asked for (Barry, 3 December 2026). What he loved in The Witcher television series was the humor,
+and the songs sung by its bard. Do the same here: use Lark's own voice (the bard of to-do 59) to
+make real music, and find out how far ElevenLabs can be pushed to do it. And weave humor through
+the game beside it.
+
+To work out:
+- Music. What ElevenLabs can do for singing in Lark's voice, and what it cannot: try it properly
+  before designing around it. Original songs only, ours in words and tune. Where a song is heard:
+  the guild hall, a camp between fights, after a raid or a commission is won, a song about what
+  the guild itself has just done. Whether the bard's songs in a fight (the march, the dirge, the
+  lullaby) can be heard as music.
+- Humor. Where it lives without undercutting the story: the adventurers' own voices and what they
+  say to each other, Lark's songs about the guild's worse moments, the notes and things to read,
+  the trial briefings. The fourteen personas of to-do 59 are the place to start.
+- How the two meet: a bard who writes a rude, catchy song about something that just happened is
+  both at once.
 
 ### 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game
 
