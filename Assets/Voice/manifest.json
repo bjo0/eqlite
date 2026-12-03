@@ -1,5 +1,5 @@
 {
- "spent": 69179,
+ "spent": 81548,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -6538,6 +6538,916 @@
    "sig": "d7aae31bce9e",
    "cost": 71,
    "text": "The enchanter keeps three asleep and lets the elemental kill the fourth. The magician keeps the elemental fed and whole. Wake them one at a time, dreamers first."
+  },
+  "narrator-eee0138e05c45df0": {
+   "speaker": "narrator",
+   "scene": "edda/hail/0",
+   "sig": "c62eac37c512",
+   "cost": 73,
+   "text": "You give her all of it: the link, the woman in it, the choir, the count, the asking. She does not write. When you come to the lamps she takes her hand off the ledger."
+  },
+  "edda-9686ad04028f4e79": {
+   "speaker": "edda",
+   "scene": "edda/hail/0",
+   "sig": "f40876766119",
+   "cost": 87,
+   "text": "Ford to stone, at dusk. First article. The lamps to be lit, that we be counted. I told you once that nobody living knew what the counting was. I had it for a clerk's word. The toll, counting heads."
+  },
+  "edda-dad671fc6abb3476": {
+   "speaker": "edda",
+   "scene": "edda/hail/0",
+   "sig": "3f4d1429c84e",
+   "cost": 161,
+   "text": "It was never the toll. Something up there was counting us, kindly, by our lights, since before Orlenne had a wall. And when the city got itself a dragon on a chain it stopped lighting them, because who wants to be counted by a thing you own? And the Hall kept one over the door, lit at noon, for three hundred years, with no notion why. Like a dog waiting at a gate."
+  },
+  "edda-4dc2140f7053a338": {
+   "speaker": "edda",
+   "scene": "edda/hail/0",
+   "sig": "915629e66d3e",
+   "cost": 119,
+   "text": "So. The dead-share. A third of the take for a year, to the kin of every name with a line through it, and the name's not struck till it's carried. You said yes to that on a mountain, for dragons. I carried one late for twenty years. I'm not having this Hall carry another."
+  },
+  "edda-eaa861bd6b62aa67": {
+   "speaker": "edda",
+   "scene": "edda/hail/0",
+   "sig": "65e0ce700e84",
+   "cost": 65,
+   "text": "We light them tonight. All of them, ford to stone. Then south, your faceless woman says, and then north. I'll count you out and I'll count you back."
+  },
+  "narrator-e090f61a3ff0d494": {
+   "speaker": "narrator",
+   "scene": "edda/hail/1",
+   "sig": "c33d88fd0108",
+   "cost": 42,
+   "text": "You tell her the Elder is dead. The square outside already knows; somebody is ringing something."
+  },
+  "edda-9243adb95d07fc50": {
+   "speaker": "edda",
+   "scene": "edda/hail/1",
+   "sig": "a8477e72223e",
+   "cost": 50,
+   "text": "And all of you back. That's the whole of what I want from any day. I've said that to you before and meant it more."
+  },
+  "edda-7f38164f25cb86f9": {
+   "speaker": "edda",
+   "scene": "edda/hail/1",
+   "sig": "44e70264f6c6",
+   "cost": 103,
+   "text": "Maren came down an hour ahead of you and wouldn't come in. She said there's a woman up there standing by a chain, singing two parts, who told her to go home. She said the lintel was a roll, same as I thought, and that we've closed it."
+  },
+  "edda-f36bc8180ccd6789": {
+   "speaker": "edda",
+   "scene": "edda/hail/1",
+   "sig": "02a423c4b255",
+   "cost": 117,
+   "text": "I know what the Hall owes on a line, and I know what it is to have nobody left to carry it to. I'd hoped to get through the rest of my life without learning that at a bigger size. Go and eat. They'll want to cheer you, and you earned it, and that's the worst of it."
+  },
+  "narrator-7326f49187d1c3c0": {
+   "speaker": "narrator",
+   "scene": "edda/hail/2",
+   "sig": "0fa1281e7beb",
+   "cost": 60,
+   "text": "She hears the cairn out, and writes nine lines in the thin book, and blots each one. Then you give her the lintel, and she stops writing."
+  },
+  "edda-5c9098577373899d": {
+   "speaker": "edda",
+   "scene": "edda/hail/2",
+   "sig": "78e5afea471b",
+   "cost": 33,
+   "text": "Say them again. Who is warm. Who is patient. Who is hungry. Who remembers."
+  },
+  "edda-fe3fb01508f95be0": {
+   "speaker": "edda",
+   "scene": "edda/hail/2",
+   "sig": "e3643d79af5d",
+   "cost": 80,
+   "text": "That's not a boast over a door. That's a roll. Names, and what each one's for. I keep one. You don't write down what a body's for unless you'd have to cover for them if they dropped."
+  },
+  "edda-2507516e783a3b43": {
+   "speaker": "edda",
+   "scene": "edda/hail/2",
+   "sig": "31f35af2c8e0",
+   "cost": 129,
+   "text": "And the dead one on the Aerie, who doesn't know it and won't stop. I know her too. That's Brann at his forge, and the Regent in his chair. That's somebody who can't be spared from a watch because no relief ever came. Somebody up that mountain is short-handed, and has been for a very long time."
+  },
+  "edda-59d13e8123c90229": {
+   "speaker": "edda",
+   "scene": "edda/hail/2",
+   "sig": "bddc0d7b2f1c",
+   "cost": 100,
+   "text": "And the Hall goes up there for scales. I've a column for it. I was proud of the column. If it's a roll, somebody keeps it, and we have been putting lines through it. I know what the Hall owes on a line. I'd like to know who to."
+  },
+  "narrator-78e95ab9690565eb": {
+   "speaker": "narrator",
+   "scene": "edda/hail/3",
+   "sig": "16ad83d87b8d",
+   "cost": 42,
+   "text": "There is a second book on the table, thin, with a string round it. You have not seen it before."
+  },
+  "edda-c5075b76fd6cd44a": {
+   "speaker": "edda",
+   "scene": "edda/hail/3",
+   "sig": "c9ec2f27546b",
+   "cost": 126,
+   "text": "Climbers' book. The Hall used to stand surety for folk going over the Wyrmspine: write them in at the ford, strike them when they came back down. Nine went up in the spring after the mountain went quiet, to see whether the old dead one on the Bone Aerie was dead yet. None's been struck."
+  },
+  "edda-c7c7f6a93f2292ed": {
+   "speaker": "edda",
+   "scene": "edda/hail/3",
+   "sig": "f467cdd849c2",
+   "cost": 82,
+   "text": "They'll have left a cairn. That sort always does; it's the last sensible thing they do. And past the Aerie there's a hall with writing over the door, that Maren wants and can't climb to."
+  },
+  "edda-2b6a262f4f49feb4": {
+   "speaker": "edda",
+   "scene": "edda/hail/3",
+   "sig": "78c474d8e492",
+   "cost": 35,
+   "text": "I want to know whose names to put a line through. Will you go up for the count?"
+  },
+  "edda-4081684e5bbd6fc": {
+   "speaker": "edda",
+   "scene": "edda/go up for the count/4",
+   "sig": "2c0c0300baec",
+   "cost": 36,
+   "text": "Count yourselves first. Then again at the top. It's the second count people skip."
+  },
+  "narrator-2a9ebf226be4bbed": {
+   "speaker": "narrator",
+   "scene": "edda/hail/5",
+   "sig": "78ed31314072",
+   "cost": 49,
+   "text": "She turns the ledger round. Pasted inside the front board is a sheet gone brown, in a hand much older than hers."
+  },
+  "edda-adf829ee688432bd": {
+   "speaker": "edda",
+   "scene": "edda/hail/5",
+   "sig": "c2509e686c5d",
+   "cost": 114,
+   "text": "The articles. You've signed under them, so you'd best hear them once. First: the lamps to be lit at dusk, ford to stone, that we be counted. Nobody's lit a way-lamp in forty years, and nobody living knows what the counting was. We kept the one over the door."
+  },
+  "edda-f61e0bf57a79e68c": {
+   "speaker": "edda",
+   "scene": "edda/hail/5",
+   "sig": "ef072e0b8b46",
+   "cost": 120,
+   "text": "Second's the one I taught you: one at a time. Third is the dead-share. When a Lamplighter doesn't come back, a third of the Hall's take for a year goes to their kin, and the Hall carries it to their door itself. The name isn't struck from the book until it's been carried."
+  },
+  "edda-f8c18b768969cd46": {
+   "speaker": "edda",
+   "scene": "edda/hail/5",
+   "sig": "ff0332ca6567",
+   "cost": 27,
+   "text": "There are three names in here not struck. Don't ask me today."
+  },
+  "edda-4d02ec6f89793027": {
+   "speaker": "edda",
+   "scene": "edda/what you read/7",
+   "sig": "cf0dd8f2be51",
+   "cost": 195,
+   "text": "Gorth came down to the second stone the winter after the cairn. He'd lost orcs that day too. He said: forty, and we stay up. I had forty. It was Bran's and Wenna's and Osric's dead-share: the third of a year's take that the Hall owes the kin of its dead, sat in the strongbox waiting for me to have the face to carry it to their doors. I never had the face. So I gave it to him instead, and nobody died that year. And then it was the next year."
+  },
+  "edda-86c206d7fd8c8481": {
+   "speaker": "edda",
+   "scene": "edda/go up for the count/42",
+   "sig": "9f424a82cba9",
+   "cost": 12,
+   "text": "It's counted. I've the book."
+  },
+  "narrator-77e68416694ea464": {
+   "speaker": "narrator",
+   "scene": "pell/hail/0",
+   "sig": "56c62cf4b984",
+   "cost": 38,
+   "text": "You give him the stone's words, and then the knife's. He has you say the knife's again."
+  },
+  "pell-52e55b7720e658f6": {
+   "speaker": "pell",
+   "scene": "pell/hail/0",
+   "sig": "d2daed0539b0",
+   "cost": 62,
+   "text": "No fire owed and none kept. What sleeps above sleeps of its own will. So that's where she went: out of the bargain. Off the edge of the paper."
+  },
+  "pell-bb138ad106e5836a": {
+   "speaker": "pell",
+   "scene": "pell/hail/0",
+   "sig": "df12f8d8326c",
+   "cost": 103,
+   "text": "And small and neat, the scratching, you say, and in trade-tongue. I've carried that hand over the river forty years and taken its nails. She gets about, the tinker's sister. Or she heard it through the rock and paid somebody to climb."
+  },
+  "pell-8f08bea1685298b8": {
+   "speaker": "pell",
+   "scene": "pell/hail/0",
+   "sig": "ce9e3ea9a1e2",
+   "cost": 110,
+   "text": "They all heard her. I'll tell you what I don't like. I've the remembering of every Pell there's been, and I never once wondered who we had the trick of it from. It isn't a thing people do. Take it to the archive lass. It's her blood went up that road."
+  },
+  "narrator-876a1423ad271397": {
+   "speaker": "narrator",
+   "scene": "pell/hail/1",
+   "sig": "3b78b5dba0e5",
+   "cost": 26,
+   "text": "He is looking upriver, which is not the way his work lies."
+  },
+  "pell-232a9e995c782e24": {
+   "speaker": "pell",
+   "scene": "pell/hail/1",
+   "sig": "fee66b92195c",
+   "cost": 144,
+   "text": "There's a piece of the remembering I never had cause to take out. The Pell that carried the woman with no face in the water: he didn't put her off at any landing. She had him pole on past the last weir, to where the river's a stair, and set her down by a stone. Square letters. He couldn't read, and I can't read it for him now."
+  },
+  "pell-c0d759554d78f4c": {
+   "speaker": "pell",
+   "scene": "pell/hail/1",
+   "sig": "1e50d2c48046",
+   "cost": 78,
+   "text": "Then she walked up the giants' road in court shoes. He watched till the snow took her. That's the end of what I was handed, and it's sat in me forty years like a stone in a boot."
+  },
+  "pell-abf3db02f847856c": {
+   "speaker": "pell",
+   "scene": "pell/hail/1",
+   "sig": "fc1dfa5a182e",
+   "cost": 80,
+   "text": "It's the frost giants' road now, and a jarl called Hrothmar holds it, who'd not let a ferryman by. You've been letting yourselves by things all year. Will you read the stone for me?"
+  },
+  "pell-123aba6d1edb3295": {
+   "speaker": "pell",
+   "scene": "pell/read the stone/2",
+   "sig": "1319031fcf7d",
+   "cost": 62,
+   "text": "Read what's under it and all. Folk who cut stones say what they were told to. It's whoever comes after with a knife that says what happened."
+  },
+  "pell-75dc0940d76aad59": {
+   "speaker": "pell",
+   "scene": "pell/hail/3",
+   "sig": "e8f23bdfd08d",
+   "cost": 81,
+   "text": "Lamps on the ford road. I stood in the boat and watched them go up, one after another, and I knew the order they'd be lit in before they were. That's remembering, that is, and not mine."
+  },
+  "pell-1420c5bd27cdfb7e": {
+   "speaker": "pell",
+   "scene": "pell/hail/3",
+   "sig": "d8df37bdfd4d",
+   "cost": 76,
+   "text": "There was a Pell who was paid to carry the first lamp oil over. Paid by what, I can't get at. But it's from then we have the trick of handing it down. I think it was wages."
+  },
+  "pell-af964f735b75b2ce": {
+   "speaker": "pell",
+   "scene": "pell/read the stone/23",
+   "sig": "d7a2cb8df19c",
+   "cost": 20,
+   "text": "It's read. I'd as soon it hadn't needed to be."
+  },
+  "narrator-d42feaf77b9db35c": {
+   "speaker": "narrator",
+   "scene": "ilse/hail/0",
+   "sig": "71635d5b3648",
+   "cost": 43,
+   "text": "She reads it under her breath, beating time on the shrine step, and stops in the same place twice."
+  },
+  "ilse-7c96fe3187684881": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/0",
+   "sig": "7dbc2d42f1dd",
+   "cost": 83,
+   "text": "Here. And here. Do you hear it? No, why would you. There are rests. Four beats where nobody sings, and then they come back in a third higher, as you would if someone had just answered you."
+  },
+  "ilse-4c96eebeccf1743c": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/0",
+   "sig": "2c463d532572",
+   "cost": 104,
+   "text": "This is one part. It was written for a great many voices, and they have kept theirs perfectly for longer than they can remember, and forgotten that there were others. They stand in a fane and leave silences for a choir that is not there."
+  },
+  "ilse-65cf2495d0fef718": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/0",
+   "sig": "dd0a8afe527e",
+   "cost": 104,
+   "text": "And he who is the garden breathes what they burn, and is the gentler for it. They keep a wyrm drowsy with smoke so that he will go on doing his part in his sleep. It is kinder than a chain. I notice that is all I can find to say for it."
+  },
+  "ilse-5063a92907c76c0f": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/0",
+   "sig": "104ddec7e1aa",
+   "cost": 122,
+   "text": "You killed the hierophant. I asked for a wall, and I did not ask what stood in front of it. Nobody is burning the censers now. I am in no position to be shocked; I learned Slack from an order that drowned a city. But somebody should write down who sings his part when he wakes."
+  },
+  "narrator-ea4ed631ca427589": {
+   "speaker": "narrator",
+   "scene": "ilse/hail/1",
+   "sig": "6d861299e039",
+   "cost": 39,
+   "text": "She is hoarse. She has been singing in a cistern, at the turn of every tide, with frogs."
+  },
+  "ilse-7289445dcffb9598": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/1",
+   "sig": "13222ccc794d",
+   "cost": 91,
+   "text": "Oolu had a guest at Slack. One of the scaled people from the fen beyond the mountains, come a very long way to stand at the back and listen. It left before the close. Oolu says it wept, or did what they do."
+  },
+  "ilse-fd874d625211c11b": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/1",
+   "sig": "84a19d5857c7",
+   "cost": 70,
+   "text": "It left this. Four lines, each resting on the one before. Seed before root, root before leaf. That is not a prayer. A prayer asks. That is an order of service."
+  },
+  "ilse-d6d5d4f6cb094ad0": {
+   "speaker": "ilse",
+   "scene": "ilse/hail/1",
+   "sig": "8c2690b1c53e",
+   "cost": 85,
+   "text": "They keep a fane in Sallowmere and a garden behind it, and their hierophant does not receive. I should like the whole of what they say, as it stands on their wall. Will you bring me the litany?"
+  },
+  "ilse-290862e22f02c605": {
+   "speaker": "ilse",
+   "scene": "ilse/bring me the litany/2",
+   "sig": "4ca9899bb4eb",
+   "cost": 44,
+   "text": "Mind the handprints, if there are handprints. With us it was a row of little blue cups. One was mine."
+  },
+  "ilse-eb3ab478c64cbab9": {
+   "speaker": "ilse",
+   "scene": "ilse/bring me the litany/19",
+   "sig": "9debd486ec4c",
+   "cost": 20,
+   "text": "I have it by heart. I find I leave the rests."
+  },
+  "narrator-2ca6ba0e10081696": {
+   "speaker": "narrator",
+   "scene": "maren/hail/0",
+   "sig": "ab3a26d34f9a",
+   "cost": 41,
+   "text": "She has the rubbing of the Toll Stone flat under both hands before you have finished speaking."
+  },
+  "maren-350f2b36664d47e3": {
+   "speaker": "maren",
+   "scene": "maren/hail/0",
+   "sig": "da713157cb50",
+   "cost": 120,
+   "text": "Sleeps of its own will. That is a term of art. Orlenne put it on a boundary: we attest that what is past this stone has agreed to nothing. Somebody was honest for the length of one sentence, three hundred years ago, and then went back down and forged a link for her anyway."
+  },
+  "maren-dbedff61f0afecd2": {
+   "speaker": "maren",
+   "scene": "maren/hail/0",
+   "sig": "a9c2ab589d2b",
+   "cost": 69,
+   "text": "And Ysolde read it on her way past. She would have. She read everything, and then she did the thing nobody else in my family has managed. She went and asked."
+  },
+  "maren-67856d432c827468": {
+   "speaker": "maren",
+   "scene": "maren/hail/0",
+   "sig": "b71ebd627ae2",
+   "cost": 95,
+   "text": "Formally. There is no evidence she reached the top. No. I'm not going to do that any more. There's no evidence because nobody went to look, and nobody went to look because the one who should have was indexing barley."
+  },
+  "maren-ca673aaa10fc781d": {
+   "speaker": "maren",
+   "scene": "maren/hail/0",
+   "sig": "da4373ace100",
+   "cost": 78,
+   "text": "They all heard her, and she has stopped. Whatever is up there has had a season to think about that. I want to know what a dragon does when it is owed and nobody has rung a bell."
+  },
+  "narrator-21293bf8c427da6f": {
+   "speaker": "narrator",
+   "scene": "maren/hail/1",
+   "sig": "76067006daa8",
+   "cost": 58,
+   "text": "She is wearing boots. You have never looked at Maren Quill's feet before, and now you understand that she has only ever owned shoes."
+  },
+  "maren-77d05627e32f780": {
+   "speaker": "maren",
+   "scene": "maren/hail/1",
+   "sig": "9dce595f0cc5",
+   "cost": 126,
+   "text": "Halvard had her called three times on the last night, and she was not present, and he had her glass carried in instead. I have read that line a hundred times as a piece of his cruelty. It is also simply a summons that was never answered. It is still open. She was a Marrane, and so am I."
+  },
+  "maren-e0d93cca2c4aa882": {
+   "speaker": "maren",
+   "scene": "maren/hail/1",
+   "sig": "28b231cb9414",
+   "cost": 111,
+   "text": "There's a line in the physicians' bench-book that I indexed and did not read. The body, having no likeness to grow old in, cannot finish. They took her likeness before she left. I have always rather hoped she got away. I had not asked myself what from."
+  },
+  "maren-bba778ae79227c27": {
+   "speaker": "maren",
+   "scene": "maren/hail/1",
+   "sig": "b45536d8ea21",
+   "cost": 128,
+   "text": "I am going up to the Open Sky, behind you, because whatever is at the top has been owed an answer by my family since before that roll was punched, and you are the only people I know who can get an archivist up a mountain. I won't ask you not to fight. I'm asking you to let me answer first."
+  },
+  "maren-8a16574853c02342": {
+   "speaker": "maren",
+   "scene": "maren/answer first/2",
+   "sig": "2ebb5b696166",
+   "cost": 48,
+   "text": "Thank you. If I go formal up there, tread on my foot. She's hearing it straight from one of us or not at all."
+  },
+  "maren-1d04a6ec69898571": {
+   "speaker": "maren",
+   "scene": "maren/hail/3",
+   "sig": "a5b5af79ff50",
+   "cost": 81,
+   "text": "She came down as far as the Toll Stone and not a step past it. She says she left the Compact at that stone and will not walk back in. I go up on market days. She corrects my catalogue."
+  },
+  "maren-a2fbe8baeddb6878": {
+   "speaker": "maren",
+   "scene": "maren/hail/3",
+   "sig": "c27b1ff809a1",
+   "cost": 126,
+   "text": "She can't finish, you know. Not without the likeness, and the likeness is in a mirror upriver with her handwriting on it, and neither of us knows how the two are put back. The physicians had the art from somewhere south, over the water. Glass, she said. Done once before, and done wrong."
+  },
+  "maren-947c88c5950ceb7d": {
+   "speaker": "maren",
+   "scene": "maren/hail/3",
+   "sig": "a567400becfd",
+   "cost": 78,
+   "text": "I asked her whether it was enough. Halvard's question. I'd had it saved up for eleven years and I gave it to the wrong ancestor. She said: ask me when I've a face to answer with."
+  },
+  "maren-c0eb69a4d8339555": {
+   "speaker": "maren",
+   "scene": "maren/hail/4",
+   "sig": "79b29e181e9e",
+   "cost": 79,
+   "text": "I didn't answer first. I'm not blaming you. I was a long way behind you on the path, and I'd stopped to get my breath, and by the time I had a sentence ready the sky had come down."
+  },
+  "maren-96e2fcc65c7f864e": {
+   "speaker": "maren",
+   "scene": "maren/hail/4",
+   "sig": "10350de2ac0b",
+   "cost": 53,
+   "text": "She's still up there. She sent me home. She said one Marrane on that mountain was already one more than it had asked for."
+  },
+  "maren-331eeb6214e3fbc8": {
+   "speaker": "maren",
+   "scene": "maren/answer first/41",
+   "sig": "51f5c0e300ed",
+   "cost": 17,
+   "text": "It's answered. Not by me, or not only."
+  },
+  "narrator-3eaa09bcf3e5f20b": {
+   "speaker": "narrator",
+   "scene": "ysolde/hail/0",
+   "sig": "c7870ae31cc4",
+   "cost": 47,
+   "text": "She is standing. The link lies behind her, and the hall beyond is very quiet, and she is listening to that."
+  },
+  "ysolde-3f4bbe53fc101790": {
+   "speaker": "ysolde",
+   "scene": "ysolde/hail/0",
+   "sig": "71de4a976f31",
+   "cost": 31,
+   "text": "You've done it. I heard her part stop. I have heard a great many stop."
+  },
+  "ysolde-fedd4f3db3d5dcb2": {
+   "speaker": "ysolde",
+   "scene": "ysolde/hail/0",
+   "sig": "17f8e4f18c05",
+   "cost": 92,
+   "text": "I sang beside her for three hundred years. I know her line as well as my own; I shall have to. Go down. There is nothing more up here that you can kill, unless you count me, and that has been tried by experts."
+  },
+  "ysolde-1b3f7a16b30de4d6": {
+   "speaker": "ysolde",
+   "scene": "ysolde/hail/1",
+   "sig": "3c33130ed9c3",
+   "cost": 107,
+   "text": "She has gone up into the north wind. She will be back on this rock at the turn of every season, to hear what you have learned to carry, and she will not be gentle about it. It is how they teach their young. Nobody dies of it who doesn't insist."
+  },
+  "ysolde-f47a229ef8ad831a": {
+   "speaker": "ysolde",
+   "scene": "ysolde/hail/1",
+   "sig": "89700be18412",
+   "cost": 41,
+   "text": "Take the girl down. She keeps looking at where my face should be, and it's making her formal."
+  },
+  "ysolde-6bf84fd356f35ae5": {
+   "speaker": "ysolde",
+   "scene": "ysolde/hail/2",
+   "sig": "db75183f75f2",
+   "cost": 55,
+   "text": "You came back up. Ask me about the link, or the child, or what she asks. I have nothing but time. The physicians saw to that."
+  },
+  "narrator-3e6b6c4fefa96395": {
+   "speaker": "narrator",
+   "scene": "ysolde/hail/3",
+   "sig": "bc2aea8b10ed",
+   "cost": 56,
+   "text": "She does not get up. Behind you on the path there is the sound of an archivist arriving at the top of a mountain, and stopping."
+  },
+  "maren-aeb8728a28bb52d4": {
+   "speaker": "maren",
+   "scene": "ysolde/hail/3",
+   "sig": "193f5d4ab8e8",
+   "cost": 43,
+   "text": "Called three times. Not present. I'm sorry. I had a sentence ready. I'm Maren. I think I'm yours."
+  },
+  "ysolde-408bc4a6a5de71f8": {
+   "speaker": "ysolde",
+   "scene": "ysolde/hail/3",
+   "sig": "a0af9d1b7468",
+   "cost": 86,
+   "text": "You have Halvard's hands. Poor girl. Sit down, all of you. She knows you are here and she is in no hurry; she has never been in a hurry in her life. I am Ysolde Marrane. I am what closes the link."
+  },
+  "ysolde-109bb8716c17ffb8": {
+   "speaker": "ysolde",
+   "scene": "ysolde/hail/3",
+   "sig": "967de5059986",
+   "cost": 70,
+   "text": "Before any of you touches steel, one of my name is going to tell her the truth about the child. It will be the second time that has happened. I did the first."
+  },
+  "ysolde-9545ec907aa60437": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the link/4",
+   "sig": "3581e9bdf8e7",
+   "cost": 205,
+   "text": "My husband's grandfather had it forged for her, and carried up, and left open against the day she agreed. He believed she was holding out for terms. They cannot be taken from, you see. It isn't that they forbid it. They have no word for it. Nobody had ever taken a thing from a dragon without asking, in all the time there had been dragons, until a Marrane lifted an egg from under a sleeper. They still don't understand what we did. They only know that it was done."
+  },
+  "ysolde-eeacd06cc54df7be": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the link/4",
+   "sig": "e07abfc1aef3",
+   "cost": 114,
+   "text": "So I came up and gave her the one thing my family understood. A hostage. One of ours for one of theirs, and I told her why, which was the part that was new. I sat down in the gap. She asked whether I consented. It was the first time in my life that anyone had."
+  },
+  "ysolde-a4bd027cf51f1102": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the link/4",
+   "sig": "7c2c6b9487a5",
+   "cost": 151,
+   "text": "And then there was the singing to do. Vaskyr had turned her voice down the mountain, to the child, and her part was going unsung. The Elder took it, with her own. Sevrane on the Aerie died forty years in and would not stop, because who else was there? I learned what I could. You would be surprised what a throat can do when it cannot wear out."
+  },
+  "maren-5da29166ba061877": {
+   "speaker": "maren",
+   "scene": "ysolde/the child/5",
+   "sig": "25aed2f3a58c",
+   "cost": 75,
+   "text": "It's free. They carried it down themselves and laid it on the chain, and rang nothing. I argued for the bells. I want that heard too. I was wrong, and they did it anyway."
+  },
+  "narrator-6f4fa3c4abe7910d": {
+   "speaker": "narrator",
+   "scene": "ysolde/the child/5",
+   "sig": "57bb016465d5",
+   "cost": 49,
+   "text": "For a time Ysolde says nothing. Something very large shifts in the hall beyond, like weather making up its mind."
+  },
+  "ysolde-2345b99dfb36887f": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/5",
+   "sig": "f4f2bd53befa",
+   "cost": 119,
+   "text": "She knows. She has known since the dusk it happened. Vaskyr came over the spine with it in her mouth, and there has been a new voice in the north ever since, very small, and flat. She wanted to hear whether you would say it straight. And I wanted to hear it said at all."
+  },
+  "ysolde-484e66fb1b8daa2d": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/5",
+   "sig": "bea4daebc531",
+   "cost": 93,
+   "text": "Three hundred years I have sat here as surety for a thing I could not do myself. I had thought that when it was done I should feel discharged. I find I only feel that I may stop counting. Now hear what she asks."
+  },
+  "maren-c70f3f2cfec62623": {
+   "speaker": "maren",
+   "scene": "ysolde/the child/6",
+   "sig": "ae59633b2a6e",
+   "cost": 90,
+   "text": "No. The mother's dead. We rang the bells and twelve of them killed her. The child is in the forge where it always was, kept warm, and my town is rich on it. Six of these people stand at the door in shifts."
+  },
+  "narrator-8a685c85f090058b": {
+   "speaker": "narrator",
+   "scene": "ysolde/the child/6",
+   "sig": "258304b3a507",
+   "cost": 34,
+   "text": "Ysolde closes her eyes. It is the only thing about her face you will remember."
+  },
+  "ysolde-d40af177e66a2bb1": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/6",
+   "sig": "cd28dbf4a746",
+   "cost": 66,
+   "text": "So there are Marranes in Orlenne again, with better bread. I drowned a city to stop that. You'll forgive me. I am told it is a fault in me that I mind."
+  },
+  "ysolde-c234eabdbc149f2f": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/6",
+   "sig": "8f6dd90a94ed",
+   "cost": 103,
+   "text": "She heard Vaskyr stop. She did not know why until now. She is not angry. I want you to understand how much worse that is. She is doing a sum. There is a voice in your crucible that has not yet said its first word. Hear what she asks."
+  },
+  "maren-4ac7ddaec8ff2db6": {
+   "speaker": "maren",
+   "scene": "ysolde/the child/7",
+   "sig": "fbde41d9f700",
+   "cost": 116,
+   "text": "The mother's dead. We rang the bells and they killed her; I told them to. The child we gave to the goblins, who had heard her through the rock all their lives. It's being told everything. I am to go under the mountain myself, to be the one of our name it can ask."
+  },
+  "narrator-c17883a79b8c5202": {
+   "speaker": "narrator",
+   "scene": "ysolde/the child/7",
+   "sig": "a89ca32f1e68",
+   "cost": 15,
+   "text": "Ysolde looks at her for some time."
+  },
+  "ysolde-c7de7baffe5c953": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/7",
+   "sig": "bae671986a5b",
+   "cost": 61,
+   "text": "You killed the mother and then asked the child's leave to be forgiven. That is a Marrane all over. It is also the best one I have heard of."
+  },
+  "ysolde-c4f846da124b9f8c": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/7",
+   "sig": "f30cd363762a",
+   "cost": 103,
+   "text": "She heard Vaskyr stop. She has listened since for the little one, and hears it turning toward small rough voices, through rock. She says it will be asked, then. She says that is more than was done for any of them. Hear what she asks."
+  },
+  "maren-a32794c1c1511c74": {
+   "speaker": "maren",
+   "scene": "ysolde/the child/8",
+   "sig": "5d32695a2a04",
+   "cost": 83,
+   "text": "Dead. Both. They killed the mother, and then the coals were raked out of the first crucible so that nothing would ever be owed again. One woman put her name to it alone. It took four days."
+  },
+  "narrator-f14cd953d21c520b": {
+   "speaker": "narrator",
+   "scene": "ysolde/the child/8",
+   "sig": "4dfada3b5d26",
+   "cost": 32,
+   "text": "Nothing moves in the hall beyond. It goes on not moving for a long time."
+  },
+  "ysolde-bd872f61f833ccc1": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/8",
+   "sig": "3783cceec658",
+   "cost": 64,
+   "text": "She says: two. That is all. She says it the way your guildmistress would, I think, from what I have heard through the stone of your guildmistress."
+  },
+  "ysolde-a27d46c21b7c53de": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/8",
+   "sig": "7f28f6b1644a",
+   "cost": 92,
+   "text": "I am not going to tell you it was wrong. I sat my husband in the dark for three hundred years on a principle. But you thought it was the last line in the book, and it was two lines in hers. Hear what she asks."
+  },
+  "ysolde-f725456356e732d": {
+   "speaker": "ysolde",
+   "scene": "ysolde/the child/9",
+   "sig": "54bb251b1ea4",
+   "cost": 43,
+   "text": "One of my name will tell her. Not before they know it themselves. And then there is what she asks."
+  },
+  "ysolde-4fe20867bff33cef": {
+   "speaker": "ysolde",
+   "scene": "ysolde/what she asks/10",
+   "sig": "e3a62ad3093d",
+   "cost": 176,
+   "text": "It isn't vengeance. Put that out of your heads; it is a thing people do. What you call the brood is a choir. Each of them sings one line, north, all its life: I am here. Something under the ice at the top of the world is listening for all of them, and while it can hear them all, it sleeps. I was never told what it is. I was told what it is to them, and the word was the one Vaskyr used to the egg."
+  },
+  "ysolde-379057cbb40134": {
+   "speaker": "ysolde",
+   "scene": "ysolde/what she asks/10",
+   "sig": "39914c9ad875",
+   "cost": 136,
+   "text": "The Hall goes up these mountains for scales. The rime wyrm. The dreamer in the garden. The four in the hall below, who were holding more parts between them than I could number. She does not call it murder. She calls it a count, and the count is short, and she is old, and I am one woman with a borrowed line."
+  },
+  "ysolde-719b4493d1cc9830": {
+   "speaker": "ysolde",
+   "scene": "ysolde/what she asks/10",
+   "sig": "a7a5c72e3091",
+   "cost": 126,
+   "text": "So she asks. She can do nothing else; it is the whole of their law. Will the Lamplighters answer for them? For every name you have put a line through. I don't know what it will cost you. South, first, I think. It was done once before, down there, with glass, and done wrong. Then north."
+  },
+  "ysolde-6511f5e30c4d58df": {
+   "speaker": "ysolde",
+   "scene": "ysolde/what she asks/10",
+   "sig": "0a0181c24997",
+   "cost": 71,
+   "text": "Or you may go through that arch in arms. She will meet you. She has no word for that either, but she has watched us long enough to have learned the thing itself."
+  },
+  "narrator-c9d83d0524ebbfcd": {
+   "speaker": "narrator",
+   "scene": "ysolde/answer for them/11",
+   "sig": "b63faf976f9c",
+   "cost": 68,
+   "text": "She gets up out of the link. It takes her a long time. Behind her the whole sky seems to lean down into the cave mouth and look at you, once, and withdraw."
+  },
+  "ysolde-9ea30f11ad1d76d7": {
+   "speaker": "ysolde",
+   "scene": "ysolde/answer for them/11",
+   "sig": "550c88f181c7",
+   "cost": 40,
+   "text": "She consents. So do you. I have sat three hundred years in the place where that was missing."
+  },
+  "ysolde-e5189baee68952c1": {
+   "speaker": "ysolde",
+   "scene": "ysolde/answer for them/11",
+   "sig": "b6f97c896960",
+   "cost": 110,
+   "text": "She says one thing more, and I can make nothing of it, so I shall give it you as it came. She says your road used to be lit. From the ford to the stone, at dusk. She says that is how she used to count you. I never saw a lamp on that road in my life."
+  },
+  "maren-1a8a19012436bc31": {
+   "speaker": "maren",
+   "scene": "ysolde/answer for them/11",
+   "sig": "c8a04da689e9",
+   "cost": 68,
+   "text": "Quietly. Edda will know. Come down with us. Please. There's a glass in my archive with your handwriting on it, and I've nobody to check my reading against."
+  },
+  "ysolde-aaccc46123a4702a": {
+   "speaker": "ysolde",
+   "scene": "ysolde/answer for them/12",
+   "sig": "13e382485e14",
+   "cost": 16,
+   "text": "It is answered, one way or the other."
+  },
+  "hesk-ee44ea7d35b476d8": {
+   "speaker": "hesk",
+   "scene": "hesk/hail/0",
+   "sig": "94284a284e26",
+   "cost": 27,
+   "text": "A choir of them, is it, up the mountain. All saying it north."
+  },
+  "hesk-3ce92cafcaf98f91": {
+   "speaker": "hesk",
+   "scene": "hesk/hail/0",
+   "sig": "214aecaf7709",
+   "cost": 103,
+   "text": "Skrit said the Sleeper. King's word, old word; my grandmother's grandmother had it. Nix never did. Nix said she. I took it they were the one thing. We're not a people who keep two words where one will do. You carry nails by the weight."
+  },
+  "hesk-c779ec07e0cf3914": {
+   "speaker": "hesk",
+   "scene": "hesk/hail/0",
+   "sig": "3e220781f12c",
+   "cost": 12,
+   "text": "So what's the old word for?"
+  },
+  "tam-85c17189564e1e3f": {
+   "speaker": "tam",
+   "scene": "tam/hail/0",
+   "sig": "7f2bc87d19db",
+   "cost": 34,
+   "text": "Lamp oil! Forty lamps, ford to stone, every dusk, and who's the Hall's factor?"
+  },
+  "tam-b85f708c2b51d93e": {
+   "speaker": "tam",
+   "scene": "tam/hail/0",
+   "sig": "4a90545cb0e9",
+   "cost": 68,
+   "text": "My youngest asked who they're for. I said: so we're counted. She said, by who? I've four children and that's the first time one of them has frightened me."
+  },
+  "sela-28229dc280e35aa7": {
+   "speaker": "sela",
+   "scene": "sela/hail/0",
+   "sig": "f66cca7658e6",
+   "cost": 37,
+   "text": "You told a dragon the Hall would pay its dead-share. I waited twenty years for mine."
+  },
+  "sela-db2d39e0bfa09898": {
+   "speaker": "sela",
+   "scene": "sela/hail/0",
+   "sig": "0f7a08fe7806",
+   "cost": 44,
+   "text": "I'll light the stone end. It's by my wood. Don't thank me. I want to see whether anything looks down."
+  },
+  "sela-8d02cbac8a4da05": {
+   "speaker": "sela",
+   "scene": "sela/hail/1",
+   "sig": "ca040077b6fe",
+   "cost": 34,
+   "text": "They're ringing bells for you in the square, and the mountain's quiet, I hear."
+  },
+  "sela-ea8835b021cef404": {
+   "speaker": "sela",
+   "scene": "sela/hail/1",
+   "sig": "0e528b8108ee",
+   "cost": 48,
+   "text": "I know what a wood sounds like when the last of something has gone out of it. It isn't peace. It's only fewer."
+  },
+  "narrator-db62281a9500b5ef": {
+   "speaker": "narrator",
+   "scene": "note/ch.stone",
+   "sig": "32ab8ecf0f0c",
+   "cost": 197,
+   "text": "There is a stone at the head of the river, where the Orl stops being a road and becomes a stair. Orlenne set it there in the year of the Compact, and it is the only honest document the city ever issued. It says that past this point no fire is owed and none is kept, and that what sleeps above sleeps of its own will. Then the men who cut it went home and forged a chain for the sleeper anyway, one link of it, against the day she should see reason."
+  },
+  "narrator-322664a3ec030be0": {
+   "speaker": "narrator",
+   "scene": "note/ch.stone",
+   "sig": "c5428fed422c",
+   "cost": 235,
+   "text": "Ysolde Marrane read it on her way by. She had come up the river in a boat full of priests who would not look at her, having that week ended a city, and she had left her son with people who would write him into a margin. She had no likeness. The physicians had taken it some time before, and she had struck the man who did it; but the ferryman watched her lean out over the water the whole way, as one feels for a tooth. She went up the giants' road in court shoes. The ferryman's memory, which is longer than he is, stops at the snow."
+  },
+  "narrator-ea761c6520c8a006": {
+   "speaker": "narrator",
+   "scene": "note/ch.stone",
+   "sig": "d5d6e30c2e13",
+   "cost": 137,
+   "text": "The archivist had always rather hoped that she got away. It was the one soft thing she permitted herself about her family. It had not occurred to her, in eleven years of indexing them, that there are two directions in which a person can leave a bargain, and that Ysolde had never in her life taken the easy one."
+  },
+  "narrator-3183233c946d2686": {
+   "speaker": "narrator",
+   "scene": "note/ch.rests",
+   "sig": "25f9944ceb23",
+   "cost": 235,
+   "text": "In the fen beyond the mountains there is a people with scales, and a painted wall, and a row of handprints at the height of a child. Every one of them puts a hand there in its sixth year and is taught the four lines. Seed before root. Root before leaf. They are taught where to breathe. They are taught, with great strictness, where not to sing: four beats here, four there, and you come back in a third higher. No one has ever told a child of that people what the silences are for. No one knows. They are kept as exactly as the words."
+  },
+  "narrator-acac00571ab28a64": {
+   "speaker": "narrator",
+   "scene": "note/ch.rests",
+   "sig": "f78a6ae85e89",
+   "cost": 227,
+   "text": "Behind the fane is the garden, and the garden is a wyrm, and he breathes what they burn and is the gentler for it. He sings in his sleep. They have arranged that he shall never do otherwise. It is kinder than a chain, and it was devised by kinder people, and one of them walked the whole width of the mountains to stand at the back of a drowned cistern and hear frogs sing a different part of the same thing. It wept, or did what they do. Then it went home to tell its hierophant that the rests had been for someone."
+  },
+  "narrator-4abe4d42d5367222": {
+   "speaker": "narrator",
+   "scene": "note/ch.rests",
+   "sig": "73db0e10b387",
+   "cost": 190,
+   "text": "The Lamplighters reached the hierophant first. They had been asked for the words on a wall, and he was standing in front of it. The priest who sent them heard the rests at once, being of an order that had cut a verse of its own, and she heard too what it meant that nobody would now be burning the censers. The Lamplighters had ended one more quiet arrangement that they had not understood. They were, by this time, very good at it."
+  },
+  "narrator-aa4e6fab295832c1": {
+   "speaker": "narrator",
+   "scene": "note/ch.count",
+   "sig": "e3c7f13090de",
+   "cost": 181,
+   "text": "She had been hatched into the count, as all of them were. Before she had a shape to herself she had the line: here, and here, and here, sung north through the roots of the world by every throat there was, and she had added hers before her eyes were open. It was not a duty. A duty is a thing you could decline. It was nearer to having a place in a nest, and knowing by the warmth on each side who was beside you."
+  },
+  "narrator-72e7a3312329ce46": {
+   "speaker": "narrator",
+   "scene": "note/ch.count",
+   "sig": "00495f249f29",
+   "cost": 249,
+   "text": "Then one of the places went strange. Her sister under the southern mountain did not stop, but her line turned downward, to a single listener, and it said the same thing and meant something else. The Elder did not understand what had been done. Her kind had no word for it, having never needed one. She understood only that there was a gap on one side of her where there had been warmth, and she did what one does in a nest, and spread to cover it. She sang two lines. She had sung two lines for three hundred years. She was very tired, in the way that mountains are."
+  },
+  "narrator-7d27419fb9d8c49b": {
+   "speaker": "narrator",
+   "scene": "note/ch.count",
+   "sig": "9bd6beadbc1a",
+   "cost": 232,
+   "text": "The small quick ones had come up, in that time. First one without a face, who sat down in the open iron and said in a voice like a wren's that she was there to be held, and why. It was the first true thing the Elder had been told by anything that made fire with its hands. She had asked whether the small one consented. She asked everything; it was the only way she knew to want something. Later the others came, in sixes and twelves, bright with borrowed strength, and they did not ask. Wherever they had been, a line stopped."
+  },
+  "narrator-8d88d7625896072b": {
+   "speaker": "narrator",
+   "scene": "note/ch.count",
+   "sig": "c2a15f06ea3b",
+   "cost": 216,
+   "text": "She did not hate them. She had watched their valley once, kindly, when they kept a road of lights along the river so that she could count them too. The lights had gone out an age ago. She lay on the open sky and held the line for all the ones who had stopped, and under the ice at the top of the world something turned over, a little, and listened harder. The Elder counted what she had left. Then she did the only thing her kind has ever done about anything. She began to think how to ask."
+  },
+  "narrator-52ac24471d471a13": {
+   "speaker": "narrator",
+   "scene": "note/ch.lit",
+   "sig": "282a26954744",
+   "cost": 134,
+   "text": "They did not fight her. It is the least sung thing the Lamplighters ever did, and there are twelve people in Fordwatch who will tell you it was the hardest: to stand at the top of the world in the best steel they owned, with the greatest fight of their lives one arch away, and let an archivist go first."
+  },
+  "narrator-a123e97eff715eae": {
+   "speaker": "narrator",
+   "scene": "note/ch.lit",
+   "sig": "abefce8fe8ac",
+   "cost": 329,
+   "text": "She told the truth. That was all. A woman in borrowed boots stood in front of her own ancestor, and of something the size of weather, and said what the Lamplighters had done with the child under the mountain: all of it, including the parts she had argued for. Nobody of her name had done as much in three hundred years but one, and that one was sitting in the open link, listening, with a face no eye could keep hold of. What the Elder made of it depended on what there was to tell. But she had not come to judge. She had a count, and it was short, and she asked the strongest things in the valley whether they would answer for the names they had struck. They said yes. They did not know to what. It is the only honest way anyone has ever said it."
+  },
+  "narrator-eb19788e5db8941d": {
+   "speaker": "narrator",
+   "scene": "note/ch.lit",
+   "sig": "868cd1f75cac",
+   "cost": 205,
+   "text": "That dusk, for the first time in three hundred years, the way-lamps were lit along the ford road, from the ford to the stone. The guildmistress lit the first. A woodward lit the last and stood by it, looking up. It had been the first article of the Hall for longer than there had been a Hall: that we be counted. Fordwatch had thought itself a toll town, and then a lamp town. It had been a voice. A small flat one, long dropped out, coming back in a third too high."
+  },
+  "maren-3128910cc7de0d": {
+   "speaker": "maren",
+   "scene": "note/ch.lit",
+   "sig": "bb2cf77634f7",
+   "cost": 217,
+   "text": "I have written 'the archivist' again. I mean me; I shall try to stop. I go up to the Toll Stone on market days and am corrected by a woman who cannot die until I find out how to give her back her face. The physicians had that art from the south, where she says all of this was done once before, with glass, and done wrong. So that is where the account goes next. I used to believe that my family's story was a debt. I think now that it was a rest: four beats where somebody was meant to answer."
+  },
+  "narrator-c19c056637c0a50c": {
+   "speaker": "narrator",
+   "scene": "note/ch.fewer",
+   "sig": "2ede7ce8c2a9",
+   "cost": 130,
+   "text": "They killed her on the open sky, twelve of them, at the top of everything, and it was the greatest feat of arms that has been or will be, and this time they let it be called that. Fordwatch rang every bell it had. The grain factor wept. Children were named for the ones who struck the last blows."
+  },
+  "narrator-1fbc2d533e520685": {
+   "speaker": "narrator",
+   "scene": "note/ch.fewer",
+   "sig": "b810dfd37700",
+   "cost": 210,
+   "text": "The archivist had asked to speak first. She was a long way down the path with her hand on the rock, getting her breath and arranging a sentence, when the sky came down; and when she reached the cave there was only a woman standing by an iron link as long as herself, with a face no eye could keep hold of, already singing. Two lines at once, in a throat that could not wear out. She sent the archivist home. She said one Marrane on that mountain was more than it had asked for."
+  },
+  "narrator-893f83ab9db2d0de": {
+   "speaker": "narrator",
+   "scene": "note/ch.fewer",
+   "sig": "5070787de869",
+   "cost": 191,
+   "text": "The guildmistress wrote them all back in and did not close the book. She had worked out by then what the names over the brood's door were, having kept such a list herself. She knew what her Hall owed on a line struck through, and to whom it was carried, and that there was now no door to carry it to. She had the lamp over the Hall door taken down and cleaned. Nobody had asked her to. She said she wanted to see what it had been for."
+  },
+  "maren-8693504b89f21c27": {
+   "speaker": "maren",
+   "scene": "note/ch.fewer",
+   "sig": "dff7b4103cdc",
+   "cost": 250,
+   "text": "I have written 'the archivist' again. I mean me. I had the question ready and I was not there to put it, which is how my family generally manages. One voice is holding the whole count now, and it is a human one, and it is my grandmother many times over, by way of a margin. She told me, before she sent me down, that it was done once before in the south with glass and done wrong, and that what listens under the northern ice is listening harder. So that is where the account goes. We are very strong. I have begun to wish it were the kind of trouble that helped with."
   }
  }
 }
