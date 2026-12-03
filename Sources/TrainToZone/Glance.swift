@@ -66,6 +66,7 @@ struct EffectMark: Identifiable {
     var element: Element?
     var left: Double
     var bad: Bool
+    var casters: [String] = []
     var id: String { name }
 }
 
@@ -96,6 +97,12 @@ struct GlyphTile: View {
 struct EffectChip: View {
     let mark: EffectMark
     var size: CGFloat = 22
+    /// "Cast by Ana", "Cast by Ana and Bo", "Cast by Ana, Bo and Cy" on a line of its own.
+    static func from(_ names: [String]) -> String {
+        guard let last = names.last else { return "" }
+        let list = names.count == 1 ? last : names.dropLast().joined(separator: ", ") + " and " + last
+        return "\nCast by \(list)"
+    }
     static func span(_ secs: Double) -> String { secs >= 90 ? "\(Int((secs / 60).rounded()))m" : "\(max(0, Int(secs)))s" }
     var body: some View {
         let look = Glance.status(mark.kind, element: mark.element)
@@ -106,7 +113,7 @@ struct EffectChip: View {
                 .foregroundColor(mark.left < 10 ? .orange : .white.opacity(0.8)).lineLimit(1).fixedSize()
         }
         .frame(width: size + 2)
-        .help("\(mark.name): \(mark.kind.short.lowercased()), \(EffectChip.span(mark.left)) left")
+        .help("\(mark.name): \(mark.kind.short.lowercased()), \(EffectChip.span(mark.left)) left" + EffectChip.from(mark.casters))
     }
 }
 
@@ -141,13 +148,16 @@ extension HUD {
             let name = Abilities.all[e.ability]?.name ?? e.kind.short
             let bad = HUD.harmful.contains(e.kind) && e.src != t.id
             let left = e.until - sim.time
+            let caster = e.src == t.id ? "\(t.name) (self)" : sim.actor(e.src)?.name
             if var m = by[name] {
                 m.left = max(m.left, left); m.bad = m.bad || bad
+                if let c = caster, !m.casters.contains(c) { m.casters.append(c) }
                 if (Glance.rank.firstIndex(of: e.kind) ?? 99) < (Glance.rank.firstIndex(of: m.kind) ?? 99) { m.kind = e.kind }
                 by[name] = m
             } else {
                 order.append(name)
-                by[name] = EffectMark(name: name, kind: e.kind, element: Abilities.elements[e.ability], left: left, bad: bad)
+                by[name] = EffectMark(name: name, kind: e.kind, element: Abilities.elements[e.ability], left: left, bad: bad,
+                                      casters: caster.map { [$0] } ?? [])
             }
         }
         let all = order.compactMap { by[$0] }
