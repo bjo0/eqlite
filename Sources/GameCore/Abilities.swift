@@ -330,7 +330,7 @@ public enum Abilities {
         A("pillar", "Pillar of Flame", mana: 18, mpl: 4.5, cast: 3.5, tgt: .targetAE, radius: 4, [.dmg(9, 5)], "Damages every monster near the target.")
         A("bladerain", "Rain of Blades", mana: 16, mpl: 4, cast: 3.5, tgt: .targetAE, radius: 4, [.dmg(8, 4.5)], "Damages every monster near the target.")
         A("concuss", "Concussive Burst", mana: 8, mpl: 1.5, cast: 1.2, cd: 12, [.dmg(3, 1.5), st(.stun, 3)], "Stun that interrupts spellcasting.")
-        A("evac", "Evacuate", mana: 150, cast: 10.5, tgt: .me, [.evac], "Pulls everyone near you out to the zone line, and every monster forgets the party. A long cast: start it early.")
+        A("evac", "Evacuate", mana: 150, cast: 10.5, tgt: .me, [.evac], "Pulls everyone near you out to the zone entrance, and every monster forgets the party. A long cast: start it early.")
         A("harvest", "Harvest", cast: 3, cd: 240, tgt: .me, [.manaGain(40, 6)], "Recover a chunk of mana.")
         A("cannibalize", "Cannibalize", cast: 1.25, cd: 1.5, tgt: .me, [.selfDmg(50, 0), .manaGain(14.4, 0.2)], "Convert your own hit points to mana.")
         A("swarm", "Stinging Swarm", mana: 8, mpl: 2.4, cast: 2, [st(.dot, 24, 1, 0.5)], "Damage over 24 seconds.")

@@ -1837,7 +1837,7 @@ if which == "split", let s = World.scenario("tusk1") {
             let sim = Simulation(scenario: s, party: [ch], seed: UInt64(sd))
             let me = sim.characters[0]
             sim.enqueue(.control(me.id)); sim.step(0.1)
-            let camp = sim.actors.filter { $0.alive && $0.baseTeam == .enemy && $0.pos.dist(Vec2(38.5, 20.5)) < 3 }
+            let camp = sim.actors.filter { $0.alive && $0.baseTeam == .enemy && $0.pos.dist(Vec2(38.5 + Double(Layout.passage), 20.5)) < 3 }
             guard camp.count == 2 else { print("split: no camp of two at 38,20"); exit(1) }
             // Stand on the line through both, on the side of the one to be hit (or the other side, to hit the far one).
             let a = camp.min { $0.pos.x < $1.pos.x }!, b = camp.max { $0.pos.x < $1.pos.x }!   // the map ends just east of the camp

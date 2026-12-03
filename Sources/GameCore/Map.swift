@@ -126,8 +126,12 @@ public struct Layout {
     public var map: GameMap
     public var spawns: [SpawnPoint]
     public var start: Vec2
+    /// The zone line: the far end of the passage the party came in by, at the edge of the map.
+    public var exit: Vec2
     public var props: [Prop] = []
     public var puzzles: [Puzzle] = []
+    /// How many tiles of rock every map gains on its entry side, for that passage to run through.
+    public static let passage = 10
 }
 
 /// Tiny level-building DSL: carve rooms and halls out of rock, or start open and drop obstacles.
@@ -186,7 +190,28 @@ public struct MapBuilder {
 
     public mutating func finish(start: Vec2) -> Layout {
         fill(Int(start.x) - 1, Int(start.y) - 1, 3, 3, true)
+        // The way out. Every map is entered near its west edge, so each grows by a band of rock on
+        // that side with a passage through it, three tiles wide, from where the party stands to
+        // the zone line at the edge. Everything already placed moves east by the width of the band.
+        let n = Layout.passage, old = map
+        func east(_ a: Act) -> Act { if case .spawn(let k, let x, let y) = a { return .spawn(k, x + Double(n), y) }; return a }
+        map = GameMap(w: old.w + n, h: old.h)
+        for y in 0..<old.h { for x in 0..<old.w {
+            map.open[y * map.w + x + n] = old.open[y * old.w + x]
+            map.low[y * map.w + x + n] = old.low[y * old.w + x]
+        } }
+        spawns = spawns.map { SpawnPoint(key: $0.key, pos: Vec2($0.pos.x + Double(n), $0.pos.y), roam: $0.roam, respawn: $0.respawn) }
+        props = props.map { p in
+            var q = p
+            q.pos.x += Double(n)
+            q.tiles = p.tiles.map { ($0 / old.w) * map.w + $0 % old.w + n }
+            q.acts = p.acts.map(east)
+            return q
+        }
+        puzzles = puzzles.map { Puzzle(id: $0.id, name: $0.name, kind: $0.kind, props: $0.props, start: $0.start, solve: $0.solve.map(east), fail: $0.fail.map(east)) }
+        let at = Vec2(start.x + Double(n), start.y)
+        fill(1, Int(at.y) - 1, Int(at.x), 3, true)
         for p in props { for t in p.tiles { map.open[t] = false; map.low[t] = false } }
-        return Layout(map: map, spawns: spawns, start: start, props: props, puzzles: puzzles)
+        return Layout(map: map, spawns: spawns, start: at, exit: Vec2(2.0, Double(Int(at.y)) + 0.5), props: props, puzzles: puzzles)
     }
 }

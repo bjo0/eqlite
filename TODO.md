@@ -372,6 +372,13 @@ Where to start, from the reading in `docs/humor-and-music.md`:
   66): the loss becomes the story of the evening. To work out: whether that holds only with a
   young player along or for everybody, and how the game knows.
 
+- **A sixth lesson: asking why you are still doing it** (Barry, 3 December 2026, as a thought on
+  to-do 55). The game should hint that the player ask whether the reason they are still doing
+  something is the right reason, or whether it is time to move on. And it should teach the sunk
+  cost fallacy for real: what has been put into the game is no reason not to leave it behind.
+  This goes with the place to stop and the ranks that end, and it applies to the whole game as
+  well as to one evening of it.
+
 What follows for the reading at this age: a 7-to-9-year-old reads slowly, so everything a child
 needs in a fight must be spoken or shown, not only written; and the story's secret will go over
 their head the first time, which is fine if the parent is there for it.
@@ -409,29 +416,37 @@ Asked for (Barry, 3 December 2026): Edda says "run for the zone line" at the fir
 in a zone was one. Made true, so her line and its recording stand as they are.
 
 Built (the rules are Claude's choice; none was put to Barry first):
-- **Where it is.** The place the party comes in, in every zone: two white posts and a pale band
-  between them, labelled "Zone line" (`addZoneLine()` in `BattleScene.swift`).
+- **Where it is.** At the edge of every zone, at the far end of a passage three tiles wide that
+  runs out from where the party comes in (Barry, 3 December 2026: it should be on the edge of the
+  zone, a corridor you run down to exit). Every map is entered near its west side, so
+  `MapBuilder.finish` gives each a band of rock ten tiles wide on that side, cuts the passage
+  through it and moves everything else east (`Layout.passage`, `Layout.exit`). Two white posts and
+  a pale band across the end, labelled "Zone line" (`addZoneLine()` in `BattleScene.swift`).
 - **Running for it.** In a fight, where Leave zone was greyed out, the same button now reads "Run
   for the zone line" (Z). Everyone drops what they are doing and runs for the posts
   (`Command.run`, `Simulation.running`). Z again, "Stand and fight", calls it off for whoever is
   still inside. With nothing after the party the order is refused, and Leave zone works as before.
-- **Crossing.** Each adventurer who reaches the posts while the party is running is out for the
-  rest of the run, with their pet (`crossLine()` in `Sim.swift`). Whatever was chasing them
+- **Crossing.** While anything is after the party, each adventurer who reaches the posts is out
+  for the rest of the run, with their pet, whether the order was given or they walked there
+  themselves (`crossLine()` in `Sim.swift`). Whatever was chasing them
   forgets them, and so turns on whoever it still has a grudge against, or walks home: that is
   what one crossing alone means for the rest, and why Edda says to run away from your friends.
-  Monsters are not stopped by the line itself and still have no leash. Standing on the line
-  without the order does nothing, since the party starts there and often fights there.
+  Monsters are not stopped by the line itself and still have no leash. Reaching the line with
+  nothing after the party does nothing; Leave zone is for that.
 - **How it ends.** When nobody is left inside alive the run ends as "Over the zone line"
   (`Outcome.left`): not a defeat, and the party keeps what it was carrying even if some died on
   the way. If the fight ends first, the running stops.
 - **Told once.** A new field-book note from Edda (`zoneline` in `SimHints.swift`) the first time a
   fight is going badly: the party down to a third of its health, or one of several fallen.
-- Evacuate now says it takes the party "to the zone line".
+- Evacuate still takes the party to the zone entrance, the inner end of the passage, as it says.
 
-`simcheck zoneline` checks that one adventurer far from the line runs and gets out, that of three
+`simcheck zoneline` checks that every zone's line is at the edge, ten tiles or more down a
+passage that can be walked; that one adventurer far from the line runs and gets out, that of three
 each one over the line is forgotten while the rest are still hunted, that the order is refused
 with nothing after the party, and that it can be called off. Seen in the app with one druid on
-the Lower Slope: the posts, the button changing in a fight, and the card at the end. Not played
+the Lower Slope: the passage through the trees and the posts, the button changing in a fight, the
+run down the passage with a wolf behind, and the card at the end. Only that one map was looked
+at; the passages cut into the indoor maps were checked by the harness and not by eye. Not played
 with a group in the app, and whether running is too safe or too deadly is for a play-test. Edda's
 new note is not recorded (it waits on credits with to-do 74).
 

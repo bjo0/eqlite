@@ -31,7 +31,8 @@ func zoneLineCheck() {
     // Every place: the line is somewhere a party can stand.
     for z in World.zones { for s in z.scenarios {
         let l = s.build()
-        if !l.map.walk(l.start) { bad.append("\(s.id): the zone line is in a wall") }
+        if l.map.path(from: l.start, to: l.exit).isEmpty { bad.append("\(s.id): no way from the entrance to the zone line") }
+        if l.exit.x > 3 || l.start.dist(l.exit) < Double(Layout.passage) { bad.append("\(s.id): the zone line is not at the edge, down a passage") }
     } }
 
     // Nothing after you: the order is refused.
@@ -45,7 +46,7 @@ func zoneLineCheck() {
     do {
         let sim = Simulation(scenario: World.scenario("tusk1")!, party: party([.warrior], 5), seed: 1)
         pick(sim)
-        let far = sim.characters[0].pos.dist(sim.start)
+        let far = sim.characters[0].pos.dist(sim.exit)
         sim.enqueue(.run(true))
         while sim.outcome == nil && sim.time < 600 { sim.step(0.1) }
         let hunted = sim.actors.contains { sim.isEnemyMob($0) && !$0.hate.isEmpty }

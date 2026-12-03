@@ -63,7 +63,7 @@ extension Story {
         Hint("death", "edda", "", .death,
              "So that's dying. It isn't the end of anyone: whoever among you can raise the dead can stand them up where they fell, and failing that they wake at home, sore. But it costs. Past your fifth level every death takes back a little of what you've learned. And if all of you fall, whatever you were carrying stays where you dropped it."),
         Hint("zoneline", "edda", "", .losing,
-             "This one's lost, so stop trying to win it. The two white posts where you came in are the zone line. Run for the zone line, Z, and everyone runs. Each of you that passes the posts is out and safe, and keeps what they carried. Whatever was chasing them turns on whoever is still inside. So nobody stops to be brave."),
+             "This one's lost, so stop trying to win it. The two white posts at the end of the passage you came in by are the zone line. Run for the zone line, Z, and everyone runs. Each of you that passes the posts is out and safe, and keeps what they carried. Whatever was chasing them turns on whoever is still inside. So nobody stops to be brave."),
         // The druid's first trial: the narrator who briefed it, the first time a mud-lump has hold of you.
         Hint("mudgrip", "narrator", "dru3", .held, has: ["whirl"],
              "It has you. The mud will not let go while the lump is free to hold on, so walking is no use. Dizzying Blast: stun it, and the moment it lets go, step away."),

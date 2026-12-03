@@ -622,25 +622,25 @@ final class BattleScene: SKScene {
 
     // MARK: Objects in the zone
 
-    /// The way out: two white posts and a pale band between them, where the party came in.
+    /// The way out: two white posts and a pale band between them, across the far end of the passage the party came in by.
     func addZoneLine() {
         let n = SKNode()
-        n.position = pt(sim.start); n.zPosition = 1.5
+        n.position = pt(sim.exit); n.zPosition = 1.5
         let band = SKShapeNode()
         band.fillColor = NSColor(white: 1, alpha: 0.16); band.strokeColor = NSColor(white: 1, alpha: 0.45); band.lineWidth = 1
-        band.path = CGPath(roundedRect: CGRect(x: -T * 1.3, y: -T * 0.25, width: T * 2.6, height: T * 0.5), cornerWidth: 2, cornerHeight: 2, transform: nil)
+        band.path = CGPath(roundedRect: CGRect(x: -T * 0.25, y: -T * 1.5, width: T * 0.5, height: T * 3), cornerWidth: 2, cornerHeight: 2, transform: nil)
         n.addChild(band)
-        for x in [-T * 1.4, T * 1.4] {
+        for y in [-T * 1.45, T * 1.2] {
             let sh = SKShapeNode(ellipseOf: CGSize(width: T * 0.5, height: T * 0.2))
-            sh.fillColor = NSColor(white: 0, alpha: 0.35); sh.strokeColor = .clear; sh.position = CGPoint(x: x, y: -T * 0.3)
+            sh.fillColor = NSColor(white: 0, alpha: 0.35); sh.strokeColor = .clear; sh.position = CGPoint(x: 0, y: y)
             n.addChild(sh)
-            let post = SKShapeNode(rect: CGRect(x: x - T * 0.11, y: -T * 0.3, width: T * 0.22, height: T * 0.95), cornerRadius: 1.5)
+            let post = SKShapeNode(rect: CGRect(x: -T * 0.11, y: y, width: T * 0.22, height: T * 0.95), cornerRadius: 1.5)
             post.fillColor = nsColor(0xECE8DC); post.strokeColor = nsColor(0x55524A); post.lineWidth = 1
             n.addChild(post)
         }
         let l = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
         l.text = "Zone line"; l.fontSize = 8; l.fontColor = NSColor(white: 1, alpha: 0.75)
-        l.verticalAlignmentMode = .top; l.position = CGPoint(x: 0, y: -T * 0.95)      // clear of whoever is standing on it
+        l.verticalAlignmentMode = .center; l.horizontalAlignmentMode = .left; l.position = CGPoint(x: T * 0.5, y: 0)
         n.addChild(l)
         addChild(n)
     }

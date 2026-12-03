@@ -180,7 +180,7 @@ struct HUD: View {
         ("Y / Tab", "cycle through nearby monsters"),
         ("U", "cycle through friends (for heals and buffs)"),
         ("Spells", "the yellow \"Spells\" button left of the numbered bar: every spell and buff, to cast or have kept up"),
-        ("Z", "in a fight: everyone runs for the zone line, the white posts where you came in (again to stand and fight)"),
+        ("Z", "in a fight: everyone runs for the zone line, the white posts at the end of the passage you came in by (again to stand and fight)"),
         ("E", "use the nearest lever, chest, inscription or person (or click it)"),
         ("J", "journal: quests, and everything you have read"),
         ("Click", "target a monster, or drive a party member"),
@@ -441,7 +441,7 @@ struct HUD: View {
                         .help("Stop running. Whoever is already over the zone line stays out.")
                 } else if sim.partyInCombat {
                     Button("Run for the zone line (Z)") { sim.enqueue(.run(true)) }.foregroundColor(.orange)
-                        .help("Everyone drops what they are doing and runs for the white posts where you came in. Each one who gets there is out and safe, and what was chasing them turns on whoever is still inside.")
+                        .help("Everyone drops what they are doing and runs down the passage you came in by, to the white posts at its end. Each one who gets there is out and safe, and what was chasing them turns on whoever is still inside.")
                 } else {
                     Button(sim.won ? "Leave zone ★" : "Leave zone") { model.finishBattle() }
                         .foregroundColor(sim.won ? .yellow : .primary)

@@ -231,6 +231,7 @@ public final class Simulation {
     public let scenario: Scenario
     public internal(set) var map: GameMap
     public let start: Vec2
+    public let exit: Vec2
     public private(set) var actors: [Actor] = []
     var index: [ActorID: Actor] = [:]
     var nextID = 1
@@ -282,7 +283,7 @@ public final class Simulation {
     /// out of the zone for the rest of the run: nothing can reach them and they can do nothing.
     public internal(set) var running = false
     public internal(set) var escaped: [Actor] = []
-    /// How near the place the party came in counts as over the line.
+    /// How near the end of the passage counts as over the line.
     public static let lineReach = 1.6
     public var camp: Vec2
     /// Counts for the harness: steps casters took out of a monster's reach, and those that ended inside an idle monster's notice range.
@@ -321,6 +322,7 @@ public final class Simulation {
         let layout = scenario.build()
         map = layout.map
         start = layout.start
+        exit = layout.exit
         camp = layout.start
         rng = RNG(seed: seed)
         for (i, c) in party.enumerated() {
@@ -479,7 +481,7 @@ public final class Simulation {
             a.idle += dt
         }
         if second { respawnCheck(); checkHints() }
-        if running { crossLine() }
+        crossLine()
         separate()
         checkOutcome()
     }
@@ -546,7 +548,7 @@ public final class Simulation {
             if castingSpell(a) { interrupt(a) }
             a.autoAttack = false; a.queued = nil; a.steer = nil; a.useGoal = nil; a.pull = .none
             a.sitting = false; a.ducking = false; a.feigned = false
-            a.chase = false; a.moveGoal = .point(start)
+            a.chase = false; a.moveGoal = .point(exit)
             return
         }
         if a.baseTeam == .enemy && a.charmedBy == nil { mobThink(a) }
@@ -1020,12 +1022,17 @@ public final class Simulation {
         index = Dictionary(uniqueKeysWithValues: actors.map { ($0.id, $0) })
     }
 
-    /// Running for the zone line. Each adventurer who reaches the place the party came in is out of
-    /// the zone and safe; their pet goes with them. Whatever was after them forgets them, and so
+    /// The zone line, at the far end of the passage the party came in by. While anything is after
+    /// the party, each adventurer who reaches it is out of the zone and safe, whether the order to
+    /// run was given or they walked there themselves; their pet goes with them. Whatever was after them forgets them, and so
     /// turns on whoever it still has a grudge against, or walks home. When nobody is left inside
     /// alive the run ends, and it is not a defeat. If the fight ends first, the running stops.
     func crossLine() {
-        for a in actors where a.isCharacter && a.alive && a.pos.dist(start) <= Simulation.lineReach {
+        guard actors.contains(where: { $0.alive && isEnemyMob($0) && !$0.hate.isEmpty }) else {
+            if running { running = false; say("Nothing is following. The party stops.") }
+            return
+        }
+        for a in actors where a.isCharacter && a.alive && a.pos.dist(exit) <= Simulation.lineReach {
             var gone: Set<ActorID> = [a.id]
             for p in actors where p.owner == a.id { gone.insert(p.id) }
             for m in actors {
@@ -1037,11 +1044,6 @@ public final class Simulation {
             for c in actors where c.alive && c.charmedBy == a.id { breakCharm(c) }
             if controlled == a.id { controlled = characters.first { $0.alive && !wardIDs.contains($0.id) }?.id }
             say("\(a.name) is over the zone line.")
-        }
-        if !actors.contains(where: { $0.isCharacter && $0.alive }) { return }
-        if !actors.contains(where: { $0.alive && isEnemyMob($0) && !$0.hate.isEmpty }) {
-            running = false
-            say("Nothing is following. The party stops.")
         }
     }
 
@@ -1341,7 +1343,7 @@ public final class Simulation {
             }
             for m in actors where isEnemyMob(m) { m.hate = [:] }
             mode = .follow; camp = start; assistOverride = nil
-            say("\(a.name) evacuates the party to the zone line!")
+            say("\(a.name) evacuates the party to the zone entrance!")
         case .charm(let dur, let only):
             guard isEnemyMob(t), t.owner == nil else { return }
             if let o = only, t.kind != o { fx.append(.text(t.id, "wrong kind")); return }
