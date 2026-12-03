@@ -210,6 +210,8 @@ public struct Character: Codable, Identifiable {
     /// Abilities whose side of the reserve was switched by hand: damage that may dip into it, or
     /// anything else that must wait for it. Optional for old saves.
     public var reserveFlip: [String]?
+    /// Trials this adventurer has won, by scenario id. Optional for old saves.
+    public var passed: [String]?
 
     public static let levelCap = 50
     public static let creationPoints = 20
@@ -385,12 +387,22 @@ public struct Character: Codable, Identifiable {
     /// Whether an ability sits on the numbered bar or in the spell menu. Lasting buffs start in the menu.
     public func onBar(_ id: String) -> Bool { barPins?[id] ?? (Abilities.all[id]?.barByDefault ?? true) }
 
-    /// Returns true if at least one level was gained.
+    /// The trial that must be won before this character can rise past its level, if one is in the way.
+    public var held: TrialGate? { World.gate(cls, level: level, passed: passed ?? []) }
+    /// The next trial on the way up that this character has not won yet.
+    public var nextTrial: TrialGate? {
+        World.gates(cls).first { $0.top >= level && !$0.trials.contains { (passed ?? []).contains($0.id) } }
+    }
+    /// Held by a trial with the bar already full: anything more is wasted until it is won.
+    public var waiting: Bool { xp >= xpToNext && held != nil }
+
+    /// Returns true if at least one level was gained. A trial in the way stops the bar at full.
     public mutating func addXP(_ x: Double) -> Bool {
         guard level < Character.levelCap else { return false }
         xp += x
         var dinged = false
         while xp >= xpToNext && level < Character.levelCap {
+            if held != nil { xp = xpToNext; break }
             xp -= xpToNext; level += 1; dinged = true
         }
         if dinged { ensureSkills() }      // newly learned abilities get a starting skill

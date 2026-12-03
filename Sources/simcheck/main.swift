@@ -52,6 +52,20 @@ func makeParty(level: Int, size: Int) -> [Character] {
     }
 }
 
+if which == "gates" {
+    // Every class's trial gates, and a warrior held at 5 until the Practice Ring is won.
+    for cls in ClassKind.allCases {
+        print(cls.info.name.padding(toLength: 14, withPad: " ", startingAt: 0), World.gates(cls).map { "\($0.top):\($0.trials.map { $0.id }.joined(separator: "/"))" }.joined(separator: "  "))
+    }
+    var w = Character(name: "Brakka", cls: .warrior, level: 1)
+    _ = w.addXP(1_000_000)
+    print("warrior after a flood of xp:", w.level, w.waiting ? "held by \(w.held!.what)" : "free")
+    w.passed = ["war3"]; _ = w.addXP(0)
+    print("after The Practice Ring:", w.level, w.held.map { "held by \($0.what)" } ?? "free")
+    _ = w.addXP(10_000_000)
+    print("after another flood:", w.level, w.held.map { "held by \($0.what)" } ?? "free")
+    exit(w.level == 12 ? 0 : 1)
+}
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 
 // simcheck lair [id] [level]: twelve in harness gear straight at each raid's dragon, with nothing

@@ -626,3 +626,44 @@ extension World {
           [X("boss", "Sparring Partner", level, hp: hp, dmg: dmg, flees: false, color: 0x808080)], camps: [Array(repeating: "boss", count: count)])
     }
 }
+
+// MARK: Proving before rising
+
+/// Trials an adventurer must win before rising past a level: its class's solo trial, and at 10, 20 and 30
+/// a duo or trio with a seat its class can take. Each must be won by the top of the trial's level range;
+/// until then the adventurer can fill the experience bar but not pass it.
+public struct TrialGate {
+    /// The highest level reachable without it.
+    public let top: Int
+    /// Winning any one of these passes it.
+    public let trials: [Scenario]
+    /// "The Practice Ring", or "a duo or trio at level 10".
+    public var what: String { trials.count == 1 ? trials[0].name : "a duo or trio at level \(trials[0].levels.lowerBound)" }
+}
+
+extension World {
+    static let gatesByClass: [ClassKind: [TrialGate]] = {
+        var out: [ClassKind: [TrialGate]] = [:]
+        let solos = [soloThree, soloTen, soloTwenty, soloThirty].flatMap { $0.scenarios }
+        let groups = (duos.scenarios + trios.scenarios)
+        for cls in ClassKind.allCases {
+            var g = solos.filter { $0.classes == [cls] }.map { TrialGate(top: $0.levels.upperBound, trials: [$0]) }
+            let mine = groups.filter { $0.seats.contains { $0.contains(cls) } }
+            for lv in Set(mine.map { $0.levels.lowerBound }).sorted() {
+                let at = mine.filter { $0.levels.lowerBound == lv }
+                g.append(TrialGate(top: at[0].levels.upperBound, trials: at))
+            }
+            out[cls] = g.sorted { $0.top < $1.top }
+        }
+        return out
+    }()
+
+    /// Every trial a class must win on the way up, lowest first.
+    public static func gates(_ cls: ClassKind) -> [TrialGate] { gatesByClass[cls] ?? [] }
+
+    /// What holds an adventurer of this class at this level, if anything: a gate whose top it has reached
+    /// without winning any of its trials. One already slipped past (a save from before gates) holds nobody.
+    public static func gate(_ cls: ClassKind, level: Int, passed: [String]) -> TrialGate? {
+        gates(cls).first { $0.top == level && !$0.trials.contains { passed.contains($0.id) } }
+    }
+}

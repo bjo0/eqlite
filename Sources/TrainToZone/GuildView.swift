@@ -138,6 +138,10 @@ struct CharacterDetail: View {
                          "\(Int(c.xp)) / \(Int(c.xpToNext)) · \(Int(max(0, c.xpToNext - c.xp))) to level \(c.level + 1)")
                         .font(.caption).monospacedDigit().foregroundColor(.secondary).fixedSize()
                 }
+                if let g = c.nextTrial {
+                    Text(c.waiting ? "Held at level \(c.level): win \(g.what) to rise further." : "Before passing level \(g.top): win \(g.what).")
+                        .font(.caption).foregroundColor(c.waiting ? .orange : .secondary)
+                }
 
                 HStack(alignment: .top, spacing: 12) {
                     Panel(title: c.unspent > 0 ? "Stats — \(c.unspent) of \(Character.creationPoints) starting points left to place" : "Stats — set at creation; gear and buffs raise them from here") {

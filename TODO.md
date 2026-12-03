@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (49) and goes under the category it fits.
+takes the next number (50) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -25,6 +25,13 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Trials before rising (49).** Each adventurer must win its class's solo trial before passing
+  the top of that trial's range (5, 12, 22, 32), and at 12, 22 and 32 also a duo or trio with a
+  seat for its class (monks have none, so only their solos hold them). Until then the XP bar fills
+  and stops; kills say "trial first", the log says which trial once, the guild screen names the
+  next trial, and the adventure list marks a trial "needed: <names>". Winning it lets the held
+  level land at once. Characters already past a gate in an old save are not sent back. Does being
+  held feel fair, or does finding a duo partner of the right class stall you too long?
 - **Choosing a class (48).** Recruit opens a full class guide: the classes grouped by role, and
   for each one a pitch, where it excels, why play one, its catch, three ratings (alone early on,
   in a full group, easy to play), its kit and its abilities by level. With the Autoplay switch on

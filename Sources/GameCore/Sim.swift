@@ -265,6 +265,8 @@ public final class Simulation {
     public var deaths = 0
     /// Group members who have been told they are too far below the group to gain experience.
     public var leftBehind: Set<Int> = []
+    /// Who has been told a trial holds them, so it is said once.
+    public var heldBack: Set<Int> = []
 
     public var mode: GroupMode = .follow
     public var camp: Vec2
@@ -886,6 +888,15 @@ public final class Simulation {
                     say("\(c.name) is too far below the rest of the group to learn from its kills: level \(need) would keep up. A gentler place, or the others along as helpers outside the group, would teach more.")
                 }
                 fx.append(.text(a.id, "no xp"))
+                continue
+            }
+            // A trial stands in the way and the bar is full: nothing more to learn until it is won.
+            if c.waiting {
+                if !heldBack.contains(a.id), let g = c.held {
+                    heldBack.insert(a.id)
+                    say("\(c.name) has learned all a level-\(c.level) adventurer can. To rise further, win \(g.what) first.")
+                }
+                fx.append(.text(a.id, "trial first"))
                 continue
             }
             // Within the group, a veteran who joins in the killing makes the monster trivial for everyone.

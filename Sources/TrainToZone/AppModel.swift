@@ -201,6 +201,16 @@ final class AppModel: ObservableObject {
                 save.roster[i].unspent += c.unspent - save.roster[i].unspent
             }
         }
+        // Winning a trial marks each who went as having passed it, and lets anyone it held rise.
+        if won && !sim.scenario.classes.isEmpty {
+            for c in sim.resultCharacters() {
+                guard let i = index(of: c.id) else { continue }
+                var p = save.roster[i].passed ?? []
+                if !p.contains(sim.scenario.id) { p.append(sim.scenario.id) }
+                save.roster[i].passed = p
+                if save.roster[i].addXP(0) { levels.append("\(c.name) passed the trial and reached level \(save.roster[i].level)") }
+            }
+        }
         // A trial's class gear is given once to each adventurer: not again while they wear it or it sits in the stash.
         var loot = sim.loot
         if let prize = sim.scenario.reward.flatMap({ Loot.items[$0] })?.name {

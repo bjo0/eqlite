@@ -203,6 +203,8 @@ struct AdventureView: View {
                                             Text(s.solo ? "\(who(s)) alone" : !s.classes.isEmpty ? (s.classes.count == 2 ? "two only" : "three only") : s.maxParty > 6 ? "raid of \(s.maxParty)" : "up to \(model.partyCap(s))").font(.caption2).foregroundColor(.secondary)
                                             if s.classes.count > 1 { Text(who(s)).font(.caption2).foregroundColor(.orange) }
                                             if model.save.cleared.contains(s.id) { Text("cleared").font(.caption2).foregroundColor(.green) }
+                                            let due = model.save.roster.filter { c in c.level >= s.levels.lowerBound && (c.nextTrial?.trials.contains { $0.id == s.id } ?? false) }
+                                            if !due.isEmpty { Text("needed: " + due.map { $0.name }.joined(separator: ", ")).font(.caption2).foregroundColor(.orange) }
                                         }
                                     }
                                     .padding(8)

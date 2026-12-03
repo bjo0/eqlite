@@ -215,7 +215,7 @@ struct HUD: View {
                         if let c = a.character, c.level < Character.levelCap {
                             Bar(value: c.xp / c.xpToNext, color: .purple, height: 3)
                             if a.id == sim.controlled || sim.characters.count <= 6 {
-                                Text("\(Int(c.xp)) / \(Int(c.xpToNext)) xp · \(Int(max(0, c.xpToNext - c.xp))) to level \(c.level + 1)")
+                                Text(c.waiting ? "full · win \(c.held!.what) to rise" : "\(Int(c.xp)) / \(Int(c.xpToNext)) xp · \(Int(max(0, c.xpToNext - c.xp))) to level \(c.level + 1)")
                                     .font(.system(size: 9)).foregroundColor(Color(red: 0.8, green: 0.6, blue: 1)).lineLimit(1)
                             }
                         }
