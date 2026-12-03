@@ -454,8 +454,8 @@ tune to each, and nine songs (38 stanzas, 178 sung lines, 6,955 characters).
   for the story after The Singing: what follows is the forge, the glass and the endings.
 - **The straight song** is "The Turning of the Tide", called by Fewer Voices (Ilse going down to
   the water). It is on the lament's tune, which until then has only been used in fun, and it takes
-  back what "A Fair Hearing" said about the frogs. Claude chose this moment; Barry has not yet
-  said whether it is the right one.
+  back what "A Fair Hearing" said about the frogs. Claude chose this moment and Barry
+  confirmed it on 3 December 2026.
 - **Loose verses**, one new one each time: six of "It Went Well, Considering" for a trial lost
   without a single kill, and four of "Nothing for the One Who Sang" for a commission won (not for
   the bard's own pieces).
