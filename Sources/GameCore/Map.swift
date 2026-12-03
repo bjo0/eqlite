@@ -132,6 +132,8 @@ public struct Layout {
     public var puzzles: [Puzzle] = []
     /// How many tiles of rock every map gains on its entry side, for that passage to run through.
     public static let passage = 10
+    /// How far in from the edge the line stands: the path goes on past it and out of the zone.
+    public static let beyond = 4.0
 }
 
 /// Tiny level-building DSL: carve rooms and halls out of rock, or start open and drop obstacles.
@@ -211,7 +213,9 @@ public struct MapBuilder {
         puzzles = puzzles.map { Puzzle(id: $0.id, name: $0.name, kind: $0.kind, props: $0.props, start: $0.start, solve: $0.solve.map(east), fail: $0.fail.map(east)) }
         let at = Vec2(start.x + Double(n), start.y)
         fill(1, Int(at.y) - 1, Int(at.x), 3, true)
+        // The path does not stop at the line: it runs on, off the edge of the map.
+        for y in (Int(at.y) - 1)...(Int(at.y) + 1) where y > 0 && y < map.h - 1 { map.open[y * map.w] = true }
         for p in props { for t in p.tiles { map.open[t] = false; map.low[t] = false } }
-        return Layout(map: map, spawns: spawns, start: at, exit: Vec2(2.0, Double(Int(at.y)) + 0.5), props: props, puzzles: puzzles)
+        return Layout(map: map, spawns: spawns, start: at, exit: Vec2(Layout.beyond, Double(Int(at.y)) + 0.5), props: props, puzzles: puzzles)
     }
 }

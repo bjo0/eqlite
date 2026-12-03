@@ -638,6 +638,13 @@ final class BattleScene: SKScene {
             post.fillColor = nsColor(0xECE8DC); post.strokeColor = nsColor(0x55524A); post.lineWidth = 1
             n.addChild(post)
         }
+        // Past the posts the path goes on and is lost to sight before the edge of the map.
+        let far = Int(Layout.beyond)
+        for i in 0..<far {
+            let shade = SKSpriteNode(color: NSColor(white: 0, alpha: 0.9 - 0.7 * CGFloat(i) / CGFloat(far)), size: CGSize(width: T, height: T * 3))
+            shade.position = CGPoint(x: (CGFloat(i) + 0.5 - CGFloat(Layout.beyond)) * T, y: 0); shade.zPosition = -0.1
+            n.addChild(shade)
+        }
         let l = SKLabelNode(fontNamed: "HelveticaNeue-Medium")
         l.text = "Zone line"; l.fontSize = 8; l.fontColor = NSColor(white: 1, alpha: 0.75)
         l.verticalAlignmentMode = .center; l.horizontalAlignmentMode = .left; l.position = CGPoint(x: T * 0.5, y: 0)

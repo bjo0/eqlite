@@ -421,7 +421,10 @@ Built (the rules are Claude's choice; none was put to Barry first):
   zone, a corridor you run down to exit). Every map is entered near its west side, so
   `MapBuilder.finish` gives each a band of rock ten tiles wide on that side, cuts the passage
   through it and moves everything else east (`Layout.passage`, `Layout.exit`). Two white posts and
-  a pale band across the end, labelled "Zone line" (`addZoneLine()` in `BattleScene.swift`).
+  a pale band across it, labelled "Zone line" (`addZoneLine()` in `BattleScene.swift`). The path
+  does not end at the posts: it runs on for four tiles and is lost in the dark at the edge of the
+  map, with nothing closing it off (Barry, the same day: no trees past the line; the path should
+  be seen to continue).
 - **Running for it.** In a fight, where Leave zone was greyed out, the same button now reads "Run
   for the zone line" (Z). Everyone drops what they are doing and runs for the posts
   (`Command.run`, `Simulation.running`). Z again, "Stand and fight", calls it off for whoever is
