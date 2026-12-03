@@ -19,7 +19,6 @@ takes the next number (80) and goes under the category it fits.
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
 - 76. Something to watch while Lark's songs play
-- 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn
 
 **Interface**
 - 78. Group items of the same name even when they are of different levels, and show the best one
@@ -33,6 +32,7 @@ takes the next number (80) and goes under the category it fits.
 - 67. The singing test (about 3,000 credits)
 - 69. A lute figure for each bard song in a fight (a few hundred credits)
 - 68. Record the songbook and play it in the game (66 is done; after 67; 50,000 to 60,000 credits)
+- 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn (still to be written; about 1,000 credits to record)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -340,6 +340,16 @@ route B; more than a month's credits may hold, so it can be done a few songs at 
 
 Needs to-dos 66 and 67.
 
+### 77. A one-minute narrated pitch
+
+Asked for (Barry, 3 December 2026): a pitch of about a minute, narrated, that explains the game,
+what it aims to teach, and what else a player might learn along the way. To work out: who it is
+for (a parent, a colleague at the play-test of to-do 46, a child), where it is heard (the title
+screen, the start of a new playthrough, outside the game), and whether it is spoken over pictures.
+What it has to draw on is written down: the aims in to-do 72, the fourteen ways of acting in to-do
+70 (`simcheck afterwords ways`), and the story in `docs/world.md`. About 150 words at the
+narrator's pace; recording it waits on credits like the rest.
+
 ## Design
 
 ### 72. What the game teaches a child who plays it
@@ -507,16 +517,6 @@ loosely: a scene where the adventurers are in a room, the guild hall perhaps, an
 themselves while she sings. To work out together: what the scene is, whether it differs by song
 or by mood (a win, a disaster, the one straight song), whether the words are still shown, and
 whether it can be built and judged before anything is sung.
-
-### 77. A one-minute narrated pitch
-
-Asked for (Barry, 3 December 2026): a pitch of about a minute, narrated, that explains the game,
-what it aims to teach, and what else a player might learn along the way. To work out: who it is
-for (a parent, a colleague at the play-test of to-do 46, a child), where it is heard (the title
-screen, the start of a new playthrough, outside the game), and whether it is spoken over pictures.
-What it has to draw on is written down: the aims in to-do 72, the fourteen ways of acting in to-do
-70 (`simcheck afterwords ways`), and the story in `docs/world.md`. About 150 words at the
-narrator's pace; recording it waits on credits like the rest.
 
 ---
 
