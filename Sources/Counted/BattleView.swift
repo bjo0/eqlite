@@ -133,7 +133,7 @@ struct HUD: View {
         .padding(10)
     }
 
-    /// `TrainToZone --hud <scenario> out.png [--arrange]`: the panes of the battle screen over a
+    /// `Counted --hud <scenario> out.png [--arrange]`: the panes of the battle screen over a
     /// plain ground, with a fight a few seconds old, to look at the layout without playing.
     static func writeShot(_ id: String, to path: String) {
         guard let s = World.scenario(id) else { print("No scenario \(id)"); return }

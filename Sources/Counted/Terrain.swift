@@ -294,7 +294,7 @@ enum Terrain {
         return s
     }
 
-    /// Developer aid: `TrainToZone --map <scenario id> out.png` writes a zone's ground to a file and exits.
+    /// Developer aid: `Counted --map <scenario id> out.png` writes a zone's ground to a file and exits.
     static func writeMap(_ id: String, to path: String) {
         guard let s = World.scenario(id) else { print("No scenario \(id)"); return }
         let l = s.build()

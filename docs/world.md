@@ -1,4 +1,4 @@
-# The world of Train to Zone
+# The world of Counted
 
 This is the story bible: the setting, its history, the people, and how the quests and puzzles hang
 on them. It contains every spoiler. The text the player actually sees lives in
@@ -352,7 +352,7 @@ The API key is read from the login keychain (service `traintozone-elevenlabs`), 
 ## Music
 
 Music is generated with ElevenLabs (Eleven Music, `music_v2_5`) by `scripts/music.py` and played by
-`Sources/TrainToZone/Music.swift`. A missing file is silence. M mutes it with the rest, and it drops
+`Sources/Counted/Music.swift`. A missing file is silence. M mutes it with the rest, and it drops
 in volume while a voice is speaking.
 
 - **Zones.** Tuskhold, Mirefang Ruins and Emberdeep each have a track of their own

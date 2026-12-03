@@ -17,7 +17,7 @@ struct GuildView: View {
         HStack(alignment: .top, spacing: 0) {
             // Roster
             VStack(alignment: .leading, spacing: 8) {
-                Text("Train to Zone").font(.title2).bold()
+                Text("Counted").font(.title2).bold()
                 Text(model.slotName).foregroundColor(.secondary).lineLimit(1)
                 ScrollView {
                     VStack(spacing: 2) {

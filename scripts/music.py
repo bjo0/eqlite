@@ -6,7 +6,7 @@
 
 One track for each zone (Assets/Music/<zone id>.mp3) and one theme (Assets/Music/theme.mp3). The
 theme is a single piece in six stages, composed in one go so the stages share a tune; the game plays
-the stage that suits the guild's highest level (see Sources/TrainToZone/Music.swift, which must agree
+the stage that suits the guild's highest level (see Sources/Counted/Music.swift, which must agree
 with STAGE_SECONDS here). Assets/Music/manifest.json records what each file was made from, and a
 track is only made again when its description here changes.
 

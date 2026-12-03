@@ -1,4 +1,4 @@
-# Train to Zone
+# Counted
 
 A top-down, single-player party game for macOS built around classic late-90s MMO group
 mechanics: tank / healer / crowd control, pulling singles out of a camp, feign-death splits,
@@ -11,7 +11,7 @@ You drive one character at a time; everyone else follows a script you can edit.
 ## Run
 
 ```bash
-swift run TrainToZone
+swift run Counted
 ```
 
 ```bash
@@ -22,9 +22,9 @@ swift run TrainToZone
 ./scripts/play.sh
 ```
 
-The second builds `dist/Train to Zone.app`. The third builds it and launches it, quitting any
+The second builds `dist/Counted.app`. The third builds it and launches it, quitting any
 copy already running (`--no-build` launches the last build as it is). Saves live in
-`~/Library/Application Support/TrainToZone/save.json`.
+`~/Library/Application Support/Counted/save.json`.
 
 ## Controls
 
@@ -68,7 +68,7 @@ Set a camp with H and a scripted puller (the monk by default) will fetch monster
   - `Sim.swift` combat, hate, spells · `SimAI.swift` monsters, pets, party scripts, pulling
   - `SpellLadders.swift` is generated from `docs/eq-spells/ladders.txt` by `scripts/gen-ladders.py`
   - `Abilities.swift`, `Classes.swift`, `Items.swift`, `Zones.swift` — all content is data
-- `Sources/TrainToZone` — SpriteKit battle view and SwiftUI menus. `Sprites.swift` draws the pixel art
+- `Sources/Counted` — SpriteKit battle view and SwiftUI menus. `Sprites.swift` draws the pixel art
   from text grids and `Audio.swift` synthesizes every sound; there are no asset files.
 - `Sources/simcheck` — headless harness that plays scenarios with a fully scripted party:
 
@@ -76,6 +76,6 @@ Set a camp with H and a scripted puller (the monk by default) will fetch monster
 swift run -c release simcheck all
 ```
 
-`TrainToZone --sheet out.png` writes every sprite to one image.
+`Counted --sheet out.png` writes every sprite to one image.
 `simcheck <scenario> <level> <seed> <minutes> -v` prints the combat log; `-d` traces the party.
 `simcheck queue`, `range`, `macro`, `buffs`, `pl`, `spells`, `ladder druid`, `heal`, `healroles`, `rogue`, `tactics`, `petmez`, `petattack`, `mezwake`, `tap` and others are focused checks; see the bottom of `Sources/simcheck/main.swift`.

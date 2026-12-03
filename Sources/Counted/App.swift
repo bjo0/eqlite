@@ -41,12 +41,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 }
 
 @main
-struct TrainToZoneApp: App {
+struct CountedApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject var model = AppModel()
 
     var body: some Scene {
-        WindowGroup("Train to Zone") {
+        WindowGroup("Counted") {
             RootView()
                 .environmentObject(model)
                 .frame(minWidth: 1180, minHeight: 760)

@@ -714,7 +714,7 @@ final class BattleScene: SKScene {
             .min { $0.pos.dist(v) < $1.pos.dist(v) }
     }
 
-    /// Developer aid: `TrainToZone --shot <scenario id> out.png [seconds]` lets a stock party fight by
+    /// Developer aid: `Counted --shot <scenario id> out.png [seconds]` lets a stock party fight by
     /// itself for a while, then writes what the battle looks like to a file and exits. No window.
     /// Add `--fog` to keep the fog of war, `--lit` to light every brazier and candle.
     static func writeShot(_ id: String, to path: String, after seconds: Double) {

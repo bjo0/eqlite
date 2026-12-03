@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (79) and goes under the category it fits.
+takes the next number (80) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -18,12 +18,15 @@ takes the next number (79) and goes under the category it fits.
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
-- 75. Rethink the game's name around the epic story
+- 75. The game's name: it is Counted now, and renamed throughout; Barry still to choose between three icons, and say whether the old name lives on anywhere
 - 76. Something to watch while Lark's songs play
 - 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn
 
 **Interface**
 - 78. Group items of the same name even when they are of different levels, and show the best one
+
+**Platforms**
+- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -242,6 +245,28 @@ shows as two rows. To do: group by name instead; the row shows the best of the g
 count; and decide what a click on the row does when the copies differ (equip the best, and a way
 to reach the others). To settle when building: what "best" means where levels tie or the item is
 for different classes.
+
+## Platforms
+
+### 79. Run on Windows and Linux as well as macOS
+
+Asked for (Barry, 3 December 2026): make the game cross-platform, macOS and Windows and Linux too
+if that is achievable, because "maybe someday I publish this". He doubts a console would suit it,
+since the game leans on the keyboard, and wonders whether it needs rewriting on an engine such as
+Unity.
+
+Where it stands: `Sources/GameCore` (the simulation, the story, every line and rule, about
+two-thirds of the code) imports nothing but Foundation and was kept free of any screen on purpose,
+and Swift itself builds on Windows and Linux, so `simcheck` may well run there as it is (not
+tried). `Sources/Counted` is the part that is Apple's alone: SwiftUI for the menus, SpriteKit for
+the battle, AVFoundation for sound. To work out: whether to keep GameCore in Swift and write a new
+front end over it for the other systems, or to move everything to an engine (Godot or Unity),
+which means rewriting GameCore in that engine's language and re-proving it against `simcheck`;
+what a controller would need for the keyboard's part; and, before any publishing, what the
+ElevenLabs licence allows for the recorded voices and music. A first step that costs little:
+build GameCore and `simcheck` on Linux and Windows and see what breaks.
+
+---
 
 ## Waiting on ElevenLabs credits
 
@@ -484,6 +509,27 @@ nothing about. To work out together: what the name should promise, candidates dr
 and the world (`docs/world.md`), and whether the old name survives somewhere inside the game (the
 zone line is real now, to-do 63). A change touches the app's name and bundle id
 (`local.traintozone`, where the saves are kept), the title screen, the icon and the repository.
+
+**Settled (3 December 2026): the game is called Counted.** Barry was offered Lamplighters, A Lamp
+in Daylight, That We Be Counted and Ford to Stone. He liked That We Be Counted (the Hall's first
+article: the lamps are lit at dusk "that we be counted") but "there's no way to say let's play that
+we be counted", and from four sayable forms of it (Lamplighters with the line beneath, The Count,
+Counted, I Am Here) chose Counted.
+
+Built: the app is `dist/Counted.app` with bundle id `local.counted`; the package, the target and
+its folder are `Counted` (`Sources/Counted`); the window, the saves screen and the guild screen say
+Counted. Saves live in `~/Library/Application Support/Counted`: the first run under the new name
+copies the old `TrainToZone` folder across (leaving it where it was as a backup) and carries the
+settings over from `local.traintozone`. Left as they were: the keychain entry for ElevenLabs
+(`traintozone-elevenlabs`) and the repository's folder.
+
+The icon: `scripts/icon.py` now holds three pictures and `scripts/icon.py --options out.png` draws
+them side by side (`docs/icon-options.png`). `road`: dusk on the ford road, five lamps from the
+ford to the stone and the fourth one dark. `noon`: the lamp over the Hall door burning in full sun.
+`tally`: four lamps standing and a stroke of light across them, a tally of five. `road` is
+installed for now (`PICK` in the script). **Still Barry's to say:** which icon, and whether "Train
+to Zone" survives anywhere (asked, not answered: as the Hall's shout at the zone line and the name
+of that page in the field book, as a subtitle, or not at all). Nothing in the game says it today.
 
 ### 76. Something to watch while Lark's songs play
 

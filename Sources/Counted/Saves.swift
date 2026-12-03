@@ -3,7 +3,7 @@ import GameCore
 import SwiftUI
 
 /// One save on disk: a guild, its name, and when it was last played. Each is a file of its own in
-/// Application Support/TrainToZone/saves, so they can be copied, backed up or thrown away by hand.
+/// Application Support/Counted/saves, so they can be copied, backed up or thrown away by hand.
 struct SaveSlot: Codable, Identifiable {
     var id = UUID()
     var name: String
@@ -13,8 +13,24 @@ struct SaveSlot: Codable, Identifiable {
     /// waypoint is never played itself; playing from it opens a fresh copy. Nil for a save in play.
     var kept: Date?
 
+    /// Application Support/Counted. The game was called Train to Zone until December 2026: the
+    /// first time it runs under the new name, the old folder is copied across (and left where it
+    /// was, as a backup) and the old settings are carried over.
+    static let home: URL = {
+        let fm = FileManager.default
+        let support = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        let dir = support.appendingPathComponent("Counted")
+        let old = support.appendingPathComponent("TrainToZone")
+        if !fm.fileExists(atPath: dir.path), fm.fileExists(atPath: old.path) {
+            try? fm.copyItem(at: old, to: dir)
+            let d = UserDefaults.standard
+            for (k, v) in d.persistentDomain(forName: "local.traintozone") ?? [:] where d.object(forKey: k) == nil { d.set(v, forKey: k) }
+        }
+        return dir
+    }()
+
     static var folder: URL {
-        let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("TrainToZone/saves")
+        let dir = home.appendingPathComponent("saves")
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         return dir
     }
@@ -194,7 +210,7 @@ struct SavesView: View {
     var body: some View {
         VStack(spacing: 14) {
             VStack(spacing: 2) {
-                Text("Train to Zone").font(.largeTitle).bold()
+                Text("Counted").font(.largeTitle).bold()
                 Text("Saves").font(.title3).foregroundColor(.secondary)
             }
             .padding(.top, 26)

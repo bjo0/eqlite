@@ -573,7 +573,7 @@ enum Sprites {
         return ctx.makeImage()!
     }
 
-    /// Developer aid: `TrainToZone --sheet out.png` writes every sprite to one image and exits.
+    /// Developer aid: `Counted --sheet out.png` writes every sprite to one image and exits.
     static func writeSheet(to path: String) {
         var cells: [(String, CGImage)] = []
         for c in ClassKind.allCases { cells.append((c.info.short, image(partyGrid(c), color: c.info.color, skin: 0xE8B88A))) }

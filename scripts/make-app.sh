@@ -1,12 +1,12 @@
 #!/bin/bash
-# Builds dist/Train to Zone.app from the Swift package.
+# Builds dist/Counted.app from the Swift package.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-swift build -c release --product TrainToZone
-APP="dist/Train to Zone.app"
+swift build -c release --product Counted
+APP="dist/Counted.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
-cp .build/release/TrainToZone "$APP/Contents/MacOS/TrainToZone"
+cp .build/release/Counted "$APP/Contents/MacOS/Counted"
 # Recorded voices, if any have been made (scripts/voices.py). The game is silent where a line has none.
 if ls Assets/Voice/*.mp3 >/dev/null 2>&1; then
     mkdir -p "$APP/Contents/Resources/Voice"
@@ -26,9 +26,9 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-  <key>CFBundleName</key><string>Train to Zone</string>
-  <key>CFBundleIdentifier</key><string>local.traintozone</string>
-  <key>CFBundleExecutable</key><string>TrainToZone</string>
+  <key>CFBundleName</key><string>Counted</string>
+  <key>CFBundleIdentifier</key><string>local.counted</string>
+  <key>CFBundleExecutable</key><string>Counted</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>0.1</string>

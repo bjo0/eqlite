@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APP="dist/Train to Zone.app"
+APP="dist/Counted.app"
 
 if [[ "${1:-}" != "--no-build" ]]; then
     ./scripts/make-app.sh
@@ -17,10 +17,10 @@ if [[ ! -d "$APP" ]]; then
 fi
 
 # Ask a running copy to quit so the new build is the one that opens. A battle in progress is lost.
-if pgrep -xq TrainToZone; then
-    osascript -e 'tell application id "local.traintozone" to quit' >/dev/null 2>&1 || true
-    for _ in {1..30}; do pgrep -xq TrainToZone || break; sleep 0.1; done
-    pkill -x TrainToZone 2>/dev/null || true
+if pgrep -xq Counted; then
+    osascript -e 'tell application id "local.counted" to quit' >/dev/null 2>&1 || true
+    for _ in {1..30}; do pgrep -xq Counted || break; sleep 0.1; done
+    pkill -x Counted 2>/dev/null || true
 fi
 
 open "$APP"

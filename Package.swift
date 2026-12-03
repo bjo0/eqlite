@@ -2,12 +2,12 @@
 import PackageDescription
 
 let package = Package(
-    name: "TrainToZone",
+    name: "Counted",
     platforms: [.macOS(.v13)],
     targets: [
         // Pure, deterministic simulation. No UI imports: this is the part a server would run.
         .target(name: "GameCore"),
-        .executableTarget(name: "TrainToZone", dependencies: ["GameCore"]),
+        .executableTarget(name: "Counted", dependencies: ["GameCore"]),
         // Headless balance/regression harness.
         .executableTarget(name: "simcheck", dependencies: ["GameCore"]),
     ]
