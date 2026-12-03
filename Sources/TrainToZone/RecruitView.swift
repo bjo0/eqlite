@@ -106,14 +106,15 @@ struct RecruitSheet: View {
     var footer: some View {
         HStack(spacing: 12) {
             TextField("Name your \(cls.info.name.lowercased())", text: $name).textFieldStyle(.roundedBorder).frame(width: 260)
-            Text(model.save.roster.isEmpty ? "Starts at level 1, alone. A second companion joins at level 3." :
+            Text(held ? "You already have a \(cls.info.name.lowercased()). The guild takes one of each class." :
+                 model.save.roster.isEmpty ? "Starts at level 1, alone. A second companion joins at level 6." :
                  "Joins at level 1. Take a veteran along as a helper to buff and heal them while they catch up.")
                 .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
             Spacer()
             Button("Cancel") { open = false }.keyboardShortcut(.cancelAction)
             Button("Recruit \(cls.info.name)") { recruit() }
                 .keyboardShortcut(.defaultAction)
-                .disabled(trimmed.isEmpty)
+                .disabled(trimmed.isEmpty || held)
         }
         .padding(.horizontal, 18).padding(.vertical, 12)
     }
@@ -144,10 +145,13 @@ struct RecruitSheet: View {
         try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
     }
 
+    /// One of each class in a guild (to-do 57).
+    var held: Bool { model.save.roster.contains { $0.cls == cls } }
     var trimmed: String { name.trimmingCharacters(in: .whitespaces) }
 
     func recruit() {
         Voice.shared.stop()
+        guard !held else { return }
         let c = Character(name: trimmed, cls: cls)
         model.save.roster.append(c)
         model.selected = c.id

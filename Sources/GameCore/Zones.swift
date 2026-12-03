@@ -172,7 +172,7 @@ public enum World {
     ])
 
     static let tuskhold = Zone(id: "tuskhold", name: "Tuskhold", blurb: "An orc hill fort above the farmlands. Where every adventurer learns to pull one at a time.", scenarios: [
-        Scenario(id: "tusk1", name: "The Lower Slope", blurb: "Lone pawns and wolves: you can start this alone. Scout Rukk has company, so bring a friend at level 3.",
+        Scenario(id: "tusk1", name: "The Lower Slope", blurb: "Lone pawns and wolves: you can start this alone. Scout Rukk has company, so bring a friend at level 6.",
                  levels: 1...3, maxParty: 6, objective: "rukk", templates: orcs, floor: 0x5C7A3E, wall: 0x2F4A22) {
             var b = MapBuilder(48, 30, open: true, seed: 11)
             b.scatter(45)
@@ -398,8 +398,8 @@ public enum World {
                      solve: [.loot("q.chainlink"), .weaken("brann", 0.1), .say("All four crucibles roar. The forge is drawing again, and something far below is the cooler for it. A link of the old chain glows in the nearest coals.")])
             return b.finish(start: Vec2(5.5, 18.5))
         },
-        Scenario(id: "ember3", name: "RAID: The Wyrm's Roost", blurb: "Twelve adventurers. Vaskyr breathes fire on everyone, roars the raid into a panicked run, and cannot be controlled. Chain the big heals.",
-                 levels: 28...35, maxParty: 12, objective: "vaskyr", templates: ember, floor: 0x503030, wall: 0x200C0C) {
+        Scenario(id: "ember3", name: "RAID: The Wyrm's Roost", blurb: "Fourteen adventurers, one of each calling. Vaskyr breathes fire on everyone, roars the raid into a panicked run, and cannot be controlled. Chain the big heals.",
+                 levels: 28...35, maxParty: 14, objective: "vaskyr", templates: ember, floor: 0x503030, wall: 0x200C0C) {
             var b = MapBuilder(62, 40)
             b.room(2, 17, 7, 7); b.room(14, 12, 14, 16); b.room(34, 6, 25, 28)
             b.hall(8, 20, 14, 20); b.hall(27, 19, 34, 19, w: 3)

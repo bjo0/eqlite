@@ -1,5 +1,5 @@
 {
- "spent": 82126,
+ "spent": 83241,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -7462,6 +7462,62 @@
    "sig": "435daa054d3c",
    "cost": 136,
    "text": "[hushed, unhurried] A woman sitting in the gap of a chain-link as long as she is, her back against one end of it and her feet against the other. [dry] Court dress three centuries out of fashion, mended with sinew. [slower, uneasy] The eye slides off her face; afterwards you could not say what it looked like."
+  },
+  "maren-5c9dc0727c6f156e": {
+   "speaker": "maren",
+   "scene": "ysolde/the child/6",
+   "sig": "8f22413874cd",
+   "cost": 91,
+   "text": "No. The mother's dead. We rang the bells and fourteen of them killed her. The child is in the forge where it always was, kept warm, and my town is rich on it. Six of these people stand at the door in shifts."
+  },
+  "maren-23f436f23944444e": {
+   "speaker": "maren",
+   "scene": "hint/ember3/wyrm",
+   "sig": "48d10c2e6493",
+   "cost": 121,
+   "text": "[fast, exact, urgent] Ring the bells before anything else: without them its roar will scatter all fourteen of you. Its breath falls on everyone at once, so the healers must take turns, one great heal landing after another. And nobody stands in front of it who is not meant to."
+  },
+  "narrator-2f68ca81ead41dd1": {
+   "speaker": "narrator",
+   "scene": "note/ch.kept",
+   "sig": "c7b5200cb98a",
+   "cost": 131,
+   "text": "[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and fourteen of them killed her under her own mountain. It was the greatest feat of arms the valley has seen and they have never liked to hear it called that."
+  },
+  "narrator-bbdd40edde7aad24": {
+   "speaker": "narrator",
+   "scene": "note/ch.given",
+   "sig": "8fe9fe49da96",
+   "cost": 127,
+   "text": "[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and fourteen of them killed her under her own mountain. Then they stood in a town full of people with good reasons and gave her child to the goblins."
+  },
+  "narrator-784e9655eaae4fe7": {
+   "speaker": "narrator",
+   "scene": "note/ch.cold",
+   "sig": "e794d5fc9a78",
+   "cost": 145,
+   "text": "[unhurried, a storyteller, close and a little rueful] They rang the bells in the order the Regent paid, and the wyrm answered to her name, and fourteen of them killed her under her own mountain. Then Edda Rourke wrote one line in the ledger under her own name and nobody else's, and the coals were raked out of the first crucible."
+  },
+  "narrator-d85bbe5da9c573ef": {
+   "speaker": "narrator",
+   "scene": "note/ch.count",
+   "sig": "bf918a0f3fb8",
+   "cost": 234,
+   "text": "The small quick ones had come up, in that time. First one without a face, who sat down in the open iron and said in a voice like a wren's that she was there to be held, and why. It was the first true thing the Elder had been told by anything that made fire with its hands. She had asked whether the small one consented. She asked everything; it was the only way she knew to want something. Later the others came, in sixes and in companies, bright with borrowed strength, and they did not ask. Wherever they had been, a line stopped."
+  },
+  "narrator-5fb180c14c5a4022": {
+   "speaker": "narrator",
+   "scene": "note/ch.lit",
+   "sig": "ce24217d4b30",
+   "cost": 135,
+   "text": "They did not fight her. It is the least sung thing the Lamplighters ever did, and there are fourteen people in Fordwatch who will tell you it was the hardest: to stand at the top of the world in the best steel they owned, with the greatest fight of their lives one arch away, and let an archivist go first."
+  },
+  "narrator-8d3ce3aaded744db": {
+   "speaker": "narrator",
+   "scene": "note/ch.fewer",
+   "sig": "699e9a3398a4",
+   "cost": 131,
+   "text": "They killed her on the open sky, fourteen of them, at the top of everything, and it was the greatest feat of arms that has been or will be, and this time they let it be called that. Fordwatch rang every bell it had. The grain factor wept. Children were named for the ones who struck the last blows."
   }
  }
 }

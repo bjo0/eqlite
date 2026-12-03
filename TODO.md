@@ -20,7 +20,8 @@ takes the next number (55) and goes under the category it fits.
 
 **Design**
 - 55. Craft: what Adrian Tchaikovsky and C. Thi Nguyen can teach this game (first pass done)
-- 57. Group size: raise the levels it opens at, so there is more backtracking
+- 58. Raids move to level 50, open after the trials, and become a ladder of checks (proposal first)
+- 59. One voice, name and persona per class; recruits explain themselves in the first person
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -201,29 +202,70 @@ Proposals from the first pass, none built, for Barry to pick from:
   right sign. The play-test question for each is whether there is one clean solution a player
   can find and feel clever for.
 
-### 57. Group size: raise the levels it opens at, so there is more backtracking
+### 58. Raids at level 50: a ladder of checks, opened by the trials
 
-Asked for: the group cap should open later than it does, so that you have to go back and level
-the next adventurer a little more. The cap should rise to two right after the first character
-outruns the group experience limit, and go on rising in that fashion up to six.
+Asked for (3 December 2026): move the raids to level 50. They unlock after you complete the solo,
+duo and trio challenges, so that you arrive with levelled and geared characters. The raids are
+then a ladder: each improves key gear that helps you pass the next, and each is a different check
+(damage, tanking and healing, mana regeneration and so on). Some should be immune to slows and
+some should depend on them. It should exercise every class's area of excellence as far as is
+practical.
 
-Now: the cap is by the highest level in the guild alone: 2 at level 3, then 3, 4, 5 and 6 at
-levels 6, 9, 12 and 15 (`GroupRules.tiers`). The experience limit is "two thirds" (to-do 35): to
-learn from a group's kills you need two thirds of its median level, never more than 4 under.
+Not built. A proposal comes first, because of these:
 
-How I read it, to confirm before building: the second seat opens at the moment your first
-adventurer is too high for a new level 1 to learn beside them, so the newcomer has to be brought
-up alone first. The third seat opens when the group of two has outrun a new level 1 in the same
-way, and so on to six. To work out: the exact levels that gives under the two-thirds rule (the
-4-under limit means it is always about level 5 or 6 for the first seat), whether later seats
-should key on the lowest member, the median or the top, what happens to guilds already past the
-new tiers, and what the trials at level 3 with two seats do if the cap is still one.
+- **The level 28 climax is a raid.** Vaskyr in the Wyrm's Roost (levels 28 to 35) is the end of
+  Act III, and the story's first climax hangs on killing or sparing her at about 28. If every
+  raid is at 50, either that fight becomes a six-seat fight at 28 with the raid version at 50, or
+  the Act III ending moves to 50, which would undo "ascending climaxes at 28 and 50".
+- **Act IV's quests walk through the raid places** between 35 and 48 (the Rime, Sallowmere, the
+  Wyrmspine), and its ending is the Open Sky raid. The six-seat places can stay where they are;
+  only the dragons' fights would move.
+- **Which trials open which raid:** all of a class's trials, or the guild's, and whether one rung
+  opens the next or the trials open them all.
+- **The ladder itself:** seven dragons today. One check each, the gear each drops, and which
+  class each one leans on, with fourteen seats and one of each class (to-do 57).
+
+### 59. One voice, name and persona per class
+
+Asked for (3 December 2026): now that a guild holds one of each class (to-do 57), give each class
+its own voice, a default name and a persona, and have the recruit screen let each character
+explain themselves in the first person.
+
+Not built. To work out: fourteen people (names, a line or two of character each, how they speak),
+fourteen voices cast in `Assets/Voice/cast.json`, the first-person pitch for each in place of the
+narrator's (`guide.pitchLine`), whether the default name can still be changed, and where else they
+might speak (trial briefings, a death, a level).
 
 ---
 
 ---
 
 # Done
+
+## Groups
+
+### 57. Group size opens later, one of each class, raids of fourteen
+
+Asked for: the group cap should open later, so that you have to go back and level the next
+adventurer; the second seat right after the first character outruns the group experience limit,
+and so on in that fashion up to six. Then: one of each class, with raids capped at the class count.
+
+Built (Barry chose the chain on the highest character): a seat opens when your highest has outrun
+the level the last seat opened at, under the two-thirds rule. That gives a group of 2 at level 6,
+3 at 11, 4 at 17, 5 at 26 and 6 at 40 (`GroupRules.tiers`). A guild holds one of each class: the
+recruit screen will not take a second, and in a guild from before the rule a second of a class
+takes the first one's place in a party. Raids seat fourteen. The test raid is one of each class.
+Eight spoken lines that said "twelve" now say fourteen, and were re-recorded.
+
+What the test harness shows (stock scripts, plain gear, so a floor):
+- **Raids are easier with fourteen**, not harder: two more bodies outweigh the lost second cleric.
+  The dragon-only test wins all seven four times in four, including the Open Sky, which the old
+  twelve lost every time. They have not been retuned, because to-do 58 rebuilds them at level 50.
+- **Places are tighter with fewer seats** but passable from the upper half of their level range:
+  three at 16 hold the middle Mire, five at 29 hold the last of the Reach, and both lose at the
+  middle of the range where six or five used to manage.
+- **Levels 3 to 5 are the pinch.** A lone warrior at 5 dies on the Upper Slope, which was a place
+  for two. Two at 6 clear it two times in three. Nothing was softened; this is for the play-test.
 
 ## Content
 

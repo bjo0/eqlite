@@ -1,7 +1,7 @@
 import Foundation
 
 // To-do 20: what lies past the Wyrm's Roost. Three places for levels 35 to 50: leveling dungeons
-// that dress a guild for the dragon at the end of each, and six raids for twelve. The fights are
+// that dress a guild for the dragon at the end of each, and six raids for fourteen. The fights are
 // in the manner of the great set pieces of the game this imitates (the two old dragons, the
 // dragons of the jungle continent, the temple of dragons on the ice), under our own names.
 
@@ -67,8 +67,8 @@ extension World {
             b.prop("rime2.wall", .sign, "Scratched Ice", 17, 4, note: "threewinds")
             return b.finish(start: Vec2(5.5, 6.5))
         },
-        Scenario(id: "rime3", name: "RAID: Ysmere's Hollow", blurb: "Twelve adventurers. Her breath is cold, and slows every arm it touches; her roar scatters the raid. Dress from the Road and the Maze first. Kill Ysmere the Rime Wyrm.",
-                 levels: 40...45, maxParty: 12, objective: "ysmere", templates: rime, floor: 0x6880A0, wall: 0x182838) {
+        Scenario(id: "rime3", name: "RAID: Ysmere's Hollow", blurb: "Fourteen adventurers, one of each calling. Her breath is cold, and slows every arm it touches; her roar scatters the raid. Dress from the Road and the Maze first. Kill Ysmere the Rime Wyrm.",
+                 levels: 40...45, maxParty: 14, objective: "ysmere", templates: rime, floor: 0x6880A0, wall: 0x182838) {
             var b = MapBuilder(62, 40)
             b.room(2, 17, 7, 7); b.room(14, 12, 14, 16); b.room(34, 6, 25, 28)
             b.hall(8, 20, 14, 20); b.hall(27, 19, 34, 19, w: 3)
@@ -118,8 +118,8 @@ extension World {
             b.prop("sallow1.litany", .sign, "The Tenders' Litany", 27, 13, note: "litany")
             return b.finish(start: Vec2(4.5, 17.5))
         },
-        Scenario(id: "sallow2", name: "RAID: The Rot Garden", blurb: "Twelve adventurers, in the open. His breath is poison and goes on working after it lands; his wings stun everyone near him. Cure it, out-heal it, or wear the Fane's gear. Kill Morkaleth the Rot Wyrm.",
-                 levels: 44...48, maxParty: 12, objective: "morkaleth", templates: sallow, floor: 0x4E6A3A, wall: 0x22341A) {
+        Scenario(id: "sallow2", name: "RAID: The Rot Garden", blurb: "Fourteen adventurers, one of each calling, in the open. His breath is poison and goes on working after it lands; his wings stun everyone near him. Cure it, out-heal it, or wear the Fane's gear. Kill Morkaleth the Rot Wyrm.",
+                 levels: 44...48, maxParty: 14, objective: "morkaleth", templates: sallow, floor: 0x4E6A3A, wall: 0x22341A) {
             var b = MapBuilder(62, 40, open: true, seed: 73)
             b.scatter(60)
             b.block(20, 10, 3, 6); b.block(20, 24, 3, 6); b.block(34, 17, 2, 6)
@@ -160,8 +160,8 @@ extension World {
     ])
 
     static let wyrmspine = Zone(id: "wyrmspine", name: "The Wyrmspine", blurb: "The high places. A dragon that died and did not stop, the hall where the brood sleeps, and above them all the one the Compact never reached.", scenarios: [
-        Scenario(id: "spine1", name: "RAID: The Bone Aerie", blurb: "Twelve adventurers. Sevrane is dead, which clerics and paladins may be glad of. Her breath drinks the raid to mend her, and each quarter of her health she calls three of the risen. Kill Sevrane the Unburied.",
-                 levels: 45...49, maxParty: 12, objective: "sevrane", templates: spine, floor: 0x6A6658, wall: 0x24221C,
+        Scenario(id: "spine1", name: "RAID: The Bone Aerie", blurb: "Fourteen adventurers, one of each calling. Sevrane is dead, which clerics and paladins may be glad of. Her breath drinks the raid to mend her, and each quarter of her health she calls three of the risen. Kill Sevrane the Unburied.",
+                 levels: 45...49, maxParty: 14, objective: "sevrane", templates: spine, floor: 0x6A6658, wall: 0x24221C,
                  suits: [.cleric, .paladin]) {
             var b = MapBuilder(62, 40)
             b.room(2, 17, 7, 7); b.room(13, 8, 12, 24); b.room(31, 5, 28, 30)
@@ -173,8 +173,8 @@ extension World {
             b.prop("spine1.cairn", .sign, "The Climbers' Cairn", 3, 18, note: "cairnspine")
             return b.finish(start: Vec2(5.5, 20.5))
         },
-        Scenario(id: "spine2", name: "RAID: The Hall of the Brood", blurb: "Twelve adventurers, four dragons, one after another: fire, then cold, then rot, and each chamber wants different gear. They do not help each other. Kill Orrowyn the Eldest.",
-                 levels: 46...50, maxParty: 12, objective: "orrowyn", templates: spine, floor: 0x5A4A50, wall: 0x1E161A) {
+        Scenario(id: "spine2", name: "RAID: The Hall of the Brood", blurb: "Fourteen adventurers, one of each calling, four dragons, one after another: fire, then cold, then rot, and each chamber wants different gear. They do not help each other. Kill Orrowyn the Eldest.",
+                 levels: 46...50, maxParty: 14, objective: "orrowyn", templates: spine, floor: 0x5A4A50, wall: 0x1E161A) {
             var b = MapBuilder(66, 40)
             b.room(2, 16, 5, 8); b.room(10, 10, 10, 20); b.room(23, 10, 10, 20); b.room(36, 10, 10, 20); b.room(49, 8, 14, 24)
             b.hall(6, 20, 10, 20, w: 3); b.hall(19, 20, 23, 20, w: 3); b.hall(32, 20, 36, 20, w: 3); b.hall(45, 20, 49, 20, w: 3)
@@ -188,8 +188,8 @@ extension World {
             b.prop("spine2.lintel", .sign, "The Lintel", 8, 19, note: "broodhall")
             return b.finish(start: Vec2(4.5, 20.5))
         },
-        Scenario(id: "spine3", name: "RAID: The Open Sky", blurb: "Twelve adventurers, at the cap, in the best you own. Storm breath, wings, a roar, and stormlings called down at each quarter of her health. Nothing here weakens her first. Kill Athravane the Unchained.",
-                 levels: 48...50, maxParty: 12, objective: "athravane", templates: spine, floor: 0x70788A, wall: 0x2A3040) {
+        Scenario(id: "spine3", name: "RAID: The Open Sky", blurb: "Fourteen adventurers, one of each calling, at the cap, in the best you own. Storm breath, wings, a roar, and stormlings called down at each quarter of her health. Nothing here weakens her first. Kill Athravane the Unchained.",
+                 levels: 48...50, maxParty: 14, objective: "athravane", templates: spine, floor: 0x70788A, wall: 0x2A3040) {
             var b = MapBuilder(62, 40)
             b.room(2, 17, 7, 7); b.room(14, 11, 12, 18); b.room(32, 4, 28, 32)
             b.hall(8, 20, 14, 20); b.hall(25, 19, 32, 19, w: 3)

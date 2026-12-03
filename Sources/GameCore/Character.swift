@@ -434,10 +434,12 @@ public struct Character: Codable, Identifiable {
 }
 
 /// How many adventurers you may take out, by the level of your highest character.
-/// You start alone and earn companions as the world gets more dangerous.
+/// You start alone and earn companions as the world gets more dangerous. Each seat opens when your
+/// highest has outrun the level the last one opened at (to-do 57): a newcomer started then could no
+/// longer learn beside them under the two-thirds rule, so somebody has to go back for them.
 public enum GroupRules {
     /// (level reached, group size)
-    public static let tiers: [(level: Int, size: Int)] = [(1, 1), (3, 2), (6, 3), (9, 4), (12, 5), (15, 6)]
+    public static let tiers: [(level: Int, size: Int)] = [(1, 1), (6, 2), (11, 3), (17, 4), (26, 5), (40, 6)]
 
     public static func maxGroup(level: Int) -> Int { tiers.last { level >= $0.level }?.size ?? 1 }
     public static func nextTier(after level: Int) -> (level: Int, size: Int)? { tiers.first { $0.level > level } }

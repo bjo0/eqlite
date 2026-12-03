@@ -274,6 +274,8 @@ struct AdventureView: View {
                                 if party.count >= cap && !party.isEmpty { party.removeLast() }
                                 // A trial has a seat for each: whoever is in the newcomer's seat makes way.
                                 while !scenario.admits(classes(party) + [c.cls]) && !party.isEmpty { party.removeLast() }
+                                // One of each class: a second of a class (a guild from before the rule) takes the first one's place.
+                                party.removeAll { id in model.save.roster.first { $0.id == id }?.cls == c.cls }
                                 party.append(c.id)
                             }
                         } label: {

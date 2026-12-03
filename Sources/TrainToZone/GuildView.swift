@@ -88,7 +88,7 @@ struct GuildView: View {
                 VStack(spacing: 12) {
                     Spacer()
                     Text("Every guild starts with one adventurer.").font(.title2).bold()
-                    Text("Create yours. You set out alone; companions join as you grow: a second at level 3, a third at 6, and a full group of six by level 15.")
+                    Text("Create yours. You set out alone; companions join as you grow: a second at level 6, a third at 11, and a full group of six by level 40. One of each class.")
                         .foregroundColor(.secondary).multilineTextAlignment(.center).frame(maxWidth: 420)
                     Button { recruiting = true } label: { Label("Create your first adventurer", systemImage: "person.badge.plus") }
                         .buttonStyle(MajorButton(primary: true)).frame(width: 300).keyboardShortcut(.defaultAction)

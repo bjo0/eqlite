@@ -20,8 +20,8 @@ func makeParty(level: Int, size: Int) -> [Character] {
         ("Tam", .monk), ("Oriss", .wizard), ("Fern", .druid),
     ]
     let more: [(String, ClassKind)] = [
-        ("Hale", .paladin), ("Mother Ysa", .cleric), ("Grol", .shaman),
-        ("Pip", .rogue), ("Lyre", .bard), ("Zeth", .necromancer),
+        ("Hale", .paladin), ("Grol", .shaman), ("Pip", .rogue), ("Lyre", .bard),
+        ("Zeth", .necromancer), ("Wren", .ranger), ("Mord", .shadowKnight), ("Ansa", .magician),
     ]
     var rng = RNG(seed: 99)
     // --party WAR,CLR,DRU: the classes to take, by short name, in place of the stock six.
@@ -101,7 +101,7 @@ if which == "gearcheck", let s = World.scenario("sleepless") {
 }
 if which == "story" { storyCheck(args, party: makeParty(level: 35, size: 1)); exit(0) }
 
-// simcheck lair [id] [level]: twelve in harness gear straight at each raid's dragon, with nothing
+// simcheck lair [id] [level]: fourteen in harness gear straight at each raid's dragon, with nothing
 // in the way. A floor on difficulty: no resist gear from the tables, nothing weakened first.
 if which == "lair" {
     let only = args.count > 2 && Int(args[2]) == nil && !args[2].isEmpty ? args[2] : nil
@@ -109,7 +109,7 @@ if which == "lair" {
         for lvl in [s.levels.upperBound, min(Character.levelCap, s.levels.upperBound + 2)] {
             var wins = 0, left = 0.0, mins = 0.0, dead = 0
             for sd in 1...4 {
-                let sim = Simulation(scenario: World.lair(s), party: makeParty(level: lvl, size: 12), seed: UInt64(sd))
+                let sim = Simulation(scenario: World.lair(s), party: makeParty(level: lvl, size: 14), seed: UInt64(sd))
                 let boss = sim.actors.first { $0.tmpl?.key == s.objective }!
                 sim.enqueue(.assist(boss.id))
                 var steps = 0
@@ -1352,7 +1352,7 @@ if which == "recast" {
         var clipped: [String: (Int, Double, Double)] = [:], landed: [String: Int] = [:]
         for (sid, half) in [("tusk3", 0), ("mire1", 1), ("ember1", 0), ("ember1", 1)] {
             guard let s = World.scenario(sid) else { continue }
-            let all = makeParty(level: lvl, size: 12)
+            let all = makeParty(level: lvl, size: 14)
             var party = Array(half == 0 ? all.prefix(6) : all.suffix(6))
             if !party.contains(where: { $0.cls == .monk }) { party[0].rules.insert(Rule(.partyRested, 60, Special.pull), at: 0) }
             for i in party.indices {
