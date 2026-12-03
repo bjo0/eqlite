@@ -6,7 +6,7 @@ public struct MobTemplate {
     public var level: Int
     public let kind: MobKind
     public let faction: String          // monsters of one faction help each other; "" helps nobody
-    public let hp: Double, dmg: Double  // multipliers on the level baseline
+    public var hp: Double, dmg: Double  // multipliers on the level baseline
     public let abilities: [String]
     public let flees: Bool
     public let immune: Set<StatusKind>
@@ -53,7 +53,7 @@ public struct Scenario: Identifiable {
     public let levels: ClosedRange<Int>
     public let maxParty: Int
     public let objective: String        // template key that must die
-    public let templates: [String: MobTemplate]
+    public var templates: [String: MobTemplate]
     public let floor: UInt32, wall: UInt32
     /// Trials only: the class each seat was built for. One seat is a solo trial, two a duo, three a trio.
     public var classes: [ClassKind] = []
@@ -69,6 +69,18 @@ public struct Scenario: Identifiable {
     public var prizes: [String] { (reward.map { [$0] } ?? []) + seatRewards }
     /// A scenario that must have been won (by anyone in the guild) before this one is offered.
     public var requires: String?
+    /// How many times the guild has won this before, for a repeatable commission: each rank makes its
+    /// monsters tougher and its prize stronger (see `ranked`).
+    public var rank = 0
+    /// Endgame fights that take only the group: nobody along as a helper outside it.
+    public var noHelpers: Bool { World.noHelpers.contains(id) }
+    /// This commission at a rank: monsters a fifth tougher and a tenth harder-hitting for each win before.
+    public func ranked(_ r: Int) -> Scenario {
+        var s = self
+        s.rank = r
+        s.templates = templates.mapValues { var m = $0; m.hp *= 1 + 0.2 * Double(r); m.dmg *= 1 + 0.1 * Double(r); return m }
+        return s
+    }
     /// Classes this place is kinder to than most, for the adventure screen. Empty: nothing out of the ordinary.
     public var suits: [ClassKind] = []
     public let build: () -> Layout

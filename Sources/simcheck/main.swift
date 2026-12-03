@@ -170,6 +170,8 @@ func run(_ s: Scenario) {
 // simcheck trials [id]: each solo trial and duo, played by the class or pair it was built for on stock tactics.
 // Stock tactics do not hide, kite or charm, so a loss here is a floor on difficulty, not a verdict.
 func runTrial(_ s: Scenario, seeds: [UInt64]) {
+    // --rank N: a commission as it is played after N wins.
+    let s = args.firstIndex(of: "--rank").flatMap { i in i + 1 < args.count ? Int(args[i + 1]) : nil }.map { s.ranked($0) } ?? s
     var line = ""
     for sd in seeds {
         var rng = RNG(seed: 99)

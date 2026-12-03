@@ -33,6 +33,10 @@ struct GuildView: View {
                     }
                 }
                 if !model.save.roster.isEmpty { groupSize }
+                if model.capped > 0 {
+                    Text("Experience ×\(String(format: "%.2f", model.xpBoost)): \(model.capped) adventurer\(model.capped == 1 ? "" : "s") at level \(Character.levelCap)" + (model.capped < 7 ? ", and each one more makes everyone learn faster, up to double at seven." : ", the most there is."))
+                        .font(.caption).foregroundColor(Color(red: 0.8, green: 0.6, blue: 1)).fixedSize(horizontal: false, vertical: true)
+                }
                 if let r = model.readyTrials.first {
                     Button {
                         model.goTo = r.trial.id; model.goParty = r.party.map { $0.id }; model.screen = .adventure

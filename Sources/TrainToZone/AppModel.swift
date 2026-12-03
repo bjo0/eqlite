@@ -141,6 +141,16 @@ final class AppModel: ObservableObject {
         slots[i].write()
     }
 
+    /// A commission: repeatable, harder each time it is won, for another, stronger copy of its piece.
+    func isCommission(_ s: Scenario) -> Bool { World.commissionGear.contains { $0.id == s.id } }
+    /// The rank a commission is played at next: how many times it has been won, up to `World.topRank`.
+    func rank(_ s: Scenario) -> Int { min(World.topRank, save.ranks?[s.id] ?? 0) }
+    /// Adventurers at the level cap. Each one makes everyone else learn faster.
+    var capped: Int { save.roster.filter { $0.level >= Character.levelCap }.count }
+    /// Experience multiplier: 1 until someone reaches the cap, then a seventh more for each adventurer
+    /// there, up to double at seven.
+    var xpBoost: Double { 1 + Double(min(7, capped)) / 7 }
+
     /// Whether the guild has won what this scenario asks to have been won first.
     func unlocked(_ s: Scenario) -> Bool { s.requires.map { save.cleared.contains($0) } ?? true }
 
@@ -197,6 +207,8 @@ final class AppModel: ObservableObject {
     }
 
     func startBattle(_ s: Scenario, party: [UUID], helpers: [UUID] = []) {
+        let helpers = s.noHelpers ? [] : helpers
+        let s = isCommission(s) ? s.ranked(rank(s)) : s
         let chars = (party + helpers).compactMap { id in save.roster.first { $0.id == id } }
         guard !chars.isEmpty else { return }
         // Remembered so the adventure screen opens on the same place and group next time.
@@ -206,6 +218,7 @@ final class AppModel: ObservableObject {
         d.set(helpers.map { $0.uuidString }, forKey: "lastHelpers")
         before = Dictionary(uniqueKeysWithValues: chars.map { ($0.id, $0.level) })
         let sim = Simulation(scenario: s, party: chars, outside: Set(helpers), seed: UInt64(Date().timeIntervalSince1970), quests: save.story ?? QuestLog())
+        sim.xpBoost = xpBoost
         self.sim = sim
         // Start in control of the first character.
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
@@ -255,13 +268,17 @@ final class AppModel: ObservableObject {
             }
         }
         // A trial's gear is given once to each adventurer: not again while they wear it or it sits in the stash.
+        // A commission's piece is given every time, a stronger copy at each rank, and the next time is harder.
         var loot = sim.loot
         let ids = Set(sim.resultCharacters().map { $0.id })
-        for id in sim.scenario.prizes {
+        if won && isCommission(sim.scenario) {
+            var r = save.ranks ?? [:]
+            r[sim.scenario.id] = min(World.topRank, (r[sim.scenario.id] ?? 0) + 1)
+            save.ranks = r
+        }
+        for id in sim.scenario.prizes where !isCommission(sim.scenario) {
             guard let prize = Loot.items[id]?.name else { continue }
-            // A commission's piece is for a class that may not have gone: once to the guild, not to each who went.
-            let guild = World.commissionGear.contains { $0.id == id }
-            let has = save.stash.contains { $0.name == prize } || save.roster.contains { (guild || ids.contains($0.id)) && $0.gear.values.contains { $0.name == prize } }
+            let has = save.stash.contains { $0.name == prize } || save.roster.contains { ids.contains($0.id) && $0.gear.values.contains { $0.name == prize } }
             if has { loot.removeAll { $0.name == prize } }
         }
         if !wiped { save.stash.append(contentsOf: loot) }

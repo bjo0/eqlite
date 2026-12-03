@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (53) and goes under the category it fits.
+takes the next number (54) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer
@@ -65,6 +65,13 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   from Shaman, Cleric, Magician; Necromancer from Shadow Knight, Enchanter, Cleric; Magician from
   Wizard, Shaman, Enchanter; Wizard from Magician, Cleric, Bard; Rogue from Monk, Warrior, Bard.
   Is the shape right? Is the Watch a good first lesson, and does the Sleepless King need the gear?
+- **Endgame pacing (53).** Three things. (1) The Sleepless King and the last two Wyrmspine raids
+  (The Hall of the Brood, The Open Sky) take the group alone: no helpers; the adventure list marks
+  them "no helpers". (2) Once anyone reaches 50, everyone learns faster: a seventh more experience
+  for each adventurer at the cap, up to double at seven, shown in the Guild Hall. (3) Commissions
+  can be won again and again: each win raises its rank (up to 6), monsters a fifth tougher and a
+  tenth harder-hitting per rank, and gives the piece again, a tenth stronger per rank. The list
+  shows the rank. Is double at seven the right top, and do ranks climb at a good pace?
 - **Choosing a class (48).** Recruit opens a full class guide: the classes grouped by role, and
   for each one a pitch, where it excels, why play one, its catch, three ratings (alone early on,
   in a full group, easy to play), its kit and its abilities by level. With the Autoplay switch on

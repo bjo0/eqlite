@@ -806,6 +806,12 @@ extension World {
           ], camps: [["legion", "legion"], ["boss", "legion", "legion"]], party: 6, requires: "watch"),
     ])
 
+    /// Endgame fights a guild must take on with the group alone: no helpers outside it.
+    public static let noHelpers: Set<String> = ["sleepless", "spine2", "spine3"]
+    /// A commission can be won again and again, each time harder, each time for a stronger copy of its
+    /// piece; this is the last rank it climbs to.
+    public static let topRank = 5
+
     /// The commissions' gear, keyed by the scenario that gives it. Each piece is for one class only.
     public static let commissionGear: [LootItem] = [
         D("cwar1", "Legate's Iron Vambraces", .arms, "WAR", ac: 26, hp: 140, [.sta: 18, .str: 12]),

@@ -263,6 +263,8 @@ public final class Simulation {
     public var outcome: Outcome?
     public var kills = 0
     public var deaths = 0
+    /// Experience multiplier the guild has earned: faster with each adventurer at the level cap (see AppModel.xpBoost).
+    public var xpBoost = 1.0
     /// Group members who have been told they are too far below the group to gain experience.
     public var leftBehind: Set<Int> = []
 
@@ -889,7 +891,7 @@ public final class Simulation {
                 continue
             }
             // Within the group, a veteran who joins in the killing makes the monster trivial for everyone.
-            let gain = (pool * conMult(t.level - max(c.level, a.grouped ? m.topHitter : 0))).rounded()
+            let gain = (pool * conMult(t.level - max(c.level, a.grouped ? m.topHitter : 0)) * xpBoost).rounded()
             if gain >= 1 && c.level < Character.levelCap {
                 gains.append(alive.count == 1 ? "\(Int(gain))" : "\(c.name) +\(Int(gain))")
                 fx.append(.text(a.id, "+\(Int(gain)) xp"))
@@ -1007,7 +1009,14 @@ public final class Simulation {
         }
         outcome = .victory; fx.append(.sound("victory")); say(objectiveDead ? "Victory! \(scenario.objectiveName) is dead." : "It is over. \(scenario.objectiveName) is gone.")
         for r in scenario.prizes.compactMap({ Loot.items[$0] }) {
-            let it = r.make(level: scenario.levels.lowerBound, rng: &rng)
+            var it = r.make(level: scenario.levels.lowerBound, rng: &rng)
+            // A commission won again gives its piece again, a tenth stronger for each win before.
+            if scenario.rank > 0 {
+                let k = 1 + 0.1 * Double(scenario.rank)
+                it.ac = (it.ac * k).rounded(); it.hp = (it.hp * k).rounded(); it.mana = (it.mana * k).rounded()
+                for s in Stat.allCases where it.stats[s] > 0 { it.stats[s] = Int((Double(it.stats[s]) * k).rounded()) }
+                it.level += scenario.rank
+            }
             loot.append(it); say("Trial reward: \(it.name)")
         }
     }
