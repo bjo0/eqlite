@@ -7,3 +7,7 @@
   of what was built.
 - `swift build -c release` builds everything; `.build/release/simcheck` is the headless test
   harness (`simcheck all`, `simcheck story`, `simcheck <scenario> "" <seed> <minutes> --party WAR,CLR,...`).
+- When the work reaches a pause point (a task just committed, or only a long background job left to
+  wait on) and the conversation has grown long, say that it is a good time to run `/compact` and
+  give the text to feed it, unasked: what is finished, what is still running or uncommitted, what
+  to do next, and any decisions of Barry's that are not yet written down in the repository.
