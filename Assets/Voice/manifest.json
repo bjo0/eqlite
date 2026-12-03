@@ -1,5 +1,5 @@
 {
- "spent": 53007,
+ "spent": 53195,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -4501,6 +4501,13 @@
    "sig": "90ba6a9e5cb5",
    "cost": 5,
    "text": "She did not."
+  },
+  "edda-7b162d17da4ceb09": {
+   "speaker": "edda",
+   "scene": "hint//leftbehind",
+   "sig": "9dbf90640e49",
+   "cost": 188,
+   "text": "[plain, a little regretful] One of you learned nothing from that, and won't from the next. They're too far under the rest: the others do the work and the lesson goes clean over their head. [level, instructing] Two THIRDS of the group's level is the least that keeps up. Take them somewhere gentler with company their own size. [drier] Or bring the strong ones as helpers, outside the group, and let the green one land the blows."
   }
  }
 }
