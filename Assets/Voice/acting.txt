@@ -673,3 +673,7 @@
 [controlled, bitter] I asked you to give it back. You said the forge would go cold, and the river with it, and that you would not be the Marrane who ended Orlenne. [contempt, quiet] So you mean to sit in that chair for ever instead, and call it duty.
 [very quiet, steady] I am with child. I have not told you, and now I shall not. Give you an heir and you will stop this, and die like a man, and the bargain will pass to my son and to his, and she will lie in that chain until the mountain wears down. [hard, final] I will not bear a jailer.
 [level, resolved, cold] I have told the tide-priests what you intend. They have the sluices. I am going upriver on the ferry with whichever of them can still look at me. [quiet, cutting] Keep my likeness. It is the only part of me that ever agreed with you.
+
+## narrator
+[flat, a herald reading a roll] Ysolde Marrane, Consort of Orlenne, [a beat, lower] not present.
+[hushed, unhurried] A woman sitting in the gap of a chain-link as long as she is, her back against one end of it and her feet against the other. [dry] Court dress three centuries out of fashion, mended with sinew. [slower, uneasy] The eye slides off her face; afterwards you could not say what it looked like.

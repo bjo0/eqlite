@@ -1,5 +1,5 @@
 {
- "spent": 81548,
+ "spent": 82126,
  "lines": {
   "narrator-1d35c226b6b8b60b": {
    "speaker": "narrator",
@@ -1369,9 +1369,9 @@
   "edda-ea5c289d6521e918": {
    "speaker": "edda",
    "scene": "hint//split",
-   "sig": "fe04ab3ab67d",
-   "cost": 152,
-   "text": "Two at one fire come as two, and you've nobody who can lull. So stand with the near one between you and its friend, hit it from as far off as you can reach, and keep backing away. The friend takes a breath to look up. If the first is already well gone from the fire by then, it shrugs and stays. Stand close, or hit the far one, and you get both."
+   "sig": "338187c02a5b",
+   "cost": 172,
+   "text": "[level, instructing] Two at one fire come as two, and you've nobody who can lull. So stand with the near one between you and its friend, hit it from as far off as you can reach, and keep backing away. The friend takes a breath to look up. [quietly certain] If the first is already well gone from the fire by then, it shrugs and stays. [dry] Stand close, or hit the far one, and you get both."
   },
   "edda-c9442105387105d5": {
    "speaker": "edda",
@@ -6703,9 +6703,9 @@
   "edda-4d02ec6f89793027": {
    "speaker": "edda",
    "scene": "edda/what you read/7",
-   "sig": "cf0dd8f2be51",
-   "cost": 195,
-   "text": "Gorth came down to the second stone the winter after the cairn. He'd lost orcs that day too. He said: forty, and we stay up. I had forty. It was Bran's and Wenna's and Osric's dead-share: the third of a year's take that the Hall owes the kin of its dead, sat in the strongbox waiting for me to have the face to carry it to their doors. I never had the face. So I gave it to him instead, and nobody died that year. And then it was the next year."
+   "sig": "e08656a822ae",
+   "cost": 228,
+   "text": "[low, exact, a thing rehearsed for twenty years] Gorth came down to the second stone the winter after the cairn. He'd lost orcs that day too. He said: forty, and we stay up. I had forty. It was Bran's and Wenna's and Osric's dead-share: the third of a year's take that the Hall owes the kin of its dead, sat in the strongbox waiting for me to have the face to carry it to their doors. [quieter] I never had the face. So I gave it to him instead, and nobody died that year. [very quietly] And then it was the next year."
   },
   "edda-86c206d7fd8c8481": {
    "speaker": "edda",
@@ -7448,6 +7448,20 @@
    "sig": "dff7b4103cdc",
    "cost": 250,
    "text": "I have written 'the archivist' again. I mean me. I had the question ready and I was not there to put it, which is how my family generally manages. One voice is holding the whole count now, and it is a human one, and it is my grandmother many times over, by way of a margin. She told me, before she sent me down, that it was done once before in the south with glass and done wrong, and that what listens under the northern ice is listening harder. So that is where the account goes. We are very strong. I have begun to wish it were the kind of trouble that helped with."
+  },
+  "narrator-c8bc4e7c87110494": {
+   "speaker": "narrator",
+   "scene": "intro/ysolde",
+   "sig": "7e7aa57fe19c",
+   "cost": 42,
+   "text": "[flat, a herald reading a roll] Ysolde Marrane, Consort of Orlenne, [a beat, lower] not present."
+  },
+  "narrator-a3cbac3f6bab22e6": {
+   "speaker": "narrator",
+   "scene": "intro/ysolde",
+   "sig": "435daa054d3c",
+   "cost": 136,
+   "text": "[hushed, unhurried] A woman sitting in the gap of a chain-link as long as she is, her back against one end of it and her feet against the other. [dry] Court dress three centuries out of fashion, mended with sinew. [slower, uneasy] The eye slides off her face; afterwards you could not say what it looked like."
   }
  }
 }
