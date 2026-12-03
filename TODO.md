@@ -148,6 +148,12 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 Let two or more people on the same network play in one guild's adventure together, each on their
 own Mac.
 
+An idea that would make it worth doing (Barry, 3 December 2026): one shared experience in the room.
+A single Mac is the speaker for the narration and the story, and every player's game is
+synchronized to it, so the story pauses happen for everyone at once and are heard together rather
+than each player sitting through their own. To work out: which Mac is the speaker, what the others
+show while it speaks, and who may move the story on.
+
 To-do 47, the same over the internet, was dropped on 3 December 2026 (Barry's decision): the story
 pauses are too long and too important for play over the internet to work.
 
