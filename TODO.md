@@ -893,10 +893,12 @@ story's own progress), and which of those sits best with a game meant to be put 
 shows (the guild hall and its hearth, the town, the outdoor zones' ground and trees, weather
 over a battle, the light, the sounds and music, what people say, the stop screen); what stays
 the same whatever the season (the rules: a season should be seen and heard, not change a
-fight, unless Barry wants otherwise); and what the zones that already have a climate do (the
-Rime is always cold, the Ember always hot). The art is drawn by code, so a season is mostly a
+fight, unless Barry wants otherwise). The art is drawn by code, so a season is mostly a
 change of palette and a few falling things. To be drawn for the Godot front end (to-do 79)
 rather than built twice.
+
+Decided (Barry, 4 December 2026): the extreme zones can be always extreme. The Rime stays cold
+and the Ember stays hot whatever the season; seasons show only where the climate is mild.
 
 ---
 
