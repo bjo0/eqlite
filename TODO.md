@@ -291,6 +291,10 @@ what a controller would need for the keyboard's part; and, before any publishing
 ElevenLabs licence allows for the recorded voices and music. A first step that costs little:
 build GameCore and `simcheck` on Linux and Windows and see what breaks.
 
+Not needed for a friend with a Mac (3 December 2026): an Intel MacBook is served by
+`./scripts/make-app.sh --share`, which builds for both kinds of Mac (see
+`docs/sending-the-game.md`). This to-do waits for a tester on Windows or Linux, or for publishing.
+
 ---
 
 ## Waiting on ElevenLabs credits
