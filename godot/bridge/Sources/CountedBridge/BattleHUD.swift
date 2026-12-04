@@ -8,7 +8,7 @@ extension Battle {
         ("Y / Tab", "cycle through nearby monsters"),
         ("U", "cycle through friends (for heals and buffs)"),
         ("Z", "in a fight: everyone runs for the zone line (again to stand and fight)"),
-        ("L", "on the zone line, out of a fight: leave the zone"),
+        ("Zone line", "out of a fight: walk onto it to leave with what you have"),
         ("E", "use the nearest lever, chest, inscription or person (or click it)"),
         ("Click", "target a monster, or drive a party member"),
         ("Shift-click", "target a party member"),
@@ -247,11 +247,13 @@ extension Battle {
         return a.pos.dist(sim.exit) <= Simulation.lineReach
     }
 
-    /// At the zone line out of a fight, the way out is offered where the player is looking.
+    /// Out of a fight, walking onto the zone line leaves the zone at once (Barry, 4 December 2026).
+    /// It only counts once whoever is played has been away from the line, so a party that starts
+    /// beside it is not sent straight home.
     func atZoneLine() {
-        guard onZoneLine, !storyOpen else { return }
-        let w = 300.0
-        control("This is the zone line. Leave \(sim.scenario.name)  (L)", size.x / 2 - w / 2, 84, w, tint: yellow) { [unowned self] in self.leaveZone() }
+        guard let a = controlled, a.alive else { return }
+        if a.pos.dist(sim.exit) > Simulation.lineReach * 2.5 { lineArmed = true }
+        if lineArmed, onZoneLine, !storyOpen { lineArmed = false; leaveZone() }
     }
 
     func partyFrames(_ ctrl: Actor?) {

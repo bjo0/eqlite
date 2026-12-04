@@ -510,6 +510,9 @@ line. Leave <place> (L)", and L leaves from there. By the rules the line itself 
 party that something is chasing, which is why walking through it did nothing; that is unchanged.
 Not kept between runs yet: fog, field book and the group-attack rule. Checked by pictures of the
 pane; the Leave click and the prompt at the line have not been tried by hand.
+Changed the same day (Barry): out of a fight, walking onto the zone line leaves at once, with no
+button and no L key (`atZoneLine`). It counts only after whoever is played has been away from the
+line, so a party that starts beside it is not sent home. Not tried by hand.
 
 The first run that put the game together on all three (GitHub run 47433357896, 4 December 2026):
 - Every step passed on Linux, Windows and macOS: the rules build and play as simcheck plays them,

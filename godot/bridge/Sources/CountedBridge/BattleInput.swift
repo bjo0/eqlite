@@ -233,7 +233,6 @@ extension Battle {
         case "f": sim.enqueue(.mode(.follow))
         case "h": sim.enqueue(.mode(.hold))
         case "z": sim.enqueue(.run(!sim.running))
-        case "l": if onZoneLine { leaveZone() }
         case "g": if let a = controlled, let t = a.target { sim.enqueue(.assist(t)) }
         case "s": if let a = controlled { sim.enqueue(.stop(a.id)) }
         case "x": if let a = controlled { sim.enqueue(.stand(a.id)) }
