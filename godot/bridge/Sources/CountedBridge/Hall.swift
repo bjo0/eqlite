@@ -108,7 +108,14 @@ extension Game {
         let x = 14.0, w = p.w - 28
         var y = 14 - p.scroll
         l.text(c.name, x, y + 24, 24, grey(1))
-        l.text("Level \(c.level) \(c.cls.info.name)   ·   \(c.stance == .melee ? "fights in melee" : "stays at range")", x + w, y + 22, 12, dim, .right, width: 320)
+        l.text("Level \(c.level) \(c.cls.info.name)", x + w - 172, y + 22, 12, dim, .right, width: 260)
+        let stands: String = c.stance == .melee ? "Fights in melee" : "Stays at range"
+        pick(p, stands, x + w - 160, y + 6, 160, rows: { [unowned self] in
+            let melee = self.shown?.stance == .melee
+            let a = PopRow(text: "Fights in melee", on: melee) { [unowned self] in self.edit { $0.stance = .melee } }
+            let b = PopRow(text: "Stays at range", on: !melee) { [unowned self] in self.edit { $0.stance = .ranged } }
+            return [a, b]
+        })
         y += 36
         y += para(p, c.cls.info.blurb, x, y, w, 12, dim) + 8
         l.text("XP", x, y + 10, 10, dim)
@@ -150,39 +157,9 @@ extension Game {
         y += max(hs, hk) + 12
         y += gearPanel(p, i, x, y, w) + 12
 
-        y += panel(p, "Abilities", x, y, w) { draw, px, py, pw in
-            var cy = py
-            cy += self.para(p, "Everything you know is ready in a zone: the first ten on the numbered bar, the rest in the Spells menu beside it.", px, cy, pw, 10, dim, draw: draw) + 8
-            let unread = c.unread ?? []
-            if !unread.isEmpty {
-                cy += self.para(p, "New since you last looked: " + unread.compactMap { Abilities.all[$0]?.name }.joined(separator: ", "), px, cy, pw, 12, yellow, draw: draw) + 8
-            }
-            for id in c.itemAbilities {
-                guard let ab = Abilities.all[id] else { continue }
-                if draw { l.text("\(ab.name) · from gear", px + 30, cy + 12, 12, yellow) }
-                cy += 16
-                cy += self.para(p, ab.desc, px + 30, cy, pw - 30, 10, dim, draw: draw) + 7
-            }
-            if let pr = c[.weapon]?.proc {
-                if draw { l.text("\(pr.name) · weapon proc" + (c.proc == nil ? " (needs level \(c[.weapon]?.procLevel ?? 1))" : ""), px + 30, cy + 12, 12, yellow) }
-                cy += 16
-                cy += self.para(p, pr.desc, px + 30, cy, pw - 30, 10, dim, draw: draw) + 7
-            }
-            for (id, lv) in c.cls.info.abilities {
-                guard let ab = Abilities.all[id] else { continue }
-                let known = lv <= c.level, isNew = unread.contains(id)
-                // A row out of sight is measured and not drawn.
-                let show = draw && cy < p.h && cy > -80
-                if show {
-                    l.text("\(lv)", px + 22, cy + 12, 11, dim, .right, width: 22)
-                    l.text(ab.name + (isNew ? "  · new" : ""), px + 30, cy + 12, 12, isNew ? yellow : grey(1, known ? 1 : 0.5))
-                    if known { l.text(self.abilityStats(ab, c), px + pw, cy + 12, 9, dim, .right, width: 220) }
-                }
-                cy += 16
-                cy += self.para(p, ab.desc, px + 30, cy, pw - 30, 10, grey(1, known ? 0.6 : 0.35), draw: show) + 7
-            }
-            return cy - py
-        } + 14
+        y += abilitiesPanel(p, c, x, y, w) + 12
+        y += hotkeysPanel(p, c, x, y, w) + 12
+        y += scriptPanel(p, c, x, y, w) + 14
         p.tall = y + p.scroll
         scrollMark(p)
     }

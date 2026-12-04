@@ -32,7 +32,11 @@ class Game: Node2D {
     var selected: UUID?
     var size = Vec2(1200, 800), mouse = Vec2.zero, clock = 0.0
     var hits: [(x: Double, y: Double, w: Double, h: Double, act: () -> Void)] = []
-    let ui = Layer(), card = Layer()
+    let ui = Layer(), card = Layer(), top = Layer()
+    /// A menu dropped from something clicked (Editors.swift), and the hotkey being edited with its fields.
+    var popup: (x: Double, y: Double, w: Double, rows: () -> [PopRow])?
+    var macroEdit: UUID?, showCommands = false, resetting: UUID?
+    let macroName = LineEdit(), macroKey = LineEdit(), macroText = TextEdit()
     /// The card for handing out new gear (Assign.swift): up, and whether Throw away has been clicked once.
     var assigning = false, throwing = false
     var drawOn: CanvasItem?
@@ -110,8 +114,13 @@ class Game: Node2D {
         addChild(node: nameField)
         for p in panes { p.layer.textureFilter = .linear; addChild(node: p.box) }
         card.textureFilter = .linear
-        card.paint = { [unowned self] in if self.screen == .hall { self.paintAssign() }; self.paintTelling(look: self.screen == .town) }
+        card.paint = { [unowned self] in if self.screen == .hall { self.paintAssign(); self.paintMacro() }; self.paintTelling(look: self.screen == .town) }
         addChild(node: card)
+        macroName.maxLength = 18; macroKey.maxLength = 1
+        for f in [macroName, macroKey, macroText] as [Control] { f.visible = false; addChild(node: f) }
+        top.textureFilter = .linear
+        top.paint = { [unowned self] in self.paintPopup() }
+        addChild(node: top)
         addChild(node: music); addChild(node: voicePlayer)
         assetRoot = ProjectSettings.globalizePath("res://").trimmingCharacters(in: CharacterSet(charactersIn: "/")).split(separator: "/").dropLast().reduce("") { $0 + "/" + $1 } + "/Assets"
         home()
@@ -124,7 +133,7 @@ class Game: Node2D {
         screen = .hall
         if selected == nil || guild.index(of: selected) == nil { selected = guild.save.roster.first?.id }
         RenderingServer.setDefaultClearColor(Color(r: 0.12, g: 0.11, b: 0.1, a: 1))
-        ui.visible = true; card.visible = true
+        ui.visible = true; card.visible = true; top.visible = true
         // New gear is put in front of the player as they come home.
         assigning = incoming != nil; throwing = false
         startMusic()
@@ -186,7 +195,8 @@ class Game: Node2D {
             zonesPane.place(0, 0, size.x - 408, size.y)
             if showChosen, let top = zoneTops[scenarioID] { zonesPane.scroll = max(0, min(top - 120, zonesPane.tall - zonesPane.h)); showChosen = false }
         }
-        ui.queueRedraw(); card.queueRedraw()
+        placeMacro()
+        ui.queueRedraw(); card.queueRedraw(); top.queueRedraw()
         for p in panes where p.box.visible { p.layer.queueRedraw() }
     }
 
@@ -204,6 +214,10 @@ class Game: Node2D {
             case "g": assigning = incoming != nil
             case "1": if let t = talk, !t.options.isEmpty { say(to: t.npc, t.options[0]) } else { assignKey(.key1) }
             case "2": if let t = talk, t.options.count > 1 { say(to: t.npc, t.options[1]) }
+            case "p": openMenu(nil, 300, 200, 300) { [unowned self] in self.buffRows(self.shown?.cls.info.abilities.first { Abilities.all[$0.0]?.isBuff ?? false }?.0 ?? "") }
+            case "k":
+                if (shown?.macros ?? []).isEmpty { edit { $0.macros = [Macro(name: "Open", key: "g", text: "/assist\n/attack on")] } }
+                if let id = shown?.macros?.first?.id { openMacro(id) }
             case "f": openTown()
             case "t": if let n = Story.inTown(quests, level: partyLevel).first { say(to: n.id) }
             case "x": storyKey(.escape)
@@ -230,6 +244,8 @@ class Game: Node2D {
             guard k.pressed, !k.echo else { return }
             let code = k.physicalKeycode == .none ? k.keycode : k.physicalKeycode
             if code == .m { muted.toggle(); if !muted && !music.playing { startMusic() }; return }
+            if popup != nil { if code == .escape { popup = nil }; return }
+            if macroEdit != nil { if code == .escape { closeMacro() }; return }
             if storyOpen { storyKey(code); return }
             if assigning && screen == .hall { assignKey(code); return }
             switch (screen, code) {
@@ -260,6 +276,7 @@ class Game: Node2D {
             let p = Vec2(Double(m.position.x), Double(m.position.y))
             switch m.buttonIndex {
             case .wheelUp, .wheelDown:
+                popup = nil
                 if storyOpen { storyScroll += m.buttonIndex == .wheelUp ? -40 : 40; return }
                 if let pane = panes.first(where: { $0.holds(p) }) { pane.scroll = max(0, min(pane.scroll + (m.buttonIndex == .wheelUp ? -50 : 50), pane.tall - pane.h)) }
             case .left:
