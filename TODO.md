@@ -23,6 +23,7 @@ takes the next number (98) and goes under the category it fits.
 - 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
 - 98. Does "Equip best from stash" take away a choice the player should be making? And a better way of showing each slot and the gear available for it (to be weighed and put to Barry, not built)
 - 99. A sense of time passing: seasons that can be seen in different places (a fire in the hearth in winter, falling leaves in autumn) (to be thought through and put to Barry)
+- 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three, and the battle screen runs in Godot on this Mac; the other screens are still to be rebuilt)
@@ -909,6 +910,21 @@ rather than built twice.
 
 Decided (Barry, 4 December 2026): the extreme zones can be always extreme. The Rime stays cold
 and the Ember stays hot whatever the season; seasons show only where the climate is mild.
+
+### 100. The story as a bedtime series for a four-year-old
+
+Barry, 4 December 2026: turn the game's story into a bedtime story series, in segments of about
+three minutes each, geared for a four-year-old.
+
+To work out and put to Barry before writing it:
+- How many episodes, and where the story is cut. Three minutes read aloud is roughly 350 to 400
+  words, and each episode should end somewhere restful.
+- What a four-year-old's version keeps and what it leaves out. The game's story has fighting,
+  death, the undead and a hard choice at the end; a bedtime version needs gentler stand-ins and
+  nothing frightening just before sleep (my reading, to be confirmed).
+- Whose voice tells it, and whether there is a refrain or a closing line every night.
+- What form it takes: text to read aloud, recordings in a narrator's voice (ElevenLabs is already
+  set up for the game's voices), or both, and whether it lives in the game or beside it.
 
 ---
 
