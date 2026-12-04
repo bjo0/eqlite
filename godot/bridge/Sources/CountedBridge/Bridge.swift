@@ -9,4 +9,4 @@ class CountedCore: RefCounted {
     }
 }
 
-#initSwiftExtension(cdecl: "swift_entry_point", types: [CountedCore.self])
+#initSwiftExtension(cdecl: "swift_entry_point", types: [CountedCore.self, Layer.self, Battle.self])

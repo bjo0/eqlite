@@ -1,6 +1,13 @@
-; To-do 79: a Godot project with nothing in it yet but the proof that the engine loads the rules.
+; To-do 79: the Godot front end. So far it holds one screen, the battle (the Battle class, written
+; in Swift in godot/bridge), and check.gd, which proves the engine loads the rules.
 config_version=5
 
 [application]
 
 config/name="Counted"
+run/main_scene="res://battle.tscn"
+
+[display]
+
+window/size/viewport_width=1200
+window/size/viewport_height=800

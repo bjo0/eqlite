@@ -23,7 +23,7 @@ takes the next number (98) and goes under the category it fits.
 - 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
 
 **Platforms**
-- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (first step done: Godot loads the rules on all three; the front end is still to be rebuilt)
+- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three, and the battle screen runs in Godot on this Mac; the other screens are still to be rebuilt)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -363,6 +363,31 @@ The first step is done (3 December 2026): Godot loads the rules on all three sys
   nearly all play testing happens on the front end every system shares. The SwiftUI and
   SpriteKit front end in `Sources/Counted` stays as the playable game until the Godot one can
   replace it, and is then retired; no screen is to be kept up twice for long.
+
+**The battle screen is in Godot (4 December 2026).** `./scripts/godot-play.sh [scenario id]` builds
+the bridge and opens it on this Mac with a stock party.
+- The screen is written in Swift, in `godot/bridge/Sources/CountedBridge` (`Battle*.swift`), not
+  in Godot's own language. It reads the rules directly and changes them only with the commands
+  the Mac game sends, so nothing had to be copied across a boundary. A rebuild takes ten seconds.
+- Carried over from the Mac game: the painted ground, every sprite and object (the same text
+  grids, now turned into plain bytes with no Apple code: `SpriteArt.swift`, `TerrainArt.swift`,
+  `PropArt.swift`), fog of war, firelight, doors, the zone line, health and cast bars, rings,
+  consider colours, status marks, the blows, bolts and numbers, the camera and zoom, all the sound
+  cues (`Sounds.swift`), the party frames, target frame, ability bar, log, the list of keys, and
+  every key and click of the battle except those listed below.
+- Not carried over yet: the spell menu (abilities kept off the numbered bar cannot be cast), the
+  right-click menus (tactics, mana kept back, cast weaker), talking to people, the journal, the
+  field book's spoken notes, music and voices, the effect tiles on the frames, moving the panes,
+  the victory and summary screens, and everything outside a battle. It starts a stock party in a
+  scenario named on the command line; it does not read a save.
+- Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
+  with fog and firelight, and one after keys were pressed by a script (`--press`) through the
+  same path as the keyboard, which targeted, attacked and killed a wolf. Sound played with no
+  errors reported, but nobody has listened to it. Nobody has yet played it by hand.
+- Not checked: Windows and Linux. The new code has only been built on this Mac; GitHub will
+  build it on the other two when it is next pushed, and that run has no screen.
+- The Godot copies of the art and sound are copies. Until the Mac front end is retired, a sprite
+  changed in `Sources/Counted/Sprites.swift` must be changed in `SpriteArt.swift` as well.
 
 No machine was needed for that first step: `.github/workflows/simcheck.yml`
 builds `simcheck` on GitHub's own Linux, Windows and macOS machines at every push, runs
