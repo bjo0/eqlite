@@ -110,6 +110,8 @@ extension Battle {
         let l = hud
         hits = []
         tip = nil
+        paneRects = []
+        dragging()
         if let v = tex["vignette"] { l.drawTextureRect(texture: v, rect: R(0, 0, size.x, size.y), tile: false) }
         let ctrl = sim.actor(sim.controlled)
         partyFrames(ctrl)
@@ -120,10 +122,13 @@ extension Battle {
         if let f = uiFont {
             let lw = min(760, size.x - 24)
             let lines = sim.log.suffix(8).map { ($0, Double(f.getMultilineStringSize(text: $0, alignment: .left, width: lw, fontSize: 10).y)) }
-            var y = size.y - 80 - lines.reduce(0) { $0 + $1.1 }
+            let o = off("log")
+            let tall = lines.reduce(0) { $0 + $1.1 }
+            var y = size.y - 80 - tall + o.y
+            pane("log", "What happened", 12 + o.x, y, lw, max(tall, 30))
             for (words, lh) in lines {
-                l.drawMultilineStringOutline(font: f, pos: V(12, y + 10), text: words, alignment: .left, width: lw, fontSize: 10, size: 3, modulate: grey(0, 0.85))
-                l.drawMultilineString(font: f, pos: V(12, y + 10), text: words, alignment: .left, width: lw, fontSize: 10, modulate: logColor(words))
+                l.drawMultilineStringOutline(font: f, pos: V(12 + o.x, y + 10), text: words, alignment: .left, width: lw, fontSize: 10, size: 3, modulate: grey(0, 0.85))
+                l.drawMultilineString(font: f, pos: V(12 + o.x, y + 10), text: words, alignment: .left, width: lw, fontSize: 10, modulate: logColor(words))
                 y += lh
             }
         }
@@ -136,15 +141,19 @@ extension Battle {
         info.append((sim.won ? "\(sim.scenario.objectiveName) is dead: leave when ready" : "Objective: slay \(sim.scenario.objectiveName)", yellow))
         info.append((muted ? "Sound off (M)" : "Sound on (M)", dim))
         info.append((showKeys ? "Hide keys (/)" : "Keys (/)", dim))
-        let w = 270.0, x = size.x - w - 10
-        l.plaque(x, 10, w, Double(info.count) * 15 + 10)
-        for (i, row) in info.enumerated() { l.text(row.0, x + 8, 25 + Double(i) * 15, 11, row.1) }
+        info.append(("Arrange panes", dim))
+        let o = off("info")
+        let w = 270.0, x = size.x - w - 10 + o.x, top = 10 + o.y
+        l.plaque(x, top, w, Double(info.count) * 15 + 10)
+        pane("info", "Controls", x, top, w, Double(info.count) * 15 + 10)
+        for (i, row) in info.enumerated() { l.text(row.0, x + 8, top + 15 + Double(i) * 15, 11, row.1) }
+        hits.append((x, top + 3 + Double(info.count - 1) * 15, w, 15, { [unowned self] in self.closeMenus(); self.arranging = true }))
         if showKeys {
-            let top = 30 + Double(info.count) * 15
-            l.plaque(x - 190, top, w + 190, Double(Battle.keys.count) * 14 + 10)
+            let kt = top + 20 + Double(info.count) * 15
+            l.plaque(x - 190, kt, w + 190, Double(Battle.keys.count) * 14 + 10)
             for (i, k) in Battle.keys.enumerated() {
-                l.text(k.0, x - 190 + 92, top + 17 + Double(i) * 14, 10, yellow, .right, width: 86)
-                l.text(k.1, x - 190 + 100, top + 17 + Double(i) * 14, 10, grey(1, 0.85))
+                l.text(k.0, x - 190 + 92, kt + 17 + Double(i) * 14, 10, yellow, .right, width: 86)
+                l.text(k.1, x - 190 + 100, kt + 17 + Double(i) * 14, 10, grey(1, 0.85))
             }
         }
         paintMenus(ctrl)
@@ -157,7 +166,8 @@ extension Battle {
         }
         if let t = ticker { l.text(t.text, size.x / 2, 120, 13, rgb(0xFFD24A), .center, outline: true, width: 900) }
 
-        questTracker(x, 26 + Double(info.count) * 15, w)
+        questTracker(x, top + 16 + Double(info.count) * 15, w)
+        paintArranging()
         paintStory()
         paintEnd()
     }
@@ -165,8 +175,9 @@ extension Battle {
     func partyFrames(_ ctrl: Actor?) {
         let l = hud
         let chars = sim.characters
-        var y = 10.0
-        let x = 10.0, w = 180.0
+        let o = off("party")
+        var y = 10.0 + o.y
+        let x = 10.0 + o.x, w = 180.0
         partyRects = []
         for a in chars {
             let pets = sim.pets(of: a)
@@ -212,6 +223,7 @@ extension Battle {
             partyRects.append((x, y, w, h, id))
             y += h + 3
         }
+        pane("party", "Party", x, 10 + o.y, w, y - 10 - o.y)
     }
 
     func conOf(_ t: Actor, _ ctrl: Actor?) -> Con? {
@@ -241,17 +253,19 @@ extension Battle {
 
     func targetFrame(_ ctrl: Actor?) {
         let l = hud
+        let o = off("target")
         if let t = sim.actor(ctrl?.target) ?? sim.assist, t.alive {
             let con = conOf(t, ctrl), tint = con.map { conColor($0) } ?? grey(1)
             let casting = t.cast.map { $0.done > $0.start } ?? false
             let ms = marks(t)
             let groups = sim.team(t) != .party ? (t.tmpl.map { traits($0) } ?? []) : []
             let w = 300.0
-            let x = (size.x - w) / 2, h: Double = 8 + 16 + 12 + (casting ? 15 : 0) + (con != nil ? 13 : 0) + (groups.isEmpty ? 0 : 24) + (ms.isEmpty ? 0 : tileRows(ms.count, per: 9, px: 2) + 2) + 6
-            l.plaque(x, 10, w, h)
-            var y = 18.0
+            let x = (size.x - w) / 2 + o.x, h: Double = 8 + 16 + 12 + (casting ? 15 : 0) + (con != nil ? 13 : 0) + (groups.isEmpty ? 0 : 24) + (ms.isEmpty ? 0 : tileRows(ms.count, per: 9, px: 2) + 2) + 6
+            l.plaque(x, 10 + o.y, w, h)
+            pane("target", "Target", x, 10 + o.y, w, h)
+            var y = 18.0 + o.y
             let name = "\(t.name)   level \(t.level)"
-            l.text(name, size.x / 2, y + 12, 13, tint, .center, width: w - 70)
+            l.text(name, x + w / 2, y + 12, 13, tint, .center, width: w - 70)
             if let c = con {
                 // How hard it is against whoever you are driving, as six steps filled to its consider colour.
                 let n = Con.allCases.firstIndex(of: c)! + 1
@@ -271,7 +285,7 @@ extension Battle {
             y += 12
             // What it is casting, as a bar filling toward the moment it lands: the thing to interrupt.
             if let c = t.cast, casting { l.bar(x + 8, y + 1, w - 16, 13, (sim.time - c.start) / (c.done - c.start), orange, label: c.ability.name); y += 15 }
-            if let c = con { l.text(c.phrase, size.x / 2, y + 10, 10, tint, .center, width: w - 12); y += 13 }
+            if let c = con { l.text(c.phrase, x + w / 2, y + 10, 10, tint, .center, width: w - 12); y += 13 }
             if !groups.isEmpty, let f = uiFont {
                 let lw = groups.map { Double(f.getStringSize(text: $0.label, alignment: .left, width: -1, fontSize: 8).x) + 4 }
                 let total = zip(groups, lw).reduce(0) { $0 + $1.1 + Double($1.0.tiles.count) * 22 } + Double(groups.count - 1) * 8
@@ -295,9 +309,10 @@ extension Battle {
             tiles(ms, x + (w - Double(per) * 29 + 3) / 2, y + 3, per: 9, px: 2)
         } else if let c = ctrl, c.alive {
             // Nothing targeted: say how to get a target, right where the target would be.
-            let w = 380.0, x = (size.x - w) / 2
-            l.plaque(x, 10, w, 26)
-            l.text("No target:  T nearest,  Y cycle,  U friends,  or click a monster", size.x / 2, 27, 11, grey(1, 0.85), .center, width: w)
+            let w = 380.0, x = (size.x - w) / 2 + o.x
+            l.plaque(x, 10 + o.y, w, 26)
+            pane("target", "Target", x, 10 + o.y, w, 26)
+            l.text("No target:  T nearest,  Y cycle,  U friends,  or click a monster", x + w / 2, 27 + o.y, 11, grey(1, 0.85), .center, width: w)
         }
     }
 
@@ -307,8 +322,10 @@ extension Battle {
         let l = hud
         let ids = Array(a.bar.prefix(10))
         let total = 60 + 96 + Double(ids.count) * 78
-        var x = max(200, (size.x - total) / 2)
-        let y = size.y - 62
+        let o = off("bar")
+        var x = max(200, (size.x - total) / 2) + o.x
+        let y = size.y - 62 + o.y
+        pane("bar", "Abilities", x, y, total - 4, 52)
         l.plaque(x, y, 56, 52, a.autoAttack ? red : grey(1, 0.3), a.autoAttack ? 2 : 1)
         l.text("A", x + 28, y + 12, 9, dim, .center, width: 56)
         l.text("Attack", x + 28, y + 28, 10, grey(1), .center, width: 56)
@@ -345,5 +362,66 @@ extension Battle {
             barRects.append((x, y, 74, 52, id))
             x += 78
         }
+    }
+
+    // MARK: Moving the panes
+
+    /// How far this pane has been dragged from its own place, kept so that none of it leaves the window.
+    func off(_ name: String) -> Vec2 {
+        guard var o = paneOff[name] else { return .zero }
+        if let r = paneRects.first(where: { $0.name == name }) ?? lastRects[name] {
+            // r is where it was drawn with the offset it had then: work back to its own place, and hold it in.
+            let hx = r.x - (lastOff[name]?.x ?? 0), hy = r.y - (lastOff[name]?.y ?? 0)
+            o.x = max(-hx, min(o.x, size.x - hx - r.w)); o.y = max(-hy, min(o.y, size.y - hy - r.h))
+        }
+        lastOff[name] = o
+        return o
+    }
+
+    /// Notes where a pane was drawn, so it can be picked up while arranging.
+    func pane(_ name: String, _ title: String, _ x: Double, _ y: Double, _ w: Double, _ h: Double) {
+        paneRects.append((name, title, x, y, w, h))
+        lastRects[name] = (name, title, x, y, w, h)
+    }
+
+    /// While a pane is held: it follows the mouse until the button comes up, and then where it was left is kept.
+    func dragging() {
+        guard let d = dragPane else { return }
+        if Input.isMouseButtonPressed(button: .left) {
+            paneOff[d.name] = Vec2(d.off.x + mouse.x - d.mouse.x, d.off.y + mouse.y - d.mouse.y)
+        } else { dragPane = nil; keepPanes() }
+    }
+
+    func keepPanes() {
+        guard let g = guild else { return }
+        g.settings.panes = paneOff.isEmpty ? nil : paneOff.mapValues { [$0.x, $0.y] }
+        g.keepSettings()
+    }
+
+    /// Arranging: every pane is a handle to drag, and nothing else on the screen takes a click.
+    func paintArranging() {
+        guard arranging else { return }
+        let l = hud
+        hits.append((0, 0, size.x, size.y, {}))
+        for r in paneRects {
+            let w = max(r.w, 150), h = max(r.h, 44)
+            l.box(r.x, r.y, w, h, yellow.faded(0.16)); l.edge(r.x, r.y, w, h, yellow, 1.5)
+            let moved = paneOff[r.name] != nil
+            l.box(r.x + w / 2 - 62, r.y + h / 2 - 17, 124, moved ? 48 : 34, grey(0, 0.75))
+            l.text(r.title, r.x + w / 2, r.y + h / 2 - 3, 11, grey(1), .center, width: 120)
+            l.text("drag to move", r.x + w / 2, r.y + h / 2 + 11, 9, dim, .center, width: 120)
+            let name = r.name
+            hits.append((r.x, r.y, w, h, { [unowned self] in self.dragPane = (name, self.mouse, self.paneOff[name] ?? .zero) }))
+            if moved {
+                l.text("put back", r.x + w / 2, r.y + h / 2 + 25, 9, yellow, .center, width: 120)
+                hits.append((r.x + w / 2 - 40, r.y + h / 2 + 14, 80, 15, { [unowned self] in self.paneOff[name] = nil; self.keepPanes() }))
+            }
+        }
+        let bw = 300.0, bx = (size.x - bw) / 2, by = size.y / 2 - 20
+        l.plaque(bx, by, bw, 40)
+        l.text("Arranging panes: drag any of them", bx + 12, by + 25, 11, grey(1))
+        let hot = mouse.x >= bx + bw - 70 && mouse.x < bx + bw - 8 && mouse.y >= by + 8 && mouse.y < by + 32
+        l.box(bx + bw - 70, by + 8, 62, 24, Color(r: 0.62, g: 0.45, b: 0.12, a: hot ? 1 : 0.88)); l.text("Done", bx + bw - 39, by + 25, 11, grey(1), .center, width: 62)
+        hits.append((bx + bw - 70, by + 8, 62, 24, { [unowned self] in self.arranging = false }))
     }
 }

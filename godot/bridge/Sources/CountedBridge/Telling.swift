@@ -32,6 +32,11 @@ protocol Teller: AnyObject {
     func storyChanged()
     /// More rows for the foot of something being read: the way out of the game under Edda's closing of the ledger.
     func noteRows(_ n: Note) -> [Para]
+    /// The plain words the player asked to see: held as the text itself, so the next card starts with them shut.
+    var plainShown: String? { get set }
+    /// A conversation whose text has been folded away while its voice carries on, and whether that can be done here.
+    var folded: Conversation? { get set }
+    var canFold: Bool { get }
 }
 
 extension Teller {
@@ -59,13 +64,14 @@ extension Teller {
         var options = (talk?.npc == who && key != "hail" ? talk?.options ?? [] : []).filter { $0 != key }
         for k in Story.keywords(in: t.say) where !options.contains(k) && k != key { options.append(k) }
         talk = Conversation(npc: who, said: key == "hail" || who == "scene" ? nil : (t.ask ?? "What about \(key)?"),
-                            lines: intro + Story.lines(who, t), options: options.filter { Story.reply(who, $0, log, level: partyLevel) != nil }, news: news)
+                            lines: intro + Story.lines(who, t), options: options.filter { Story.reply(who, $0, log, level: partyLevel) != nil }, news: news, gist: t.gist)
+        folded = nil
         storyScroll = 0
         speak(talk!.lines.map { $0.id })
     }
 
     func endTalk() { talk = nil; stopVoice() }
-    func openNote(_ n: Note) { note = n; storyScroll = 0; speak(Story.lines(n).map { $0.id }) }
+    func openNote(_ n: Note) { note = n; folded = nil; storyScroll = 0; speak(Story.lines(n).map { $0.id }) }
     func closeNote() { note = nil; stopVoice() }
 
     // MARK: Cards
@@ -121,6 +127,79 @@ extension Teller {
         }
     }
 
+    /// The thing to click when a card went over your head, and under it what the card was getting at:
+    /// no voice, no flourish.
+    func plainRows(_ gist: String?) -> [Para] {
+        guard let g = gist else { return [] }
+        let open = plainShown == g
+        var rows = [Para(text: open ? "Hide the plain words" : "In plain words", color: rgb(0xD9B366), act: { [unowned self] in self.plainShown = open ? nil : g })]
+        if open { rows.append(Para(text: g, size: 13, color: grey(1, 0.95), gap: 8)) }
+        return rows
+    }
+
+    /// Stops the voice while it is speaking and leaves the text up, and says it again once it is quiet.
+    func voiceRows(_ ids: [String]) -> [Para] {
+        if muted { return [] }
+        if voiceBusy { return [Para(text: "Stop the voice", color: dim, act: { [unowned self] in self.stopVoice() })] }
+        if ids.contains(where: { hasVoice($0) }) { return [Para(text: "Hear it again", color: dim, act: { [unowned self] in self.speak(ids) })] }
+        return []
+    }
+
+    /// Folds the text away and gets on with the game; the voice finishes what it was saying.
+    func fold() {
+        guard let t = talk, voiceBusy else { return }
+        talk = nil; folded = t
+    }
+    func unfold() {
+        guard let t = folded else { return }
+        folded = nil; talk = t
+    }
+
+    /// The line being said and how far through it the voice is, from 0 to 1.
+    var voiceProgress: (id: String, part: Double)? {
+        guard let now = voiceNow, let s = voicePlayer.stream else { return nil }
+        let id = String(now.split(separator: "/").last ?? "").replacingOccurrences(of: ".mp3", with: "")
+        let long = s.getLength()
+        return (id, long > 0 && voicePlayer.playing ? min(1, Double(voicePlayer.getPlaybackPosition()) / long) : 1)
+    }
+
+    /// The words as they are said: no [keyword] brackets and no *stage directions*.
+    func spokenWords(_ l: Spoken) -> String {
+        // *He laughs.* is a stage direction and is not said; *was* is stress and is.
+        var out = ""
+        let parts = l.text.replacingOccurrences(of: "[", with: "").replacingOccurrences(of: "]", with: "").components(separatedBy: "*")
+        for (i, part) in parts.enumerated() {
+            let direction = i % 2 == 1 && part.contains(" ") && (part.first?.isUppercase ?? false)
+            if !direction { out += part }
+        }
+        let text = out.split(separator: " ").joined(separator: " ")
+        return l.speaker == "narrator" || l.name.isEmpty ? text : "\(l.name): \(text)"
+    }
+
+    /// A conversation folded away: the line being spoken moves along one row, keeping pace with the
+    /// voice, so the game can be played while it finishes. Click it for the full text.
+    func paintFolded(_ y: Double) {
+        guard let t = folded else { return }
+        if !voiceBusy { folded = nil; return }
+        let l = cards
+        let w = 620.0, x = (size.x - w) / 2
+        l.box(x, y, w, 30, Color(r: 0.11, g: 0.1, b: 0.09, a: 0.93)); l.edge(x, y, w, 30, Color(r: 0.85, g: 0.7, b: 0.4, a: 0.5))
+        l.text("♪", x + 10, y + 20, 13, rgb(0xD9B366))
+        if let now = voiceProgress, let line = t.lines.first(where: { $0.id == now.id }) {
+            // The word being said sits about a third of the way along; the words before it slide off the left.
+            let words = Array(spokenWords(line))
+            let at = Int(Double(words.count) * now.part)
+            var from = max(0, at - 28)
+            // Start on a whole word.
+            while from > 0 && from < words.count && words[from - 1] != " " { from += 1 }
+            if from >= words.count { from = max(0, at - 28) }
+            l.text((from > 0 ? "… " : "") + String(words[from...]), x + 30, y + 20, 13, grey(1, 0.95), clip: w - 70)
+        }
+        l.text("✕", x + w - 22, y + 20, 12, dim)
+        hits.append((x, y, w - 34, 30, { [unowned self] in self.unfold() }))
+        hits.append((x + w - 34, y, 34, 30, { [unowned self] in self.stopVoice() }))
+    }
+
     /// Whatever card is up: a conversation, something being read, or the journal.
     func paintTelling(look: Bool = false) {
         if let t = talk {
@@ -143,7 +222,9 @@ extension Teller {
                 foot.append(Para(text: "\(i + 1)   \(ask)", act: { [unowned self] in self.say(to: npc, k) }))
             }
             foot.append(Para(text: t.npc == "scene" ? "Continue  (Esc)" : "Farewell  (Esc)", color: t.options.isEmpty ? grey(1) : dim, act: { [unowned self] in self.endTalk() }))
-            if voiceBusy { foot.append(Para(text: "Stop the voice", color: dim, act: { [unowned self] in self.stopVoice() })) }
+            foot += plainRows(t.gist)
+            if voiceBusy && canFold { foot.append(Para(text: "Play on while they talk", color: dim, act: { [unowned self] in self.fold() })) }
+            foot += voiceRows(t.lines.map { $0.id })
             storyCard(title: who.map { $0.name.isEmpty ? placeName : $0.name } ?? placeName, tint: who.map { rgb($0.color) } ?? rgb(0xFFD24A),
                       under: who?.title ?? "", body: body, foot: foot)
         } else if let n = note {
@@ -153,7 +234,8 @@ extension Teller {
                 ?? (n.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : ledger ? "Everything is saved. Stopping here is finishing." : "Kept in the journal.")
             var foot = [Para(text: kept, size: 10, color: dim), Para(text: ledger ? "Carry on  (Esc)" : "Close  (Esc)", act: { [unowned self] in self.closeNote() })]
             foot += noteRows(n)
-            if voiceBusy { foot.append(Para(text: "Stop the voice", color: dim, act: { [unowned self] in self.stopVoice() })) }
+            foot += plainRows(n.gist)
+            foot += voiceRows(Story.lines(n).map { $0.id })
             var body = n.text.components(separatedBy: "\n\n").map { Para(text: $0, gap: 10) }
             if let s = song { body.insert(Para(text: s.setting, size: 12, color: dim, gap: 12), at: 0) }
             storyCard(title: n.title, body: body, foot: foot, width: 560)
@@ -258,7 +340,7 @@ extension Teller {
         voiceWait = 0
     }
 
-    func stopVoice() { voiceQueue = []; voiceNow = nil; voicePlayer.stop() }
+    func stopVoice() { voiceQueue = []; voiceNow = nil; voicePlayer.stop(); folded = nil }
 
     func tickVoice(_ dt: Double) {
         if muted && voiceBusy { stopVoice(); return }

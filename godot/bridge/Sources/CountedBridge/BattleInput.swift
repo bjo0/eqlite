@@ -186,6 +186,7 @@ extension Battle {
             if let s = slot, note == nil, s < chars.count, chars[s].alive { sim.enqueue(.control(chars[s].id)) }
             return
         }
+        if arranging { if code == .escape || code == .enter { arranging = false }; return }
         // Sound can be turned off whatever card is up, a conversation included.
         if storyOpen && raw == 77 { muted.toggle(); return }
         // A card that ends the battle: Return takes its first button, Esc stays on after a win, and nothing else gets through.

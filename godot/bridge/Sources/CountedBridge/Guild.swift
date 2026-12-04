@@ -21,6 +21,8 @@ struct Settings: Codable {
     var lastScenario: String?
     var lastParty: [String]?
     var lastHelpers: [String]?
+    /// Where the battle's panes have been dragged to: each one's name, and how far from its own place.
+    var panes: [String: [Double]]?
 }
 
 /// The guild being played, outside of any screen: its save, the other saves beside it, and what a

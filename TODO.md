@@ -453,6 +453,14 @@ the bridge and opens it on this Mac with a stock party.
   game). The hall's left column shows "Lark has a song" and "Edda has closed the ledger" while
   they stand. `--press` takes `S` (sing the song that is due) and `L` (close the ledger).
 - Outside a battle, still to build: watching Lark sing (the song stage; only the sheet is shown).
+- The battle's leftovers are built. A conversation or anything read has "In plain words" where
+  the rules give it a gist, and "Hear it again" once the voice is quiet (both in town as well).
+  In a battle, "Play on while they talk" folds a conversation to one line at the top that keeps
+  pace with the voice; click it for the full text, or its cross to stop the voice. "Arrange
+  panes" (last line of the controls pane) makes the party, target, controls, ability bar and
+  log each a handle to drag; "put back" returns one to its own place; where they are left is
+  kept in settings.txt. Panes move but are not resized, unlike the Mac game. `--press` in a
+  battle takes `&` (arrange, with two panes moved), `{` (talk to Edda) and `|` (fold).
 - Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
   with fog and firelight, and one after keys were pressed by a script (`--press`) through the
   same path as the keyboard, which targeted, attacked and killed a wolf. Sound played with no

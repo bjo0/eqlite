@@ -68,6 +68,13 @@ class Battle: Node2D {
     var over: Outcome?
     /// Talking, the journal and the field book (see BattleStory.swift), and the voices and music that go with them.
     var talk: Conversation?, journal = false, storyScroll = 0.0
+    var plainShown: String?, folded: Conversation?
+    /// The panes of this screen can be dragged to where the player wants them (Arrange panes): how far each
+    /// has been moved from its own place, where each was drawn this frame, and the one being dragged.
+    var arranging = false, paneOff: [String: Vec2] = [:]
+    var paneRects: [(name: String, title: String, x: Double, y: Double, w: Double, h: Double)] = []
+    var dragPane: (name: String, mouse: Vec2, off: Vec2)?
+    var lastRects: [String: (name: String, title: String, x: Double, y: Double, w: Double, h: Double)] = [:], lastOff: [String: Vec2] = [:]
     var storyRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
     var hintSpoken: String?, hintClosed: String?
     var voiceQueue: [String] = [], voiceNow: String?, voiceWait = 0.0
@@ -132,6 +139,7 @@ class Battle: Node2D {
             i += 1
         }
         let s: Scenario
+        for (k, v) in guild?.settings.panes ?? [:] where v.count == 2 { paneOff[k] = Vec2(v[0], v[1]) }
         if let g = given { sim = g; s = g.scenario } else {
             guard let found = World.scenario(id) ?? World.zones.first?.scenarios.first else { GD.print("No scenario \(id)"); return }
             s = found
@@ -312,6 +320,9 @@ class Battle: Node2D {
             if ch == "!" { closeMenus(); spellsOpen = true; continue }
             if ch == "@" { closeMenus(); barMenu = controlled?.bar.first; continue }
             if ch == "~" { journal = true; continue }
+            if ch == "&" { arranging = true; paneOff["party"] = Vec2(260, 180); paneOff["bar"] = Vec2(0, -120); continue }
+            if ch == "{" { say(to: "edda"); continue }
+            if ch == "|" { fold(); continue }
             if ch == "+" { victory = true; continue }       // the card offered after a win
             if ch == "_" { finish(); continue }             // the summary of the run so far
             if ch == "^" { leave(); return }                // the summary's button: home, or out

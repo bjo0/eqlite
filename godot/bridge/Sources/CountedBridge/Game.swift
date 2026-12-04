@@ -51,6 +51,7 @@ class Game: Node2D {
     let saveField = LineEdit()
     /// Talking, reading and the journal (Telling.swift), and the voice that reads them.
     var talk: Conversation?, note: Note?, journal = false, storyScroll = 0.0
+    var plainShown: String?, folded: Conversation?
     var storyRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
     var voiceQueue: [String] = [], voiceNow: String?, voiceWait = 0.0
     let voicePlayer = AudioStreamPlayer()
@@ -319,6 +320,8 @@ class Game: Node2D {
     /// Whether the mouse is over this rectangle, given in the pane's own measure (or the screen's).
     func over(_ p: Pane?, _ x: Double, _ y: Double, _ w: Double, _ h: Double) -> Bool {
         guard let p = p else { return mouse.x >= x && mouse.x < x + w && mouse.y >= y && mouse.y < y + h }
+        // Nothing in a pane lights up under the mouse while a card or a menu is over it.
+        if storyOpen || popup != nil || macroEdit != nil || (assigning && screen == .hall) { return false }
         return p.holds(mouse) && mouse.x >= p.x + x && mouse.x < p.x + x + w && mouse.y >= p.y + y && mouse.y < p.y + y + h
     }
 

@@ -21,6 +21,7 @@ extension Game: Teller {
         return paid
     }
     func storyChanged() { guild.persist() }
+    var canFold: Bool { false }
 
     var townLeft: Double { 250 }
 

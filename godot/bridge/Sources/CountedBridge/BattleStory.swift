@@ -9,6 +9,8 @@ struct Conversation {
     var lines: [Spoken]
     var options: [String]
     var news: [String]
+    /// What it was getting at, said simply, for anyone it went over the head of.
+    var gist: String? = nil
 }
 
 /// One paragraph on a story card, or a row that can be clicked.
@@ -33,9 +35,11 @@ extension Battle: Teller {
     func told(_ news: [String]) -> [String] { for n in news { sim.log.append(n) }; return [] }
     func storyChanged() {}
     func noteRows(_ n: Note) -> [Para] { [] }
+    var canFold: Bool { true }
 
     func paintStory() {
         fieldNote()
+        if !storyOpen && summary == nil && !victory { paintFolded(62) }
         paintTelling()
     }
 
