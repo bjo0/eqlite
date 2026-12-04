@@ -217,6 +217,7 @@ struct GuildView: View {
         let now = GroupRules.maxGroup(level: model.topLevel)
         return "A group of \(now) may go out, and the guild has \(model.save.roster.count): recruit someone new."
             + (GroupRules.lacking(roster: model.save.roster).map { " " + GroupRules.want($0) } ?? "")
+            + " " + GroupRules.newcomerNote(roster: model.save.roster, size: now)
     }
 }
 

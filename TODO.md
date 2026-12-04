@@ -50,6 +50,8 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   recruiting easy to see among the level lines? Back in the Guild Hall, is the yellow plus on
   Recruit and the yellow line under the group figures enough, or too much? Recruit someone: both
   should go. Then with somebody left at home, cross the next tier: are they named?
+  And the lines about the gap in levels (a recruit beside one level 6; beside two of level 11):
+  are they clear, and too long for the card? Should a level 1 share with a lone level 6 at all?
 - **Stopping the voice (90).** In Fordwatch, talk to someone and press "Stop the voice" under
   their words: the voice should stop and the text stay. The button should then read "Hear it
   again". Do the same on a card in the Guild Hall (a song, a chapter, Edda closing the ledger).
@@ -663,6 +665,17 @@ Built (3 December 2026):
   in old saves too and goes away when someone is recruited.
 - The words are in plain text, in nobody's voice: no line to record. If Edda should say it, that
   is to-do 92.
+- **The gap in levels is explained with it** (asked for by Barry, 3 December 2026: "i don't think
+  a level 1 and 6 can group together to get exp"). A place in the group is not a share of its
+  experience, and the advice now says which it is, worked out from the rule itself
+  (`Simulation.keepUpLevel`). As the rule stands a level 1 does share with one level 6 (anyone
+  within four levels of the group's middle level keeps up, and the middle of 1 and 6 is 3.5), so
+  that card says: they share, but only where the monsters are the veteran's size, and in the early
+  places the veteran's blows make each kill too easy, so make the veteran a helper there. From
+  three in a group it is a flat no: beside two of level 11 the card says "gains no experience ...
+  it takes level 7 to keep up", and to take the newcomer to the early places alone or with the
+  others as helpers. Somebody at home who is four or more levels under is told the same by name.
+  The yellow line in the Guild Hall carries it too. `GroupRules.gapNote`, `keepUp(with:)`.
 
 The rule is `GroupRules.growth`, `emptyPlaces` and `lacking` in `GroupGrowth.swift`; `simcheck
 groupgrows` walks every level and checks each case. The card and the Guild Hall marks have not been

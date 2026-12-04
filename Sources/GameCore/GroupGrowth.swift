@@ -54,7 +54,7 @@ extension GroupRules {
             let some = spare > 0 ? "There are not enough adventurers in the guild to fill it" : "There is nobody at home to fill the new place"
             let job = lacking(roster: roster).map { " " + want($0) } ?? ""
             return GroupGrowth(size: size, headline: headline,
-                               advice: "\(some): choose Recruit in the Guild Hall to bring someone new in.\(job) A newcomer starts at level 1, so somebody goes back to the early places with them at first.",
+                               advice: "\(some): choose Recruit in the Guild Hall to bring someone new in.\(job) \(newcomerNote(roster: roster, size: size))",
                                recruit: true)
         }
         let home = roster.filter { !went.contains($0.id) }.sorted { $0.level > $1.level }.prefix(size - was)
@@ -62,8 +62,47 @@ extension GroupRules {
         let who = names.isEmpty ? "There is already somebody in the guild who can fill the new place"
             : names.count == 1 ? "\(names[0]) is at home and can come along"
             : "\(names.dropLast().joined(separator: ", ")) and \(names.last!) are at home and can come along"
+        // Somebody at home may be too far below the ones who went to learn anything beside them.
+        let gaps = home.compactMap { c in
+            gapNote(start: "\(c.name) is level \(c.level)", name: c.name, level: c.level,
+                    others: Array(roster.filter { $0.id != c.id }.sorted { $0.level > $1.level }.prefix(size - 1)))
+        }
         return GroupGrowth(size: size, headline: headline,
-                           advice: "\(who): pick them on the adventure screen. Recruit in the Guild Hall is still there for someone new.",
+                           advice: "\(who): pick them on the adventure screen.\(gaps.map { " " + $0 }.joined()) Recruit in the Guild Hall is still there for someone new.",
                            recruit: false)
+    }
+
+    // The gap in levels. A place in the group is not the same as a share of its experience: the
+    // rule is `Simulation.keepUpLevel`, and a veteran's blows make an easy monster teach nothing
+    // (`conMult`). Whoever is told to bring someone in is told this too, from the rule itself.
+
+    /// The lowest level that gains experience in a group with these others.
+    public static func keepUp(with others: [Int]) -> Int {
+        (1...Character.levelCap).first { $0 >= Simulation.keepUpLevel(others + [$0]) } ?? 1
+    }
+
+    /// How far below the highest of the group somebody may be before it needs saying.
+    static let gapWorthSaying = 4
+
+    /// What to say of somebody at `level` joining `others`, or nil if they are near enough in
+    /// level for nothing to need saying. `start` opens it ("A newcomer starts at level 1").
+    public static func gapNote(start: String, name: String, level: Int, others: [Character]) -> String? {
+        guard let top = others.map({ $0.level }).max(), top - level >= gapWorthSaying else { return nil }
+        let with = others.count <= 2 ? others.map { "\($0.name) (\($0.level))" }.joined(separator: " and ")
+            : "the others (levels \(others.map { $0.level }.min() ?? top) to \(top))"
+        let them = others.count == 1 ? others[0].name : "the others"
+        let helpers = others.count == 1 ? "a helper" : "helpers"
+        let need = keepUp(with: others.map { $0.level })
+        if level < need {
+            return "\(start), and gains no experience in a group with \(with): it takes level \(need) to keep up. Until then take \(name) to the early places, alone or with \(them) along as \(helpers) outside the group, to buff and heal and leave the blows to \(name)."
+        }
+        return "\(start). In a group with \(with) \(name) does share the experience, but only where the monsters are \(them == "the others" ? "the others'" : them + "'s") size, which is hard on a level \(level); in the early places \(them == "the others" ? "the others'" : them + "'s") blows make each kill too easy to teach much. There, make \(them) \(helpers) outside the group, to buff and heal, and let \(name) land the blows."
+    }
+
+    /// The same for a recruit, who starts at level 1 beside the highest of the guild.
+    public static func newcomerNote(roster: [Character], size: Int) -> String {
+        gapNote(start: "A newcomer starts at level 1", name: "the newcomer", level: 1,
+                others: Array(roster.sorted { $0.level > $1.level }.prefix(max(1, size - 1))))
+            ?? "A newcomer starts at level 1."
     }
 }
