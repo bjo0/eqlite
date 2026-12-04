@@ -48,7 +48,7 @@ extension Simulation {
         guard isEnemyMob(t), t.target != a.id, !behind(a, t) else { return nil }
         let ang = [0, 0.5, -0.5, 0.9, -0.9][abs(a.id) % 5]
         let b = Vec2(-t.facing.x, -t.facing.y)
-        let dir = Vec2(b.x * cos(ang) - b.y * sin(ang), b.x * sin(ang) + b.y * cos(ang))
+        let dir = Vec2(b.x * steadyCos(ang) - b.y * steadySin(ang), b.x * steadySin(ang) + b.y * steadyCos(ang))
         let spot = t.pos + dir * (meleeRange(a, t) - 0.4)
         return map.walk(spot) ? spot : nil
     }

@@ -53,3 +53,31 @@ public struct Stats: Codable, Equatable {
 }
 
 func clamp(_ x: Double, _ lo: Double, _ hi: Double) -> Double { min(hi, max(lo, x)) }
+
+// Sine and cosine worked out with plain arithmetic only, so that every system gives the same
+// digits. The system's own `sin` and `cos` differ in the last digit between macOS, Linux and
+// Windows, and in a simulation one digit is enough to send the same seed down a different road
+// (found by to-do 79: `simcheck all` printed different results on the three). The answer is
+// within a hair of the system's; what matters is that it is the same hair everywhere.
+public func steadySin(_ a: Double) -> Double { steadySinCos(a).sin }
+public func steadyCos(_ a: Double) -> Double { steadySinCos(a).cos }
+
+func steadySinCos(_ a: Double) -> (sin: Double, cos: Double) {
+    guard a.isFinite else { return (.nan, .nan) }
+    // Fold the angle into a quarter turn around zero, remembering which quarter it was in.
+    let quarter = Double.pi / 2
+    let k = (a / quarter).rounded()
+    let r = a - k * quarter
+    let r2 = r * r
+    // Taylor series on [-π/4, π/4], far enough along that the next term is below a Double's reach.
+    var s = 1.0, c = 1.0
+    for n in stride(from: 19, through: 3, by: -2) { s = 1 - s * r2 / Double(n * (n - 1)) }
+    for n in stride(from: 18, through: 2, by: -2) { c = 1 - c * r2 / Double(n * (n - 1)) }
+    s *= r
+    switch Int(k.truncatingRemainder(dividingBy: 4) + 4) % 4 {
+    case 0: return (s, c)
+    case 1: return (c, -s)
+    case 2: return (-s, -c)
+    default: return (-c, s)
+    }
+}

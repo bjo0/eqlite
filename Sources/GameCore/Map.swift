@@ -186,7 +186,7 @@ public struct MapBuilder {
         for (i, k) in keys.enumerated() {
             let a = Double(i) / Double(keys.count) * 2 * Double.pi
             let r = keys.count == 1 ? 0 : 1.3
-            mob(k, (x + cos(a) * r).rounded(), (y + sin(a) * r).rounded(), respawn: respawn)
+            mob(k, (x + steadyCos(a) * r).rounded(), (y + steadySin(a) * r).rounded(), respawn: respawn)
         }
     }
 

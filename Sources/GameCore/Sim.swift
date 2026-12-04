@@ -394,7 +394,7 @@ public final class Simulation {
         let ring = i < 6 ? 0 : 1
         let per = ring == 0 ? min(n, 6) : n - 6
         let a = Double(ring == 0 ? i : i - 6) / Double(max(1, per)) * 2 * Double.pi + Double(ring) * 0.5
-        let p = c + Vec2(cos(a), sin(a)) * (1.2 + Double(ring) * 1.1)
+        let p = c + Vec2(steadyCos(a), steadySin(a)) * (1.2 + Double(ring) * 1.1)
         return map.walk(p) ? p : c
     }
 

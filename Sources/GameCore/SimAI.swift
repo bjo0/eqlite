@@ -349,7 +349,7 @@ extension Simulation {
         var best: Vec2?, bestScore = Double.infinity
         for i in 0..<12 {
             let ang = Double(i) * .pi / 6
-            let dir = Vec2(away.x * cos(ang) - away.y * sin(ang), away.x * sin(ang) + away.y * cos(ang))
+            let dir = Vec2(away.x * steadyCos(ang) - away.y * steadySin(ang), away.x * steadySin(ang) + away.y * steadyCos(ang))
             let p = a.pos + dir * step
             guard map.walk(p), map.clear(a.pos, p) else { continue }
             let gap = p.dist(m.pos)
