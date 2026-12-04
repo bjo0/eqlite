@@ -46,10 +46,15 @@ func songCheck(_ args: [String]) {
     }
     order = order.filter { id in !(Songbook.song[id]?.grows ?? false) }
     for q in ["first_pull", "strongbox", "jory", "cairn", "vault", "warlord", "offices", "charms", "seal", "restless", "voices", "singing", "jailer"] { log.done.append(q); drain() }
-    let whole = songs.filter { !$0.loose }.map { $0.id }
+    // The first song comes back at the end of chapter XVII, in one of two wordings by the ending.
+    var struck = log; struck.done.append("opensky"); struck.set("end4.struck")
+    if Songbook.due(struck, level: 50)?.id != "fewer" { failures.append("where the Elder was struck, the song to come was not 'fewer'") }
+    else { _ = Songbook.sing(Songbook.song["fewer"]!, &struck, level: 50); if let s = Songbook.due(struck, level: 50) { failures.append("where the Elder was struck, \(s.title) came after the last song") } }
+    log.done.append("opensky"); log.set("end4.asked"); drain()
+    let whole = songs.filter { !$0.loose && $0.id != "fewer" }.map { $0.id }
     if order != whole { failures.append("the story's songs came as \(order), not \(whole)") }
     // A bard who joins late is owed all of them, and gets them in the same order.
-    var late = QuestLog(); late.done = log.done; order = []
+    var late = QuestLog(); late.done = log.done; late.set("end4.asked"); order = []
     while let s = Songbook.due(late, level: 50), order.count < 99 { _ = Songbook.sing(s, &late, level: 50); order.append(s.id) }
     order = order.filter { id in !(Songbook.song[id]?.grows ?? false) }
     if order != whole { failures.append("a bard who joins late sings \(order), not \(whole)") }

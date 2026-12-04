@@ -186,6 +186,28 @@ public enum SongPictures {
             // And it's quiet down there.
             p(.cinder, f("lark", 0.3, .sway), f("idol", 0.5), f("idol", 0.61), f("idol", 0.72), f("idol", 0.83), f("idol", 0.94)),
         ],
+        "lit": [
+            // Fourteen of them, counted twice, and they stood still.
+            p(.hill, f("g1", 0.0, .move(to: 0.2, from: 0, until: 0.4)), f("lark", 0.0, .move(to: 0.3, from: 0, until: 0.4)),
+              f("g0", 0.0, .move(to: 0.4, from: 0, until: 0.4)), f("g2", 0.0, .move(to: 0.5, from: 0, until: 0.4))),
+            // A woman who told it them plain, and a dragon that was there this time.
+            p(.hill, f("g1", 0.1), f("lark", 0.2), f("g0", 0.3), f("person", 0.36, sister, .move(to: 0.58, from: 0.1, until: 0.5)),
+              f("dragon", 0.8, grey, size: 2.2, .sway)),
+            // A lamp at every step, and they are lit.
+            p(.road, f("lamp", 0.06, .light(0.1)), f("lamp", 0.2, .light(0.2)), f("lamp", 0.34, .light(0.3)), f("lamp", 0.48, .light(0.4)),
+              f("lamp", 0.62, .light(0.5)), f("lamp", 0.76, .light(0.6)), f("lamp", 0.9, .light(0.7)),
+              f("g0", -0.04, .move(to: 0.56, from: 0.1, until: 1)), f("lark", -0.12, .move(to: 0.46, from: 0.1, until: 1)),
+              f("g1", -0.2, .move(to: 0.36, from: 0.1, until: 1))),
+        ],
+        "fewer": [
+            // And we won. It's a very short word.
+            p(.hill, f("g1", 0.14, .hop), f("lark", 0.06), f("g0", 0.3, .hop), f("g2", 0.42, .hop),
+              f("dragon", 0.76, grey, size: 2.2, .vanish(0.75))),
+            // A blow, and a blow, and a cheer.
+            p(.hill, f("lark", 0.1), f("g1", 0.3, .hop), f("g0", 0.44, .hop), f("g2", 0.58, .hop)),
+            // The lamp from the door is on a shelf, and she sings the line by herself.
+            p(.hall, f("lark", 0.5, .sway), f("lamp", 0.24, .dark(0))),
+        ],
         "her": [
             // A sword at the front and a prayer at the back, and the one in the middle with the lute.
             p(.road, f("g1", 0.2), f("lark", 0.46, .hop), f("g0", 0.72)),

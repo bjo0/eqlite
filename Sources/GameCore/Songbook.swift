@@ -65,6 +65,9 @@ public struct Song: Identifiable {
     public var after: [String] = []
     /// The guild sings the refrain with her. If the last refrain turns, they keep the old words.
     public var joined = false
+    /// The song this one sings again with its words changed, if any. It may share that song's
+    /// lines, and those of another song that sings the same one again (to-do 105).
+    public var again: String? = nil
 
     /// Whether it gains a verse as the bard gains levels.
     public var grows: Bool { if case .level = call { return true }; return false }
@@ -280,6 +283,68 @@ public enum Songbook {
                  "that the way to be rid of a song you don't like",
                  "is a better one, sung from the start."],
              ], refrain: "And the last word was mine, and came first."),
+
+        // The first song, sung again at the end of chapter XVII, once for each ending (to-do 105).
+        // Where the Elder was asked, everything she used to make up has come true, the last line
+        // changes, and the guild sings the old one over her. Where the Elder was struck, she has
+        // the true great battle she wanted and it is short; the last line stays, and she sings it alone.
+        Song(id: "lit", title: "The Lamps Are Lit", tune: "road", call: .story(.all([.done("opensky"), .flag("end4.asked")])),
+             when: "After the open sky, where the Elder was asked and not fought. Heard in the hall, with the way-lamps lit outside.",
+             wants: "To be believed, for once. It all happened, and she finds that harder to sing than a dragon.",
+             setting: "Sung in the hall with the door open, and a lamp at every step of the ford road.",
+             verses: [
+                ["We went up the hill with the dusk at our heels,",
+                 "and this time the hill was a hill;",
+                 "there were fourteen of us, and I counted them twice,",
+                 "and we stood. That's the word. We stood still."],
+                ["Now the truth of the thing was a walk and a wait",
+                 "and a woman who told it them plain;",
+                 "and a walk and a wait made the whole of the song,",
+                 "so the dragon's come out again."],
+                ["And the road that went dark between here and the ford",
+                 "has a lamp every step, and they're lit;",
+                 "so of all I have sung you, the line that was true",
+                 "wants a word or two changed. This is it:"],
+             ], refrain: "Light the lamps, we are coming home.", turn: "The lamps are lit, and we are home.",
+             before: [
+                "You know this one. I've had to change it. Things kept turning out to be so.",
+                "",
+                "Last verse. I used to say one line of this was true.",
+             ],
+             after: [
+                "I've never had to count before. It's harder than 'a number like that'.",
+                "There was one, this time. It didn't need my help.",
+                "",
+             ], joined: true, again: "lamps"),
+
+        Song(id: "fewer", title: "Light the Lamps, Once More", tune: "road", call: .story(.all([.done("opensky"), .flag("end4.struck")])),
+             when: "After the open sky, where the Elder was struck down. Heard in the hall, with every bell in the valley ringing.",
+             wants: "More of it. She has wanted a true great fight to sing all her life, and it turns out to be short.",
+             setting: "Sung in the hall while the bells ring. The lamp from over the door is down, on a shelf, cleaned.",
+             verses: [
+                ["We went up the hill with the dusk at our heels,",
+                 "and the hill had it coming, I've heard;",
+                 "there were fourteen of us, and I counted them twice,",
+                 "and we won. It's a very short word."],
+                ["Now the truth of the thing was the sky coming down,",
+                 "and a blow, and a blow, and a cheer;",
+                 "and I've wanted a true one for all of my life,",
+                 "and I've got one. It's short. It ends here."],
+                ["But the road does go dark between here and the ford,",
+                 "and the lamp from our door's on a shelf;",
+                 "so the one line that's true I have left as it was,",
+                 "and tonight I will sing it myself:"],
+             ], refrain: "Light the lamps, we are coming home.",
+             before: [
+                "They're ringing every bell in the valley, so I'll be brief. You know this one. I've changed less of it than I meant to.",
+                "For years I've put a dragon in. You'll have noticed.",
+                "Don't join in on the last line. Not tonight. Just hear it.",
+             ],
+             after: [
+                "Three letters. I've held rests longer than that.",
+                "I thought there'd be more of it.",
+                "",
+             ], again: "lamps"),
 
         Song(id: "considering", title: "It Went Well, Considering", tune: "tumble", call: .trialLost,
              when: "A trial lost without a single kill: one new verse each time. Heard in the hall as they come back in.",
@@ -502,6 +567,7 @@ public enum Songbook {
             for talk in [s.before, s.after] where !talk.isEmpty && talk.count != s.verses.count { bad.append("\(s.title): \(talk.count) asides for \(s.verses.count) verses") }
             if s.loose && !s.grows && s.turn != nil { bad.append("\(s.title): loose verses cannot turn the refrain") }
             if case .story(let c) = s.call { for q in quests(in: c) where Story.quest[q] == nil { bad.append("\(s.title): waits on '\(q)', which is no quest") } }
+            if let a = s.again, song[a]?.tune != s.tune || song[a]?.again != nil { bad.append("\(s.title): sings '\(a)' again, which must be a song of its own to the same tune") }
             if s.straight && t.mood != .lament { bad.append("\(s.title): the straight song goes to the lament") }
             for r in [s.refrain] + (s.turn.map { [$0] } ?? []) where !t.shape.refrain.contains(syllables(r)) {
                 bad.append("\(s.title): the refrain has \(syllables(r)) syllables, and \(t.name) takes \(t.shape.refrain): \(r)")
@@ -511,7 +577,7 @@ public enum Songbook {
                 for (line, want) in zip(v, t.shape.lines) {
                     let k = syllables(line)
                     if !want.contains(k) { bad.append("\(s.title), stanza \(n + 1): \(k) syllables where \(t.name) takes \(want): \(line)") }
-                    if !lines.insert(line.lowercased()).inserted { bad.append("line twice: \(line)") }
+                    if !lines.insert(line.lowercased()).inserted && s.again == nil { bad.append("line twice: \(line)") }
                 }
             }
             for line in s.verses.flatMap({ $0 }) + [s.refrain, s.turn ?? ""] + s.before + s.after {

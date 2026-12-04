@@ -26,7 +26,6 @@ takes the next number (107) and goes under the category it fits.
 - 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
 - 101. The victory screen: easier to take in, with icons, speech and a proper layout (Godot front end)
 - 102. The same gear drops again too often: make an item the guild already has less likely to drop again
-- 105. "Light the Lamps" sung again at the end of chapter XVII with its words changed
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, the card's editors, choosing a zone and party, saves and waypoints, songs to read, the ledger and the trial nudges; the song stage, a few battle leftovers and the Windows and Linux builds are still to do)
@@ -1075,6 +1074,12 @@ To do:
 - Check what leans on the present rate: the stash filling, quest rewards against drops, and how
   fast a new recruit catches up.
 
+---
+
+# Done
+
+## Design
+
 ### 105. "Light the Lamps" sung again at the end, with its words changed
 
 Decided with Barry on 4 December 2026, out of to-do 103. Nothing is sung for the story after
@@ -1083,11 +1088,15 @@ chapter XVII (Lit, or Fewer), where the lamp over the Hall door is already the p
 words changed to fit what has happened; the two endings may want different words. Write the
 words and put them to Barry first. About one more song to record (67, 68).
 
----
-
-# Done
-
-## Design
+Built on 4 December 2026. Barry read the words in the chat and said to build both. Two songs of
+three stanzas in `Songbook.swift`, each marked `again: "lamps"` (a new field: such a song may
+share lines with the one it sings again), with asides as in 104 and 106. "The Lamps Are Lit"
+(`lit`) comes where the Elder was asked: what she used to make up has come true, the last line
+turns to "The lamps are lit, and we are home.", and the guild sings the old line over hers.
+"Light the Lamps, Once More" (`fewer`) comes where the Elder was struck: the fight she always
+wanted is short, the last line stays as it was, and she sings it alone. Neither is marked
+straight. Three pictures each in `SongPictures.swift`; `simcheck songs` walks both endings. Not
+watched on the stage in the app. Two more songs to record (67, 68).
 
 ### 106. Spoken asides for "Light the Lamps" and "It Went Well, Considering"
 
