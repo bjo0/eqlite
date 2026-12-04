@@ -214,7 +214,7 @@ struct CharacterDetail: View {
                 }
 
                 HStack(alignment: .top, spacing: 12) {
-                    Panel(title: "Stats — set at creation; gear and buffs raise them from here") {
+                    Panel(title: "Stats") {
                         ForEach(Stat.allCases) { s in
                             HStack {
                                 Text(s.label).font(.system(.body, design: .monospaced)).frame(width: 40, alignment: .leading)

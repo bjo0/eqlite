@@ -568,8 +568,7 @@ Done: a character is made with its 20 points already placed (`Character.autoSpen
 `init`): a caster's go two in three into the stat its mana comes from and the rest into stamina;
 anyone else's go half into strength and half into stamina. That is the rule the test harness has
 always used, so the balance numbers are the ones the game was tuned against. The "+" and "+5"
-buttons are gone, the card's title is always "Stats — set at creation; gear and buffs raise them
-from here", and the yellow "+20" beside a name in the roster is gone. A save that still had points
+buttons are gone, the card's title is just "Stats", and the yellow "+20" beside a name in the roster is gone. A save that still had points
 to place gets them placed the same way when it is loaded; points already placed by hand stay where
 they were put. The ready-made parties of the trials get their points too, which they did not
 before in the app (the harness always gave them).
