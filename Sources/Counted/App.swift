@@ -259,6 +259,20 @@ struct AdventureView: View {
                 }.padding(14)
             }
             VStack(alignment: .leading, spacing: 10) {
+                // The guild hall's "Trial ready" button, for whoever came here another way.
+                ForEach(model.readyTrials.filter { $0.trial.id != scenarioID }.prefix(3), id: \.trial.id) { r in
+                    Button {
+                        scenarioID = r.trial.id; party = r.party.map { $0.id }; fit(r.trial)
+                    } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Label(r.trial.solo ? "Trial ready" : r.trial.seats.count == 2 ? "Duo ready" : "Trio ready", systemImage: "star.fill")
+                            Text(r.trial.name + ": " + r.party.map { $0.name }.joined(separator: " + ")).font(.caption).bold().lineLimit(2)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(MajorButton(primary: true))
+                    .help("Choose \(r.trial.name) and the adventurers for it. Trials are short, teach what a full group never will, and each must be won before rising past its top level.")
+                }
                 Panel(title: "Party for \(scenario.name) — \(party.count)/\(cap)") {
                     if levelCapped { capFigures } else {
                         Text(capLine).font(.caption).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
