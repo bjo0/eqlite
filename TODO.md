@@ -1058,6 +1058,17 @@ the rest for the "New gear" button in the hall. The game marks and explains; it 
 Not checked by hand: the clicks (the pictures were taken by the game, one after a give by key).
 Still open: the Mac game has none of this and keeps its "Equip best" button until it is retired.
 
+Asked for (Barry, 4 December 2026): both the basic display and a cloth doll display.
+
+Built (4 December 2026, Godot only, `Hall.swift`): the Equipment panel has two buttons, List and
+Doll. List is the slot rows as before. Doll shows the adventurer in the middle with a box for each
+slot, six down each side and five beneath (weapon, offhand, ranged, ring, feet), each with the
+slot's picture (those drawn for to-do 101) in the colour of what is worn, the piece's name beside
+it, and a green mark when the stash holds something better that can be worn now. Clicking a box
+opens that one slot underneath, with the same rows as the list (`slotRows`, shared by both).
+Checked in one picture of a new druid with an empty stash (test key `D`); the green mark and the
+clicks are not checked. The choice of view is not kept between runs of the game.
+
 ### 99. Seasons, and a sense of time passing
 
 Asked for (Barry, 4 December 2026): it would be good to bring in a sense of time passing, with

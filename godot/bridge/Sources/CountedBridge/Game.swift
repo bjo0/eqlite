@@ -69,6 +69,9 @@ class Game: Node2D {
     var tallness: [String: Double] = [:]
     /// Slots on the gear panel whose no-better pieces are listed out.
     var openSlots: Set<String> = []
+    /// The gear panel as the doll and not the list, and the slot open under the doll.
+    var gearDoll = false, dollSlot: String?
+    var faces: [ClassKind: ImageTexture] = [:]
     /// The stash piece whose cross has been clicked once.
     var discarding: UInt64?
 
@@ -251,6 +254,7 @@ class Game: Node2D {
             case "c": pickClass(1)
             case "R": recruit()
             case "s": assignKey(.s)
+            case "D": gearDoll = true; dollSlot = "weapon"      // the gear panel as the doll, the weapon slot open
             case "n": if let i = guild.index(of: selected), i + 1 < guild.save.roster.count { selected = guild.save.roster[i + 1].id }
             default: break
             }
