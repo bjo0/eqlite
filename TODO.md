@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (93) and goes under the category it fits.
+takes the next number (94) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 91, 90, 88, 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 93, 91, 90, 88, 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
@@ -45,6 +45,11 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **The level-up gong (93).** Gain a level: is the gong loud and satisfying, as EverQuest's was,
+  or too loud beside the rest? Does it ring long enough? Does each class's own figure over the gong
+  suit the class, and is any of them unpleasant? With several gaining a level on one kill, is the
+  peal (half a second apart) welcome or too much? All fourteen can be heard without playing:
+  `dist/Counted.app/Contents/MacOS/Counted --gongs ~/Desktop/gongs` writes them as sound files.
 - **The group growing (91).** Take one adventurer alone from level 5 to 6 (or two from 10 to 11):
   does the card that ends the fight say the group has grown, and is the line under it about
   recruiting easy to see among the level lines? Back in the Guild Hall, is the yellow plus on
@@ -643,6 +648,32 @@ their head the first time, which is fine if the parent is there for it.
 ---
 
 # Done
+
+## Sound
+
+### 93. A gong for a gained level, one for each class
+
+Asked for (Barry, 3 December 2026): "I think there needs to be a better sound effect when you
+level up. EQ did it with a satisfying and loud gong sound", and then "Maybe each class can get a
+unique level up sound?"
+
+Built. A gained level used to share the small four-note chime of a finished quest. Now it is a
+struck gong, made like every other sound in the game (no sound file): ten partials that are not
+whole multiples of the lowest, each doubled a hair apart so the tail shimmers, a sag in pitch just
+after the blow, a thump and a crack of noise for the mallet, four seconds long and driven into a
+soft ceiling so it is the loudest thing in the game.
+
+Each class has its own (`Audio.levelUp`): the same blow at the class's pitch, deep for those in
+plate and high for the casters, with a short figure over the tail. Warrior: a war drum and steel.
+Cleric: chapel bells. Paladin: a fanfare. Ranger: a bowstring and a horn. Shadow knight: the
+deepest gong and a falling tritone. Druid: a pipe. Monk: a temple block. Bard: a run on the lute.
+Rogue: a blade drawn and two coins. Shaman: a skin drum. Necromancer: two low voices sinking.
+Wizard: a climbing bolt and sparks. Magician: a rush of air and four notes. Enchanter: a shimmer.
+
+When several gain a level on one kill the gongs ring half a second apart, each on a player of its
+own so a busy fight cannot cut one short. `Counted --gongs <folder>` writes all fourteen as sound
+files. Measured for loudness and length only: nobody has listened to them yet, so it is waiting on
+a play-test.
 
 ## Groups
 

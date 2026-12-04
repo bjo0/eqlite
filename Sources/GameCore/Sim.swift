@@ -970,7 +970,7 @@ public final class Simulation {
                 a.refresh(from: c)
                 a.hp = a.effMaxHP * pct / 100
                 say("DING! \(c.name) is now level \(c.level).")
-                fx.append(.text(a.id, "LEVEL \(c.level)!")); fx.append(.sound("ding"))
+                fx.append(.text(a.id, "LEVEL \(c.level)!")); fx.append(.sound("levelup-\(c.cls.rawValue)"))
                 // What the level brought, in a line each: the whole of it is told on the card that ends the fight.
                 for l in c.learned(since: was) {
                     say("\(c.name): \(l.short)")
