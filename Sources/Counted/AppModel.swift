@@ -268,7 +268,14 @@ final class AppModel: ObservableObject {
         for c in sim.resultCharacters() {
             if let i = index(of: c.id) {
                 let old = before[c.id] ?? c.level
-                if c.level > old { levels.append("\(c.name) reached level \(c.level)"); levelled.insert(c.cls) }
+                if c.level > old {
+                    levels.append("\(c.name) reached level \(c.level)"); levelled.insert(c.cls)
+                    // What the levels brought: told here in full, and marked on the adventurer's card until it has been read there.
+                    let got = c.learned(since: old)
+                    for l in got { levels.append("    \(l.headline). \(l.telling)") }
+                    let fresh = got.filter { $0.fresh }.map { $0.id }
+                    if !fresh.isEmpty { save.roster[i].unread = (save.roster[i].unread ?? []).filter { !fresh.contains($0) } + fresh }
+                }
                 save.roster[i].level = c.level
                 save.roster[i].xp = c.xp
                 save.roster[i].skills = c.skills

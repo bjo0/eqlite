@@ -189,6 +189,8 @@ public struct Character: Codable, Identifiable {
     /// Buffs this character keeps up without being asked: ability id -> who gets it.
     /// "*" means everyone who came along; otherwise character names. Optional for old saves.
     public var buffPlan: [String: [String]]?
+    /// Spells and abilities learned out in the world and not yet read about on this adventurer's card (to-do 88).
+    public var unread: [String]?
     /// Left over from when spells had to be memorized. Unused; kept so old saves still load.
     public var benched: [String]?
     /// Set once the script has been offered the "@dots" rule, so removing it by hand sticks.

@@ -762,6 +762,56 @@ if which == "rootflee", let s = World.scenario("tusk1") {
     exit(failed ? 1 : 0)
 }
 
+// simcheck newspells: what a new level brings is told (to-do 88). Every class is walked from level 1
+// to the cap a level at a time: every ability must be announced once as new, at the level the class
+// learns it; every new lasting buff must say where it went, how to cast it and why; and a druid
+// who gains a level in a fight must have the new spell said in the log.
+if which == "newspells", let s = World.scenario("tusk1") {
+    var failed = false, told = 0, ranks = 0, buffs = 0
+    for k in ClassKind.allCases {
+        var seen = Set<String>()
+        for lv in 2...Character.levelCap {
+            let c = Character(name: "X", cls: k, level: lv)
+            for l in c.learned(since: lv - 1) {
+                if l.fresh {
+                    told += 1
+                    if !seen.insert(l.id).inserted || c.learnedAt(l.id) != lv { failed = true; print("newspells: \(k) \(l.id) told at \(lv), learned at \(c.learnedAt(l.id)) -> FAILED") }
+                    if l.what.isEmpty || l.place.isEmpty { failed = true; print("newspells: \(k) \(l.id) says nothing of what it is or where it went -> FAILED") }
+                    if let ab = Abilities.all[l.id], ab.isBuff, !ab.petOnly {
+                        buffs += 1
+                        if l.how.isEmpty { failed = true; print("newspells: \(k) \(l.id) is a buff and does not say how to cast it -> FAILED") }
+                        if l.why.isEmpty { failed = true; print("newspells: \(k) \(l.id) (\(ab.statusKinds.map { $0.rawValue })) is a buff and does not say why -> FAILED") }
+                    }
+                } else { ranks += 1 }
+            }
+        }
+        let due = Set(k.info.abilities.filter { $0.1 > 1 && $0.1 <= Character.levelCap }.map { $0.0 })
+        if seen != due { failed = true; print("newspells: \(k) never told of \(due.subtracting(seen).sorted()) -> FAILED") }
+    }
+    print("newspells: \(told) new abilities told across the fourteen classes (\(buffs) of them buffs, each with how and why), and \(ranks) stronger ranks")
+    let d9 = Character(name: "Fern", cls: .druid, level: 9)
+    for l in d9.learned(since: 8) { print("newspells: a druid reaching 9: \(l.headline). \(l.telling)") }
+    // In a fight: a level 1 druid a hair short of 2 burns a pawn down, and the log says what level 2 brought.
+    var rng = RNG(seed: 3)
+    var d = Character(name: "Fern", cls: .druid, level: 1)
+    d.outfit(level: 3, rng: &rng); d.autoSpend(); d.xp = d.xpToNext - 1
+    let sim = Simulation(scenario: s, party: [d], seed: seed)
+    let me = sim.characters[0]
+    let pawn = sim.actors.filter { $0.tmpl?.key == "pawn" }.min { $0.pos.dist(me.pos) < $1.pos.dist(me.pos) }!
+    sim.enqueue(.control(me.id))
+    for _ in 0..<3000 where me.level < 2 && pawn.alive && sim.outcome == nil {
+        me.hp = me.maxHP; me.mana = me.maxMana
+        if me.cast == nil { sim.enqueue(.cast(me.id, "burn", pawn.id)) }
+        sim.step(0.1)
+    }
+    let said = sim.log.filter { $0.contains("New: ") }
+    for l in said { print("newspells: in the fight: \(l)") }
+    let due = Character(name: "Fern", cls: .druid, level: 2).learned(since: 1).filter { $0.fresh }.count
+    if me.level < 2 || due == 0 || said.count != due { failed = true; print("newspells: the level in the fight was not told -> FAILED") }
+    print(failed ? "newspells: FAILED" : "newspells: all good")
+    exit(failed ? 1 : 0)
+}
+
 // simcheck auto: an ability set to auto-repeat should keep firing on a fighting target, and not on an idle one.
 if which == "auto", let s = World.scenario("tusk1") {
     var rng = RNG(seed: 3)

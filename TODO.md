@@ -8,7 +8,7 @@ takes the next number (90) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 88, 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
@@ -17,7 +17,7 @@ takes the next number (90) and goes under the category it fits.
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
 **Interface**
-- 88. New spells at a new level: say what was learned, what it is for and how to use it (a part to build now; the character explaining it, and plain words, later)
+- 88. New spells at a new level: the telling is built (in the fight, on the card that ends it, on the adventurer's card); the adventurer explaining it in their own voice, plain words and recordings are for later
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
@@ -51,6 +51,11 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   and Circle of Bark and take three or more out: one circle and no Barkskins. Read the green line
   under each in the spell list: does it say plainly what will happen? At 14 to 18 Barkskin is the
   stronger and is cast on each: is paying 60 each for the stronger one what you want there?
+- **New spells told (88).** Gain a level that brings a spell (a druid reaching 9 gets Circle of
+  Bark). Is the line in the fight noticed? On the card that ends the fight, is the telling the
+  right length, and does the how and why for a buff say what you wanted to know? In the Guild
+  Hall, is the yellow "new" on the roster and on the card welcome, and is "Got it" the right way
+  to clear it?
 - **Root and snare (87).** Root something and have somebody else throw a direct damage spell at
   it: the root should break every time, and Edda's note should come up the first time. Root a
   runner: it should turn and fight. Alone as a wizard or druid, root and burn: your own root should
@@ -278,6 +283,33 @@ might want to know how to cast it on yourself (and why)."
   out that has not been looked at yet.
 - To settle when building: a card that stops play or a line that does not; how much is said in a
   fight against afterwards; what is said when several arrive at once (a druid at 9 gets two).
+
+**The part to do now is built** (3 December 2026; `Sources/GameCore/NewSpells.swift`; the choices
+are Claude's and none was put to Barry first):
+- **In the fight**: a line in the log for each thing the level brought ("Fern: New: Root I. Holds
+  a monster in place. ... It is on the numbered bar.") and "NEW: Root I" over the adventurer's
+  head. A line, not a card: nothing stops play.
+- **On the card that ends the fight**, under "Fern reached level 9", the whole of it for each:
+  what it does (the ability's own description), where it has gone (the numbered bar, or the
+  Spells menu for a lasting buff), and for a buff how to cast it (on yourself with nobody picked,
+  on a friend by clicking their face or "Cast on" in the Spells menu, once for everyone if it is a
+  group spell), how to have it kept up (Keep up in the Spells menu, auto-buff in the Guild Hall;
+  Auto-repeat for a short one), and why (who should wear it, by what it does: thorns on whoever
+  is being hit, health and armor on whoever stands in front, and so on).
+- **A stronger rank** of something already known gets one line: its name and what it now costs.
+- **In the Guild Hall**: a yellow "new" beside the adventurer in the roster, "New since you last
+  looked: ..." at the head of Abilities on their card, and each new ability marked with the same
+  where, how and why under it, until "Got it" is clicked. Kept in the save (`Character.unread`).
+- Several at once are simply listed one after another.
+- Nothing is written spell by spell: all of it is put together from what the abilities already
+  say of themselves, so a new spell is told with no more work.
+- `simcheck newspells` walks all fourteen classes from 1 to 50: 157 new abilities each told once
+  at the level it is learned, the 48 buffs each with how and why, 343 stronger ranks; and a
+  druid who gains a level in a fight has it said in the log.
+
+Not seen in the app: the card, the roster mark and the Abilities panel were built and compiled,
+not looked at. Not spoken: none of it has a recording, and being assembled from parts it would
+need one per spell, which is the later part.
 
 **For later:**
 - The adventurer explains the new spell in their own voice (the fourteen of to-do 59), written

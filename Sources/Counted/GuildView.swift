@@ -30,6 +30,11 @@ struct GuildView: View {
                                         Text("\(c.level) \(c.cls.info.name)").font(.caption).foregroundColor(.secondary)
                                     }
                                     Spacer()
+                                    if !(c.unread ?? []).isEmpty {
+                                        Text("new").font(.caption2).bold().foregroundColor(.black)
+                                            .padding(.horizontal, 5).padding(.vertical, 1).background(Capsule().fill(Color.yellow))
+                                            .help("Learned something new while out: it is marked under Abilities on their card.")
+                                    }
                                 }
                                 .padding(6)
                                 .background(model.selected == c.id ? Color.accentColor.opacity(0.3) : Color.clear)
@@ -271,6 +276,14 @@ struct CharacterDetail: View {
                 Panel(title: "Abilities") {
                     Text("Everything you know is ready in a zone. Ticked abilities sit on the numbered bar (the first ten get a key); the rest are in the Spells menu beside it.")
                         .font(.caption).foregroundColor(.secondary)
+                    if !(c.unread ?? []).isEmpty {
+                        HStack {
+                            Text("New since you last looked: " + (c.unread ?? []).compactMap { Abilities.all[$0]?.name }.joined(separator: ", "))
+                                .font(.callout).bold().foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
+                            Spacer()
+                            Button("Got it") { c.unread = nil; model.persist() }
+                        }
+                    }
                     ForEach(c.itemAbilities, id: \.self) { id in
                         if let ab = Abilities.all[id] {
                             VStack(alignment: .leading, spacing: 1) {
@@ -297,8 +310,14 @@ struct CharacterDetail: View {
                                 }
                                 Text("\(lv)").monospacedDigit().frame(width: 22, alignment: .trailing).foregroundColor(.secondary)
                                 VStack(alignment: .leading, spacing: 0) {
-                                    Text(ab.name).bold().foregroundColor(lv <= c.level ? .primary : .secondary)
+                                    let isNew = (c.unread ?? []).contains(id)
+                                    Text(ab.name + (isNew ? "  · new" : "")).bold().foregroundColor(isNew ? .yellow : lv <= c.level ? .primary : .secondary)
                                     Text(ab.desc).font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true)
+                                    // Newly learned: where it has gone, how to use it and why, until "Got it".
+                                    if isNew, let l = c.learned(since: lv - 1).first(where: { $0.id == id }) {
+                                        Text([l.place, l.how, l.why].filter { !$0.isEmpty }.joined(separator: " "))
+                                            .font(.caption).foregroundColor(.yellow.opacity(0.9)).fixedSize(horizontal: false, vertical: true)
+                                    }
                                 }
                                 Spacer()
                                 VStack(alignment: .trailing, spacing: 1) {

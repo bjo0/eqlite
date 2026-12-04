@@ -964,12 +964,18 @@ public final class Simulation {
                 gains.append(alive.count == 1 ? "\(Int(gain))" : "\(c.name) +\(Int(gain))")
                 fx.append(.text(a.id, "+\(Int(gain)) xp"))
             }
+            let was = c.level
             if c.addXP(gain) {
                 let pct = a.hpPct
                 a.refresh(from: c)
                 a.hp = a.effMaxHP * pct / 100
                 say("DING! \(c.name) is now level \(c.level).")
                 fx.append(.text(a.id, "LEVEL \(c.level)!")); fx.append(.sound("ding"))
+                // What the level brought, in a line each: the whole of it is told on the card that ends the fight.
+                for l in c.learned(since: was) {
+                    say("\(c.name): \(l.short)")
+                    if l.fresh { fx.append(.text(a.id, "NEW: \(l.name)")) }
+                }
             } else { a.character = c }
         }
         if living.isEmpty {} else if gains.isEmpty { say("\(t.name) was too easy to teach anyone anything.") }

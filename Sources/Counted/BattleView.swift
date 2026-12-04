@@ -786,7 +786,14 @@ struct SummaryView: View {
                 .frame(maxWidth: 440, alignment: .leading)
                 .padding(.vertical, 4)
             }
-            ForEach(s.levels, id: \.self) { Text($0).font(.callout).foregroundColor(.green) }
+            ForEach(s.levels, id: \.self) { l in
+                // A line set in is what a level brought: said smaller, and wrapped, under the level itself.
+                if l.hasPrefix("    ") {
+                    Text(l.dropFirst(4)).font(.caption).foregroundColor(.white.opacity(0.85))
+                        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: 440, alignment: .leading)
+                } else { Text(l).font(.callout).foregroundColor(.green) }
+            }
             Text("\(s.kills) monsters slain").font(.caption).foregroundColor(.secondary)
             if !s.loot.isEmpty {
                 Text("Loot sent to the stash").font(.caption).foregroundColor(.secondary)
