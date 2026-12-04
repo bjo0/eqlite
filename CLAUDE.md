@@ -5,10 +5,11 @@
   unless asked.
 - To-dos live in `TODO.md`. Items keep their number; a finished one moves under "Done" with a note
   of what was built.
-- When a task is finished and committed, tell Barry about it out loud too:
-  `scripts/say.py "..."` (a Gemini voice; needs `GEMINI_API_KEY`). Keep it to two to four plain
-  spoken sentences — what changed and anything he should try or decide — with no file paths,
-  code or markdown. It is in addition to the written answer, not instead of it.
+- When a task is finished and committed, ask Barry (AskUserQuestion) whether he wants a spoken
+  explainer of it; never play one unasked. On a yes, run `scripts/say.py "..."` (a Gemini voice;
+  needs `GEMINI_API_KEY`): two to four plain spoken sentences — what changed and anything he
+  should try or decide — with no file paths, code or markdown. It is in addition to the written
+  answer, not instead of it.
 - `swift build -c release` builds everything; `.build/release/simcheck` is the headless test
   harness (`simcheck all`, `simcheck story`, `simcheck <scenario> "" <seed> <minutes> --party WAR,CLR,...`).
 - When the work reaches a pause point (a task just committed, or only a long background job left to

@@ -87,7 +87,7 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 > /dev/null
           export COUNTED_ENGINE_FLAGS="--rendering-driver opengl3 --audio-driver Dummy"
           mkdir -p shots
-          run() { timeout 180 xvfb-run -a -s "-screen 0 1280x800x24" dist/godot/Counted-linux/Counted.sh "$@" 2>&1 | grep -v 'RID\|   at: ' | tail -20; }
+          run() { timeout 180 xvfb-run -a -s "-screen 0 1280x800x24" dist/godot/Counted-linux/Counted.sh "$@" > shots/out.txt 2>&1 || echo "ended with $?" >> shots/out.txt; grep -v 'RID\|   at: ' shots/out.txt | tail -12 | tee shots/tail.txt; echo "::notice title=linux $1 $2::$(tr '\n' '~' < shots/tail.txt | sed 's/~/%0A/g')"; }
           run --hall --saves "$PWD/shots/saves" --mute --shot "$PWD/shots/linux-hall.png" 4
           run --hall --saves "$PWD/shots/saves" --mute --press xr --shot "$PWD/shots/linux-recruit.png" 4
           run tusk1 --mute --press ta --shot "$PWD/shots/linux-battle.png" 8
@@ -98,7 +98,7 @@ jobs:
         run: |
           export COUNTED_ENGINE_FLAGS="--rendering-driver opengl3 --audio-driver Dummy"
           mkdir -p shots
-          run() { timeout 180 dist/godot/Counted-windows/Counted.sh "$@" 2>&1 | grep -v 'RID\|   at: ' | tail -20; }
+          run() { timeout 180 dist/godot/Counted-windows/Counted.sh "$@" > shots/out.txt 2>&1 || echo "ended with $?" >> shots/out.txt; grep -v 'RID\|   at: ' shots/out.txt | tail -12 | tee shots/tail.txt; echo "::notice title=windows $1 $2::$(tr '\n' '~' < shots/tail.txt | sed 's/~/%0A/g')"; }
           run --hall --saves "$(cygpath -w "$PWD/shots/saves")" --mute --shot "$(cygpath -w "$PWD/shots/windows-hall.png")" 4
           run --hall --saves "$(cygpath -w "$PWD/shots/saves")" --mute --press xr --shot "$(cygpath -w "$PWD/shots/windows-recruit.png")" 4
           run tusk1 --mute --press ta --shot "$(cygpath -w "$PWD/shots/windows-battle.png")" 8
@@ -108,7 +108,7 @@ jobs:
         continue-on-error: true
         run: |
           mkdir -p shots
-          run() { dist/godot/Counted-macos/Counted.command "$@" 2>&1 | grep -v 'RID\|   at: ' | tail -20; }
+          run() { dist/godot/Counted-macos/Counted.command "$@" > shots/out.txt 2>&1 || echo "ended with $?" >> shots/out.txt; grep -v 'RID\|   at: ' shots/out.txt | tail -12 | tee shots/tail.txt; echo "::notice title=macos $1 $2::$(tr '\n' '~' < shots/tail.txt | sed 's/~/%0A/g')"; }
           run --hall --saves "$PWD/shots/saves" --mute --shot "$PWD/shots/macos-hall.png" 4
           run tusk1 --mute --press ta --shot "$PWD/shots/macos-battle.png" 8
           ls -l shots

@@ -133,7 +133,12 @@ class Game: Node2D {
         top.paint = { [unowned self] in self.paintPopup() }
         addChild(node: top)
         addChild(node: music); addChild(node: voicePlayer)
-        assetRoot = ProjectSettings.globalizePath("res://").trimmingCharacters(in: CharacterSet(charactersIn: "/")).split(separator: "/").dropLast().reduce("") { $0 + "/" + $1 } + "/Assets"
+        // The folder above the project's. On Windows the path starts with a drive ("D:/..."), so
+        // nothing is put in front of it; elsewhere it starts with "/" and keeps it.
+        var above = ProjectSettings.globalizePath("res://")
+        while above.hasSuffix("/") { above.removeLast() }
+        if let cut = above.lastIndex(of: "/") { above = String(above[..<cut]) }
+        assetRoot = above + "/Assets"
         home()
         greet()
     }

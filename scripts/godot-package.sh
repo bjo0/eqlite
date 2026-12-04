@@ -76,13 +76,16 @@ exec "$here/engine/godot" ${COUNTED_ENGINE_FLAGS:-} --path "$here/game" -- "$@"
 EOF
         chmod +x "$OUT/Counted.sh"; RUN="$OUT/Counted.sh" ;;
     windows)
-        cp "$GODOT" "$OUT/engine/godot.exe"
-        # The plain engine beside the console one, if it is there: it opens no black window behind the game.
-        plain="${GODOT/_console/}"
-        [[ "$plain" != "$GODOT" && -f "$plain" ]] && cp "$plain" "$OUT/engine/godot-window.exe"
-        printf '@echo off\r\nif exist "%%~dp0engine\\godot-window.exe" (start "" "%%~dp0engine\\godot-window.exe" %%COUNTED_ENGINE_FLAGS%% --path "%%~dp0game" -- %%*) else ("%%~dp0engine\\godot.exe" %%COUNTED_ENGINE_FLAGS%% --path "%%~dp0game" -- %%*)\r\n' > "$OUT/Counted.bat"
-        # For scripts: runs the console engine and waits for it.
-        printf '#!/bin/bash\nhere="$(cd "$(dirname "$0")" && pwd)"\nexec "$here/engine/godot.exe" ${COUNTED_ENGINE_FLAGS:-} --path "$here/game" -- "$@"\n' > "$OUT/Counted.sh"
+        # Both of Godot's programs under their own names: the console one only starts the plain
+        # one, and finds it by its own name with "_console" taken off, so neither may be renamed.
+        con="$(basename "$GODOT")"; win="${con/_console/}"
+        cp "$GODOT" "$OUT/engine/$con"
+        [[ "$win" != "$con" && -f "$(dirname "$GODOT")/$win" ]] && cp "$(dirname "$GODOT")/$win" "$OUT/engine/$win"
+        [[ -f "$OUT/engine/$win" ]] || win="$con"
+        # Double-clicked: the plain engine, which opens no black window behind the game.
+        printf '@echo off\r\nstart "" "%%~dp0engine\\%s" %%COUNTED_ENGINE_FLAGS%% --path "%%~dp0game" -- %%*\r\n' "$win" > "$OUT/Counted.bat"
+        # For scripts: runs the console engine, which waits for the game and passes on what it prints.
+        printf '#!/bin/bash\nhere="$(cd "$(dirname "$0")" && pwd)"\nexec "$here/engine/%s" ${COUNTED_ENGINE_FLAGS:-} --path "$here/game" -- "$@"\n' "$con" > "$OUT/Counted.sh"
         chmod +x "$OUT/Counted.sh"; RUN="$OUT/Counted.bat" ;;
 esac
 
