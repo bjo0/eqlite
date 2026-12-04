@@ -16,9 +16,6 @@ takes the next number (90) and goes under the category it fits.
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
-**Interface**
-- 88. New spells at a new level: the telling is built (in the fight, on the card that ends it, on the adventurer's card); the adventurer explaining it in their own voice, plain words and recordings are for later
-
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
 
@@ -34,6 +31,7 @@ takes the next number (90) and goes under the category it fits.
 - 68. Record the songbook and play it in the game (66 is done; after 67; 50,000 to 60,000 credits)
 - 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn (still to be written; about 1,000 credits to record)
 - 82. Record the "In plain words" explanations (for the reset after January's, about 2 February 2027; 255 texts, 57,400 characters, so 25,000 to 57,000 credits)
+- 88. New spells at a new level: the telling is built and shown; what is left is the adventurer explaining it in their own voice, plain words, and the recordings (to be written first; not yet counted)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -263,62 +261,6 @@ seventh-per-capped-adventurer boost count against a cap that moves, and whether 
 rank carries over or starts again. The story for both is designed in `docs/world.md` ("Sathrene, level
 55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
 
-## Interface
-
-### 88. Tell the player about the spells a new level brings
-
-Asked for (Barry, 3 December 2026): "when you level up and get new spells, the game should tell
-you about them. there should be something we do now, and something we defer to later (the
-character explaining it to you), 'in plain words' versions, etc. When you get a new buff you
-might want to know how to cast it on yourself (and why)."
-
-**To do now** (no recording, no new writing by hand for every spell):
-- When an adventurer gains a level that brings a spell or ability (`ClassInfo.abilities`, and a
-  new rank of one already known from `SpellLadders.swift`), say so where the level is announced:
-  the name, what it does (the ability's own description), and where it has gone, since a lasting
-  buff goes to the Spells menu and not the numbered bar (`barByDefault`).
-- For a buff, how to use it and why: cast it on yourself or on someone, or set it to be kept up
-  (the buff planner, "auto-buff"), and what it is good for in a fight.
-- The same on coming home, on the adventurer's card in the Guild Hall, for anything learned while
-  out that has not been looked at yet.
-- To settle when building: a card that stops play or a line that does not; how much is said in a
-  fight against afterwards; what is said when several arrive at once (a druid at 9 gets two).
-
-**The part to do now is built** (3 December 2026; `Sources/GameCore/NewSpells.swift`; the choices
-are Claude's and none was put to Barry first):
-- **In the fight**: a line in the log for each thing the level brought ("Fern: New: Root I. Holds
-  a monster in place. ... It is on the numbered bar.") and "NEW: Root I" over the adventurer's
-  head. A line, not a card: nothing stops play.
-- **On the card that ends the fight**, under "Fern reached level 9", the whole of it for each:
-  what it does (the ability's own description), where it has gone (the numbered bar, or the
-  Spells menu for a lasting buff), and for a buff how to cast it (on yourself with nobody picked,
-  on a friend by clicking their face or "Cast on" in the Spells menu, once for everyone if it is a
-  group spell), how to have it kept up (Keep up in the Spells menu, auto-buff in the Guild Hall;
-  Auto-repeat for a short one), and why (who should wear it, by what it does: thorns on whoever
-  is being hit, health and armor on whoever stands in front, and so on).
-- **A stronger rank** of something already known gets one line: its name and what it now costs.
-- **In the Guild Hall**: a yellow "new" beside the adventurer in the roster, "New since you last
-  looked: ..." at the head of Abilities on their card, and each new ability marked with the same
-  where, how and why under it, until "Got it" is clicked. Kept in the save (`Character.unread`).
-- Several at once are simply listed one after another.
-- Nothing is written spell by spell: all of it is put together from what the abilities already
-  say of themselves, so a new spell is told with no more work.
-- `simcheck newspells` walks all fourteen classes from 1 to 50: 157 new abilities each told once
-  at the level it is learned, the 48 buffs each with how and why, 343 stronger ranks; and a
-  druid who gains a level in a fight has it said in the log.
-
-Not seen in the app: the card, the roster mark and the Abilities panel were built and compiled,
-not looked at. Not spoken: none of it has a recording, and being assembled from parts it would
-need one per spell, which is the later part.
-
-**For later:**
-- The adventurer explains the new spell in their own voice (the fourteen of to-do 59), written
-  for each class and level, with acting direction and a recording when there are credits.
-- "In plain words" for each (to-do 80), and those recorded with the rest (to-do 82).
-- A try-it moment: the first time the new spell would have helped and was not used, a word about it.
-
----
-
 ## Platforms
 
 ### 79. Run on Windows and Linux as well as macOS
@@ -461,6 +403,58 @@ screen, the start of a new playthrough, outside the game), and whether it is spo
 What it has to draw on is written down: the aims in to-do 72, the fourteen ways of acting in to-do
 70 (`simcheck afterwords ways`), and the story in `docs/world.md`. About 150 words at the
 narrator's pace; recording it waits on credits like the rest.
+
+### 88. Tell the player about the spells a new level brings
+
+Asked for (Barry, 3 December 2026): "when you level up and get new spells, the game should tell
+you about them. there should be something we do now, and something we defer to later (the
+character explaining it to you), 'in plain words' versions, etc. When you get a new buff you
+might want to know how to cast it on yourself (and why)."
+
+**To do now** (no recording, no new writing by hand for every spell):
+- When an adventurer gains a level that brings a spell or ability (`ClassInfo.abilities`, and a
+  new rank of one already known from `SpellLadders.swift`), say so where the level is announced:
+  the name, what it does (the ability's own description), and where it has gone, since a lasting
+  buff goes to the Spells menu and not the numbered bar (`barByDefault`).
+- For a buff, how to use it and why: cast it on yourself or on someone, or set it to be kept up
+  (the buff planner, "auto-buff"), and what it is good for in a fight.
+- The same on coming home, on the adventurer's card in the Guild Hall, for anything learned while
+  out that has not been looked at yet.
+- To settle when building: a card that stops play or a line that does not; how much is said in a
+  fight against afterwards; what is said when several arrive at once (a druid at 9 gets two).
+
+**The part to do now is built** (3 December 2026; `Sources/GameCore/NewSpells.swift`; the choices
+are Claude's and none was put to Barry first):
+- **In the fight**: a line in the log for each thing the level brought ("Fern: New: Root I. Holds
+  a monster in place. ... It is on the numbered bar.") and "NEW: Root I" over the adventurer's
+  head. A line, not a card: nothing stops play.
+- **On the card that ends the fight**, under "Fern reached level 9", the whole of it for each:
+  what it does (the ability's own description), where it has gone (the numbered bar, or the
+  Spells menu for a lasting buff), and for a buff how to cast it (on yourself with nobody picked,
+  on a friend by clicking their face or "Cast on" in the Spells menu, once for everyone if it is a
+  group spell), how to have it kept up (Keep up in the Spells menu, auto-buff in the Guild Hall;
+  Auto-repeat for a short one), and why (who should wear it, by what it does: thorns on whoever
+  is being hit, health and armor on whoever stands in front, and so on).
+- **A stronger rank** of something already known gets one line: its name and what it now costs.
+- **In the Guild Hall**: a yellow "new" beside the adventurer in the roster, "New since you last
+  looked: ..." at the head of Abilities on their card, and each new ability marked with the same
+  where, how and why under it, until "Got it" is clicked. Kept in the save (`Character.unread`).
+- Several at once are simply listed one after another.
+- Nothing is written spell by spell: all of it is put together from what the abilities already
+  say of themselves, so a new spell is told with no more work.
+- `simcheck newspells` walks all fourteen classes from 1 to 50: 157 new abilities each told once
+  at the level it is learned, the 48 buffs each with how and why, 343 stronger ranks; and a
+  druid who gains a level in a fight has it said in the log.
+
+Not seen in the app: the card, the roster mark and the Abilities panel were built and compiled,
+not looked at. Not spoken: none of it has a recording, and being assembled from parts it would
+need one per spell, which is the later part.
+
+**For later** (moved here on 3 December 2026 at Barry's word, since what is left ends in recordings):
+- The adventurer explains the new spell in their own voice (the fourteen of to-do 59), written
+  for each class and level, with acting direction and a recording when there are credits.
+- "In plain words" for each (to-do 80), and those recorded with the rest (to-do 82).
+- A try-it moment: the first time the new spell would have helped and was not used, a word about it.
 
 ## Design
 
