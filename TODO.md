@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (82) and goes under the category it fits.
+takes the next number (83) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -29,6 +29,7 @@ takes the next number (82) and goes under the category it fits.
 - 69. A lute figure for each bard song in a fight (a few hundred credits)
 - 68. Record the songbook and play it in the game (66 is done; after 67; 50,000 to 60,000 credits)
 - 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn (still to be written; about 1,000 credits to record)
+- 82. Record the "In plain words" explanations (for the reset after January's, about 2 February 2027; 255 texts, 57,400 characters, so 25,000 to 57,000 credits)
 
 **Leftovers from finished items** (pick up only if wanted)
 - 2. Challenges: a play-through of the trials, most of which the test script cannot judge
@@ -268,6 +269,26 @@ them: 62 first (it finishes work already begun), then the test in 67, which deci
 From to-do 65. The 393 lines the adventurers say after a fight are written and directed, and none
 is recorded: `scripts/voices.py plan --only remarks` counts 20,361 characters. The game already
 plays a remark's recording when there is one.
+
+### 82. Record the "In plain words" explanations (the February 2027 credits)
+
+Barry, 3 December 2026: "voiceovers for all the 'in plain words' stuff", probably for the February
+reset, since January's credits are spoken for by the items above.
+
+From to-do 80. The plain words are shown and never spoken: 255 of them, written with `.plain("…")`
+in `Sources/GameCore` (`Story.swift`, `StoryContent.swift`, `StoryWeave.swift`, `StoryAct4.swift`,
+`TrialScenes.swift`, `ZonesEpic.swift`), 57,392 characters in all. The two rates seen so far
+(to-do 62 at about 0.44 credits a character, to-do 74 at about one) put that between 25,000 and
+57,000 credits, so it may be most of a month by itself.
+
+- Decide whose voice reads them. One voice for all of them (the narrator, or a new plain-spoken
+  one) keeps them apart from the card's own words; the speaker's own voice does not.
+- Teach `scripts/voices.py` to find the `.plain` texts (a `--only plain`), give them acting
+  directions in `Assets/Voice/acting.txt`, and run `plan` for the real count before `make`.
+- In the game: opening "In plain words" speaks the text, it stops what the card was saying, and
+  "Hear it again" has a way to repeat it. A text with no recording yet is shown and not spoken.
+- `simcheck story` should then fail on a plain-words text with no recording, as it does for one
+  that is missing.
 
 ### 62. Re-record the last 87 directed lines (on or after 3 January 2027)
 
