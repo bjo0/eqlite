@@ -9,7 +9,9 @@
   explainer of it; never play one unasked. On a yes, run `scripts/say.py "..."` (a Gemini voice;
   needs `GEMINI_API_KEY`): two to four plain spoken sentences — what changed and anything he
   should try or decide — with no file paths, code or markdown. It is in addition to the written
-  answer, not instead of it.
+  answer, not instead of it. Do not play it aloud: run the script with `--no-play`, then open the
+  recording in a player (`open -a "QuickTime Player" ~/Library/Caches/eqlite-say/last.wav`) so
+  Barry can start it when he is ready.
 - `swift build -c release` builds everything; `.build/release/simcheck` is the headless test
   harness (`simcheck all`, `simcheck story`, `simcheck <scenario> "" <seed> <minutes> --party WAR,CLR,...`).
 - When the work reaches a pause point (a task just committed, or only a long background job left to
