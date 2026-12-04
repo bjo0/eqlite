@@ -880,6 +880,49 @@ if which == "auto", let s = World.scenario("tusk1") {
 }
 
 // simcheck loot: how often is generated gear class-locked, and can anyone always use it?
+// simcheck repeats [zone ...]: to-do 102. Each zone is run eight times in a row by a guild that keeps
+// everything it finds; counted per run are the pieces that dropped, those the guild already had
+// (same name, same level or better), and those that were the same piece twice in the one run. Done
+// once with repeats dropping as freely as anything, and once with the rule in force.
+if which == "repeats" {
+    let asked = args.dropFirst(2).filter { World.scenario($0) != nil }
+    let zones = asked.isEmpty ? ["tusk1", "tusk2", "tusk3", "ember1", "ember2", "ember3"] : Array(asked)
+    let rule = Simulation.repeatKeep
+    print("repeats: per run, over 8 runs in a row; rule keeps \(Int(rule * 100))% of repeats")
+    for z in zones {
+        guard let s = World.scenario(z) else { continue }
+        var line = String(format: "repeats: %-8@", z)
+        for keep in [1.0, rule] {
+            Simulation.repeatKeep = keep
+            var held: [String: Int] = [:]
+            var pieces = 0, had = 0, twice = 0, cut = 0, kills = 0
+            for n in 0..<8 {
+                let lvl = (s.levels.lowerBound + s.levels.upperBound + 1) / 2
+                var party = makeParty(level: lvl, size: GroupRules.cap(for: s, topLevel: lvl))
+                if !party.contains(where: { $0.cls == .monk }) { party[0].rules.insert(Rule(.partyRested, 60, Special.pull), at: 0) }
+                let sim = Simulation(scenario: s, party: party, seed: UInt64(100 + n))
+                sim.held = held
+                sim.enqueue(.mode(.hold))
+                var steps = 0
+                while sim.outcome == nil && steps < 24000 { sim.step(0.1); steps += 1 }
+                var seen: [String: Int] = [:]
+                for it in sim.loot {
+                    pieces += 1
+                    if (held[it.name] ?? 0) >= it.level { had += 1 } else if (seen[it.name] ?? 0) >= it.level { twice += 1 }
+                    seen[it.name] = max(seen[it.name] ?? 0, it.level)
+                }
+                if sim.outcome != .defeat { for it in sim.loot { held[it.name] = max(held[it.name] ?? 0, it.level) } }
+                cut += sim.repeatsCut; kills += sim.kills
+            }
+            line += String(format: "  | keep %3.0f%%: kills %5.1f  pieces %5.1f  already held %4.1f  twice in a run %4.1f  new %4.1f  turned down %4.1f",
+                           keep * 100, Double(kills) / 8, Double(pieces) / 8, Double(had) / 8, Double(twice) / 8, Double(pieces - had - twice) / 8, Double(cut) / 8)
+        }
+        Simulation.repeatKeep = rule
+        print(line)
+    }
+    exit(0)
+}
+
 if which == "loot" {
     var rng = RNG(seed: seed)
     for (label, rarity, owner) in [("common", 0, nil), ("magic", 1, nil), ("rare", 2, nil), ("named drop", 2, "Vorg")] as [(String, Int, String?)] {

@@ -259,6 +259,11 @@ public final class Simulation {
     /// Parting them takes a lull. Further apart than this, the one hit can be led away.
     public static var fireReach = 3.0
     public var loot: [Item] = []
+    /// What the guild holds when the run sets out (worn or in the stash): each name at its best level.
+    public var held: [String: Int] = [:]
+    /// The chance that a piece already held drops all the same.
+    public static var repeatKeep = 0.65
+    public private(set) var repeatsCut = 0
     /// Levers, doors, inscriptions and the like, and the puzzles made of them (see SimProps.swift).
     public internal(set) var props: [Prop] = []
     public internal(set) var puzzles: [Puzzle] = []
@@ -995,14 +1000,26 @@ public final class Simulation {
         }
         if living.isEmpty {} else if gains.isEmpty { say("\(t.name) was too easy to teach anyone anything.") }
         else { say(alive.count == 1 ? "You gain \(gains[0]) experience." : "Experience: " + gains.joined(separator: ", ")) }
-        if let drops = Loot.roll(t.key, level: t.level, rng: &rng) {
+        if let rolled = Loot.roll(t.key, level: t.level, rng: &rng) {
             // Each kind of monster has its own table: see LootTables.swift.
+            let drops = rolled.filter(keepDrop)
             for it in drops { loot.append(it); say("Loot: \(it.name)") }
             if !drops.isEmpty { fx.append(.sound("loot")) }
         } else if rng.chance(0.2) {
             let it = Item.generate(level: t.level, rarity: 0, rng: &rng)
-            loot.append(it); say("Loot: \(it.name)"); fx.append(.sound("loot"))
+            if keepDrop(it) { loot.append(it); say("Loot: \(it.name)"); fx.append(.sound("loot")) }
         }
+    }
+
+    /// To-do 102: a piece the guild already has, or that has already dropped on this run, is less
+    /// likely to drop again; when it does not, nothing drops in its place. "Already has" is the
+    /// same name at the same level or better, so a stronger one of the same name drops as ever.
+    func keepDrop(_ it: Item) -> Bool {
+        let have = max(held[it.name] ?? 0, loot.filter { $0.name == it.name }.map { $0.level }.max() ?? 0)
+        guard have >= it.level, Simulation.repeatKeep < 1 else { return true }
+        if rng.chance(Simulation.repeatKeep) { return true }
+        repeatsCut += 1
+        return false
     }
 
     /// What a death costs: this share of the current level's experience, above this level.

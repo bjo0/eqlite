@@ -1150,6 +1150,32 @@ To do:
 - Check what leans on the present rate: the stash filling, quest rewards against drops, and how
   fast a new recruit catches up.
 
+Built on 4 December 2026, in the rules, so both front ends have it. A run is told what the guild
+holds when it sets out (worn or in the stash: `Simulation.held`, each name at its best level). A
+piece that drops from a kill and is already held, or has already dropped on this run, drops only
+65 times in 100 (`Simulation.repeatKeep`, one number); otherwise nothing drops in its place.
+"The same item" is the same name at the same level or better, so a stronger one of the same name
+drops as ever. First-time drops, trial and quest rewards, chests and stolen goods are untouched.
+Measured with `simcheck repeats [zone ...]`: eight runs in a row by a guild that keeps everything
+(the worst case for repeats), pieces per run, before and after:
+
+| zone | pieces | already held | twice in a run | new |
+|---|---|---|---|---|
+| tusk1 | 2.9 to 2.9 | 0.1 to 0.0 | 0.5 to 0.4 | 2.2 to 2.5 |
+| tusk3 | 3.8 to 5.1 | 1.1 to 1.9 | 0.4 to 0.4 | 2.2 to 2.9 |
+| mire2 | 4.2 to 6.5 | 1.1 to 1.6 | 0.6 to 0.5 | 2.5 to 4.4 |
+| ember1 | 23.0 to 19.1 | 13.5 to 8.4 | 1.1 to 0.6 | 8.4 to 10.1 |
+| ember2 | 26.5 to 17.1 | 18.4 to 10.9 | 2.8 to 1.0 | 5.4 to 5.2 |
+| rime1 | 12.2 to 9.5 | 6.9 to 4.8 | 1.1 to 0.5 | 4.2 to 4.2 |
+
+The small zones are noise: the rule changes the dice, so those runs went differently and killed
+more (tusk3 7.0 kills to 9.2, mire2 14.4 to 17.9). In the long zones, where most of what drops is
+a repeat, the total falls by a fifth to a third and new pieces stay as they were. At 50 in 100
+the total in those zones halved, which is more than "a bit". What leans on it: the stash fills
+more slowly; rewards are unchanged; a second adventurer who wants the piece the first one wears
+waits longer for it, since worn pieces count as held. For Barry to decide: whether 65 is right,
+and whether worn pieces should count.
+
 ---
 
 # Done

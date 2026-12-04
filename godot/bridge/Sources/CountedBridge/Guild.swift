@@ -248,6 +248,7 @@ final class Guild {
         keepSettings()
         before = Dictionary(uniqueKeysWithValues: chars.map { ($0.id, $0.level) })
         let sim = Simulation(scenario: s, party: chars, outside: Set(helpers), seed: UInt64(Date().timeIntervalSince1970), quests: save.story ?? QuestLog())
+        for it in save.stash + save.roster.flatMap({ $0.gear.values }) { sim.held[it.name] = max(sim.held[it.name] ?? 0, it.level) }
         sim.xpBoost = xpBoost
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
         return sim
