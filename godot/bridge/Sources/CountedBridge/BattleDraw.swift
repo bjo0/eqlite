@@ -255,9 +255,9 @@ extension Battle {
                                  color: stab ? Color(r: 0.3, g: 1, b: 0.4, a: 0.95) : grey(1, 0.6))
         }
         if isMob && a.tmpl != nil { l.text("\(a.level)", x + r * 1.3, y + r * 1.1 + 3, 9, grey(1), outline: true) }
-        // One small pip over the health bar for each spell on them: green helps, any other colour harms.
+        // A small picture over the head for each spell on them: green helps, any other colour harms.
         let ms = Array(marks(a).prefix(9))
-        if a.isCharacter || a.named { l.text(a.name, x, y - r * 1.95 - (ms.isEmpty ? 10 : 16), 9, a.named ? yellow : grey(1, 0.85), .center, outline: true) }
+        if a.isCharacter || a.named { l.text(a.name, x, y - r * 1.95 - 10, 9, a.named ? yellow : grey(1, 0.85), .center, outline: true) }
         // Health sits clear above the head; the cast bar sits below the feet, well away from it.
         let share = max(0, min(1, a.hp / max(1, a.effMaxHP)))
         let hy = y - r * 1.95 - 5
@@ -273,11 +273,12 @@ extension Battle {
             l.box(x - 20, cy - 3.5, 40, 7, grey(0, 0.8))
             l.box(x - 19, cy - 2.5, 38 * rec, 5, Color(r: 1, g: 0.62, b: 0.15, a: 1))
         }
-        var px = x - Double(ms.count) * 2.5 + 0.5
+        var px = x - Double(ms.count) * 5
+        let py = hy - (a.isCharacter || a.named ? 26 : 14)
         for m in ms {
-            l.box(px - 0.5, hy - 9.5, 5, 5, grey(0, 0.85))
-            l.box(px + 0.5, hy - 8.5, 3, 3, markColor(m).faded(m.left < 8 && Int(clock * 3) % 2 == 0 ? 0.3 : 1))
-            px += 5
+            l.box(px, py, 9, 9, grey(0, 0.8))
+            icon(l, m.kind, px + 1, py + 1, 1, markColor(m).faded(m.left < 8 && Int(clock * 3) % 2 == 0 ? 0.3 : 1))
+            px += 10
         }
         var tags: [String] = []
         if a.feigned { tags.append("FEIGN") }
@@ -285,7 +286,6 @@ extension Battle {
         if a.ducking { tags.append("DUCK") }
         if a.hidden { tags.append("HIDDEN") }
         if a.sneaking { tags.append("SNEAK") }
-        for k in [StatusKind.mez, .stun, .root, .snare, .fear, .charm, .lull, .slow, .dot] where a.has(k) { tags.append(k.short) }
         if a.ai == .fleeing { tags.append("FLEE") }
         l.text(tags.joined(separator: " "), x, y + r * 1.45 + 24, 8, cyan, .center, outline: true)
     }
