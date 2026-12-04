@@ -21,13 +21,21 @@ extension Battle {
         if let m = e as? InputEventMouseButton, m.pressed {
             let p = Vec2(Double(m.position.x), Double(m.position.y))
             switch m.buttonIndex {
-            case .wheelUp: zoomBy(1.08)
-            case .wheelDown: zoomBy(1 / 1.08)
+            case .wheelUp, .wheelDown:
+                let up = m.buttonIndex == .wheelUp
+                // Over the open spell list the wheel moves the list, not the view.
+                if spellsOpen && p.x >= spellRect.x && p.x < spellRect.x + spellRect.w && p.y >= spellRect.y && p.y < spellRect.y + spellRect.h { spellScroll += up ? -1 : 1 }
+                else { zoomBy(up ? 1.08 : 1 / 1.08) }
             case .left:
                 if note != nil { note = nil; return }
                 if let h = hits.last(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) { h.act(); return }
                 if m.ctrlPressed { rightDown(p) } else { leftDown(p, shift: m.shiftPressed) }
-            case .right: rightDown(p)
+            case .right:
+                // A bar button: its menu. Anywhere else with a menu open: just close it.
+                if let b = barRects.first(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) {
+                    let same = barMenu == b.id
+                    closeMenus(); barMenu = same ? nil : b.id
+                } else if menuOpen { closeMenus() } else { rightDown(p) }
             default: break
             }
             return
@@ -82,8 +90,14 @@ extension Battle {
     }
 
     func cast(_ index: Int) {
-        guard let a = controlled, index < a.bar.count, let ab = Abilities.all[a.bar[index]] else { return }
-        let id = a.bar[index]
+        guard let a = controlled, index < a.bar.count else { return }
+        cast(id: a.bar[index])
+    }
+
+    /// Cast by ability: from the bar, or from the spell menu (where there is no pointer to aim with).
+    func cast(id: String, on explicit: ActorID? = nil) {
+        guard let a = controlled, let ab = Abilities.all[id] else { return }
+        if let t = explicit { armed = nil; sim.enqueue(.cast(a.id, id, t)); return }
         if ab.target == .enemy || ab.target == .targetAE {
             // Monster under the cursor, else the current target, else wait for a click.
             let pick = [hoverActor(), sim.actor(a.target)].compactMap { $0 }.first { $0.alive && sim.hostile(a, $0) }
@@ -177,7 +191,7 @@ extension Battle {
         case .tab: nextTarget(); return
         case .f8: targetNearest(); return
         case .escape:       // cancel a pending ability first, else drop target
-            if armed != nil { armed = nil } else if let a = controlled { sim.enqueue(.target(a.id, nil)) }
+            if menuOpen { closeMenus() } else if armed != nil { armed = nil } else if let a = controlled { sim.enqueue(.target(a.id, nil)) }
             return
         default: break
         }

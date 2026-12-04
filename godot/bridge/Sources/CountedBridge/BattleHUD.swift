@@ -14,6 +14,7 @@ extension Battle {
         ("Arrows", "walk (or right-click the ground)"),
         ("A", "auto-attack on / off"),
         ("1-9", "abilities; with none targeted, then click a monster"),
+        ("Right-click", "a bar button: auto-repeat, keep up, cast as a lower level"),
         ("Shift 1-9", "auto-repeat that ability"),
         (",", "sit to recover (monsters go for sitters)"),
         ("D", "duck: breaks your cast, no spells while down"),
@@ -131,6 +132,7 @@ extension Battle {
                 l.text(k.1, x - 190 + 100, top + 17 + Double(i) * 14, 10, grey(1, 0.85))
             }
         }
+        paintMenus(ctrl)
         if let (m, tx, ty) = tip {
             var rows = ["\(m.name): \(m.kind.short.lowercased()), \(span(m.left)) left"]
             if let last = m.casters.last { rows.append("Cast by " + (m.casters.count == 1 ? last : m.casters.dropLast().joined(separator: ", ") + " and " + last)) }
@@ -241,10 +243,11 @@ extension Battle {
     }
 
     func abilityBar(_ ctrl: Actor?) {
+        barRects = []
         guard let a = ctrl, a.alive else { return }
         let l = hud
         let ids = Array(a.bar.prefix(10))
-        let total = 60 + Double(ids.count) * 78
+        let total = 60 + 96 + Double(ids.count) * 78
         var x = max(200, (size.x - total) / 2)
         let y = size.y - 62
         l.plaque(x, y, 56, 52, a.autoAttack ? red : grey(1, 0.3), a.autoAttack ? 2 : 1)
@@ -254,6 +257,8 @@ extension Battle {
         let me = a.id
         hits.append((x, y, 56, 52, { [unowned self] in self.sim.enqueue(.autoAttack(me)) }))
         x += 60
+        spellButton(a, x, y)
+        x += 96
         for (i, id) in ids.enumerated() {
             guard let ab = Abilities.all[id] else { continue }
             let cd = sim.cooldownLeft(a, ab), cost = sim.cost(a, ab)
@@ -266,6 +271,7 @@ extension Battle {
             var top = "\((i + 1) % 10)"
             if a.character?.autoUse?.contains(id) ?? false { top += " AUTO" }
             if a.character?.scriptOff?.contains(id) ?? false { top += " OFF" }
+            if a.character?.scriptBackup?.contains(id) ?? false { top += " 2ND" }
             if sim.castLevel(a, ab) < a.level { top += " as L\(sim.castLevel(a, ab))" }
             l.text(top, x + 37, y + 12, 9, dim.faded(fade), .center, width: 72)
             l.text(ab.name, x + 37, y + 28, 10, grey(1, fade), .center, width: 72)
@@ -277,6 +283,7 @@ extension Battle {
             // Not enough mana: a blue line along the bottom, as long as the share you have.
             if short { l.box(x, y + 49, 74 * max(0, a.mana / cost), 3, blue) }
             hits.append((x, y, 74, 52, { [unowned self] in self.cast(i) }))
+            barRects.append((x, y, 74, 52, id))
             x += 78
         }
     }

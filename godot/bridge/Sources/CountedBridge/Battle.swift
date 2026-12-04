@@ -68,6 +68,11 @@ class Battle: Node2D {
     var over: Outcome?
     var hits: [(x: Double, y: Double, w: Double, h: Double, act: () -> Void)] = []
     var mouse = Vec2.zero
+    /// The spell menu and the right-click menu of a bar button (see BattleMenus.swift).
+    var spellsOpen = false, spellSel: String?, spellHover: String?, spellHoverAt = 0.0, spellScroll = 0, spellsAt = 0.0
+    var spellRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
+    var barMenu: String?
+    var barRects: [(x: Double, y: Double, w: Double, h: Double, id: String)] = []
     /// The effect badge under the mouse, and where to write its name.
     var tip: (Mark, Double, Double)?
     var allLit = false
@@ -274,6 +279,9 @@ class Battle: Node2D {
         while pressed < press.count, clock >= 1 + Double(pressed) * 0.5 {
             let ch = press[pressed]
             pressed += 1
+            // Two keys only this aid has: ! opens the spell menu, @ the menu of the first bar button.
+            if ch == "!" { closeMenus(); spellsOpen = true; continue }
+            if ch == "@" { closeMenus(); barMenu = controlled?.bar.first; continue }
             guard let code = ch.uppercased().unicodeScalars.first.flatMap({ Key(rawValue: Int64($0.value)) }) else { continue }
             for down in [true, false] {
                 let e = InputEventKey()

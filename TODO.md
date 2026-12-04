@@ -377,11 +377,17 @@ the bridge and opens it on this Mac with a stock party.
   consider colours, status marks, the blows, bolts and numbers, the camera and zoom, all the sound
   cues (`Sounds.swift`), the party frames, target frame, ability bar, log, the list of keys, and
   every key and click of the battle except those listed below.
-- Not carried over yet: the spell menu (abilities kept off the numbered bar cannot be cast), the
-  right-click menus (tactics, mana kept back, cast weaker), talking to people, the journal, the
-  field book's spoken notes, music and voices, the effect tiles on the frames, moving the panes,
-  the victory and summary screens, and everything outside a battle. It starts a stock party in a
-  scenario named on the command line; it does not read a save.
+- Added after Barry's first play (4 December 2026): the spell menu and the right-click menu of
+  a bar button (`BattleMenus.swift`), and the effect tiles on the party frames, the target frame
+  and over heads. The Mac game's tiles use Apple's system glyphs, which exist only on a Mac, so
+  the Godot game has pictures of its own (`EffectArt.swift`): one per kind of effect and per
+  element, and one apiece for spells that would otherwise look alike (Fortitude a heart, Arcane
+  Shield a starred shield, Barkskin a tree, songs a note).
+- Not carried over yet: the right-click menu of a party frame (tactics, mana kept back), what a
+  monster resists or is weak to on the target frame, talking to people, the journal, the field
+  book's spoken notes, music and voices, moving the panes, the victory and summary screens, and
+  everything outside a battle. It starts a stock party in a scenario named on the command line;
+  it does not read a save.
 - Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
   with fog and firelight, and one after keys were pressed by a script (`--press`) through the
   same path as the keyboard, which targeted, attacked and killed a wolf. Sound played with no
