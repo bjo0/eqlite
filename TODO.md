@@ -21,7 +21,7 @@ takes the next number (98) and goes under the category it fits.
 - 95. A place to stop that does not close the game and cannot be played past: a themed, narrated screen that says the town is asleep until tomorrow; skipping it is a hidden setting made when the game is created, for play testing
 - 96. Should the first character have to be a magician or a druid? And their damage shield at level 6, introduced as a help to a lower companion
 - 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
-- 98. Does "Equip best from stash" take away a choice the player should be making? (to be weighed and put to Barry, not built)
+- 98. Does "Equip best from stash" take away a choice the player should be making? And a better way of showing each slot and the gear available for it (to be weighed and put to Barry, not built)
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three, and the battle screen runs in Godot on this Mac; the other screens are still to be rebuilt)
@@ -870,6 +870,15 @@ not being played, have it suggest and explain rather than do, or leave the piece
 choice is close for the player. Sits beside to-do 72 (what the game teaches) and to-do 97 (what
 is worth having). Whatever is decided has to be carried to the Godot front end (to-do 79), which
 has no guild screen yet.
+
+Added (Barry, 4 December 2026): as part of this, the game needs a better way of showing the slots
+and the gear available for each. The two go together: if the player is to choose, the choosing
+has to be easy to see. To work out: how the guild screen shows a character's slots and the stash
+now, and what is hard about it (finding what fits a slot, seeing what this class can wear,
+telling whether a piece is better or worse than what is worn, and seeing who else wants it); and
+then a layout to put to Barry, most likely each slot with what is worn in it and the pieces in
+the stash that could go there beside it, each marked with what would change. To be drawn for the
+Godot front end rather than built twice.
 
 ---
 
