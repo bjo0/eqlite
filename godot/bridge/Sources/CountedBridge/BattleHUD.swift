@@ -46,88 +46,45 @@ extension Battle {
 
     func span(_ secs: Double) -> String { secs >= 90 ? "\(Int((secs / 60).rounded()))m" : "\(max(0, Int(secs)))s" }
 
-    /// Everything on someone, one entry per spell and named after the spell: what helps first, then what harms.
+    /// Everything on someone, one mark per spell: what helps first, then what harms.
     func marks(_ t: Actor) -> [Mark] {
-        var order: [String] = [], found: [String: Mark] = [:]
+        var order: [String] = [], by: [String: Mark] = [:]
         for e in t.effects where e.until > sim.time {
             let name = Abilities.all[e.ability]?.name ?? e.kind.short
             let bad = Battle.harmful.contains(e.kind) && e.src != t.id
-            if let m = found[name] { found[name] = Mark(name: name, left: max(m.left, e.until - sim.time), bad: m.bad || bad, kind: m.bad ? m.kind : e.kind) }
-            else { order.append(name); found[name] = Mark(name: name, left: e.until - sim.time, bad: bad, kind: e.kind) }
+            let left = e.until - sim.time
+            let caster = e.src == t.id ? "\(t.name) (self)" : sim.actor(e.src)?.name
+            if var m = by[name] {
+                m.left = max(m.left, left); m.bad = m.bad || bad
+                if let c = caster, !m.casters.contains(c) { m.casters.append(c) }
+                if (EffectArt.rank.firstIndex(of: e.kind) ?? 99) < (EffectArt.rank.firstIndex(of: m.kind) ?? 99) { m.kind = e.kind }
+                by[name] = m
+            } else {
+                order.append(name)
+                by[name] = Mark(name: name, ability: e.ability, kind: e.kind, left: left, bad: bad, casters: caster.map { [$0] } ?? [])
+            }
         }
-        let all = order.compactMap { found[$0] }
+        let all = order.compactMap { by[$0] }
         return all.filter { !$0.bad } + all.filter { $0.bad }
     }
 
-    /// The colour an effect is marked in: green for what helps, and for what harms the colour of its kind.
-    func markColor(_ m: Mark) -> Color {
-        guard m.bad else { return rgb(0x6FE08A) }
-        switch m.kind {
-        case .mez: return rgb(0xC79BFF)
-        case .stun: return rgb(0xFFE25A)
-        case .charm: return rgb(0xFF8AC8)
-        case .fear: return rgb(0xB0B8C0)
-        case .root: return rgb(0x7BC65A)
-        case .snare: return rgb(0xC09A5A)
-        case .slow: return rgb(0x6FA8FF)
-        case .lull: return rgb(0x9AD0E0)
-        default: return rgb(0xFF6A4A)
-        }
-    }
+    /// How tall `n` tiles stand when laid `per` to a row, each dot `px` across, with the time left under each.
+    func tileRows(_ n: Int, per: Int, px: Double) -> Double { n == 0 ? 0 : Double((n + per - 1) / per) * (11 * px + 4 + 12) }
 
-    /// A small picture for each kind of effect, seven dots square, drawn in the colour of its mark.
-    static let icons: [StatusKind: [String]] = [
-        .mez:       ["#####..", "...#...", "..#....", ".#####.", "....#..", "...#...", "..#####"],
-        .stun:      ["...#...", "...#...", ".#####.", "#######", ".#####.", ".##.##.", "#.....#"],
-        .root:      ["...#...", "...#...", "..###..", ".#.#.#.", "#..#..#", "#.#.#.#", "..#.#.."],
-        .snare:     [".###...", ".###...", ".###...", ".###...", ".#####.", ".######", "......."],
-        .fear:      [".#####.", "#######", "#.###.#", "#######", ".##.##.", ".#####.", ".#.#.#."],
-        .lull:      ["..###..", ".###...", "###....", "###....", "###....", ".###..#", "..####."],
-        .slow:      ["#######", ".#####.", "..###..", "...#...", "..#.#..", ".#.#.#.", "#######"],
-        .haste:     ["#...#..", ".#...#.", "..#...#", "...#...", "..#...#", ".#...#.", "#...#.."],
-        .speed:     ["...#...", "....#..", "#######", "....#..", "...#...", "###....", "......."],
-        .hpBuff:    [".#...#.", "###.###", "#######", "#######", ".#####.", "..###..", "...#..."],
-        .acBuff:    ["#######", "#######", "#######", "#######", ".#####.", "..###..", "...#..."],
-        .atk:       [".....##", "....###", "...###.", "#.###..", ".###...", ".##....", "#..#..."],
-        .regen:     ["..###..", "..###..", "#######", "#######", "#######", "..###..", "..###.."],
-        .manaRegen: ["...#...", "..###..", "..###..", ".#####.", "#######", "#######", ".#####."],
-        .ds:        ["#..#..#", ".#.#.#.", "..###..", "#######", "..###..", ".#.#.#.", "#..#..#"],
-        .dot:       ["...#...", "..##...", "..###..", ".####.#", "#######", "###.###", ".#####."],
-        .rune:      ["...#...", "..#.#..", ".#.#.#.", "#.###.#", ".#.#.#.", "..#.#..", "...#..."],
-        .vuln:      ["###.###", "###..##", "##..###", "###.###", ".##..#.", "..#.#..", "...#..."],
-        .mitigate:  ["#######", "#.....#", "#.###.#", "#.###.#", ".#...#.", "..#.#..", "...#..."],
-        .invuln:    ["..###..", ".#####.", "#######", "#######", "#######", ".#####.", "..###.."],
-        .charm:     [".#...#.", "#.#.#.#", "#..#..#", "#.....#", ".#...#.", "..#.#..", "...#..."],
-        .castHaste: ["....##.", "...##..", "..##...", ".#####.", "...##..", "..##...", ".##...."],
-        .leech:     ["#.....#", "##...##", "##...##", ".#...#.", ".#...#.", "...#...", "..###.."],
-    ]
-    static let statIcon = ["...#...", "..###..", ".#####.", "#######", "..###..", "..###..", "..###.."]
-
-    /// Draws an effect's picture with its top left corner at x, y, each dot `px` across.
-    func icon(_ l: CanvasItem, _ kind: StatusKind, _ x: Double, _ y: Double, _ px: Double, _ c: Color) {
-        for (r, row) in (Battle.icons[kind] ?? Battle.statIcon).enumerated() {
-            var run = 0
-            for (i, ch) in (row + ".").enumerated() {
-                if ch == "#" { run += 1 } else if run > 0 { l.box(x + Double(i - run) * px, y + Double(r) * px, Double(run) * px, px, c); run = 0 }
-            }
-        }
-    }
-
-    static let badgesPerRow = 10
-    func badgeRows(_ n: Int) -> Double { Double((n + Battle.badgesPerRow - 1) / Battle.badgesPerRow) * 17 }
-
-    /// A row of small badges, one per effect: its picture, bordered in its colour. One about to run out blinks.
-    /// The badge under the mouse is remembered, so its name and time left can be written beside the pointer.
-    func badges(_ ms: [Mark], _ x: Double, _ y: Double) {
+    /// A row of tiles, one per spell: its picture on a dark tile edged green if it helps and red if it
+    /// harms, with the time left beneath, orange in its last ten seconds. The tile under the mouse is
+    /// remembered, so its name, what it does and who cast it can be written beside the pointer.
+    func tiles(_ ms: [Mark], _ x: Double, _ y: Double, per: Int, px: Double) {
         let l = hud
+        let side = 11 * px + 4, pitch = side + 3
         for (i, m) in ms.enumerated() {
-            let bx = x + Double(i % Battle.badgesPerRow) * 17, by = y + Double(i / Battle.badgesPerRow) * 17
-            let c = markColor(m)
-            let blink = m.left < 8 && Int(clock * 3) % 2 == 0
-            l.box(bx, by, 15, 15, m.bad ? Color(r: 0.3, g: 0.05, b: 0.04, a: 0.9) : Color(r: 0.05, g: 0.2, b: 0.08, a: 0.9))
-            l.edge(bx, by, 15, 15, (m.bad ? red : green).faded(blink ? 0.35 : 0.9))
-            icon(l, m.kind, bx + 2.25, by + 2.25, 1.5, c.faded(blink ? 0.4 : 1))
-            if mouse.x >= bx && mouse.x < bx + 17 && mouse.y >= by && mouse.y < by + 17 { tip = (m, bx, by + 17) }
+            let bx = x + Double(i % per) * pitch, by = y + Double(i / per) * (side + 12)
+            let look = EffectArt.look(m.ability, m.kind)
+            l.box(bx, by, side, side, grey(0, 0.6))
+            l.edge(bx, by, side, side, m.bad ? Color(r: 1, g: 0.4, b: 0.35, a: 0.85) : Color(r: 0.45, g: 0.85, b: 0.5, a: 0.7))
+            l.picture(look.0, bx + 2, by + 2, px, rgb(look.1))
+            l.text(span(m.left), bx + side / 2, by + side + 9, 8, m.left < 10 ? orange : grey(1, 0.8), .center, width: pitch + 6)
+            if mouse.x >= bx && mouse.x < bx + pitch && mouse.y >= by && mouse.y < by + side + 12 { tip = (m, bx, by + side + 13) }
         }
     }
 
@@ -175,10 +132,11 @@ extension Battle {
             }
         }
         if let (m, tx, ty) = tip {
-            let words = "\(m.name)   \(span(m.left)) left"
-            let tw = Double(uiFont?.getStringSize(text: words, alignment: .left, width: -1, fontSize: 11).x ?? 120) + 14
-            l.plaque(tx, ty, tw, 20, markColor(m))
-            l.text(words, tx + 7, ty + 14, 11, grey(1))
+            var rows = ["\(m.name): \(m.kind.short.lowercased()), \(span(m.left)) left"]
+            if let last = m.casters.last { rows.append("Cast by " + (m.casters.count == 1 ? last : m.casters.dropLast().joined(separator: ", ") + " and " + last)) }
+            let tw = rows.map { Double(uiFont?.getStringSize(text: $0, alignment: .left, width: -1, fontSize: 11).x ?? 120) }.max()! + 14
+            l.plaque(min(tx, size.x - tw - 4), ty, tw, Double(rows.count) * 15 + 6, grey(1, 0.5))
+            for (i, r) in rows.enumerated() { l.text(r, min(tx, size.x - tw - 4) + 7, ty + 14 + Double(i) * 15, 11, i == 0 ? grey(1) : dim) }
         }
         if let t = ticker { l.text(t.text, size.x / 2, 120, 13, rgb(0xFFD24A), .center, outline: true, width: 900) }
 
@@ -211,7 +169,7 @@ extension Battle {
             let xp = c.map { $0.level < GameCore.Character.levelCap } ?? false
             let xpWords = xp && (a.id == sim.controlled || chars.count <= 6)
             let ms = a.alive ? marks(a) : []
-            let h = 5 + 15 + 13 + (a.maxMana > 0 ? 12 : 0) + Double(pets.count) * 11 + (xp ? 5 : 0) + (xpWords ? 11 : 0) + 13 + badgeRows(ms.count) + 4
+            let h = 5 + 15 + 13 + (a.maxMana > 0 ? 12 : 0) + Double(pets.count) * 11 + (xp ? 5 : 0) + (xpWords ? 11 : 0) + 13 + tileRows(ms.count, per: 7, px: 1.5) + 4
             let mine = a.id == sim.controlled
             l.plaque(x, y, w, h, mine ? grey(1) : rgb(0x8A6A3A), mine ? 1.5 : 1)
             // In danger: the whole frame reddens, more the closer to death.
@@ -240,7 +198,7 @@ extension Battle {
                 l.bar(x + 5, cy, w - 10, 11, (sim.time - cast.start) / (cast.done - cast.start), Color(r: 0.3, g: 0.75, b: 0.95, a: 1), label: cast.ability.name)
             } else { l.text(line(a), x + 5, cy + 10, 9, a.alive ? cyan : red) }
             cy += 14
-            badges(ms, x + 5, cy)
+            tiles(ms, x + 5, cy, per: 7, px: 1.5)
             let id = a.id
             hits.append((x, y, w, h, { [unowned self] in self.armed = nil; self.sim.enqueue(.control(id)) }))
             y += h + 3
@@ -259,7 +217,7 @@ extension Battle {
             let casting = t.cast.map { $0.done > $0.start } ?? false
             let ms = marks(t)
             let w = 300.0
-            let x = (size.x - w) / 2, h: Double = 8 + 16 + 12 + (casting ? 15 : 0) + (con != nil ? 13 : 0) + (ms.isEmpty ? 0 : badgeRows(ms.count) + 2) + 6
+            let x = (size.x - w) / 2, h: Double = 8 + 16 + 12 + (casting ? 15 : 0) + (con != nil ? 13 : 0) + (ms.isEmpty ? 0 : tileRows(ms.count, per: 9, px: 2) + 2) + 6
             l.plaque(x, 10, w, h)
             var y = 18.0
             var name = "\(t.name)   level \(t.level)"
@@ -272,8 +230,8 @@ extension Battle {
             if let c = t.cast, casting { l.bar(x + 8, y + 1, w - 16, 13, (sim.time - c.start) / (c.done - c.start), orange, label: c.ability.name); y += 15 }
             if let c = con { l.text(c.phrase, size.x / 2, y + 10, 10, tint, .center, width: w - 12); y += 13 }
             // What is on it, one badge each; the mouse over a badge gives its name and time left.
-            let per = min(ms.count, Battle.badgesPerRow)
-            badges(ms, x + (w - Double(per) * 17 + 2) / 2, y + 2)
+            let per = min(ms.count, 9)
+            tiles(ms, x + (w - Double(per) * 29 + 3) / 2, y + 3, per: 9, px: 2)
         } else if let c = ctrl, c.alive {
             // Nothing targeted: say how to get a target, right where the target would be.
             let w = 380.0, x = (size.x - w) / 2

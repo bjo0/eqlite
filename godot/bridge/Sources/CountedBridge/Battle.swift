@@ -25,7 +25,7 @@ final class Seen {
 }
 
 /// One spell's worth of effect on someone, as the frames and the field show it.
-struct Mark { let name: String; let left: Double; let bad: Bool; let kind: StatusKind }
+struct Mark { let name: String; let ability: String; var kind: StatusKind; var left: Double; var bad: Bool; var casters: [String] = [] }
 
 /// One short-lived mark on the field: a mote, a ring, a slash, a number drifting up.
 struct Bit {

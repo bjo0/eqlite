@@ -256,7 +256,7 @@ extension Battle {
         }
         if isMob && a.tmpl != nil { l.text("\(a.level)", x + r * 1.3, y + r * 1.1 + 3, 9, grey(1), outline: true) }
         // A small picture over the head for each spell on them: green helps, any other colour harms.
-        let ms = Array(marks(a).prefix(9))
+        let ms = Array(marks(a).prefix(6))
         if a.isCharacter || a.named { l.text(a.name, x, y - r * 1.95 - 10, 9, a.named ? yellow : grey(1, 0.85), .center, outline: true) }
         // Health sits clear above the head; the cast bar sits below the feet, well away from it.
         let share = max(0, min(1, a.hp / max(1, a.effMaxHP)))
@@ -273,12 +273,14 @@ extension Battle {
             l.box(x - 20, cy - 3.5, 40, 7, grey(0, 0.8))
             l.box(x - 19, cy - 2.5, 38 * rec, 5, Color(r: 1, g: 0.62, b: 0.15, a: 1))
         }
-        var px = x - Double(ms.count) * 5
-        let py = hy - (a.isCharacter || a.named ? 26 : 14)
+        var px = x - Double(ms.count) * 7
+        let py = hy - (a.isCharacter || a.named ? 30 : 18)
         for m in ms {
-            l.box(px, py, 9, 9, grey(0, 0.8))
-            icon(l, m.kind, px + 1, py + 1, 1, markColor(m).faded(m.left < 8 && Int(clock * 3) % 2 == 0 ? 0.3 : 1))
-            px += 10
+            let look = EffectArt.look(m.ability, m.kind)
+            l.box(px, py, 13, 13, grey(0, 0.75))
+            l.edge(px, py, 13, 13, m.bad ? Color(r: 1, g: 0.4, b: 0.35, a: 0.7) : Color(r: 0.45, g: 0.85, b: 0.5, a: 0.55))
+            l.picture(look.0, px + 1, py + 1, 1, rgb(look.1).faded(m.left < 8 && Int(clock * 3) % 2 == 0 ? 0.3 : 1))
+            px += 14
         }
         var tags: [String] = []
         if a.feigned { tags.append("FEIGN") }
