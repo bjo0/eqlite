@@ -359,6 +359,10 @@ The first step is done (3 December 2026): Godot loads the rules on all three sys
   workflow uses two settings of its Swift installer that the installer says will go away.
 - Next, if the port goes ahead: one real screen in Godot (the battle is the hardest and tells
   the most), seen on this Mac and in UTM for Windows.
+- Decided (4 December 2026): the Mac version is to be played as the Godot game too, so that
+  nearly all play testing happens on the front end every system shares. The SwiftUI and
+  SpriteKit front end in `Sources/Counted` stays as the playable game until the Godot one can
+  replace it, and is then retired; no screen is to be kept up twice for long.
 
 No machine was needed for that first step: `.github/workflows/simcheck.yml`
 builds `simcheck` on GitHub's own Linux, Windows and macOS machines at every push, runs
