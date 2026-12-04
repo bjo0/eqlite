@@ -24,6 +24,7 @@ takes the next number (98) and goes under the category it fits.
 - 98. Does "Equip best from stash" take away a choice the player should be making? And a better way of showing each slot and the gear available for it (to be weighed and put to Barry, not built)
 - 99. A sense of time passing: seasons that can be seen in different places (a fire in the hearth in winter, falling leaves in autumn) (to be thought through and put to Barry)
 - 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
+- 101. The victory screen: easier to take in, with icons, speech and a proper layout (Godot front end)
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three, and the battle screen runs in Godot on this Mac; the other screens are still to be rebuilt)
@@ -931,6 +932,30 @@ To work out and put to Barry before writing it:
 - Whose voice tells it, and whether there is a refrain or a closing line every night.
 - What form it takes: text to read aloud, recordings in a narrator's voice (ElevenLabs is already
   set up for the game's voices), or both, and whether it lives in the game or beside it.
+
+### 101. A victory screen that is easy to take in
+
+Barry, 4 December 2026, on the Godot summary card after a tusk1 win: fix up this screen so the
+information is easier to digest. "Icons, speech, layout, all of it."
+
+What the card he saw looked like: one centred column of text. Four "reached level 4" lines, each
+followed by the full description of every new or stronger spell (the enchanter's Warding entry
+alone ran to six lines of how-to), then "11 monsters slain", then three pieces of loot written out
+as sentences with every class that can wear them, then one button.
+
+What to do (my reading of the request, to be shown to Barry as pictures before it is final):
+- Layout. One block per party member with their face, class and the new level, set side by side
+  or in a grid and not stacked as centred paragraphs. Kills and loot in their own area.
+- Icons. Each new or stronger spell as its picture and name (the pictures of to-do 79's
+  EffectArt, and the spell's own where there is one), with the long description on mouse-over
+  or on a click, not printed in full. "New" and "stronger" told apart at a glance.
+- Loot as item tiles in rarity colour with the slot's picture; stats and who can wear it on
+  mouse-over; a mark on anything that is an upgrade for someone in the party.
+- Speech. The party's remarks afterwards (not in the Godot version yet), spoken with the recorded
+  voices, and the level gong of to-do 93.
+- The how-to text ("it is in the Spells menu beside the bar...") is shown once, where it is
+  needed, and kept short.
+- Do it in the Godot front end (BattleEnd.swift); the Mac summary is being retired with to-do 79.
 
 ---
 
