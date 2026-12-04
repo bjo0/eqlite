@@ -87,7 +87,9 @@ struct GuildView: View {
                     .overlay(alignment: .trailing) {
                         // Someone in town has work, or is waiting to hear how it went.
                         if let m = townMark {
-                            Text(m).font(.callout).bold().foregroundColor(.black)
+                            // Drawn as a symbol, not as text: a typed "+" sits on the text baseline, off the circle's middle.
+                            Image(systemName: m == "+" ? "plus" : m == "?" ? "questionmark" : "exclamationmark")
+                                .font(.system(size: 11, weight: .heavy)).foregroundColor(.black)
                                 .frame(width: 20, height: 20).background(Circle().fill(m == "+" ? Color.green : Color.yellow))
                                 .padding(.trailing, 8).allowsHitTesting(false)
                         }
