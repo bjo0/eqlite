@@ -106,6 +106,15 @@ struct GuildView: View {
                     .disabled(model.save.roster.isEmpty)
                 Button { recruiting = true } label: { Label("Recruit", systemImage: "person.badge.plus") }
                     .buttonStyle(MajorButton())
+                    .overlay(alignment: .trailing) {
+                        // A place in the group that nobody in the guild can fill (to-do 91).
+                        if emptyPlaces > 0 {
+                            Image(systemName: "plus").font(.system(size: 11, weight: .heavy)).foregroundColor(.black)
+                                .frame(width: 20, height: 20).background(Circle().fill(Color.yellow))
+                                .padding(.trailing, 8).allowsHitTesting(false)
+                        }
+                    }
+                    .help(emptyPlaces > 0 ? emptyLine : "Bring a new adventurer into the guild: one of each class.")
                 Button { model.screen = .saves } label: { Label("Saves", systemImage: "tray.full.fill") }
                     .buttonStyle(MajorButton())
                     .help("Switch to another save, start a new one, or copy this one.")
@@ -182,16 +191,32 @@ struct GuildView: View {
         let top = model.topLevel
         let now = GroupRules.maxGroup(level: top)
         let next = GroupRules.nextTier(after: top)
-        return HStack(spacing: 2) {
-            ForEach(0..<6, id: \.self) { i in
-                Image(systemName: i < now ? "person.fill" : "person")
-                    .foregroundColor(i < now ? .white : i == now && next != nil ? .yellow.opacity(0.8) : .secondary.opacity(0.5))
+        let have = model.save.roster.count
+        return VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 2) {
+                // A place the guild may take out but has nobody for is drawn in yellow.
+                ForEach(0..<6, id: \.self) { i in
+                    Image(systemName: i < now ? "person.fill" : "person")
+                        .foregroundColor(i < now ? (i < have ? .white : .yellow) : i == now && next != nil ? .yellow.opacity(0.8) : .secondary.opacity(0.5))
+                }
+                Spacer()
+                if let n = next { Text("+1 at level \(n.level)").foregroundColor(.yellow.opacity(0.8)) }
             }
-            Spacer()
-            if let n = next { Text("+1 at level \(n.level)").foregroundColor(.yellow.opacity(0.8)) }
+            if emptyPlaces > 0 {
+                Text(emptyLine).foregroundColor(.yellow).fixedSize(horizontal: false, vertical: true)
+            }
         }
         .font(.caption)
         .help("Your highest character is level \(top): a group of \(now)." + (next.map { " A group of \($0.size) at level \($0.level)." } ?? ""))
+    }
+
+    /// Places in the group that nobody in the guild can fill yet.
+    var emptyPlaces: Int { GroupRules.emptyPlaces(roster: model.save.roster) }
+    /// What to do about them, and which job the guild has nobody for.
+    var emptyLine: String {
+        let now = GroupRules.maxGroup(level: model.topLevel)
+        return "A group of \(now) may go out, and the guild has \(model.save.roster.count): recruit someone new."
+            + (GroupRules.lacking(roster: model.save.roster).map { " " + GroupRules.want($0) } ?? "")
     }
 }
 

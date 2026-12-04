@@ -4,17 +4,14 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (92) and goes under the category it fits.
+takes the next number (93) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 90, 88, 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 91, 90, 88, 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
-
-**Groups**
-- 91. When the group grows, say so, and encourage recruiting someone new
 
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
@@ -48,6 +45,11 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **The group growing (91).** Take one adventurer alone from level 5 to 6 (or two from 10 to 11):
+  does the card that ends the fight say the group has grown, and is the line under it about
+  recruiting easy to see among the level lines? Back in the Guild Hall, is the yellow plus on
+  Recruit and the yellow line under the group figures enough, or too much? Recruit someone: both
+  should go. Then with somebody left at home, cross the next tier: are they named?
 - **Stopping the voice (90).** In Fordwatch, talk to someone and press "Stop the voice" under
   their words: the voice should stop and the text stay. The button should then read "Hear it
   again". Do the same on a card in the Guild Hall (a song, a chapter, Edda closing the ledger).
@@ -201,22 +203,6 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 
 # Open
 
-## Groups
-
-### 91. When the group grows, say so, and encourage recruiting someone new
-
-Asked for (Barry, 3 December 2026): "when your group size expands that needs to be announced and
-you should be encouraged to recruit someone new."
-
-- **Announce it.** The moment the guild may take one more out (the group-size line in the Guild
-  Hall, `groupSize` in `GuildView.swift`, from the rule in `Character.swift`), tell the player:
-  where it happens (the card that ends the fight, or on coming home) and in whose voice are to
-  settle when building.
-- **Encourage a recruit.** If the roster has nobody spare to fill the new place, point at Recruit
-  (a mark on the button, or the announcement offering it), and perhaps say which job the group
-  lacks. If there is already somebody at home, say that they can come along instead.
-- Any spoken line for it waits on ElevenLabs credits with the others.
-
 ## Multiplayer
 
 ### 46. Local network multiplayer
@@ -367,6 +353,12 @@ recordings, so nothing is silent in the meantime. The credits reset on 2 January
   for the real ones.
 - Listen to a handful of the directed lines against their old versions before moving this to Done;
   if a direction made a line worse, change it in `acting.txt` and the line is made again.
+
+### 92. Edda says the group has grown
+
+From to-do 91, which tells it in plain text on the card that ends the fight. If it should be
+spoken, it is Edda's to say on coming home: one short line per size (two to six), and one each for
+"recruit someone" and "somebody is at home". Barry to say whether it is wanted before any is written.
 
 ### 89. Record Edda's note on what breaks a root
 
@@ -644,6 +636,33 @@ their head the first time, which is fine if the parent is there for it.
 ---
 
 # Done
+
+## Groups
+
+### 91. When the group grows, say so, and encourage recruiting someone new
+
+Asked for (Barry, 3 December 2026): "when your group size expands that needs to be announced and
+you should be encouraged to recruit someone new."
+
+Built (3 December 2026):
+
+- **Announced on the card that ends the fight**, under the levels, in green like them: "The group
+  grows: at level 6 the guild can take two out together." It is told when the guild's highest
+  level crosses a tier by any road (a level in the fight, a trial passed, a reward paid).
+- **Who fills the place**, in the smaller line under it. If the guild has nobody spare: "choose
+  Recruit in the Guild Hall", and which job the guild lacks (a tank first, then a healer, then
+  melee, spells, control), and that a newcomer starts at level 1. If somebody stayed at home, they
+  are named ("Osric the cleric is at home and can come along").
+- **In the Guild Hall, for as long as a place stands empty**: a yellow plus on the Recruit button,
+  the empty place drawn yellow among the group figures, and a line under them saying how many may
+  go, how many the guild has, and the job it lacks. This comes from the roster itself, so it shows
+  in old saves too and goes away when someone is recruited.
+- The words are in plain text, in nobody's voice: no line to record. If Edda should say it, that
+  is to-do 92.
+
+The rule is `GroupRules.growth`, `emptyPlaces` and `lacking` in `GroupGrowth.swift`; `simcheck
+groupgrows` walks every level and checks each case. The card and the Guild Hall marks have not been
+looked at in the app: waiting on a play-test.
 
 ## Voice and speech
 

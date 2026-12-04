@@ -269,6 +269,7 @@ final class AppModel: ObservableObject {
         let won = sim.outcome == .victory || (sim.won && sim.outcome != .defeat)
         victory = false
         let wiped = sim.outcome == .defeat
+        let topBefore = topLevel
         var levels: [String] = []
         var levelled = Set<ClassKind>()
         for c in sim.resultCharacters() {
@@ -328,6 +329,10 @@ final class AppModel: ObservableObject {
         save.story = story
         talk = nil; note = nil; journal = false
         levels += payRewards()
+        // The group growing is said on the card, with who should fill the new place (to-do 91).
+        if let g = GroupRules.growth(from: topBefore, to: topLevel, roster: save.roster, went: Set(sim.resultCharacters().map { $0.id })) {
+            levels.append(g.headline); levels.append("    " + g.advice)
+        }
         let cleared = save.cleared.contains(sim.scenario.id)
         if won && !save.cleared.contains(sim.scenario.id) { save.cleared.append(sim.scenario.id) }
         summary = BattleSummary(outcome: won ? .victory : sim.outcome, scenario: sim.scenario.name, loot: wiped ? [] : loot, levels: levels, kills: sim.kills)

@@ -762,6 +762,36 @@ if which == "rootflee", let s = World.scenario("tusk1") {
     exit(failed ? 1 : 0)
 }
 
+// simcheck groupgrows: the group growing is said, with who should fill the place (to-do 91). Every
+// level is walked: the growth is told at each level a place opens and at no other; a guild with
+// nobody spare is sent to Recruit and told which job it lacks; one with somebody at home is told
+// who, by name.
+if which == "groupgrows" {
+    var failed = false
+    func check(_ what: String, _ ok: Bool) { if !ok { failed = true; print("groupgrows: \(what) -> FAILED") } }
+    let war = Character(name: "Brakka", cls: .warrior, level: 1), clr = Character(name: "Osric", cls: .cleric, level: 1)
+    let wiz = Character(name: "Ilse", cls: .wizard, level: 1)
+    var told = 0
+    for lv in 2...Character.levelCap {
+        let g = GroupRules.growth(from: lv - 1, to: lv, roster: [war], went: [war.id])
+        let opens = GroupRules.tiers.contains { $0.level == lv }
+        check("level \(lv): told \(g != nil), a place opens \(opens)", (g != nil) == opens)
+        if let g = g { told += 1; check("level \(lv): alone, and not sent to Recruit", g.recruit && g.advice.contains("Recruit") && g.advice.contains("healer")) }
+    }
+    check("a place told at each tier past the first", told == GroupRules.tiers.count - 1)
+    let alone = GroupRules.growth(from: 5, to: 6, roster: [war], went: [war.id])
+    let home = GroupRules.growth(from: 5, to: 6, roster: [war, clr], went: [war.id])
+    let both = GroupRules.growth(from: 10, to: 11, roster: [war, clr], went: [war.id, clr.id])
+    let skip = GroupRules.growth(from: 5, to: 12, roster: [war, clr, wiz], went: [war.id])
+    check("somebody at home is named, and Recruit is not pressed", home.map { !$0.recruit && $0.advice.contains("Osric") } ?? false)
+    check("two in a group of three are sent to Recruit, for a job they lack", both.map { $0.recruit && $0.advice.contains("up close") } ?? false)
+    check("two places at once name both at home", skip.map { $0.size == 3 && !$0.recruit && $0.advice.contains("Osric") && $0.advice.contains("Ilse") } ?? false)
+    check("empty places are counted", GroupRules.emptyPlaces(roster: [Character(name: "B", cls: .warrior, level: 11), clr]) == 1 && GroupRules.emptyPlaces(roster: [war]) == 0 && GroupRules.emptyPlaces(roster: []) == 0)
+    for g in [alone, home, both, skip] { if let g = g { print("groupgrows: \(g.headline) \(g.advice)") } }
+    print(failed ? "groupgrows: FAILED" : "groupgrows: all good")
+    exit(failed ? 1 : 0)
+}
+
 // simcheck newspells: what a new level brings is told (to-do 88). Every class is walked from level 1
 // to the cap a level at a time: every ability must be announced once as new, at the level the class
 // learns it; every new lasting buff must say where it went, how to cast it and why; and a druid
