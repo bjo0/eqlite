@@ -32,6 +32,7 @@ extension Battle: Teller {
     /// What came of talking goes in the battle's own log; rewards wait for the Guild Hall.
     func told(_ news: [String]) -> [String] { for n in news { sim.log.append(n) }; return [] }
     func storyChanged() {}
+    func noteRows(_ n: Note) -> [Para] { [] }
 
     func paintStory() {
         fieldNote()

@@ -6,7 +6,7 @@ import SwiftGodot
 /// Gear is changed here; scripts, hotkeys and the rest of an adventurer's card are shown only, for now.
 extension Game {
     /// How much of the left column the buttons at its foot take.
-    var hallFoot: Double { 12 + 34 + 44 + (guild.readyTrials.isEmpty ? 0 : 52) + (incomingCount > 0 ? 40 : 0) + 26 }
+    var hallFoot: Double { 12 + 34 + 44 + (guild.readyTrials.isEmpty ? 0 : 52) + (incomingCount > 0 ? 40 : 0) + (dueSong != nil ? 52 : 0) + (ledgerClosed ? 84 : 0) + 26 }
 
     func paintHall() {
         let l = ui
@@ -42,6 +42,20 @@ extension Game {
             hit(nil, 10, y, 190, 46) { [unowned self] in
                 self.openAdventure(); self.scenarioID = r.trial.id; self.party = r.party.map { $0.id }; self.fit(r.trial); self.showChosen = true
             }
+        }
+        if let s = dueSong {
+            y -= 52
+            let hot = over(nil, 10, y, 190, 46)
+            l.box(10, y, 190, 46, Color(r: 0.62, g: 0.45, b: 0.12, a: hot ? 1 : 0.88)); l.edge(10, y, 190, 46, rgb(0xFFD24A))
+            l.text("♪  Lark has a song", 18, y + 19, 12, grey(1))
+            l.text(s.title, 18, y + 35, 10, grey(1, 0.95), clip: 176)
+            hit(nil, 10, y, 190, 46) { [unowned self] in self.open(song: s) }
+        }
+        if ledgerClosed {
+            y -= 84
+            l.text("Edda has closed the ledger", 14, y + 12, 11, grey(1))
+            para(nil, "A good place to stop. It will all be here tomorrow.", 14, y + 18, 186, 10, dim)
+            button(nil, "Stop for tonight", 10, y + 50, 190, 26, size: 11) { [unowned self] in self.stopForTonight() }
         }
         if !guild.save.roster.isEmpty {
             y -= 26

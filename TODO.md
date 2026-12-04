@@ -29,7 +29,7 @@ takes the next number (98) and goes under the category it fits.
 - 103. Lark's comic songs: study Steve Martin's "(Oh) Carolina" as a model, and aim the musical breaks at musical theatre (research, then put to Barry)
 
 **Platforms**
-- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, the card's editors, choosing a zone and party, saves and waypoints; songs, the ledger and the trial nudges are still to be rebuilt)
+- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, the card's editors, choosing a zone and party, saves and waypoints, songs to read, the ledger and the trial nudges; the song stage, a few battle leftovers and the Windows and Linux builds are still to do)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -445,8 +445,14 @@ the bridge and opens it on this Mac with a stock party.
   waypoint. Opening a save that has not started plays Edda's greeting once, then an empty guild
   is sent to choose its first adventurer. `--press` takes `v` (saves), `y` (keep a waypoint),
   `N` (new save).
-- Outside a battle, still to build: the rest of Edda's words in the hall, Lark's songs, the
-  ledger closing for the night, and the trial nudges.
+- The evening's events are built (Evening.swift). Home from a zone, one thing at a time: Edda's
+  word the first time the guild can field a duo or trio (and when the watch is done), then the
+  song Lark has ready (its sheet put up to read, with its setting and tune, and kept in the
+  journal; one an evening, none after something grave), then Edda closing the ledger after a
+  story beat or a few adventures ("Carry on" or "Stop for tonight", which saves and closes the
+  game). The hall's left column shows "Lark has a song" and "Edda has closed the ledger" while
+  they stand. `--press` takes `S` (sing the song that is due) and `L` (close the ledger).
+- Outside a battle, still to build: watching Lark sing (the song stage; only the sheet is shown).
 - Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
   with fog and firelight, and one after keys were pressed by a script (`--press`) through the
   same path as the keyboard, which targeted, attacked and killed a wolf. Sound played with no

@@ -30,6 +30,8 @@ protocol Teller: AnyObject {
     func told(_ news: [String]) -> [String]
     /// Called when the quest log was changed by something other than talking.
     func storyChanged()
+    /// More rows for the foot of something being read: the way out of the game under Edda's closing of the ledger.
+    func noteRows(_ n: Note) -> [Para]
 }
 
 extension Teller {
@@ -145,10 +147,16 @@ extension Teller {
             storyCard(title: who.map { $0.name.isEmpty ? placeName : $0.name } ?? placeName, tint: who.map { rgb($0.color) } ?? rgb(0xFFD24A),
                       under: who?.title ?? "", body: body, foot: foot)
         } else if let n = note {
-            let kept = n.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : n.id.hasPrefix("song.") ? "From Lark's songbook. Kept in the journal." : "Kept in the journal."
-            var foot = [Para(text: kept, size: 10, color: dim), Para(text: "Close  (Esc)", act: { [unowned self] in self.closeNote() })]
+            let song = n.id.hasPrefix("song.") ? Songbook.song[String(n.id.dropFirst(5))] : nil
+            let ledger = n.id.hasPrefix("ledger.")
+            let kept = song.map { "From Lark's songbook, to the tune of \u{201C}\($0.theTune.name)\u{201D}. Kept in the journal." }
+                ?? (n.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : ledger ? "Everything is saved. Stopping here is finishing." : "Kept in the journal.")
+            var foot = [Para(text: kept, size: 10, color: dim), Para(text: ledger ? "Carry on  (Esc)" : "Close  (Esc)", act: { [unowned self] in self.closeNote() })]
+            foot += noteRows(n)
             if voiceBusy { foot.append(Para(text: "Stop the voice", color: dim, act: { [unowned self] in self.stopVoice() })) }
-            storyCard(title: n.title, body: n.text.components(separatedBy: "\n\n").map { Para(text: $0, gap: 10) }, foot: foot, width: 560)
+            var body = n.text.components(separatedBy: "\n\n").map { Para(text: $0, gap: 10) }
+            if let s = song { body.insert(Para(text: s.setting, size: 12, color: dim, gap: 12), at: 0) }
+            storyCard(title: n.title, body: body, foot: foot, width: 560)
         } else if journal { paintJournal() }
     }
 

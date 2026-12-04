@@ -35,6 +35,8 @@ final class Guild {
     var imported = 0
     /// Each adventurer's level on the way into the battle now being fought.
     var before: [UUID: Int] = [:]
+    /// The run just finished: whether it touched something grave, and whether it finished a quest.
+    var lastGrave = false, lastBeat = false
 
     var slotName: String { slots.first { $0.id == slotID }?.name ?? "" }
     var topLevel: Int { save.roster.map { $0.level }.max() ?? 1 }
@@ -374,6 +376,8 @@ final class Guild {
             save.outings = o
         }
         // What Lark will sing about it, once home. (The singing itself is not in this version yet.)
+        lastGrave = facts.grave
+        lastBeat = !facts.grave && (save.story?.done.count ?? 0) > storyBefore.done.count
         if save.roster.contains(where: { $0.cls == .bard }), var log = save.story {
             if facts.trial, facts.end == .lost, sim.kills == 0 { Songbook.owe(.trialLost, &log) }
             if won, isCommission(sim.scenario), !sim.scenario.id.hasPrefix("cbrd") { Songbook.owe(.commission, &log) }

@@ -45,6 +45,9 @@ class Game: Node2D {
     var panes: [Pane] { [rosterPane, detailPane, stashPane, zonesPane, journalPane, classListPane, classPane, savesPane] }
     /// The list of saves (Saves.swift): the one being renamed, and the one whose Delete has been clicked once.
     var renaming: UUID?, deleting: UUID?
+    /// This sitting (Evening.swift): Lark keeping quiet, adventures finished, what Edda has said about stopping.
+    var hush = false, sittingOutings = 0, sittingBeat = false, sittingGrave = false, ledgerClosed = false
+    var sittingSaid: Set<Sitting.Kind> = []
     let saveField = LineEdit()
     /// Talking, reading and the journal (Telling.swift), and the voice that reads them.
     var talk: Conversation?, note: Note?, journal = false, storyScroll = 0.0
@@ -231,6 +234,8 @@ class Game: Node2D {
             case "v": screen = .saves
             case "y": if let id = guild.keepWaypoint() { _ = id }
             case "N": beginRename(guild.newSlot())
+            case "L": sittingOutings = 3; closeLedger()
+            case "S": if let s = dueSong { open(song: s) }
             case "f": openTown()
             case "t": if let n = Story.inTown(quests, level: partyLevel).first { say(to: n.id) }
             case "x": storyKey(.escape)

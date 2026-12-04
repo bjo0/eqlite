@@ -63,7 +63,7 @@ extension Game {
         guard screen == .adventure, battle == nil, let sim = guild.startBattle(scenario, party: party, helpers: helpers) else { return }
         let b = Battle()
         b.given = sim; b.guild = guild; b.muted = muted
-        b.onLeave = { [unowned self] in self.home() }
+        b.onLeave = { [unowned self] in self.home(); self.backFromBattle() }
         battle = b
         music.stop(); musicSpan = nil
         ui.visible = false; card.visible = false; assigning = false

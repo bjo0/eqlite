@@ -34,8 +34,10 @@ extension Game {
     }
 
     func greet() {
+        hush = false; sittingOutings = 0; sittingBeat = false; sittingGrave = false; sittingSaid = []; ledgerClosed = false
         say(to: "scene", "intro")
         if talk == nil && guild.save.roster.isEmpty { openRecruit() }
+        nudgeTrials()
     }
 
     func beginRename(_ id: UUID) {
