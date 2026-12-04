@@ -110,6 +110,22 @@ extension Battle {
         l.text(off.isEmpty ? "all on the bar" : "\(off.count) not on the bar", x + 46, y + 44, 9, rgb(0x6FA8FF), .center, width: 92)
         hits.append((x, y, 92, 52, { [unowned self] in let open = !self.spellsOpen; self.closeMenus(); self.spellsOpen = open }))
         spellsAt = x
+        // Until this adventurer's menu has been opened in this battle, what is only in it is named
+        // above the button, which glows: a spell that is not on the bar is otherwise easy to miss.
+        if spellsOpen { spellsSeen.insert(a.id) }
+        let names = off.compactMap { Abilities.all[$0]?.name }
+        guard !names.isEmpty, !spellsSeen.contains(a.id), !menuOpen, let f = uiFont else { return }
+        let beat = 0.5 + 0.5 * sin(clock * 4)
+        l.edge(x - 2, y - 2, 96, 56, yellow.faded(0.35 + 0.65 * beat), 2)
+        let said = names.count == 1 ? "\(names[0]) is only in here" : names.count == 2 ? "\(names[0]) and \(names[1]) are only in here"
+            : "\(names[0]), \(names[1]) and \(names.count - 2) more are only in here"
+        let tw = Double(f.getStringSize(text: said, alignment: .left, width: -1, fontSize: 11).x) + 18
+        let bx = max(6, min(x + 46 - tw / 2, size.x - tw - 6)), by = y - 30
+        l.plaque(bx, by, tw, 22, yellow.faded(0.9))
+        l.box(bx + 1, by + 1, tw - 2, 20, grey(0, 0.55))
+        l.text(said, bx + tw / 2, by + 15, 11, yellow, .center, width: tw)
+        l.text("▾", x + 46, y - 1, 10, yellow, .center, width: 20)
+        hits.append((bx, by, tw, 22, { [unowned self] in self.closeMenus(); self.spellsOpen = true }))
     }
 
     /// Whatever menu is open, drawn last so it lies over everything and takes the click first.

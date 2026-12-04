@@ -90,6 +90,7 @@ class Battle: Node2D {
     var hits: [(x: Double, y: Double, w: Double, h: Double, act: () -> Void)] = []
     var mouse = Vec2.zero
     /// The spell menu and the right-click menu of a bar button (see BattleMenus.swift).
+    var spellsSeen: Set<ActorID> = []
     var spellsOpen = false, spellSel: String?, spellHover: String?, spellHoverAt = 0.0, spellScroll = 0, spellsAt = 0.0
     var spellRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
     var barMenu: String?

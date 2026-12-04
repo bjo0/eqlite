@@ -19,8 +19,6 @@ takes the next number (107) and goes under the category it fits.
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
 - 95. A place to stop that does not close the game and cannot be played past: a themed, narrated screen that says the town is asleep until tomorrow; skipping it is a hidden setting made when the game is created, for play testing
-- 96. Should the first character have to be a magician or a druid? And their damage shield at level 6, introduced as a help to a lower companion
-- 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
 - 98. Does "Equip best from stash" take away a choice the player should be making? And a better way of showing each slot and the gear available for it (to be weighed and put to Barry, not built)
 - 99. A sense of time passing: seasons that can be seen in different places (a fire in the hearth in winter, falling leaves in autumn) (to be thought through and put to Barry)
 - 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
@@ -514,6 +512,13 @@ Changed the same day (Barry): out of a fight, walking onto the zone line leaves 
 button and no L key (`atZoneLine`). It counts only after whoever is played has been away from the
 line, so a party that starts beside it is not sent home. Not tried by hand.
 
+Spells that are only in the menu (4 December 2026, Barry: a level 1 druid's Barkskin is easy to
+miss). Until an adventurer's Spells menu has been opened in a battle, the button glows and a small
+label above it names what is not on the bar ("Barkskin is only in here"); a click on either opens
+the menu, and the label is gone for that adventurer for the rest of the battle (`spellButton` in
+`BattleMenus.swift`). It comes back in the next battle while anything is still off the bar.
+Also that day: pointing at a button of the Controls pane shows its key and what it does.
+
 The first run that put the game together on all three (GitHub run 47433357896, 4 December 2026):
 - Every step passed on Linux, Windows and macOS: the rules build and play as simcheck plays them,
   and the package script made a folder on each (about 300 MB each once zipped by GitHub).
@@ -953,6 +958,10 @@ quit.
 
 ### 96. A magician or a druid first, and the damage shield at level 6
 
+Dropped on 4 December 2026 (Barry's decision). What was built from it stays: the first
+adventurer is limited to the classes rated 4 or more alone (see the end of this item). The damage
+shield stays at level 5 and gets no new hint.
+
 Asked for (Barry, 3 December 2026), three things that belong together:
 
 - Weigh whether making the first character a magician or a druid is a good choice. Nothing is
@@ -976,9 +985,11 @@ screen. That leaves six: paladin, shadow knight, druid, ranger, necromancer and 
 other eight can be recruited once the guild has its first adventurer. The cut-off is
 `ClassKind.firstSolo` and the list is `ClassKind.offered(first:)` in
 `Sources/GameCore/ClassGuide.swift`; both recruit screens use it, and the Godot one says under
-the list why only some are shown. The damage shield at level 6 and its hint are still to do.
+the list why only some are shown.
 
 ### 97. Simpler druids, and perhaps other classes
+
+Dropped on 4 December 2026 (Barry's decision). Nothing was built.
 
 Asked for (Barry, 3 December 2026): weigh whether simplifying druids a bit, and possibly other
 classes, would be good. It feels to him that they have some things that are not worth having, and
