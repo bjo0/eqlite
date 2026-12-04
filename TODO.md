@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (83) and goes under the category it fits.
+takes the next number (84) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -21,6 +21,9 @@ takes the next number (83) and goes under the category it fits.
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
+
+**Voice**
+- 83. Listen for recordings that read their acting direction aloud instead of acting it, note them, and write the re-recording to-do for when there are credits (the audit itself costs none)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -256,6 +259,36 @@ which means rewriting GameCore in that engine's language and re-proving it again
 what a controller would need for the keyboard's part; and, before any publishing, what the
 ElevenLabs licence allows for the recorded voices and music. A first step that costs little:
 build GameCore and `simcheck` on Linux and Windows and see what breaks.
+
+---
+
+## Voice
+
+### 83. Find the recordings that read their direction aloud
+
+Asked for (Barry, 3 December 2026): use macOS's built-in speech to text to audit for narration
+that reads out the directing cues instead of acting them; note them, and prepare a to-do for when
+there are more ElevenLabs credits.
+
+The directions in `Assets/Voice/acting.txt` are meant to shape how a line is said, and the voice
+generator sometimes speaks them as words. This costs no credits and can be done now.
+
+- The listening already exists: `scripts/voice-check.sh` runs every recording through macOS's
+  on-device speech recognition and writes what it heard to a `.jsonl`, and
+  `scripts/voicecheck/compare.py` sets that beside `manifest.json` to find repeated takes. Add a
+  second comparison: for each line, what was heard against the line's text and against its
+  direction, flagging a recording that holds words from the direction which are not in the text
+  (at the start most likely), or that runs longer than its text by about the direction's length.
+- Listen to the flagged ones, since the recognizer mishears: keep only those that really speak the
+  cue.
+- Note them in a list kept in the repository (line id, speaker, what was heard), with the
+  character count `scripts/voices.py plan` gives for making them again.
+- Then write the re-recording as a new to-do under "Waiting on ElevenLabs credits": the list, the
+  credits it needs, where it falls in the order of spending, and whether a direction should be
+  reworded first so the same line is not read aloud again. If a line is only bad at its start,
+  `scripts/voicecheck/cut.py` may mend it for nothing.
+- Worth having `voice-check.sh` report these every time after that, so a new batch is checked as
+  it is made.
 
 ---
 
