@@ -23,15 +23,16 @@ extension Battle {
             switch m.buttonIndex {
             case .wheelUp, .wheelDown:
                 let up = m.buttonIndex == .wheelUp
+                // Over a story card the wheel moves its text.
+                if storyOpen { storyScroll += up ? -40 : 40; return }
                 // Over the open spell list the wheel moves the list, not the view.
                 if spellsOpen && p.x >= spellRect.x && p.x < spellRect.x + spellRect.w && p.y >= spellRect.y && p.y < spellRect.y + spellRect.h { spellScroll += up ? -1 : 1 }
                 else { zoomBy(up ? 1.08 : 1 / 1.08) }
             case .left:
-                if note != nil { note = nil; return }
                 if let h = hits.last(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) { h.act(); return }
                 if m.ctrlPressed { rightDown(p) } else { leftDown(p, shift: m.shiftPressed) }
             case .right:
-                if victory || summary != nil { return }
+                if victory || summary != nil || storyOpen { return }
                 // A bar button: its menu. Anywhere else with a menu open: just close it.
                 if let b = barRects.first(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) {
                     let same = barMenu == b.id
@@ -185,12 +186,24 @@ extension Battle {
             if let s = slot, note == nil, s < chars.count, chars[s].alive { sim.enqueue(.control(chars[s].id)) }
             return
         }
+        // Sound can be turned off whatever card is up, a conversation included.
+        if storyOpen && raw == 77 { muted.toggle(); return }
         // A card that ends the battle: Return takes its first button, Esc stays on after a win, and nothing else gets through.
         if summary != nil { if code == .enter || code == .kpEnter { getTree()?.quit() }; return }
         if victory { if code == .enter || code == .kpEnter { finish() } else if code == .escape { stayOn() }; return }
         // Reading: Esc, Return or Space puts it down, and nothing reaches the battle.
         if note != nil {
-            if code == .escape || code == .enter || code == .space { note = nil }
+            if code == .escape || code == .enter || code == .space { closeNote() }
+            return
+        }
+        // Talking: a number asks about that thing, Esc says farewell.
+        if let t = talk {
+            if code == .escape { endTalk() }
+            else if let s = slot, s < min(9, t.options.count) { say(to: t.npc, t.options[s]) }
+            return
+        }
+        if journal {
+            if code == .escape || raw == 74 { journal = false; stopVoice() }
             return
         }
         switch code {
@@ -232,6 +245,7 @@ extension Battle {
         case "u": nextFriendly()
         case "e": useNearest()
         case "r": sim.enqueue(.control(nil))
+        case "j": closeMenus(); journal = true; storyScroll = 0
         case "m": muted.toggle()
         case "/": showKeys.toggle()
         case "=": speed = min(4, speed * 2)

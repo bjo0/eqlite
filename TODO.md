@@ -390,9 +390,15 @@ the bridge and opens it on this Mac with a stock party.
 - Also that day: the card offered after a win (leave or stay) and the summary of the run
   (`BattleEnd.swift`). The summary's button closes the game, there being no Guild Hall yet, and
   nothing is saved. Long lines in the log now wrap.
-- Not carried over yet: talking to people, the journal, the field book's spoken notes, music and
-  voices, moving the panes, what those who went say afterwards, and everything outside a battle. It
-  starts a stock party in a scenario named on the command line; it does not read a save.
+- Also that day (`BattleStory.swift`): talking to people (numbered questions, Esc for farewell),
+  what a place is like as you walk in, things read, the journal (J), the quests-here list, the
+  field book's notes as cards, the recorded voices for all of these, and the music (the zone's
+  track, or the theme at the stage for the zone's level, quieter while someone speaks). The
+  recordings are read from `Assets/Voice` and `Assets/Music` beside the project; a built game for
+  another computer will need them packed in, which is not done.
+- Not carried over yet: folding a conversation away to one moving line so the game can be played
+  while they talk, the "in plain words" button, watching Lark sing a song (the sheet can be
+  read), moving the panes, what those who went say afterwards, and everything outside a battle.
 - Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
   with fog and firelight, and one after keys were pressed by a script (`--press`) through the
   same path as the keyboard, which targeted, attacked and killed a wolf. Sound played with no

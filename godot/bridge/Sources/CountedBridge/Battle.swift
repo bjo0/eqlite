@@ -66,6 +66,14 @@ class Battle: Node2D {
     var ticker: (text: String, until: Double)?
     var note: Note?
     var over: Outcome?
+    /// Talking, the journal and the field book (see BattleStory.swift), and the voices and music that go with them.
+    var talk: Conversation?, journal = false, storyScroll = 0.0
+    var storyRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
+    var hintSpoken: String?, hintClosed: String?
+    var voiceQueue: [String] = [], voiceNow: String?, voiceWait = 0.0
+    let voicePlayer = AudioStreamPlayer(), musicPlayer = AudioStreamPlayer()
+    var musicOn = false, musicSpan: (Double, Double)?
+    var assetRoot = "", sceneAtStart = false
     /// The cards that end a battle (see BattleEnd.swift), and each character's level on the way in.
     var victory = false, announcedEnd = false, summary: Summary?
     var before: [String: Int] = [:]
@@ -114,6 +122,7 @@ class Battle: Node2D {
             case "--nofog": Simulation.fogOfWar = false
             case "--lit": allLit = true
             case "--mute": muted = true
+            case "--scene": sceneAtStart = true
             case "--press" where i + 1 < args.count: press = Array(args[i + 1]); i += 1
             default: id = args[i]
             }
@@ -147,6 +156,12 @@ class Battle: Node2D {
         fog.paint = { [unowned self] in self.paintFog() }
         hud.paint = { [unowned self] in self.paintHUD() }
         for l in [ground, lights, things, fog, hud] { addChild(node: l) }
+        addChild(node: voicePlayer); addChild(node: musicPlayer)
+        // The recordings are beside the project folder while it is being worked on.
+        assetRoot = ProjectSettings.globalizePath("res://").trimmingCharacters(in: CharacterSet(charactersIn: "/")).split(separator: "/").dropLast().reduce("") { $0 + "/" + $1 } + "/Assets"
+        if !muted { startMusic() }
+        // What the place is like, as you walk in. Left out of a picture-taking run unless asked for.
+        if shot == nil || sceneAtStart { say(to: "scene", sim.scenario.id) }
 
         for n in 0..<18 {
             let p = AudioStreamPlayer()
@@ -242,9 +257,8 @@ class Battle: Node2D {
     }
 
     func advance(_ dt: Double, stepping: Bool = true) {
-        if let r = sim.reading { sim.reading = nil; note = Story.note[r] }
-        if sim.talkTo != nil { sim.talkTo = nil; say("Talking to people is not in this version yet.") }
-        if !paused && over == nil && note == nil && !victory {
+        watchStory(dt)
+        if !paused && over == nil && !storyOpen && !victory {
             acc += dt * speed
             var n = 0
             while acc >= 0.1 && n < 8 { sim.step(0.1); acc -= 0.1; n += 1 }
@@ -289,6 +303,7 @@ class Battle: Node2D {
             // Two keys only this aid has: ! opens the spell menu, @ the menu of the first bar button.
             if ch == "!" { closeMenus(); spellsOpen = true; continue }
             if ch == "@" { closeMenus(); barMenu = controlled?.bar.first; continue }
+            if ch == "~" { journal = true; continue }
             if ch == "+" { victory = true; continue }       // the card offered after a win
             if ch == "_" { finish(); continue }             // the summary of the run so far
             if ch == "%" { closeMenus(); partyMenu = sim.characters.dropFirst().first?.id; continue }
@@ -301,7 +316,7 @@ class Battle: Node2D {
         }
         if let s = shot, clock >= s.seconds {
             let err = getViewport()?.getTexture()?.getImage()?.savePng(path: s.path)
-            GD.print("frames a second: \(Engine.getFramesPerSecond())")
+            GD.print("frames a second: \(Engine.getFramesPerSecond()); music \(musicOn && musicPlayer.playing ? "playing" : "silent"); voice \(voiceNow.map { _ in voicePlayer.playing ? "speaking" : "loaded, not playing" } ?? "silent")")
             GD.print("shot \(s.path): \(String(describing: err))")
             getTree()?.quit()
         }

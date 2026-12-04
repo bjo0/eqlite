@@ -25,6 +25,7 @@ extension Battle {
         ("[ ]  R", "switch character, release to scripts"),
         ("Cmd/Ctrl 1-0", "drive that party member, in party-list order"),
         ("Space  - =", "pause, speed"),
+        ("J", "journal: quests, and everything you have read"),
         ("M", "sound on / off"),
         ("Scroll", "zoom"),
     ]
@@ -156,16 +157,8 @@ extension Battle {
         }
         if let t = ticker { l.text(t.text, size.x / 2, 120, 13, rgb(0xFFD24A), .center, outline: true, width: 900) }
 
-        if let n = note, let f = uiFont {
-            // Something read: it stops the fight until it is put down.
-            let w = 520.0
-            let h = Double(f.getMultilineStringSize(text: n.text, alignment: .left, width: w - 40, fontSize: 13).y)
-            let x = (size.x - w) / 2, y = max(20, (size.y - h - 90) / 2)
-            l.plaque(x, y, w, h + 90, rgb(0xC8A860), 1.5)
-            l.text(n.title, x + 20, y + 30, 16, rgb(0xFFD24A))
-            l.drawMultilineString(font: f, pos: V(x + 20, y + 58), text: n.text, alignment: .left, width: w - 40, fontSize: 13, modulate: grey(1, 0.9))
-            l.text("Esc, Return or a click to put it down", x + w / 2, y + h + 78, 10, dim, .center)
-        }
+        questTracker(x, 26 + Double(info.count) * 15, w)
+        paintStory()
         paintEnd()
     }
 
