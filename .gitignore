@@ -5,3 +5,7 @@ DerivedData/
 .DS_Store
 dist/
 secrets/
+godot/bin/
+godot/.godot/
+godot/bridge/.build/
+tools/

@@ -1,0 +1,6 @@
+; To-do 79: a Godot project with nothing in it yet but the proof that the engine loads the rules.
+config_version=5
+
+[application]
+
+config/name="Counted"

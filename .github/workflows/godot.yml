@@ -1,0 +1,72 @@
+# To-do 79: does the Godot engine load the rules (GameCore, through godot/bridge and SwiftGodot) on
+# Linux, Windows and macOS, and do they play there as simcheck plays them? Runs
+# scripts/godot-check.sh on each. Slow (SwiftGodot is built from nothing each time), so it runs
+# only when the rules, the bridge or the check itself change.
+name: godot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'godot/**'
+      - 'Sources/GameCore/**'
+      - 'Package.swift'
+      - 'scripts/godot-check.sh'
+      - '.github/workflows/godot.yml'
+  workflow_dispatch:
+
+env:
+  GODOT_RELEASE: https://github.com/godotengine/godot/releases/download/4.7-stable
+
+jobs:
+  load:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            Package.swift
+            Sources
+            godot
+            scripts
+      # Swift 6.3 or later, which SwiftGodot needs; each system the way SwiftGodot's own checks do it.
+      - uses: SwiftyLab/setup-swift@latest
+        if: runner.os == 'Linux'
+      - uses: compnerd/gha-setup-swift@main
+        if: runner.os == 'Windows'
+        with:
+          branch: swift-6.3.2-release
+          tag: 6.3.2-RELEASE
+      - uses: maxim-lobanov/setup-xcode@v1
+        if: runner.os == 'macOS'
+        with:
+          xcode-version: '26.5'
+      - run: swift --version
+      - name: Fetch Godot 4.7
+        run: |
+          mkdir -p tools/godot && cd tools/godot
+          case "$RUNNER_OS" in
+            Linux)   zip=Godot_v4.7-stable_linux.x86_64.zip;   exe=Godot_v4.7-stable_linux.x86_64 ;;
+            Windows) zip=Godot_v4.7-stable_win64.exe.zip;      exe=Godot_v4.7-stable_win64_console.exe ;;
+            macOS)   zip=Godot_v4.7-stable_macos.universal.zip; exe=Godot.app/Contents/MacOS/Godot ;;
+          esac
+          curl -sSL -o godot.zip "$GODOT_RELEASE/$zip"
+          unzip -q godot.zip
+          ls -l
+          echo "GODOT=$PWD/$exe" >> "$GITHUB_ENV"
+          "./$exe" --version
+      - name: Build the bridge, load it in Godot, compare with simcheck
+        run: ./scripts/godot-check.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: godot-${{ matrix.os }}
+          path: godot/bin/*.txt
