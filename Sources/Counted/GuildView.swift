@@ -30,7 +30,6 @@ struct GuildView: View {
                                         Text("\(c.level) \(c.cls.info.name)").font(.caption).foregroundColor(.secondary)
                                     }
                                     Spacer()
-                                    if c.unspent > 0 { Text("+\(c.unspent)").font(.caption).foregroundColor(.yellow) }
                                 }
                                 .padding(6)
                                 .background(model.selected == c.id ? Color.accentColor.opacity(0.3) : Color.clear)
@@ -215,13 +214,11 @@ struct CharacterDetail: View {
                 }
 
                 HStack(alignment: .top, spacing: 12) {
-                    Panel(title: c.unspent > 0 ? "Stats — \(c.unspent) of \(Character.creationPoints) starting points left to place" : "Stats — set at creation; gear and buffs raise them from here") {
+                    Panel(title: "Stats — set at creation; gear and buffs raise them from here") {
                         ForEach(Stat.allCases) { s in
                             HStack {
                                 Text(s.label).font(.system(.body, design: .monospaced)).frame(width: 40, alignment: .leading)
                                 Text("\(c.stats[s])").monospacedDigit().frame(width: 34, alignment: .trailing)
-                                Button("+") { c.base[s] += 1; c.unspent -= 1; model.persist() }.disabled(c.unspent <= 0)
-                                Button("+5") { c.base[s] += 5; c.unspent -= 5; model.persist() }.disabled(c.unspent < 5)
                                 Text(s.help).font(.caption).foregroundColor(.secondary)
                             }
                         }

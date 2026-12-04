@@ -171,8 +171,9 @@ public struct Character: Codable, Identifiable {
     public var level = 1
     public var xp = 0.0
     public var base: Stats
-    /// Stat points left to place. You get these once, at creation; levels do not add more.
-    public var unspent = Character.creationPoints
+    /// Creation points not yet in `base`. Always 0 once a character exists: `init` places all of
+    /// them (`autoSpend`), and loading an older save places any that were left (to-do 81).
+    public var unspent = 0
     public var gear: [String: Item] = [:]     // keyed by Slot.rawValue
     public var rules: [Rule]
     public var stance: Stance
@@ -223,6 +224,7 @@ public struct Character: Codable, Identifiable {
         unspent = Character.creationPoints
         rules = defaultRules(cls)
         stance = cls.info.stance
+        autoSpend()
         var rng = RNG(seed: UInt64(truncatingIfNeeded: name.hashValue))
         let i = cls.info
         equip(Item.make(slot: .weapon, level: 1, rarity: 0, weapon: i.weapons[0], rng: &rng))
@@ -432,7 +434,9 @@ public struct Character: Codable, Identifiable {
         equip(Item.make(slot: .ring, level: level, rarity: 0, rng: &rng))
     }
 
-    /// Spends all unspent points sensibly. Used by the test harness and the "auto" button.
+    /// Places the creation points where the class wants them: a caster's two in three into the stat
+    /// its mana comes from and the rest into stamina, anyone else's half into strength and half into
+    /// stamina. Done for every character as it is made; the player is never asked (to-do 81).
     public mutating func autoSpend() {
         let i = cls.info
         while unspent > 0 {

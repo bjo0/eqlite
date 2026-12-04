@@ -8,16 +8,13 @@ takes the next number (82) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
 
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
-
-**Characters**
-- 81. Spend the creation stat points for the player and leave that step out of the game
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
@@ -45,6 +42,11 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Stats placed for you (81).** Recruit someone new and open their card: the stats should be
+  numbers only, with no "+" buttons, and 20 points higher in total than the class starts with. Open
+  an old save too: anyone who still had points to place should have them placed. Not looked at in
+  the app, only built and run through the test harness. Is strength and stamina right for the
+  rogue, ranger, monk and bard, or should some of theirs go to dexterity or agility?
 - **In plain words (80).** Click "In plain words" under what someone in Fordwatch says, on a scene
   in the Guild Hall, and on a note or a chapter of the account. Do the explanations say what you
   would have wanted said, at the right reading age? The ones on puzzle clues say what the clue
@@ -561,6 +563,16 @@ Barry, 3 December 2026, looking at the stats card on a new character (STR to CHA
 and "+5" buttons): "I think we should just pre-apply these and leave this step out of the game."
 Put the creation points where the class wants them when the character is made, and take the
 buttons away; the card then only shows the numbers and what each is for.
+
+Done: a character is made with its 20 points already placed (`Character.autoSpend`, called from
+`init`): a caster's go two in three into the stat its mana comes from and the rest into stamina;
+anyone else's go half into strength and half into stamina. That is the rule the test harness has
+always used, so the balance numbers are the ones the game was tuned against. The "+" and "+5"
+buttons are gone, the card's title is always "Stats — set at creation; gear and buffs raise them
+from here", and the yellow "+20" beside a name in the roster is gone. A save that still had points
+to place gets them placed the same way when it is loaded; points already placed by hand stay where
+they were put. The ready-made parties of the trials get their points too, which they did not
+before in the app (the harness always gave them).
 
 ## Interface
 

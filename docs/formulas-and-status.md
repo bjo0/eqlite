@@ -20,7 +20,7 @@ disagrees with the code, the code is right.
 | Mana | (level × (castStat/5 + 2) × (hybrid ? 0.7 : 1) + gear) × racial multiplier, where a hybrid (paladin, ranger, shadow knight) counts only levels above 8. EverQuest's formula; hybrids get no spells before 9 |
 | Armor class | level × acPerLevel + AGI/8 + gear + racial bonus |
 | Experience to next level | 15 × level² × (0.8 + 0.35 × (level − 1)). Cap 35 |
-| Stat points | 20 at creation, none on level-up (as in EverQuest). After that only gear and buffs change stats |
+| Stat points | 20 at creation, placed for the player where the class wants them (`Character.autoSpend`: casters two in three into the casting stat and the rest stamina; others half strength, half stamina). None on level-up (as in EverQuest). After that only gear and buffs change stats |
 | Melee hit | (weaponDmg × (0.5 + STR/100) + level × classMelee) × rand(0.7–1.3) × (1 + attack buff) |
 | Double attack | min(60%, classRate × level) |
 | Unarmed monk | 3 + 0.5 × level damage, 2.2s delay |

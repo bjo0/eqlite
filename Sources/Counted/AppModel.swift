@@ -278,7 +278,6 @@ final class AppModel: ObservableObject {
                 save.roster[i].tactics = c.tactics
                 save.roster[i].scriptOff = c.scriptOff
                 save.roster[i].scriptBackup = c.scriptBackup
-                save.roster[i].unspent += c.unspent - save.roster[i].unspent
             }
         }
         // Winning a trial marks each who went as having passed it.

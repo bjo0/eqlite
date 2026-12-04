@@ -67,6 +67,7 @@ struct SaveSlot: Codable, Identifiable {
         for i in save.roster.indices {
             save.roster[i].rebase()
             save.roster[i].unspent = max(0, min(save.roster[i].unspent, Character.creationPoints - save.roster[i].placedPoints))
+            save.roster[i].autoSpend()      // to-do 81: points nobody placed go where the class wants them
             save.roster[i].upgradeHealScript(); save.roster[i].upgradeTapScript(); save.roster[i].upgradeDotScript(); save.roster[i].upgradeRootScript()
         }
         return save
