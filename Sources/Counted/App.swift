@@ -80,6 +80,7 @@ struct RootView: View {
             case .battle: BattleView()
             case .saves: SavesView()
             }
+            StopVoice()
             // An item handed over as a reward stops everything until it has been looked at.
             if let f = model.found.first(where: { $0.kind == .reward }), let it = f.item {
                 Color.black.opacity(0.55).ignoresSafeArea()

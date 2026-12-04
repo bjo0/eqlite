@@ -4,14 +4,17 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (90) and goes under the category it fits.
+takes the next number (92) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 88, 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 90, 88, 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
+
+**Groups**
+- 91. When the group grows, say so, and encourage recruiting someone new
 
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
@@ -45,6 +48,11 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Stopping the voice (90).** In Fordwatch, talk to someone and press "Stop the voice" under
+  their words: the voice should stop and the text stay. The button should then read "Hear it
+  again". Do the same on a card in the Guild Hall (a song, a chapter, Edda closing the ledger).
+  Press ⌘. while somebody is speaking, in town and in a zone. In the journal, play a field-book
+  note: is the small "Stop the voice" at the top of the window where you would look for it?
 - **Group and single buffs (86).** Give a druid of 9 or more auto-buff "everyone" on both Barkskin
   and Circle of Bark and take three or more out: one circle and no Barkskins. Read the green line
   under each in the spell list: does it say plainly what will happen? At 14 to 18 Barkskin is the
@@ -192,6 +200,22 @@ been played, write what was found beside it (or say it to Claude) and it comes o
 ---
 
 # Open
+
+## Groups
+
+### 91. When the group grows, say so, and encourage recruiting someone new
+
+Asked for (Barry, 3 December 2026): "when your group size expands that needs to be announced and
+you should be encouraged to recruit someone new."
+
+- **Announce it.** The moment the guild may take one more out (the group-size line in the Guild
+  Hall, `groupSize` in `GuildView.swift`, from the rule in `Character.swift`), tell the player:
+  where it happens (the card that ends the fight, or on coming home) and in whose voice are to
+  settle when building.
+- **Encourage a recruit.** If the roster has nobody spare to fill the new place, point at Recruit
+  (a mark on the button, or the announcement offering it), and perhaps say which job the group
+  lacks. If there is already somebody at home, say that they can come along instead.
+- Any spoken line for it waits on ElevenLabs credits with the others.
 
 ## Multiplayer
 
@@ -620,6 +644,28 @@ their head the first time, which is fine if the parent is there for it.
 ---
 
 # Done
+
+## Voice and speech
+
+### 90. Stop the voice
+
+Asked for (Barry, 3 December 2026): "add the ability to stop speech, especially in guildhall or
+fordwatch."
+
+Built. Before, the only ways to silence a speaker outside a zone were to close what they were
+saying or turn all sound off. Now:
+
+- A conversation (Fordwatch, and the scenes in the Guild Hall) and anything read aloud (a song, a
+  chapter, a found note, the ledger) has one button that is "Stop the voice" while the voice is
+  speaking and "Hear it again" once it is quiet. Stopping leaves the text up.
+- ⌘. stops the voice anywhere, in a zone too (it also puts away the moving line of a folded
+  conversation).
+- Where a voice is speaking with no card of its own (a field-book note played from the journal),
+  a small "Stop the voice" shows at the top of the window, outside zones.
+- On the recruiting sheet the speaker button turns into a stop while the pitch is being read.
+
+`Voice` now publishes whether it is speaking (`talking`), so buttons come and go with it. Not
+checked by the test script, which has no window: waiting on a play-test.
 
 ## Classes
 

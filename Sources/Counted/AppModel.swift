@@ -73,6 +73,12 @@ final class AppModel: ObservableObject {
         quietTalk = true; talk = nil; ticker = t; quietTalk = false
     }
 
+    /// Stops whoever is speaking and leaves what is on the screen where it is.
+    func stopVoice() {
+        ticker = nil
+        Voice.shared.stop()
+    }
+
     func expandTalk() {
         guard let t = ticker else { return }
         quietTalk = true; ticker = nil; talk = t; quietTalk = false

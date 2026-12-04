@@ -3,8 +3,12 @@ import AVFoundation
 /// Recorded speech for dialogue, narration and field-book notes. A line's file is `<line id>.mp3`
 /// (see Story.lineID and scripts/voices.py); a line with no file is simply silent, so the game
 /// plays the same with none, some or all of the voices made.
-final class Voice: NSObject, AVAudioPlayerDelegate {
+final class Voice: NSObject, ObservableObject, AVAudioPlayerDelegate {
     static let shared = Voice()
+
+    /// The same as `speaking`, for views to watch: a Stop button is there only while there is a voice to stop.
+    @Published private(set) var talking = false
+    private func tell() { if talking != speaking { talking = speaking } }
 
     var muted = false { didSet { if muted { stop() } } }
     private var queue: [(id: String, url: URL)] = []
@@ -50,10 +54,11 @@ final class Voice: NSObject, AVAudioPlayerDelegate {
         player?.stop()
         player = nil
         Music.shared.duck(false)
+        tell()
     }
 
     private func next() {
-        guard !queue.isEmpty else { player = nil; current = nil; Music.shared.duck(false); return }
+        guard !queue.isEmpty else { player = nil; current = nil; Music.shared.duck(false); tell(); return }
         let (id, u) = queue.removeFirst()
         guard let p = try? AVAudioPlayer(contentsOf: u) else { next(); return }
         current = id
@@ -61,6 +66,7 @@ final class Voice: NSObject, AVAudioPlayerDelegate {
         player = p
         Music.shared.duck(true)
         p.play()
+        tell()
     }
 
     func audioPlayerDidFinishPlaying(_ p: AVAudioPlayer, successfully ok: Bool) {

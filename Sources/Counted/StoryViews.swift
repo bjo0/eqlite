@@ -210,9 +210,7 @@ struct DialogueView: View {
                         Button { model.collapseTalk() } label: { Label("Play on while they talk", systemImage: "arrow.up.right.and.arrow.down.left") }
                             .help("Folds the text away to one moving line at the top. The voice carries on.")
                     }
-                    if !model.muted && talk.lines.contains(where: { Voice.shared.has($0.id) }) {
-                        Button { Voice.shared.speak(talk.lines.map { $0.id }) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }
-                    }
+                    VoiceButton(ids: talk.lines.map { $0.id })
                 }
                 .buttonStyle(StoryButton()).padding(.top, 2)
             }
@@ -242,13 +240,48 @@ struct NoteView: View {
                 if song != nil { Button { reading.toggle() } label: { Label(reading ? "Watch her sing it" : "Read the sheet", systemImage: reading ? "play.fill" : "doc.plaintext") } }
                 if note.id.hasPrefix("ledger.") { Button { model.stopForTonight() } label: { Label("Stop for tonight", systemImage: "moon.fill") } }
                 let ids = Story.lines(note).map { $0.id }
-                if !model.muted && ids.contains(where: { Voice.shared.has($0) }) {
-                    Button { Voice.shared.speak(ids) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }
-                }
+                VoiceButton(ids: ids)
                 if note.gist != nil { Spacer(); PlainWordsButton(open: plain) { plain.toggle() } }
             }
             .buttonStyle(StoryButton())
         }
+    }
+}
+
+/// On a card that is read aloud: stops the voice while it is speaking and leaves the text up, and
+/// says it again once it is quiet.
+struct VoiceButton: View {
+    @EnvironmentObject var model: AppModel
+    @ObservedObject var voice = Voice.shared
+    let ids: [String]
+    var body: some View {
+        if model.muted { EmptyView() }
+        else if voice.talking {
+            Button { model.stopVoice() } label: { Label("Stop the voice", systemImage: "speaker.slash") }
+                .help("Stops the voice and leaves the text to read. ⌘. does the same anywhere.")
+        } else if ids.contains(where: { voice.has($0) }) {
+            Button { voice.speak(ids) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }
+        }
+    }
+}
+
+/// Anywhere outside a zone where a voice is speaking with no card of its own up to stop it from:
+/// one small button at the top of the window. It also holds ⌘. for stopping the voice anywhere.
+struct StopVoice: View {
+    @EnvironmentObject var model: AppModel
+    @ObservedObject var voice = Voice.shared
+    var body: some View {
+        VStack {
+            if voice.talking, model.screen != .battle, model.talk == nil, model.note == nil {
+                Button { model.stopVoice() } label: { Label("Stop the voice", systemImage: "speaker.slash") }
+                    .buttonStyle(StoryButton())
+                    .background(Color(red: 0.11, green: 0.10, blue: 0.09).opacity(0.93)).cornerRadius(6)
+                    .help("⌘. does the same")
+                    .padding(.top, 8)
+            }
+            Spacer(minLength: 0)
+        }
+        .background(Button("") { model.stopVoice() }.keyboardShortcut(".", modifiers: .command).opacity(0).allowsHitTesting(false))
     }
 }
 

@@ -8,6 +8,7 @@ import SwiftUI
 /// open their page, and theirs is the name offered for the recruit. It never moves on by itself.
 struct RecruitSheet: View {
     @EnvironmentObject var model: AppModel
+    @ObservedObject var voice = Voice.shared
     @Binding var open: Bool
     @State var name = ClassKind.warrior.guide.name
     @State var cls: ClassKind = .warrior
@@ -57,8 +58,8 @@ struct RecruitSheet: View {
             HStack(spacing: 8) {
                 Button { go(-1) } label: { Image(systemName: "chevron.left") }.help("Previous class")
                 Button { go(1) } label: { Image(systemName: "chevron.right") }.help("Next class")
-                Button { say() } label: { Image(systemName: "speaker.wave.2.fill") }
-                    .help("Hear \(cls.guide.name) explain the \(cls.info.name.lowercased())")
+                Button { if voice.talking { Voice.shared.stop() } else { say() } } label: { Image(systemName: voice.talking ? "speaker.slash.fill" : "speaker.wave.2.fill") }
+                    .help(voice.talking ? "Stop the voice" : "Hear \(cls.guide.name) explain the \(cls.info.name.lowercased())")
                     .disabled(!Voice.shared.has(cls.guide.pitchLine.id))
                 Toggle(isOn: $autoplay) { Label("Autoplay", systemImage: autoplay ? "play.circle.fill" : "play.circle") }
                     .toggleStyle(.switch)
