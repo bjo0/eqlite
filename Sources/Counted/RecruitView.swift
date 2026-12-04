@@ -18,7 +18,7 @@ struct RecruitSheet: View {
     @State var heard: Double?
 
     private let tick = Timer.publish(every: 0.1, on: .main, in: .common).autoconnect()
-    private var order: [ClassKind] { ClassKind.byRole.flatMap { $0.1 } }
+    private var order: [ClassKind] { ClassKind.offered(first: model.save.roster.isEmpty).flatMap { $0.1 } }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -40,7 +40,7 @@ struct RecruitSheet: View {
             if trimmed.isEmpty || trimmed == cls.guide.name { name = k.guide.name }
             if autoplay { say() } else { Voice.shared.stop() }
         }
-        .onAppear { if trimmed.isEmpty || ClassKind.allCases.contains(where: { $0.guide.name == trimmed }) { name = cls.guide.name } }
+        .onAppear { if !order.contains(cls), let k = order.first { cls = k }; if trimmed.isEmpty || ClassKind.allCases.contains(where: { $0.guide.name == trimmed }) { name = cls.guide.name } }
         .onChange(of: autoplay) { on in if on { say() } else { Voice.shared.stop() } }
         .onDisappear { Voice.shared.stop() }
     }
@@ -73,7 +73,7 @@ struct RecruitSheet: View {
         ScrollViewReader { scroll in
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
-                    ForEach(ClassKind.byRole, id: \.0) { role, kinds in
+                    ForEach(ClassKind.offered(first: model.save.roster.isEmpty), id: \.0) { role, kinds in
                         VStack(alignment: .leading, spacing: 2) {
                             Text(role.rawValue.uppercased()).font(.caption2).bold().foregroundColor(.secondary)
                                 .padding(.leading, 6).help(role.blurb)

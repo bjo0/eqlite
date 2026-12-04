@@ -947,6 +947,14 @@ how level 6 sits with the point where the group first grows (to-do 91) and the t
 spells (to-do 88); and whether the ranger's Thorns at 12 and the bard's Psalm of Embers want the
 same hint.
 
+Decided and built (Barry, 4 December 2026; he named to-do 97, but it is this one's first point):
+the first adventurer may only be of a class rated 4 or more for "Alone, early on" on the recruit
+screen. That leaves six: paladin, shadow knight, druid, ranger, necromancer and magician. The
+other eight can be recruited once the guild has its first adventurer. The cut-off is
+`ClassKind.firstSolo` and the list is `ClassKind.offered(first:)` in
+`Sources/GameCore/ClassGuide.swift`; both recruit screens use it, and the Godot one says under
+the list why only some are shown. The damage shield at level 6 and its hint are still to do.
+
 ### 97. Simpler druids, and perhaps other classes
 
 Asked for (Barry, 3 December 2026): weigh whether simplifying druids a bit, and possibly other

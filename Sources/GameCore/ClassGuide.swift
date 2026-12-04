@@ -47,6 +47,17 @@ extension ClassKind {
         ClassGuide.Role.allCases.map { r in (r, allCases.filter { $0.guide.role == r }) }
     }
 
+    /// The least "Alone, early on" a class may have to be offered as the guild's first adventurer,
+    /// who fights by themselves until level 6.
+    public static let firstSolo = 4
+
+    /// The classes the recruit screen offers. For the first adventurer, only those that hold up
+    /// alone; a role with none left is dropped.
+    public static func offered(first: Bool) -> [(ClassGuide.Role, [ClassKind])] {
+        guard first else { return byRole }
+        return byRole.map { ($0.0, $0.1.filter { $0.guide.solo >= firstSolo }) }.filter { !$0.1.isEmpty }
+    }
+
     static let guides: [ClassKind: ClassGuide] = [
         .warrior: ClassGuide(
             role: .tank,

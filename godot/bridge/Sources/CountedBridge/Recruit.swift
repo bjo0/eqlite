@@ -7,7 +7,7 @@ import SwiftGodot
 /// has one person who speaks for it: with autoplay on they explain themselves aloud as their page
 /// opens, and theirs is the name offered for the recruit.
 extension Game {
-    var recruitOrder: [ClassKind] { ClassKind.byRole.flatMap { $0.1 } }
+    var recruitOrder: [ClassKind] { ClassKind.offered(first: guild.save.roster.isEmpty).flatMap { $0.1 } }
     /// One of each class in a guild.
     var held: Bool { guild.save.roster.contains { $0.cls == recruitClass } }
     var recruitName: String { nameField.text.trimmingCharacters(in: .whitespaces) }
@@ -15,8 +15,9 @@ extension Game {
 
     func openRecruit() {
         screen = .recruit
-        // Start on a class the guild does not have yet.
-        if held, let k = recruitOrder.first(where: { k in !guild.save.roster.contains { $0.cls == k } }) { recruitClass = k }
+        // Start on a class that is on offer and that the guild does not have yet.
+        let order = recruitOrder
+        if held || !order.contains(recruitClass), let k = order.first(where: { k in !guild.save.roster.contains { $0.cls == k } }) { recruitClass = k }
         nameField.text = recruitClass.guide.name
         classPane.scroll = 0
         if autoplay { speak([pitchID]) }
@@ -108,7 +109,7 @@ extension Game {
     func paintClassList(_ p: Pane) {
         let l = p.layer
         var y = 10 - p.scroll
-        for (role, kinds) in ClassKind.byRole {
+        for (role, kinds) in ClassKind.offered(first: guild.save.roster.isEmpty) {
             l.text(role.rawValue.uppercased(), 16, y + 11, 9, dim)
             y += 18
             for k in kinds {
@@ -123,6 +124,10 @@ extension Game {
                 y += 36
             }
             y += 8
+        }
+        // The first adventurer fights alone, so only those who can are put forward.
+        if guild.save.roster.isEmpty {
+            y += para(p, "The first adventurer fights alone until level 6, so only the classes that do well alone are offered. The others can join after.", 16, y, p.w - 32, 10, dim) + 10
         }
         p.tall = y + p.scroll
         scrollMark(p)
