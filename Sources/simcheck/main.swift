@@ -1938,3 +1938,26 @@ if which == "mezwake" {
     print("death: level 8 died=\(!a.alive), experience \(Int(before)) -> \(Int(a.character?.xp ?? -1)) (5% of \(Int(c.xpToNext)) is \(Int((c.xpToNext * 0.05).rounded())))")
     exit(0)
 }
+
+// simcheck dotticks: does damage over time on a monster actually take health off it? What every
+// lasting spell on every monster asked for, second by second, against what landed. Thorns are
+// stripped so only ticks count. The two should be close (resists and weaknesses aside); before the
+// leftover part of a point was carried over, a spell under half a point a second landed nothing.
+if which == "dotticks" {
+    for (id, level) in [("tusk1", 1), ("tusk1", 3), ("tusk1", 6), ("ember1", 22)] {
+        guard let s = World.scenario(id) else { continue }
+        let sim = Simulation(scenario: s, party: makeParty(level: level, size: 6), seed: seed)
+        var asked = 0.0, got = 0.0, weakest = 99.0
+        for _ in 0..<(20 * 600) where sim.outcome == nil {
+            for c in sim.characters { c.effects.removeAll { $0.kind == .ds } }
+            var on = Set<ActorID>()
+            for m in sim.actors where m.alive && !m.isCharacter && m.baseTeam == .enemy {
+                for e in m.effects where e.kind == .dot || e.kind == .leech { asked += e.mag * 0.1; weakest = min(weakest, e.mag); on.insert(m.id) }
+            }
+            sim.fx.removeAll()
+            sim.step(0.1)
+            for f in sim.fx { if case .number(let who, let amt, .dot) = f, on.contains(who) { got += amt } }
+        }
+        print("dotticks: \(id) at level \(level): asked \(Int(asked)), landed \(Int(got)), weakest \(asked > 0 ? String(format: "%.2f", weakest) : "none") a second, kills \(sim.kills)")
+    }
+}

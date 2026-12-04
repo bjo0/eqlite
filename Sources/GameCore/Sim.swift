@@ -134,6 +134,8 @@ public final class Actor {
     public var autoAttack = false, chase = false
     public var hate: [ActorID: Double] = [:]
     public var effects: [Status] = []
+    /// The part of a point of lingering damage not yet taken off: see `damage`. Starts at a half, so it rounds fairly.
+    var dotOwed = 0.5
     public var cooldowns: [String: Double] = [:]
     public var cast: Cast?
     /// The songs a bard is singing in a loop, in order, each with who it is sung at.
@@ -725,7 +727,13 @@ public final class Simulation {
             t.effects[i].mag -= ab; amt -= ab
             if t.effects[i].mag <= 0 { t.effects.remove(at: i) }
         }
-        amt = amt.rounded()
+        // Lingering damage comes a little each second, and a weak spell's second is less than half a
+        // point: rounded on its own it would never hurt at all. What is left over is carried to the next.
+        if kind == .dot {
+            t.dotOwed += amt
+            amt = t.dotOwed.rounded(.down)
+            t.dotOwed -= amt
+        } else { amt = amt.rounded() }
         if let s = src, s !== t, isEnemyMob(t), team(s) == .party {
             // Who gets the credit for this damage. Pets and charmed monsters count as their master.
             if amt > 0 && credit, let who = s.isCharacter ? s : actor(s.owner ?? s.charmedBy) {
