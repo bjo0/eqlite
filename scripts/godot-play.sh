@@ -13,6 +13,9 @@ if [[ "$(uname)" == "Darwin" ]]; then FLAGS=(-Xswiftc -no-verify-emitted-module-
 swift build -c release --package-path godot/bridge ${FLAGS[@]+"${FLAGS[@]}"} 2>&1 | tail -1
 BIN="$(swift build -c release --package-path godot/bridge --show-bin-path)"
 mkdir -p godot/bin godot/.godot
+# Old copies are removed first, not written over: a game still open keeps the one it loaded, and macOS
+# refuses a library whose file was changed underneath a running program.
+rm -f godot/bin/libCountedBridge.dylib godot/bin/libCountedBridge.so godot/bin/CountedBridge.dll
 cp "$BIN"/libCountedBridge.dylib "$BIN"/libCountedBridge.so "$BIN"/CountedBridge.dll godot/bin/ 2>/dev/null || true
 echo "res://counted.gdextension" > godot/.godot/extension_list.cfg
 exec "$GODOT" --path godot -- "$@"

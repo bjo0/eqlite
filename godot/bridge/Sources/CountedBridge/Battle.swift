@@ -24,6 +24,9 @@ final class Seen {
     init(pos: Vec2) { self.pos = pos }
 }
 
+/// One spell's worth of effect on someone, as the frames and the field show it.
+struct Mark { let name: String; let left: Double; let bad: Bool; let kind: StatusKind }
+
 /// One short-lived mark on the field: a mote, a ring, a slash, a number drifting up.
 struct Bit {
     enum Kind { case square(turned: Bool), ring(from: Double, to: Double, squash: Double, fill: Bool), arc(Double), text(String, Int), dash(Double, Double, Double) }
@@ -65,6 +68,8 @@ class Battle: Node2D {
     var over: Outcome?
     var hits: [(x: Double, y: Double, w: Double, h: Double, act: () -> Void)] = []
     var mouse = Vec2.zero
+    /// The effect badge under the mouse, and where to write its name.
+    var tip: (Mark, Double, Double)?
     var allLit = false
     var shot: (path: String, seconds: Double)?
     var frame = 0

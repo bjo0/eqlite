@@ -58,6 +58,9 @@ public struct Status {
     public var until: Double
     public var src: ActorID
     public var ability: String
+    public init(kind: StatusKind, mag: Double, until: Double, src: ActorID, ability: String) {
+        self.kind = kind; self.mag = mag; self.until = until; self.src = src; self.ability = ability
+    }
 }
 
 /// Everything the player (or, later, a remote player) can ask for. The simulation is only
@@ -122,6 +125,8 @@ public final class Actor {
     public var noticeAt = 0.0
     /// A friend has called for help: when the breath it takes to look up is over, who called and who they are fighting.
     var helpAt = 0.0, helpBy = 0, helpOn = 0
+    /// Called by a friend standing at the same fire: it comes however far the friend is led.
+    var helpClose = false
     /// Hidden: monsters that are not already after you do not notice you. Sneaking: slow, quiet movement.
     public var hidden = false, sneaking = false
     /// A monster whose pockets have already been picked.
@@ -250,6 +255,9 @@ public final class Simulation {
     public static var noticeDelay = 1.2
     /// How far past its assist radius a called monster still answers once it has looked up.
     public static var answerReach = 1.2
+    /// Two monsters this near each other are at one fire: hit one and the other always comes.
+    /// Parting them takes a lull. Further apart than this, the one hit can be led away.
+    public static var fireReach = 3.0
     public var loot: [Item] = []
     /// Levers, doors, inscriptions and the like, and the puzzles made of them (see SimProps.swift).
     public internal(set) var props: [Prop] = []
@@ -821,8 +829,10 @@ public final class Simulation {
     /// A monster fighting or fleeing stirs up idle monsters it passes, depending on how they
     /// consider its target:
     /// - its own faction joins from anywhere inside their assist radius, after the breath it takes
-    ///   them to look up, and only if their friend or its target is still near enough by then
-    ///   (`answerCall`): a monster hit from far off and drawn straight away leaves its camp behind;
+    ///   them to look up (`answerCall`). One standing at the same fire (within `fireReach`) then
+    ///   comes however far its friend has been drawn: only a lull (or a mesmerize) keeps it there.
+    ///   One a few paces further off comes only if its friend or its target is still near enough
+    ///   by then, so a monster hit from far off and drawn straight away leaves that one behind;
     /// - any other hostile monster joins if the target is also within 1.5x its own aggro radius
     ///   and in sight (the commotion makes it notice sooner than it otherwise would);
     /// - nothing joins against a target it would not normally attack.
@@ -835,6 +845,7 @@ public final class Simulation {
             if kin && Simulation.noticeDelay > 0 && ot.kind != .animal {
                 if o.helpAt == 0 {
                     o.helpAt = time + Simulation.noticeDelay; o.helpBy = m.id; o.helpOn = on.id
+                    o.helpClose = o.pos.dist(m.pos) <= Simulation.fireReach
                     o.moveGoal = nil; o.path = []
                     let d = (m.pos - o.pos).norm
                     if d != .zero { o.facing = d }
@@ -844,17 +855,21 @@ public final class Simulation {
         }
     }
 
-    /// The breath is over: an idle monster that heard a friend call joins if the friend is still
-    /// fighting within reach of it (a little past its assist radius), or if it can see the one
-    /// being fought close by. Otherwise it goes back to what it was doing.
+    /// The breath is over. An idle monster called from its own fire joins if the friend is still
+    /// fighting, wherever it has got to: leading the friend away does not part them, that takes a
+    /// lull. One called from a few paces off joins only if the friend is still fighting within reach
+    /// of it (a little past its assist radius), or if it can see the one being fought close by.
+    /// Otherwise it goes back to what it was doing.
     func answerCall(_ o: Actor) -> Bool {
         guard o.helpAt > 0, time >= o.helpAt else { return false }
         o.helpAt = 0
         guard let ot = o.tmpl, !o.has(.lull), !o.has(.mez), let m = index[o.helpBy], m.alive, m.ai == .combat || m.ai == .fleeing,
               let on = index[o.helpOn], on.alive, !on.feigned, team(on) == .party, considersPrey(o, on) else { return false }
-        let near = o.pos.dist(m.pos) <= ot.assist * Simulation.answerReach
-        let sees = o.pos.dist(on.pos) <= ot.aggro * 1.5 && map.sees(o.pos, on.pos)
-        guard near || sees else { return false }
+        if !o.helpClose {
+            let near = o.pos.dist(m.pos) <= ot.assist * Simulation.answerReach
+            let sees = o.pos.dist(on.pos) <= ot.aggro * 1.5 && map.sees(o.pos, on.pos)
+            guard near || sees else { return false }
+        }
         addHate(o, on, 1)
         return true
     }

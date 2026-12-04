@@ -2122,11 +2122,12 @@ if which == "petattack" {
     exit(0)
 }
 
-// simcheck split: Edda's tip on two at one fire. A stone on the near one from as far off as it
-// reaches, with the near one between you and its friend, and backing away: the friend stays. The
-// same stone from close up, or on the far one, brings both.
+// simcheck split: two at one fire (two tiles apart) come as two. A stone on either, from near or
+// far, standing or backing away, brings both; only with the other one lulled does the one hit come
+// alone. With the same pair stood four tiles apart, a stone on the near one from as far off as it
+// reaches, backing away, leaves the friend behind; from close up, or on the far one, both come.
 if which == "split", let s = World.scenario("tusk1") {
-    func pull(_ what: String, range: Double, far: Bool, back: Bool) {
+    func pull(_ what: String, range: Double, far: Bool, back: Bool, lull: Bool = false, apart: Bool = false, alone want: Bool = false) {
         var alone = 0
         let tries = 10
         for sd in 1...tries {
@@ -2141,8 +2142,10 @@ if which == "split", let s = World.scenario("tusk1") {
             // Stand on the line through both, on the side of the one to be hit (or the other side, to hit the far one).
             let a = camp.min { $0.pos.x < $1.pos.x }!, b = camp.max { $0.pos.x < $1.pos.x }!   // the map ends just east of the camp
             let dir = (a.pos - b.pos).norm
+            if apart { a.pos = b.pos + dir * 4; a.home = a.pos }
             let hit = far ? b : a, other = far ? a : b
             me.pos = hit.pos + dir * range
+            if lull { other.effects.append(Status(kind: .lull, mag: 1, until: sim.time + 60, src: me.id, ability: "lull")) }
             sim.enqueue(.cast(me.id, "throw", hit.id))
             var t = 0.0
             while t < 12 {
@@ -2154,12 +2157,17 @@ if which == "split", let s = World.scenario("tusk1") {
             if sd == 1 && CommandLine.arguments.contains("-v") { print("  a \(hit.name) \(hit.ai) at \(hit.pos) b \(other.name) \(other.ai) at \(other.pos) me \(me.pos) alive \(me.alive) t \(t)") }
             if hit.ai == .combat && other.ai == .idle { alone += 1 }
         }
-        print("split: \(what): the one hit came alone in \(alone) of \(tries)")
+        print("split: \(what): the one hit came alone in \(alone) of \(tries)\(alone == (want ? tries : 0) ? "" : "   FAIL")")
     }
     pull("near one, from 10.5, backing away", range: 10.5, far: false, back: true)
     pull("near one, from 10.5, standing still", range: 10.5, far: false, back: false)
     pull("near one, from 4, standing still", range: 4, far: false, back: false)
     pull("far one, from 10.5, backing away", range: 10.5, far: true, back: true)
+    pull("near one, from 10.5, backing away, the other lulled", range: 10.5, far: false, back: true, lull: true, alone: true)
+    pull("near one, from 4, standing still, the other lulled", range: 4, far: false, back: false, lull: true, alone: true)
+    pull("four apart: near one, from 10.5, backing away", range: 10.5, far: false, back: true, apart: true, alone: true)
+    pull("four apart: near one, from 4, standing still", range: 4, far: false, back: false, apart: true)
+    pull("four apart: far one, from 10.5, backing away", range: 10.5, far: true, back: true, apart: true)
     exit(0)
 }
 

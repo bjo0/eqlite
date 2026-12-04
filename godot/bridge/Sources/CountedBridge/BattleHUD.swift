@@ -42,6 +42,64 @@ extension Battle {
         return s.joined(separator: " ")
     }
 
+    static let harmful: Set<StatusKind> = [.mez, .stun, .root, .snare, .fear, .slow, .dot, .vuln, .lull, .charm]
+
+    func span(_ secs: Double) -> String { secs >= 90 ? "\(Int((secs / 60).rounded()))m" : "\(max(0, Int(secs)))s" }
+
+    /// Everything on someone, one entry per spell and named after the spell: what helps first, then what harms.
+    func marks(_ t: Actor) -> [Mark] {
+        var order: [String] = [], found: [String: Mark] = [:]
+        for e in t.effects where e.until > sim.time {
+            let name = Abilities.all[e.ability]?.name ?? e.kind.short
+            let bad = Battle.harmful.contains(e.kind) && e.src != t.id
+            if let m = found[name] { found[name] = Mark(name: name, left: max(m.left, e.until - sim.time), bad: m.bad || bad, kind: m.bad ? m.kind : e.kind) }
+            else { order.append(name); found[name] = Mark(name: name, left: e.until - sim.time, bad: bad, kind: e.kind) }
+        }
+        let all = order.compactMap { found[$0] }
+        return all.filter { !$0.bad } + all.filter { $0.bad }
+    }
+
+    /// The colour an effect is marked in: green for what helps, and for what harms the colour of its kind.
+    func markColor(_ m: Mark) -> Color {
+        guard m.bad else { return rgb(0x6FE08A) }
+        switch m.kind {
+        case .mez: return rgb(0xC79BFF)
+        case .stun: return rgb(0xFFE25A)
+        case .charm: return rgb(0xFF8AC8)
+        case .fear: return rgb(0xB0B8C0)
+        case .root: return rgb(0x7BC65A)
+        case .snare: return rgb(0xC09A5A)
+        case .slow: return rgb(0x6FA8FF)
+        case .lull: return rgb(0x9AD0E0)
+        default: return rgb(0xFF6A4A)
+        }
+    }
+
+    /// Two letters to stand for a spell on a small badge: the initials of its first two words, or its first two letters.
+    func code(_ name: String) -> String {
+        let w = name.split(separator: " ")
+        if w.count >= 2, let a = w[0].first, let b = w[1].first { return "\(a)\(b)".uppercased() }
+        return String(name.prefix(1)).uppercased() + String(name.dropFirst().prefix(1)).lowercased()
+    }
+
+    static let badgesPerRow = 10
+    func badgeRows(_ n: Int) -> Double { Double((n + Battle.badgesPerRow - 1) / Battle.badgesPerRow) * 15 }
+
+    /// A row of small badges, one per effect, bordered in its colour. One about to run out blinks.
+    /// The badge under the mouse is remembered, so its name and time left can be written beside the pointer.
+    func badges(_ ms: [Mark], _ x: Double, _ y: Double) {
+        let l = hud
+        for (i, m) in ms.enumerated() {
+            let bx = x + Double(i % Battle.badgesPerRow) * 17, by = y + Double(i / Battle.badgesPerRow) * 15
+            let c = markColor(m)
+            let blink = m.left < 8 && Int(clock * 3) % 2 == 0
+            l.box(bx, by, 15, 13, m.bad ? Color(r: 0.3, g: 0.05, b: 0.04, a: 0.9) : Color(r: 0.05, g: 0.2, b: 0.08, a: 0.9))
+            l.edge(bx, by, 15, 13, c.faded(blink ? 0.35 : 1))
+            l.text(code(m.name), bx + 7.5, by + 10, 8, c.faded(blink ? 0.4 : 1), .center, width: 15)
+            if mouse.x >= bx && mouse.x < bx + 16 && mouse.y >= by && mouse.y < by + 14 { tip = (m, bx, by + 15) }
+        }
+    }
+
     func logColor(_ l: String) -> Color {
         if l.hasPrefix("DING") || l.hasPrefix("Victory") { return yellow }
         if l.hasPrefix("You find") || l.hasPrefix("You take") || l.hasPrefix("You receive") { return Color(r: 1, g: 0.82, b: 0.3, a: 1) }
@@ -54,6 +112,7 @@ extension Battle {
     func paintHUD() {
         let l = hud
         hits = []
+        tip = nil
         if let v = tex["vignette"] { l.drawTextureRect(texture: v, rect: R(0, 0, size.x, size.y), tile: false) }
         let ctrl = sim.actor(sim.controlled)
         partyFrames(ctrl)
@@ -83,6 +142,12 @@ extension Battle {
                 l.text(k.0, x - 190 + 92, top + 17 + Double(i) * 14, 10, yellow, .right, width: 86)
                 l.text(k.1, x - 190 + 100, top + 17 + Double(i) * 14, 10, grey(1, 0.85))
             }
+        }
+        if let (m, tx, ty) = tip {
+            let words = "\(m.name)   \(span(m.left)) left"
+            let tw = Double(uiFont?.getStringSize(text: words, alignment: .left, width: -1, fontSize: 11).x ?? 120) + 14
+            l.plaque(tx, ty, tw, 20, markColor(m))
+            l.text(words, tx + 7, ty + 14, 11, grey(1))
         }
         if let t = ticker { l.text(t.text, size.x / 2, 120, 13, rgb(0xFFD24A), .center, outline: true, width: 900) }
 
@@ -114,7 +179,8 @@ extension Battle {
             let c = a.character
             let xp = c.map { $0.level < GameCore.Character.levelCap } ?? false
             let xpWords = xp && (a.id == sim.controlled || chars.count <= 6)
-            let h = 5 + 15 + 13 + (a.maxMana > 0 ? 12 : 0) + Double(pets.count) * 11 + (xp ? 5 : 0) + (xpWords ? 11 : 0) + 13 + 4
+            let ms = a.alive ? marks(a) : []
+            let h = 5 + 15 + 13 + (a.maxMana > 0 ? 12 : 0) + Double(pets.count) * 11 + (xp ? 5 : 0) + (xpWords ? 11 : 0) + 13 + badgeRows(ms.count) + 4
             let mine = a.id == sim.controlled
             l.plaque(x, y, w, h, mine ? grey(1) : rgb(0x8A6A3A), mine ? 1.5 : 1)
             // In danger: the whole frame reddens, more the closer to death.
@@ -142,6 +208,8 @@ extension Battle {
             if a.alive, let cast = a.cast, cast.done > cast.start, !sim.isSong(a, cast.ability) {
                 l.bar(x + 5, cy, w - 10, 11, (sim.time - cast.start) / (cast.done - cast.start), Color(r: 0.3, g: 0.75, b: 0.95, a: 1), label: cast.ability.name)
             } else { l.text(line(a), x + 5, cy + 10, 9, a.alive ? cyan : red) }
+            cy += 14
+            badges(ms, x + 5, cy)
             let id = a.id
             hits.append((x, y, w, h, { [unowned self] in self.armed = nil; self.sim.enqueue(.control(id)) }))
             y += h + 3
@@ -158,7 +226,18 @@ extension Battle {
         if let t = sim.actor(ctrl?.target) ?? sim.assist, t.alive {
             let con = conOf(t, ctrl), tint = con.map { conColor($0) } ?? grey(1)
             let casting = t.cast.map { $0.done > $0.start } ?? false
-            let w = 300.0, x = (size.x - w) / 2, h: Double = 8 + 16 + 12 + (casting ? 15 : 0) + (con != nil ? 13 : 0) + 6
+            let ms = marks(t)
+            // What is on it, each by name with the time it has left, wrapped to the width of the frame.
+            var rows: [[(String, Color, Double)]] = [[]], used = 0.0
+            let w = 300.0
+            for m in ms {
+                let words = "\(m.name) \(span(m.left))"
+                let tw = Double(uiFont?.getStringSize(text: words, alignment: .left, width: -1, fontSize: 10).x ?? 80) + 12
+                if used + tw > w - 16 && !rows[rows.count - 1].isEmpty { rows.append([]); used = 0 }
+                rows[rows.count - 1].append((words, markColor(m), tw)); used += tw
+            }
+            if ms.isEmpty { rows = [] }
+            let x = (size.x - w) / 2, h: Double = 8 + 16 + 12 + (casting ? 15 : 0) + (con != nil ? 13 : 0) + Double(rows.count) * 13 + 6
             l.plaque(x, 10, w, h)
             var y = 18.0
             var name = "\(t.name)   level \(t.level)"
@@ -169,7 +248,12 @@ extension Battle {
             y += 12
             // What it is casting, as a bar filling toward the moment it lands: the thing to interrupt.
             if let c = t.cast, casting { l.bar(x + 8, y + 1, w - 16, 13, (sim.time - c.start) / (c.done - c.start), orange, label: c.ability.name); y += 15 }
-            if let c = con { l.text(c.phrase, size.x / 2, y + 10, 10, tint, .center, width: w - 12) }
+            if let c = con { l.text(c.phrase, size.x / 2, y + 10, 10, tint, .center, width: w - 12); y += 13 }
+            for row in rows {
+                var rx = x + (w - row.reduce(0) { $0 + $1.2 } + 12) / 2
+                for (words, c, tw) in row { l.text(words, rx, y + 10, 10, c); rx += tw }
+                y += 13
+            }
         } else if let c = ctrl, c.alive {
             // Nothing targeted: say how to get a target, right where the target would be.
             let w = 380.0, x = (size.x - w) / 2

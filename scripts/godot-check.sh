@@ -25,6 +25,7 @@ main() {
     [[ "$(uname)" == Darwin ]] && extra=(-Xswiftc -no-verify-emitted-module-interface)
     swift build -c release --package-path godot/bridge ${extra[@]+"${extra[@]}"}
     BIN="$(swift build -c release --package-path godot/bridge --show-bin-path)"
+    rm -f godot/bin/libCountedBridge.dylib godot/bin/libCountedBridge.so godot/bin/CountedBridge.dll
     cp "$BIN"/libCountedBridge.dylib "$BIN"/libCountedBridge.so "$BIN"/CountedBridge.dll godot/bin/ 2>/dev/null || true
     # Windows: the bridge needs Swift's own libraries beside it, or Godot cannot open it (error
     # 126). A game sent to players would carry them the same way.

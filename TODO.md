@@ -2367,6 +2367,8 @@ what it says works.
 
 Done: the rule was at fault: a camp mate joined the instant its friend was hit, from anywhere inside its assist radius, so nothing you did could split them. A called monster now takes the same breath to look up as one that spots you (`answerCall` in `Sim.swift`), and joins only if its friend is still within 1.2 times its assist radius, or you are close and in sight. Hit the near one from full range and it is gone from the fire before the other looks up; hit it from close, or hit the far one, and both come. The note now says that, without the corner, which the open hillside does not have. `simcheck split` checks the three cases (10 of 10, 0 of 10, 0 of 10). The scripted runs get a little easier in the first zones (one seed each: the level 5 pair now wins Trainer's Hill) and are about the same above. The new wording of the note has no voice recording yet.
 
+Changed (Barry, 4 December 2026, after pulling the pawn from beside Scout Rukk without Rukk coming): how near the two stand now decides it. Two within 3 tiles of each other (`fireReach`; a camp of two stands 2 apart) are at one fire, and the second always comes, however far the first is led: parting them takes Lull. A pair further apart than that, up to the assist radius, can still be split as above. Edda's note for a party with no lull says both things. `simcheck split` checks nine cases, with FAIL beside any that goes wrong. The scripted runs are about the same.
+
 ### 33. The people of Fordwatch should not all appear at once
 
 Everyone in Fordwatch is there from the start. They should come in a few at a time instead.
