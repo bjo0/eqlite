@@ -25,7 +25,7 @@ final class Pane {
 /// guild being played and puts a Battle on the screen when the party sets out.
 @Godot
 class Game: Node2D {
-    enum Screen { case hall, adventure }
+    enum Screen { case hall, adventure, town, recruit }
     var guild: Guild!
     var battle: Battle?
     var screen = Screen.hall
@@ -37,7 +37,16 @@ class Game: Node2D {
     var assigning = false, throwing = false
     var drawOn: CanvasItem?
     let rosterPane = Pane(), detailPane = Pane(), stashPane = Pane(), zonesPane = Pane()
-    var panes: [Pane] { [rosterPane, detailPane, stashPane, zonesPane] }
+    let journalPane = Pane(), classListPane = Pane(), classPane = Pane()
+    var panes: [Pane] { [rosterPane, detailPane, stashPane, zonesPane, journalPane, classListPane, classPane] }
+    /// Talking, reading and the journal (Telling.swift), and the voice that reads them.
+    var talk: Conversation?, note: Note?, journal = false, storyScroll = 0.0
+    var storyRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
+    var voiceQueue: [String] = [], voiceNow: String?, voiceWait = 0.0
+    let voicePlayer = AudioStreamPlayer()
+    /// Recruiting (Recruit.swift): the class whose page is open, and whether each one speaks as it opens.
+    var recruitClass = ClassKind.warrior, autoplay = true
+    let nameField = LineEdit()
     /// The adventure screen: the place chosen, who goes, and who walks beside as a helper.
     var scenarioID = "", party: [UUID] = [], helpers: [UUID] = []
     var zoneTops: [String: Double] = [:], showChosen = false
@@ -92,13 +101,21 @@ class Game: Node2D {
         detailPane.layer.paint = { [unowned self] in self.paintDetail(self.detailPane) }
         stashPane.layer.paint = { [unowned self] in self.paintStash(self.stashPane) }
         zonesPane.layer.paint = { [unowned self] in self.paintZones(self.zonesPane) }
+        journalPane.layer.paint = { [unowned self] in self.paintJournalPane(self.journalPane) }
+        classListPane.layer.paint = { [unowned self] in self.paintClassList(self.classListPane) }
+        classPane.layer.paint = { [unowned self] in self.paintClassPage(self.classPane) }
+        nameField.maxLength = 18
+        nameField.visible = false
+        nameField.textSubmitted.connect { [unowned self] _ in self.recruit() }
+        addChild(node: nameField)
         for p in panes { p.layer.textureFilter = .linear; addChild(node: p.box) }
         card.textureFilter = .linear
-        card.paint = { [unowned self] in self.paintAssign() }
+        card.paint = { [unowned self] in if self.screen == .hall { self.paintAssign() }; self.paintTelling(look: self.screen == .town) }
         addChild(node: card)
-        addChild(node: music)
+        addChild(node: music); addChild(node: voicePlayer)
         assetRoot = ProjectSettings.globalizePath("res://").trimmingCharacters(in: CharacterSet(charactersIn: "/")).split(separator: "/").dropLast().reduce("") { $0 + "/" + $1 } + "/Assets"
         home()
+        if guild.save.roster.isEmpty { openRecruit() }
     }
 
     /// Back in the hall, from a battle or at the start.
@@ -128,7 +145,7 @@ class Game: Node2D {
 
     func tickMusic(_ dt: Double) {
         guard let span = musicSpan, battle == nil else { return }
-        var want = muted ? 0 : 0.32
+        var want = muted ? 0 : voiceBusy ? 0.12 : 0.32
         let at = Double(music.getPlaybackPosition())
         if at >= span.1 - 2.5 || !music.playing { want = 0 }
         if (at >= span.1 || !music.playing) && !muted { music.play(fromPosition: span.0) }
@@ -148,14 +165,20 @@ class Game: Node2D {
             mouse = Vec2(Double(m.x), Double(m.y))
         }
         tickMusic(min(0.1, delta))
+        tickVoice(min(0.1, delta))
         tryKeys()
         guard battle == nil else { return }      // a key just pressed may have set out
         hits = []
         // Where each scrolling part sits on this screen. What is in them is drawn after this, by their own layers.
         let hall = screen == .hall
         rosterPane.box.visible = hall; detailPane.box.visible = hall && guild.index(of: selected) != nil
-        stashPane.box.visible = hall; zonesPane.box.visible = !hall
-        if hall {
+        stashPane.box.visible = hall; zonesPane.box.visible = screen == .adventure
+        journalPane.box.visible = screen == .town
+        classListPane.box.visible = screen == .recruit; classPane.box.visible = screen == .recruit
+        nameField.visible = screen == .recruit
+        if screen == .town { journalPane.place(townLeft + 20, 54, min(680, size.x - townLeft - 40), size.y - 66) }
+        else if screen == .recruit { placeRecruit() }
+        else if hall {
             rosterPane.place(8, 64, 194, size.y - 64 - hallFoot)
             detailPane.place(210, 0, size.x - 210 - 270, size.y)
             stashPane.place(size.x - 270, 40, 270, size.y - 48)
@@ -179,7 +202,15 @@ class Game: Node2D {
             case "h": screen = .hall
             case "w": for p in panes where p.box.visible && p !== rosterPane { p.scroll += 300 }
             case "g": assigning = incoming != nil
-            case "1": assignKey(.key1)
+            case "1": if let t = talk, !t.options.isEmpty { say(to: t.npc, t.options[0]) } else { assignKey(.key1) }
+            case "2": if let t = talk, t.options.count > 1 { say(to: t.npc, t.options[1]) }
+            case "f": openTown()
+            case "t": if let n = Story.inTown(quests, level: partyLevel).first { say(to: n.id) }
+            case "x": storyKey(.escape)
+            case "j": journal = true
+            case "r": openRecruit()
+            case "c": pickClass(1)
+            case "R": recruit()
             case "s": assignKey(.s)
             case "n": if let i = guild.index(of: selected), i + 1 < guild.save.roster.count { selected = guild.save.roster[i + 1].id }
             default: break
@@ -198,16 +229,30 @@ class Game: Node2D {
         if let k = event as? InputEventKey {
             guard k.pressed, !k.echo else { return }
             let code = k.physicalKeycode == .none ? k.keycode : k.physicalKeycode
-            if assigning { assignKey(code); return }
+            if code == .m { muted.toggle(); if !muted && !music.playing { startMusic() }; return }
+            if storyOpen { storyKey(code); return }
+            if assigning && screen == .hall { assignKey(code); return }
             switch (screen, code) {
             case (.hall, .enter), (.hall, .kpEnter): openAdventure()
+            case (.hall, .f): openTown()
+            case (.hall, .r): openRecruit()
+            case (.hall, .j): journal = true; storyScroll = 0
+            case (.town, .escape): screen = .hall
+            case (.recruit, .escape): closeRecruit()
+            case (.recruit, .left), (.recruit, .up): pickClass(-1)
+            case (.recruit, .right), (.recruit, .down): pickClass(1)
+            case (.recruit, .enter), (.recruit, .kpEnter): recruit()
             case (.hall, .down), (.hall, .up):
                 let r = guild.save.roster
                 if let i = guild.index(of: selected) { selected = r[max(0, min(r.count - 1, i + (code == .down ? 1 : -1)))].id; detailPane.scroll = 0 }
             case (.adventure, .enter), (.adventure, .kpEnter): enter()
             case (.adventure, .escape): screen = .hall
             default:
-                if code == .m { muted.toggle(); if !muted && !music.playing { startMusic() } }
+                // In town a number speaks to that person, counting down the list.
+                if screen == .town, let i = [Key.key1, .key2, .key3, .key4, .key5, .key6, .key7, .key8, .key9].firstIndex(of: code) {
+                    let here = Story.inTown(quests, level: partyLevel)
+                    if i < here.count { say(to: here[i].id) }
+                }
             }
             return
         }
@@ -215,13 +260,16 @@ class Game: Node2D {
             let p = Vec2(Double(m.position.x), Double(m.position.y))
             switch m.buttonIndex {
             case .wheelUp, .wheelDown:
+                if storyOpen { storyScroll += m.buttonIndex == .wheelUp ? -40 : 40; return }
                 if let pane = panes.first(where: { $0.holds(p) }) { pane.scroll = max(0, min(pane.scroll + (m.buttonIndex == .wheelUp ? -50 : 50), pane.tall - pane.h)) }
             case .left:
+                nameField.releaseFocus()
                 if let h = hits.last(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) { h.act() }
             default: break
             }
             return
         }
+        if let g = event as? InputEventPanGesture, storyOpen { storyScroll += Double(g.delta.y) * 14; return }
         if let g = event as? InputEventPanGesture, let pane = panes.first(where: { $0.holds(mouse) }) {
             pane.scroll = max(0, min(pane.scroll + Double(g.delta.y) * 14, pane.tall - pane.h))
         }
@@ -292,6 +340,11 @@ class Game: Node2D {
 
     func paint() {
         ui.box(0, 0, size.x, size.y, Color(r: 0.12, g: 0.11, b: 0.1, a: 1))
-        if screen == .hall { paintHall() } else { paintAdventure() }
+        switch screen {
+        case .hall: paintHall()
+        case .adventure: paintAdventure()
+        case .town: paintTown()
+        case .recruit: paintRecruit()
+        }
     }
 }

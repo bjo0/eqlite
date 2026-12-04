@@ -18,7 +18,11 @@ extension Game {
 
         // The foot of the left column, from the bottom up.
         var y = size.y - 12 - 34
-        para(nil, "Fordwatch, recruiting and the list of saves are not in this version yet.", 14, y, 186, 9, dim)
+        // Fordwatch carries the mark of whoever has most to say: waiting to hear, has work, or newly come.
+        let marks = Set(Story.business(quests, level: partyLevel).values)
+        let mark = marks.contains("?") ? "  ?" : marks.contains("!") ? "  !" : marks.contains("+") ? "  +" : ""
+        button(nil, "Fordwatch" + mark, 10, y, 93, 30, on: !guild.save.roster.isEmpty, size: 12) { [unowned self] in self.openTown() }
+        button(nil, "Recruit", 107, y, 93, 30, size: 12) { [unowned self] in self.openRecruit() }
         y -= 44
         button(nil, "Adventure  (Return)", 10, y, 190, primary: true, on: !guild.save.roster.isEmpty) { [unowned self] in self.openAdventure() }
         if incomingCount > 0 {
@@ -47,7 +51,7 @@ extension Game {
         if guild.index(of: selected) == nil {
             let cx = 210 + (size.x - 480) / 2
             l.text("Every guild starts with one adventurer.", cx, size.y / 2 - 20, 20, grey(1), .center, width: 600)
-            para(nil, "This save has nobody in it yet, and recruiting is not in this version. Start the guild in the Mac game, and it can be carried across.", cx - 210, size.y / 2, 420, 12, dim, align: .center)
+            button(nil, "Choose your first adventurer", cx - 130, size.y / 2 + 4, 260, primary: true) { [unowned self] in self.openRecruit() }
         }
     }
 

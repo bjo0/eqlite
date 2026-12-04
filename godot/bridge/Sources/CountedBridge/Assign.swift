@@ -140,7 +140,7 @@ extension Game {
         }
         let h = lay(0, draw: false)
         let y = max(10, (size.y - h) / 2)
-        l.box(x, y, w, h, Color(r: 0.09, g: 0.075, b: 0.055, a: 0.98)); l.edge(x, y, w, h, rgb(0xC8A860), 1.5)
+        l.box(x, y, w, h, Color(r: 0.09, g: 0.075, b: 0.055, a: 1)); l.edge(x, y, w, h, rgb(0xC8A860), 1.5)
         _ = lay(y, draw: true)
     }
 }

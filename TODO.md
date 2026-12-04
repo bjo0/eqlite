@@ -28,7 +28,7 @@ takes the next number (98) and goes under the category it fits.
 - 102. Gear improvements drop too often: tune the drop rate down a bit
 
 **Platforms**
-- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall, choosing a zone and party, and saves; town, recruiting and gear are still to be rebuilt)
+- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, choosing a zone and party, and saves; the card's editors, the saves list and songs are still to be rebuilt)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -417,11 +417,22 @@ the bridge and opens it on this Mac with a stock party.
   the test battle with its stock party, as before, and saves nothing. `--hall --saves <folder>`
   plays from another folder of saves (used for testing, so Barry's are not touched), and
   `--press` there takes `a` (adventure), `e` (enter), `n` (next adventurer), `w` (wheel down).
-- Outside a battle, still to build: recruiting (so a new guild cannot yet be started in the
-  Godot game), Fordwatch and the journal in town, Edda's words in the hall, changing gear and
-  the stash (waiting on to-do 98's design), the editors on an adventurer's card (bar, auto-buff,
-  cast level, script, hotkeys, stance), the list of saves and waypoints, Lark's songs, the
-  ledger closing for the night, and the trial nudges.
+- Fordwatch and recruiting are built (Town.swift, Recruit.swift). Fordwatch (button in the hall,
+  or F) lists who is in town with their `!`, `?` and NEW marks, the journal beside them, and a
+  "Read on" button when a chapter has come due; clicking someone (or their number) opens the
+  same conversation card as in a battle, with the recorded voices, and what is said is paid for
+  and saved at once. Recruiting (button in the hall, or R; opened by itself for an empty guild)
+  has the classes by job, each one's page (who speaks for it, the pitch read aloud with
+  autoplay, where it excels, the catch, pips, kit, abilities by level), a name that follows the
+  class until one is typed, and one of each class. J in the hall opens the journal. Talking,
+  cards, the journal and the voice are now one piece of code shared by the battle and the hall
+  (Telling.swift). `--press` in the hall also takes `f` (Fordwatch), `t` (talk to the first
+  person), `1` `2` (ask), `x` (Esc), `j` (journal), `r` (recruit), `c` (next class), `R` (recruit them).
+- Not in the Godot town yet: the journal's "Go to ..." buttons, the yellow words in speech as
+  things to click, "in plain words", and "Hear it again".
+- Outside a battle, still to build: Edda's words in the hall, the editors on an adventurer's
+  card (bar, auto-buff, cast level, script, hotkeys, stance), the list of saves and waypoints,
+  Lark's songs, the ledger closing for the night, and the trial nudges.
 - Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
   with fog and firelight, and one after keys were pressed by a script (`--press`) through the
   same path as the keyboard, which targeted, attacked and killed a wolf. Sound played with no
