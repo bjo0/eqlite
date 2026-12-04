@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (98) and goes under the category it fits.
+takes the next number (107) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -26,7 +26,9 @@ takes the next number (98) and goes under the category it fits.
 - 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
 - 101. The victory screen: easier to take in, with icons, speech and a proper layout (Godot front end)
 - 102. The same gear drops again too often: make an item the guild already has less likely to drop again
-- 103. Lark's comic songs: study Steve Martin's "(Oh) Carolina" as a model, and aim the musical breaks at musical theatre (research, then put to Barry)
+- 104. The bard's own song: talk and chorus by turns, a new verse as the bard gains levels, and the guild joining the chorus (words first, put to Barry before recording)
+- 105. "Light the Lamps" sung again at the end of chapter XVII with its words changed
+- 106. Spoken asides for "Light the Lamps" and "It Went Well, Considering"
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, the card's editors, choosing a zone and party, saves and waypoints, songs to read, the ledger and the trial nudges; the song stage, a few battle leftovers and the Windows and Linux builds are still to do)
@@ -1075,40 +1077,70 @@ To do:
 - Check what leans on the present rate: the stash filling, quest rewards against drops, and how
   fast a new recruit catches up.
 
-### 103. Lark's comic songs, after Steve Martin, and musical breaks like musical theatre
+### 104. The bard's own song: talk and chorus by turns, growing with the bard's levels
 
-Barry, 4 December 2026: he had been listening to "(Oh) Carolina" by Steve Martin and his band,
-and thinks it could be a great model for some of the music. He imagines a Steve-Martin-like bard
-with a lute playing a song that goes back and forth between self-aware ditties and fun choruses.
-He would also like the musical breaks to aspire to be like musical theatre.
+Decided with Barry on 4 December 2026, out of to-do 103. Lark stays "she".
 
-To do:
-- Research the song: how it is put together (where the spoken or half-sung asides sit against
-  the choruses, how long each part runs, what the banjo and the band do under each), what makes
-  it funny (the self-awareness, the turn from patter to a chorus anyone can join), and how the
-  live versions differ. Describe it in our own words; none of its words or tune go in the game.
-- Set that beside what we have: the songbook's words (to-do 66), the singing test (67), the
-  recording plan (68) and the lute figures (69). Say which of Lark's songs already work this
-  way, which could be rewritten to, and whether a new song or two written to this pattern is
-  the better course.
-- Say what it would ask of Lark as a character: a bard who knows she is performing and says so
-  between choruses.
-- Musical theatre: what it would mean for a musical break here. A number that moves the story
-  or shows who someone is, other people joining in (the guild on a chorus), staging on the song
-  stage, a reprise later with the words changed. Pick the one or two places in the story where
-  a full number would earn its place.
-- Barry, later the same day: "I think we should maybe tie it to levelling up the bard
-  character. It would be part of building up his interiority." So weigh songs that come with
-  the bard's own levels (a new number, or a new verse of one, as the bard grows) and that show
-  more of what goes on inside the bard each time, against the present rule of songs coming due
-  by the story. Barry said "his"; the songbook's Lark is written as "she", so ask which he
-  means: Lark, or the guild's own bard as a character with songs of their own.
-- What it costs in recording credits, and whether it changes the plan in 67 and 68.
-- Put the findings and a proposal to Barry before writing or recording anything.
+- One new song in a new form: a short sung chorus anyone can join, and between the choruses the
+  bard stops and talks (explains, corrects the last verse, argues with the room). The model is
+  Steve Martin's "Caroline": jolly music against a sore subject, a narrator who is petty and
+  over-dramatic and knows it. None of its words or tune go in the game.
+- It grows with the bard's own levels: a new verse at about 5, 10, 15, 20, 25 and 40 (mostly the
+  levels where a song is learned, `Classes.swift`). The chorus stays the same. The asides begin as
+  boasting and are more honest each time, so each verse shows more of what goes on inside her;
+  the last verse changes the words of the chorus.
+- It comes due by level (`Songbook.due` is already handed the level and does not use it), under
+  the present rule of one song an evening, with the story's songs going first.
+- The guild joins the chorus: sung or shouted, and staged on the song stage (to-do 76), where
+  they already step in time on a refrain.
+- Recording: the asides are plain speech in the bard's present voice; the chorus is recorded once
+  and used for every verse, so the whole song costs about one song (5,000 to 6,000 credits) and a
+  little speech. Suggested: the singing test (67) uses this chorus and one aside as its piece.
+- Order of work: write the words and put them to Barry; then the rule, the stage and
+  `simcheck songs`; recording waits on 67 and 68.
+
+### 105. "Light the Lamps" sung again at the end, with its words changed
+
+Decided with Barry on 4 December 2026, out of to-do 103. Nothing is sung for the story after
+"Sung Backwards", so chapters IX to XVII have no song. The first song comes back at the end of
+chapter XVII (Lit, or Fewer), where the lamp over the Hall door is already the picture, with the
+words changed to fit what has happened; the two endings may want different words. Write the
+words and put them to Barry first. About one more song to record (67, 68).
+
+### 106. Spoken asides for "Light the Lamps" and "It Went Well, Considering"
+
+Decided with Barry on 4 December 2026, out of to-do 103. These two are the nearest of the nine
+to the talk-and-chorus form (the second's tune already asks for deadpan patter and a half-spoken
+refrain). Give each spoken asides between its stanzas, as in 104, keeping the sung lines and the
+syllable counts as they are. The other seven are left alone, and the straight song stays
+straight. Put the words to Barry first.
 
 ---
 
 # Done
+
+## Design
+
+### 103. Lark's comic songs, after Steve Martin, and musical breaks like musical theatre
+
+Asked for (Barry, 4 December 2026): take Steve Martin's song as a model for a bard who goes back
+and forth between self-aware ditties and fun choruses, aim the musical breaks at musical theatre,
+and perhaps tie the songs to the bard gaining levels, to build up the bard's inner life.
+
+Researched and put to Barry; nothing was written or recorded. What was found:
+- The song is "Caroline" (Steve Martin and the Steep Canyon Rangers, 2017), not "(Oh) Carolina".
+  What could be read about it: jolly banjo and fiddle against a break-up, a narrator who is
+  obsessive and over-dramatic, a whole story in about three minutes, worked up like a comedy bit.
+  The order and length of its parts and what the band does under the talking could not be found
+  in writing, and nobody here has listened to it for that; the form rests on Barry's account.
+- The nine songs are already self-aware in their sung lines. What they lack: the bard never
+  stops to talk, nobody else sings, no song is about the bard herself, and nothing is sung after
+  "Sung Backwards".
+- Lark is the default name of the guild's own bard, not a separate person in the story.
+
+Barry's answers: Lark stays "she". One song that grows with the bard's levels, with the guild
+joining its chorus (to-do 104). "Light the Lamps" comes back at the end with its words changed
+(105). "Light the Lamps" and "It Went Well, Considering" get spoken asides (106).
 
 ## Sound
 
