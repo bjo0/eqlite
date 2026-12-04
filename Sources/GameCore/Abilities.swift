@@ -269,8 +269,8 @@ public enum Abilities {
         A("divineaura", "Divine Aura", cast: 0.5, cd: 300, tgt: .me, [st(.invuln, 10)], "Invulnerable for ten seconds.")
 
         // --- Control and debuffs
-        A("snare", "Ensnare", mana: 6, mpl: 1, cast: 1.5, [st(.snare, 60, 0.6)], "Slows movement by 60%. A snared monster cannot run for help when it flees.")
-        A("root", "Root", mana: 8, mpl: 1.2, cast: 2, [st(.root, 30)], "Holds a monster in place. It still hits anything within reach. Spell damage may break it.")
+        A("snare", "Ensnare", mana: 6, mpl: 1, cast: 1.5, [st(.snare, 60, 0.6)], "Slows movement by 60%. A snared monster still turns to flee when it is nearly dead, but it crawls, and while it flees it does not hit back.")
+        A("root", "Root", mana: 8, mpl: 1.2, cast: 2, [st(.root, 30)], "Holds a monster in place. It still hits anything within reach and, unable to run, fights to the last. Anyone else's direct damage spell breaks the root; your own breaks it three times in ten; damage over time never does.")
         A("fear", "Fear", mana: 10, mpl: 1.5, cast: 2, [st(.fear, 12)], "The monster runs around in a panic. It may bring friends back.")
         A("mez", "Mesmerize", mana: 10, mpl: 1.6, cast: 2.2, [st(.mez, 30)], "The monster stands entranced for 30 seconds or until anything damages it.")
         A("aemez", "Entrancing Wave", mana: 25, mpl: 4, cast: 3, tgt: .targetAE, radius: 4, [st(.mez, 18)], "Mesmerizes every monster near the target.")

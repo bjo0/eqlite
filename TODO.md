@@ -4,20 +4,17 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (89) and goes under the category it fits.
+takes the next number (90) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 87, 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
 
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
-
-**Classes**
-- 87. Root and snare: a snared monster can still flee and will not attack while it does; a rooted one fights to the last; direct damage spells break root
 
 **Interface**
 - 88. New spells at a new level: say what was learned, what it is for and how to use it (a part to build now; the character explaining it, and plain words, later)
@@ -30,6 +27,7 @@ takes the next number (89) and goes under the category it fits.
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
+- 89. Record Edda's note on what breaks a root, with the other new notes (a few hundred credits)
 - 74. Record the remarks (about 20,400 credits)
 - 67. The singing test (about 3,000 credits)
 - 69. A lute figure for each bard song in a fight (a few hundred credits)
@@ -53,6 +51,10 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   and Circle of Bark and take three or more out: one circle and no Barkskins. Read the green line
   under each in the spell list: does it say plainly what will happen? At 14 to 18 Barkskin is the
   stronger and is cast on each: is paying 60 each for the stronger one what you want there?
+- **Root and snare (87).** Root something and have somebody else throw a direct damage spell at
+  it: the root should break every time, and Edda's note should come up the first time. Root a
+  runner: it should turn and fight. Alone as a wizard or druid, root and burn: your own root should
+  mostly hold. Is a stray bolt freeing the parked monster a lesson or a nuisance in a group?
 - **One quest at a time (85).** Take work from Edda and ask her for work again before handing it
   in: she should send you back to it, and Fordwatch should show no "!" for her, while Maren and
   the others still offer theirs. Does it feel like good order or like being refused? Is "handed
@@ -256,24 +258,6 @@ seventh-per-capped-adventurer boost count against a cap that moves, and whether 
 rank carries over or starts again. The story for both is designed in `docs/world.md` ("Sathrene, level
 55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
 
-## Classes
-
-### 87. Root and snare: what each does to a monster that is losing
-
-Asked for (Barry, 3 December 2026): "root mechanics. a snared monster can flee and won't attack,
-but a rooted monster will fight to the last. direct damage spells break root."
-
-- **Snared.** A monster that turns to run still runs, slowly, and does not attack while it does.
-- **Rooted.** A rooted monster cannot run, so it does not try: it stands and fights whoever is in
-  reach until it is dead, however little health it has left.
-- **Breaking root.** A direct damage spell on a rooted monster breaks the root (damage over time
-  does not). To settle when building: always or by chance, whether melee blows break it too, and
-  whether a monster's root on an adventurer (the mud-lumps of the Briar Patch) follows the same rule.
-- To look at: where fleeing is decided in `Sim.swift` and what root and snare do there now; the
-  field-book note `runner` ("Snare it, root it, or drop it"), which this changes the truth of; the
-  `crowd` note, which says to root the spares; and every trial that leans on root, which wants
-  running through `simcheck` again afterwards.
-
 ## Interface
 
 ### 88. Tell the player about the spells a new level brings
@@ -385,6 +369,16 @@ recordings, so nothing is silent in the meantime. The credits reset on 2 January
   for the real ones.
 - Listen to a handful of the directed lines against their old versions before moving this to Done;
   if a direction made a line worse, change it in `acting.txt` and the line is made again.
+
+### 89. Record Edda's note on what breaks a root
+
+Asked for (Barry, 3 December 2026): the game should tell you that direct damage spells break
+root, "and we can add a todo for voicing that". The note is written and shown (to-do 87,
+`hint//rootbreak` in `SimHints.swift`) and directed in `Assets/Voice/acting.txt`; it has no
+recording. About 480 characters, so a few hundred credits. The run of to-do 62
+(`voices.py make --only all`) makes it with the other notes written the same day: the low-mana
+note of to-do 84 and the six "finish what you have" lines of to-do 85. Listen to it afterwards:
+it is long for a note said in a fight, and may want cutting to its first three sentences.
 
 ### 67. The singing test (on or after 2 January 2027)
 
@@ -600,6 +594,48 @@ their head the first time, which is fine if the parent is there for it.
 ---
 
 # Done
+
+## Classes
+
+### 87. Root and snare: what each does to a monster that is losing
+
+Asked for (Barry, 3 December 2026): "root mechanics. a snared monster can flee and won't attack,
+but a rooted monster will fight to the last. direct damage spells break root."
+
+- **Snared.** A monster that turns to run still runs, slowly, and does not attack while it does.
+- **Rooted.** A rooted monster cannot run, so it does not try: it stands and fights whoever is in
+  reach until it is dead, however little health it has left.
+- **Breaking root.** A direct damage spell on a rooted monster breaks the root (damage over time
+  does not). To settle when building: always or by chance, whether melee blows break it too, and
+  whether a monster's root on an adventurer (the mud-lumps of the Briar Patch) follows the same rule.
+- To look at: where fleeing is decided in `Sim.swift` and what root and snare do there now; the
+  field-book note `runner` ("Snare it, root it, or drop it"), which this changes the truth of; the
+  `crowd` note, which says to root the spares; and every trial that leans on root, which wants
+  running through `simcheck` again afterwards.
+
+Done on 3 December 2026.
+- **Snared.** This was already so and is now checked: a snared monster still turns to flee when
+  it is nearly dead, crawls, and does not hit back while it flees, even with someone on its heels.
+- **Rooted.** A rooted monster does not flee however little health it has (that was so), and one
+  that is rooted while already fleeing now turns and fights whoever is in reach. When the root
+  is gone it may run again. Whether the root should end the running for good is for play to say.
+- **Breaking root.** It was a three-in-ten chance for any spell damage. Barry chose, the same
+  day, when told that "every time" would undo what the wizard trials teach (root it and burn it
+  where it stands, in about eight recorded briefings): every time, the caster's own excepted. So
+  anyone else's direct damage spell breaks a root every time, and a caster's own spell on a root
+  they cast themselves keeps the three in ten. Blows do not break it; damage over time never does.
+  A monster's hold on an adventurer (the mud-lumps) follows the same rule.
+- **The game says so** (Barry, the same day): Edda's field-book note `rootbreak`, once, the first
+  time a spell breaks a root on a monster; and the descriptions of Root and Ensnare say what each
+  does. Directed in `acting.txt`, not recorded (to-do 89).
+- The older notes still hold as recorded: `runner` ("snare it, root it, or drop it") and `crowd`
+  ("root them where they stand").
+- `simcheck rootflee` checks each rule. The trials on stock scripts came out as before (the
+  wizard's untouched; leash, hold and the druid's level 20 moved by a kill or half a minute), and
+  the zones differ only as one seed differs from another (six seeds of the Mire, either way).
+
+Not seen in the app, and not played: whether a group's wizard freeing every parked monster with
+a stray bolt is a lesson or a nuisance is for a play-test.
 
 ## Quests and the tracker
 

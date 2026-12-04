@@ -314,6 +314,8 @@ public final class Simulation {
     public internal(set) var clipped: [String: (Int, Double, Double)] = [:]
     public internal(set) var landed: [String: Int] = [:]
     public internal(set) var mainAssist: Actor?      // who picks it (the tank)
+    /// A direct damage spell has broken a root on a monster in this run: the field book has a note for that.
+    public internal(set) var rootBroken = false
     public internal(set) var engaged: [Actor] = []   // monsters currently fighting the party
     public var partyInCombat: Bool { !engaged.isEmpty }
 
@@ -761,7 +763,19 @@ public final class Simulation {
             t.effects.removeAll { $0.kind == .mez }
             fx.append(.text(t.id, "awakened"))
         }
-        if kind == .spell && t.has(.root) && rng.chance(0.3) { t.effects.removeAll { $0.kind == .root } }
+        // A direct damage spell breaks root, every time (to-do 87). A blow does not, nor does damage
+        // over time. The one exception is the caster's own spell on a root they cast themselves,
+        // which breaks it three times in ten: rooting a thing and burning it where it stands is a
+        // wizard's whole trade, but somebody else's bolt sets the parked monster loose.
+        if kind == .spell && t.has(.root) {
+            let own = src.map { s in t.effects.contains { $0.kind == .root && $0.src == s.id } } ?? false
+            let breaks = !own || rng.chance(0.3)
+            if breaks {
+                t.effects.removeAll { $0.kind == .root }
+                fx.append(.text(t.id, "root breaks"))
+                if isEnemyMob(t) { rootBroken = true }
+            }
+        }
         if kind != .dot, let c = t.cast, c.ability.spell, !isSong(t, c.ability) {
             train(t, "channeling")
             if rng.chance(0.3 - skillMod(t, "channeling", 0.4)) { interrupt(t) }

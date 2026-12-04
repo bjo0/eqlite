@@ -140,6 +140,9 @@ extension Simulation {
                 m.ai = .idle; m.hate = [:]; m.moveGoal = nil; m.fled = false; m.dmgBy = [:]; m.topHitter = 0
             } else { m.moveGoal = .point(m.home) }
         case .fleeing:
+            // Rooted, it cannot run, so it does not try: it turns and fights to the last (to-do 87).
+            // Once the root is gone it may run again.
+            if m.has(.root) { m.ai = .combat; m.fled = false; fx.append(.text(m.id, "turns to fight")); return }
             fleeThink(m)
         case .combat:
             // A monster in a fight notices anyone sitting nearby, whether or not they have done anything to it.

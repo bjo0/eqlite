@@ -1234,6 +1234,7 @@
 [brisk, practical, teaching] You can do that with your own. Take a druid along as a helper, outside the group, with whoever is behind: thorns on them, heals when they need it, and keep your own hands off the kills. The kills are theirs, and so is the learning. It's the quickest way I know to bring someone new up to the rest of you.
 [brisk, dry, sending you off] And the commissions are open now. Gear for one class, won by others: a knight and a ranger fighting for a warrior's shield. Go and see who you'll need.
 [dry, level, not unkind] One thing at a time. It goes for work the same as for orcs. [firm] Finish what you've had from me, and then ask.
+[dry, quick, pointing it out] That bolt just set it loose. [level, teaching] Roots hold a thing until somebody burns it. Anyone else's direct damage spell breaks a root every time, and your own breaks your own root about one time in three. [plainly] Blows don't, and slow damage doesn't: poison, a swarm, anything that lingers. [firm] So park it and leave it parked, or let whoever rooted it do the burning. [lower, a warning] And mind what a rooted thing is. It can't run, so it won't try. [flat] It fights to the last.
 ## tam
 [booming, delighted with himself] Lamp oil! Forty lamps, ford to stone, every dusk, and who's the Hall's factor? [a real laugh]
 [quieter, the laugh gone, shaken] My youngest asked who they're for. I said: so we're counted. She said, by who? I've four children and that's the first time one of them has frightened me.

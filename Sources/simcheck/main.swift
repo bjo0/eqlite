@@ -632,6 +632,136 @@ if which == "flee", let s = World.scenario("tusk1") {
     }
 }
 
+// simcheck rootflee: what root and snare do to a monster that is losing (to-do 87). A snared pawn
+// still turns to flee and does not hit back while it does. A rooted one does not flee however
+// little health it has, and one rooted while fleeing turns and fights; with the root gone it runs.
+// Somebody else's direct damage spell breaks root every time; the caster's own on their own root
+// three times in ten; damage over time does not.
+if which == "rootflee", let s = World.scenario("tusk1") {
+    var failed = false
+    func check(_ what: String, _ ok: Bool) { print("rootflee: \(what): \(ok ? "ok" : "FAILED")"); if !ok { failed = true } }
+    func setup(_ sd: UInt64) -> (Simulation, Actor, Actor) {
+        var rng = RNG(seed: 3)
+        var party: [Character] = []
+        for (name, k) in [("Fern", ClassKind.druid), ("Ash", .wizard)] {
+            var d = Character(name: name, cls: k, level: 8)
+            d.outfit(level: 8, rng: &rng); d.autoSpend(); d.ensureSkills()
+            d.skills = (d.skills ?? [:]).mapValues { _ in d.skillCap }
+            d.rules = []; d.tactics = .manual
+            party.append(d)
+        }
+        let sim = Simulation(scenario: s, party: party, seed: sd)
+        let a = sim.characters[0]
+        let m = sim.actors.filter { $0.tmpl?.key == "pawn" }.min { $0.pos.dist(a.pos) < $1.pos.dist(a.pos) }!
+        sim.enqueue(.control(a.id))
+        m.maxHP *= 40; m.hp = m.maxHP          // so that nothing here kills it before it has shown what it does
+        return (sim, a, m)
+    }
+    /// Casts until the effect is on it (a spell can be resisted), keeping the druid alive and in mana.
+    func land(_ sim: Simulation, _ a: Actor, _ m: Actor, _ id: String, _ kind: StatusKind) -> Bool {
+        for _ in 0..<400 where !m.has(kind) {
+            a.hp = a.maxHP; a.mana = a.maxMana
+            if a.cast == nil { sim.enqueue(.cast(a.id, id, m.id)) }
+            sim.step(0.1)
+        }
+        return m.has(kind)
+    }
+    func low(_ m: Actor, _ pct: Double) { m.hp = m.effMaxHP * pct / 100 }
+
+    // Snared, nearly dead: it flees, and does not hit back while it flees.
+    do {
+        let (sim, a, m) = setup(seed)
+        let snared = land(sim, a, m, "snare", .snare)
+        low(m, 15)
+        for _ in 0..<100 where m.ai != .fleeing { a.hp = a.maxHP; sim.step(0.1) }
+        let fled = m.ai == .fleeing
+        a.hp = a.maxHP; a.pos = m.pos + Vec2(0.8, 0)      // standing on its heels
+        var struck = false
+        for _ in 0..<60 where m.ai == .fleeing { let was = a.hp; sim.step(0.1); a.pos = m.pos + Vec2(0.8, 0); if a.hp < was - 0.01 { struck = true } }
+        check("a snared pawn at 15% turns to flee", snared && fled)
+        check("it does not hit back while it flees, with the druid on its heels", fled && !struck)
+    }
+    // Rooted, nearly dead: it stands and fights. With the root gone, it runs.
+    do {
+        let (sim, a, m) = setup(seed)
+        let rooted = land(sim, a, m, "root", .root)
+        low(m, 10)
+        a.pos = m.pos + Vec2(0.8, 0)
+        var ran = false, struck = false
+        for _ in 0..<80 where m.has(.root) { let was = a.hp; sim.step(0.1); if m.ai == .fleeing { ran = true }; if a.hp < was - 0.01 { struck = true }; a.hp = max(a.hp, a.maxHP * 0.5) }
+        check("a rooted pawn at 10% does not flee", rooted && !ran)
+        check("it goes on hitting whoever is in reach", struck)
+        m.effects.removeAll { $0.kind == .root }
+        low(m, 10)
+        for _ in 0..<30 where m.ai != .fleeing { a.hp = a.maxHP; sim.step(0.1) }
+        check("with the root gone it turns to flee", m.ai == .fleeing)
+    }
+    // Rooted while fleeing: it turns and fights.
+    do {
+        let (sim, a, m) = setup(seed)
+        _ = land(sim, a, m, "snare", .snare)
+        low(m, 15)
+        for _ in 0..<100 where m.ai != .fleeing { a.hp = a.maxHP; sim.step(0.1) }
+        let fled = m.ai == .fleeing
+        let rooted = land(sim, a, m, "root", .root)
+        low(m, 15)
+        for _ in 0..<10 { a.hp = a.maxHP; sim.step(0.1) }
+        check("a fleeing pawn that is rooted turns and fights", fled && rooted && m.has(.root) && m.ai == .combat)
+    }
+    // Damage over time leaves the root on. Somebody else's direct damage spell breaks it every time;
+    // the druid's own, on the druid's own root, about three times in ten.
+    var kept = 0, others = 0, otherTries = 0, own = 0, ownTries = 0
+    func bolt(_ sim: Simulation, _ c: Actor, _ m: Actor, _ id: String) -> Bool {
+        // One direct damage spell that lands. True if the root is gone after it.
+        let hp = m.hp
+        for _ in 0..<150 where m.hp >= hp - 0.01 {
+            for x in sim.characters { x.hp = x.maxHP; x.mana = x.maxMana }
+            if c.cast == nil { sim.enqueue(.cast(c.id, id, m.id)) }
+            sim.step(0.1)
+        }
+        return !m.has(.root)
+    }
+    for sd in 1...10 {
+        let (sim, a, m) = setup(UInt64(sd))
+        guard land(sim, a, m, "root", .root), land(sim, a, m, "swarm", .dot) else { continue }
+        let hp = m.hp
+        for _ in 0..<60 { a.hp = a.maxHP; sim.step(0.1) }
+        if m.hp < hp && m.has(.root) { kept += 1 }
+    }
+    for sd in 1...20 {
+        let (sim, a, m) = setup(UInt64(sd))
+        let ash = sim.characters[1]
+        guard land(sim, a, m, "root", .root) else { continue }
+        ash.pos = a.pos
+        // The druid's own fire on the druid's own root, five times, rooting again whenever it gives.
+        for _ in 0..<5 {
+            guard land(sim, a, m, "root", .root) else { continue }
+            ownTries += 1
+            if bolt(sim, a, m, "burn") { own += 1 }
+        }
+        // The wizard's shock on the druid's root.
+        guard land(sim, a, m, "root", .root) else { continue }
+        otherTries += 1
+        if bolt(sim, ash, m, "shock") { others += 1 }
+    }
+    // The field book says so, once, the first time it happens.
+    do {
+        let (sim, a, m) = setup(seed)
+        let ash = sim.characters[1]
+        _ = land(sim, a, m, "root", .root)
+        ash.pos = a.pos
+        let before = sim.quests.has("hint.rootbreak")
+        _ = bolt(sim, ash, m, "shock")
+        for _ in 0..<20 { sim.step(0.1) }
+        check("Edda's note on what breaks a root comes up when one is broken, and not before", !before && sim.quests.has("hint.rootbreak"))
+    }
+    check("damage over time left the root on in \(kept) of 10", kept >= 8)
+    check("somebody else's direct damage spell broke the root in \(others) of \(otherTries)", otherTries >= 15 && others == otherTries)
+    check("the caster's own broke their own root in \(own) of \(ownTries) (three in ten is meant)", ownTries >= 80 && own >= ownTries * 15 / 100 && own <= ownTries * 45 / 100)
+    print(failed ? "rootflee: FAILED" : "rootflee: all good")
+    exit(failed ? 1 : 0)
+}
+
 // simcheck auto: an ability set to auto-repeat should keep firing on a fighting target, and not on an idle one.
 if which == "auto", let s = World.scenario("tusk1") {
     var rng = RNG(seed: 3)
