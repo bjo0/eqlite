@@ -95,17 +95,20 @@ extension AppModel {
 
     // MARK: Lark's songbook (to-do 66)
 
+    /// The level of the guild's bard (the highest, if there are two): her own song grows with it.
+    var bardLevel: Int? { save.roster.filter { $0.cls == .bard }.map { $0.level }.max() }
+
     /// The song Lark has ready, if there is a bard in the guild and nothing grave has just happened.
     var dueSong: Song? {
         guard !hush, save.roster.contains(where: { $0.cls == .bard }) else { return nil }
-        return Songbook.due(quests, level: topLevel)
+        return Songbook.due(quests, level: topLevel, bard: bardLevel)
     }
 
     /// Lark sings what she has ready: the sheet is put up to read, and the song is kept in the journal.
     func open(song s: Song) {
         var log = quests
-        songNew = (s.id, Songbook.waiting(s, log, level: topLevel))
-        let sheet = Songbook.sing(s, &log, level: topLevel)
+        songNew = (s.id, Songbook.waiting(s, log, level: topLevel, bard: bardLevel))
+        let sheet = Songbook.sing(s, &log, level: topLevel, bard: bardLevel)
         quests = log
         if sim == nil { persist() }
         note = sheet

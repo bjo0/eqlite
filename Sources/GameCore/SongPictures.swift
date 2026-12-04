@@ -57,10 +57,15 @@ extension Tune {
 
 extension Song {
     /// The lines of a stanza as sung, the refrain last.
-    public func sung(_ i: Int) -> [String] { verses[i] + [loose ? refrain : refrain(after: i)] }
+    public func sung(_ i: Int) -> [String] { verses[i] + [refrain(after: i)] }
+    /// How long she takes to say something, at a talking pace; nothing takes no time.
+    static func saying(_ s: String) -> Double { s.isEmpty ? 0 : max(2.5, Double(s.count) / 17) + 0.8 }
+    /// The talk before a stanza and after its refrain, and the whole of a stanza's turn with both.
+    public func talkSeconds(_ i: Int) -> Double { Song.saying(said(before: i)) }
+    public func tailSeconds(_ i: Int) -> Double { Song.saying(said(after: i)) }
+    public func span(_ i: Int) -> Double { talkSeconds(i) + stanzaSeconds + tailSeconds(i) + theTune.restSeconds }
     /// How long a stanza takes to sing, and how long until the next begins.
     public var stanzaSeconds: Double { Double(verses[0].count + 1) * theTune.lineSeconds + theTune.holdSeconds }
-    public var stanzaSpan: Double { stanzaSeconds + theTune.restSeconds }
     /// Which line is being sung this many seconds into a stanza, the refrain being the last; nil in a silence.
     public func line(at t: Double) -> Int? {
         let n = verses[0].count, l = theTune.lineSeconds
@@ -180,6 +185,22 @@ public enum SongPictures {
               f("idol", 0.5, .dark(0.45)), f("idol", 0.61, .dark(0.55)), f("idol", 0.72, .dark(0.65)), f("idol", 0.83, .dark(0.75)), f("idol", 0.94, .dark(0.85))),
             // And it's quiet down there.
             p(.cinder, f("lark", 0.3, .sway), f("idol", 0.5), f("idol", 0.61), f("idol", 0.72), f("idol", 0.83), f("idol", 0.94)),
+        ],
+        "her": [
+            // A sword at the front and a prayer at the back, and the one in the middle with the lute.
+            p(.road, f("g1", 0.2), f("lark", 0.46, .hop), f("g0", 0.72)),
+            // A wizard sits down, a healer stops for a drink, and the song goes on.
+            p(.hill, f("g0", 0.28, .lie(0.2)), f("g1", 0.48, .lie(0.45)), f("lark", 0.72, .hop)),
+            // Who's sweet on the smith by the gate, and who is watching.
+            p(.town, f("person", 0.8, smith), f("g0", 0.2, .move(to: 0.66, from: 0.1, until: 0.5)), f("lark", 0.08, .appear(0.5))),
+            // Tall and at the front, in the songs; then behind everyone, by the way out.
+            p(.hill, f("g0", 0.42), f("g1", 0.32), f("orc", 0.86, orc),
+              f("lark", 0.62, .grow(to: 1.7, from: 0, until: 0.4), .move(to: 0.1, from: 0.5, until: 0.8))),
+            // A room and a chair, when the song stops.
+            p(.hall, f("lark", 0.5, .sway), f("lamp", 0.24, .dark(0.38))),
+            // She came up the road with a tune; the lamp is lit, and they are at the door.
+            p(.road, f("lark", 0.0, .move(to: 0.42, from: 0, until: 0.4)), f("lamp", 0.7, .light(0.5)),
+              f("g0", 0.8, .appear(0.55)), f("g1", 0.9, .appear(0.65)), f("g2", 0.6, .appear(0.75))),
         ],
         "considering": [
             // To find out what the brute could do. It showed us.

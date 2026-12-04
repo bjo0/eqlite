@@ -51,19 +51,26 @@ final class SongScene: SKScene {
     // MARK: Time
 
     private var n: Int { song.verses[0].count }
-    private var span: Double { song.stanzaSpan }
-    private var total: Double { Double(stanzas.count) * span - song.theTune.restSeconds }
+    /// When the turn of the stanza at this place begins: her talk first, if she has any, then the singing.
+    private func start(_ p: Int) -> Double { stanzas.prefix(p).reduce(0) { $0 + song.span($1) } }
+    private var span: Double { song.span(stanzas[pos]) }
+    private var total: Double { start(stanzas.count) - song.theTune.restSeconds }
     var done: Bool { clock >= total }
-    var pos: Int { min(stanzas.count - 1, Int(clock / span)) }
-    private var into: Double { clock - Double(pos) * span }
+    var pos: Int { max(0, (0..<stanzas.count).last { clock >= start($0) } ?? 0) }
+    /// Seconds into the singing of this stanza: below nothing while she is still talking.
+    private var into: Double { clock - start(pos) - song.talkSeconds(stanzas[pos]) }
+    /// Seconds into the stanza's whole turn, talk and all.
+    private var turn: Double { clock - start(pos) }
     private var frac: Double { max(0, min(1, into / song.stanzaSeconds)) }
     var line: Int? { done ? nil : song.line(at: into) }
     private var inRefrain: Bool { line == n }
-    private func refrainStart(_ p: Int) -> Double { Double(p) * span + Double(n) * song.theTune.lineSeconds + song.theTune.holdSeconds }
+    private func refrainStart(_ p: Int) -> Double { start(p) + song.talkSeconds(stanzas[p]) + Double(n) * song.theTune.lineSeconds + song.theTune.holdSeconds }
     private var refrains: Int { (0..<stanzas.count).filter { clock >= refrainStart($0) }.count }
     private var beat: Double { song.theTune.beatSeconds }
 
-    func jump(to p: Int) { clock = Double(max(0, min(stanzas.count - 1, p))) * span; render() }
+    func jump(to p: Int) { clock = start(max(0, min(stanzas.count - 1, p))); render() }
+    /// Developer aid: this far through the singing of the stanza at a place.
+    func set(stanza p: Int, frac: Double) { set(clock: start(p) + song.talkSeconds(stanzas[p]) + frac * song.stanzaSeconds) }
     func set(clock c: Double) { clock = c; render() }
 
     override func update(_ now: TimeInterval) {
@@ -453,8 +460,8 @@ final class SongScene: SKScene {
         guard let pic = song.picture(stanzas[pos]) else { picture.isHidden = true; return }
         if shown != pos { shown = pos; buildPicture(pic) }
         // Each picture comes up out of the dark and, unless it is the last, goes back into it.
-        let gone = pos < stanzas.count - 1 ? max(0, (into - (span - 0.5)) / 0.5) : 0
-        picture.alpha = CGFloat(min(1, into / 0.5) * (1 - min(1, gone)))
+        let gone = pos < stanzas.count - 1 ? max(0, (turn - (span - 0.5)) / 0.5) : 0
+        picture.alpha = CGFloat(min(1, turn / 0.5) * (1 - min(1, gone)))
         let p = frac, w = Double(SongScene.frame.width)
         func ramp(_ t: Double, _ over: Double) -> Double { max(0, min(1, (p - t) / over)) }
 
@@ -641,7 +648,7 @@ final class SongScene: SKScene {
             let scene = SongScene(song: s, stanzas: Array(s.verses.indices), roster: roster, scale: k)
             let view = SKView(frame: CGRect(origin: .zero, size: cell))
             view.presentScene(scene)
-            scene.set(clock: Double(i) * s.stanzaSpan + frac * s.stanzaSeconds)
+            scene.set(stanza: i, frac: frac)
             guard let cg = view.texture(from: scene)?.cgImage() else { print("Could not render"); return }
             ctx.draw(cg, in: CGRect(x: CGFloat(i % cols) * cell.width, y: CGFloat(rows - 1 - i / cols) * cell.height, width: cell.width, height: cell.height))
         }

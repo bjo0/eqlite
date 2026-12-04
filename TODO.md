@@ -26,7 +26,6 @@ takes the next number (107) and goes under the category it fits.
 - 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
 - 101. The victory screen: easier to take in, with icons, speech and a proper layout (Godot front end)
 - 102. The same gear drops again too often: make an item the guild already has less likely to drop again
-- 104. The bard's own song: talk and chorus by turns, a new verse as the bard gains levels, and the guild joining the chorus (words first, put to Barry before recording)
 - 105. "Light the Lamps" sung again at the end of chapter XVII with its words changed
 - 106. Spoken asides for "Light the Lamps" and "It Went Well, Considering"
 
@@ -1077,28 +1076,6 @@ To do:
 - Check what leans on the present rate: the stash filling, quest rewards against drops, and how
   fast a new recruit catches up.
 
-### 104. The bard's own song: talk and chorus by turns, growing with the bard's levels
-
-Decided with Barry on 4 December 2026, out of to-do 103. Lark stays "she".
-
-- One new song in a new form: a short sung chorus anyone can join, and between the choruses the
-  bard stops and talks (explains, corrects the last verse, argues with the room). The model is
-  Steve Martin's "Caroline": jolly music against a sore subject, a narrator who is petty and
-  over-dramatic and knows it. None of its words or tune go in the game.
-- It grows with the bard's own levels: a new verse at about 5, 10, 15, 20, 25 and 40 (mostly the
-  levels where a song is learned, `Classes.swift`). The chorus stays the same. The asides begin as
-  boasting and are more honest each time, so each verse shows more of what goes on inside her;
-  the last verse changes the words of the chorus.
-- It comes due by level (`Songbook.due` is already handed the level and does not use it), under
-  the present rule of one song an evening, with the story's songs going first.
-- The guild joins the chorus: sung or shouted, and staged on the song stage (to-do 76), where
-  they already step in time on a refrain.
-- Recording: the asides are plain speech in the bard's present voice; the chorus is recorded once
-  and used for every verse, so the whole song costs about one song (5,000 to 6,000 credits) and a
-  little speech. Suggested: the singing test (67) uses this chorus and one aside as its piece.
-- Order of work: write the words and put them to Barry; then the rule, the stage and
-  `simcheck songs`; recording waits on 67 and 68.
-
 ### 105. "Light the Lamps" sung again at the end, with its words changed
 
 Decided with Barry on 4 December 2026, out of to-do 103. Nothing is sung for the story after
@@ -1120,6 +1097,36 @@ straight. Put the words to Barry first.
 # Done
 
 ## Design
+
+### 104. The bard's own song: talk and chorus by turns, growing with the bard's levels
+
+Asked for (Barry, 4 December 2026, out of to-do 103): one song in a new form, a chorus anyone can
+join with the bard stopping to talk between, a new verse as the bard gains levels and more of her
+inside shown each time, and the guild joining the chorus. The model was Steve Martin's "Caroline";
+none of its words or tune are used.
+
+Built, in words and on the song stage; nothing is recorded. "Where Would We Be Without Her"
+(`Songbook.swift`, id `her`), to the win tune "The Ford Road", six verses. A verse comes due when
+the guild's bard reaches level 5, 10, 15, 20, 25 and 40 (`Song.Call.level`), one an evening and in
+order, after anything the story or a loose verse has waiting. The levels are a first guess.
+
+Each verse has something she says before it and, for the first four, after its chorus
+(`before`, `after`). She begins by explaining that everyone is in the book but her and that the
+hall's one line is about how grateful it is, and ends having noticed that nobody asked her to
+stay and nobody has asked her to leave. The chorus is "Oh, where would we be without her?"; in
+the last verse she changes it to "Oh, where would I be without you?" and the guild sings the old
+words over hers (Barry's choice).
+
+On the stage the talk is shown in quotation marks above and below the verse and is given its own
+time before the singing starts and after the chorus, at a talking pace; the chorus is marked "All
+together", and the last one shows the guild's line under hers. Six new pictures. The sheet in the
+journal carries the talk too, marked "(Spoken)". `simcheck songs` checks the levels, that a
+verse never comes before its level, and the syllables.
+
+Still to do, elsewhere: the recording waits on 67 and 68 (the talk is plain speech in her voice,
+the chorus is recorded once). The Godot game picks the song up by the party's level, not the
+bard's own, until its bridge passes the bard's level (`Songbook.due(..., bard:)`). Nobody has
+watched it through in play.
 
 ### 103. Lark's comic songs, after Steve Martin, and musical breaks like musical theatre
 

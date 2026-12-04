@@ -40,12 +40,20 @@ struct SongStage: View {
     }
 
     var body: some View {
-        let stanzas = show.scene.stanzas, lines = song.sung(stanzas[show.pos]), inside = song.theTune.shape.id == "lamp"
+        let stanzas = show.scene.stanzas, at = stanzas[show.pos], lines = song.sung(at), inside = song.theTune.shape.id == "lamp"
+        let before = song.said(before: at), after = song.said(after: at)
+        // She talks before the first line is reached, and again once the refrain is over.
+        let talking = !show.done && show.line == nil && show.reached == 0
+        let over = show.done || (show.line == nil && show.reached == lines.count - 1)
         VStack(alignment: .leading, spacing: 10) {
             SpriteView(scene: show.scene)
                 .frame(width: SongScene.stage.width, height: SongScene.stage.height)
                 .cornerRadius(6)
             VStack(alignment: .leading, spacing: 4) {
+                if !before.isEmpty {
+                    Text("\u{201C}" + before + "\u{201D}").font(.system(size: 13)).foregroundColor(.secondary)
+                        .opacity(talking ? 1 : 0.55).padding(.bottom, 4).fixedSize(horizontal: false, vertical: true)
+                }
                 ForEach(Array(lines.enumerated()), id: \.offset) { i, text in
                     let refrain = i == lines.count - 1
                     let now = !show.done && show.line == i, sung = show.done || i <= show.reached
@@ -54,6 +62,16 @@ struct SongStage: View {
                         .foregroundColor(refrain && sung ? gold : .primary)
                         .opacity(now ? 1 : sung ? 0.7 : 0.3)
                         .padding(.leading, refrain && !inside ? 18 : 0)
+                    if refrain, song.joined {
+                        // The guild's part: with her, or, when she has changed the words, the old ones over hers.
+                        Text(song.over(at).map { "The guild, over her:  " + $0 } ?? "All together")
+                            .font(.system(size: song.over(at) == nil ? 11 : 15, design: .serif)).italic()
+                            .foregroundColor(sung ? gold : .secondary).opacity(now ? 1 : sung ? 0.7 : 0.3).padding(.leading, 18)
+                    }
+                }
+                if !after.isEmpty {
+                    Text("\u{201C}" + after + "\u{201D}").font(.system(size: 13)).foregroundColor(.secondary)
+                        .opacity(over ? 1 : 0).padding(.top, 4)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

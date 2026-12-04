@@ -41,6 +41,7 @@ public struct Song: Identifiable {
         case story(Cond)        // the whole song, once the story has got this far
         case trialLost          // one verse each time a trial is lost without a single kill
         case commission         // one verse each time a commission is won for somebody who is not the bard
+        case level([Int])       // one verse each time the bard reaches the next of these levels
     }
     public let id: String, title: String
     public let tune: String
@@ -58,11 +59,24 @@ public struct Song: Identifiable {
     public var turn: String? = nil
     /// Not a joke anywhere in it. There is one.
     public var straight = false
+    /// What she says before each stanza and after its refrain, not sung ("" for nothing). A song
+    /// with these goes by turns: talk, a verse, the chorus, talk (to-do 104).
+    public var before: [String] = []
+    public var after: [String] = []
+    /// The guild sings the refrain with her. If the last refrain turns, they keep the old words.
+    public var joined = false
+
+    /// Whether it gains a verse as the bard gains levels.
+    public var grows: Bool { if case .level = call { return true }; return false }
+    public func said(before i: Int) -> String { i < before.count ? before[i] : "" }
+    public func said(after i: Int) -> String { i < after.count ? after[i] : "" }
+    /// What the guild sings over her at this stanza's refrain, when it is not what she sings.
+    public func over(_ i: Int) -> String? { joined && refrain(after: i) != refrain ? refrain : nil }
 
     /// Whether its verses stand alone and are heard one at a time.
     public var loose: Bool { if case .story = call { return false }; return true }
     public var theTune: Tune { Songbook.tune[tune]! }
-    func refrain(after i: Int) -> String { i == verses.count - 1 ? (turn ?? refrain) : refrain }
+    public func refrain(after i: Int) -> String { i == verses.count - 1 ? (turn ?? refrain) : refrain }
 }
 
 public enum Songbook {
@@ -304,6 +318,55 @@ public enum Songbook {
                  "I own I felt a pang:",
                  "it suits them. Write that down for me,"],
              ], refrain: "and nothing for the one who sang."),
+
+        // The bard's own song (to-do 104): talk and chorus by turns, a verse for each step of her
+        // own levels. The talk starts as boasting and is more honest each time; the last verse
+        // changes one word of the chorus, and the guild goes on singing the old one.
+        Song(id: "her", title: "Where Would We Be Without Her", tune: "road", call: .level([5, 10, 15, 20, 25, 40]),
+             when: "The bard's own levels: one new verse at 5, 10, 15, 20, 25 and 40. Heard in the hall.",
+             wants: "A song about her, since nobody has written one. And, under that, to be asked to stay.",
+             setting: "A verse of her own song. She stops between the singing to explain it, and the hall has the last line.",
+             verses: [
+                ["There's a sword at the front and a prayer at the back,",
+                 "and a song for the deeds of the two;",
+                 "so I looked for the one about me in the book,",
+                 "and I've written it. This is your cue:"],
+                ["Now a wizard sits down when the magic runs out,",
+                 "and a healer must stop for a drink;",
+                 "but a song costs me nothing, all day and all night,",
+                 "and it's worth every penny, I think."],
+                ["I know who has debts and I know who has dreams,",
+                 "and who's sweet on the smith by the gate;",
+                 "and not one of you's asked me a thing about me.",
+                 "I have answers prepared. I can wait."],
+                ["In the songs I am tall, and I stand at the front,",
+                 "and I fall, and I rise, and I'm grand;",
+                 "in the fight I'm behind you and keeping the beat,",
+                 "with the door, as a rule, close to hand."],
+                ["For a song only lasts for as long as it's sung,",
+                 "and then it's a room and a chair;",
+                 "so I start on the next one before the last ends,",
+                 "and I've never yet looked what is there."],
+                ["I arrived at this door with a tune and no room,",
+                 "and nobody asked me to stay;",
+                 "and nobody's asked me to leave, I have found,",
+                 "so I've one word to change. If I may:"],
+             ], refrain: "Oh, where would we be without her?", turn: "Oh, where would I be without you?",
+             before: [
+                "This one is new. I went through the book, and everyone's in it but me. I've put that right. You have one line. It comes at the end, and it's about how grateful you are.",
+                "I can hold three at once now. Nobody else here does three of anything.",
+                "I know where every one of you is from. I know who writes home and who doesn't. Go on, ask me something about me. No? Then I'll sing.",
+                "You'll have noticed that in the songs I'm near the front. I'd like to take this up before somebody else does.",
+                "Somebody asked why I hum in my sleep. Nobody asked. I'd have liked it if somebody had. The thing about a song is that it's gone a few breaths after you stop. So you see the difficulty.",
+                "Last verse. I've changed one word in your line. You needn't. Sing it the old way if you like. I'd take that kindly.",
+             ],
+             after: [
+                "Good. Again tomorrow, and mean it.",
+                "I heard somebody not singing. I know all your voices.",
+                "Any question at all. Favourite colour.",
+                "It's a good door.",
+                "", "",
+             ], joined: true),
     ]
     public static let song: [String: Song] = Dictionary(uniqueKeysWithValues: songs.map { ($0.id, $0) })
 
@@ -317,8 +380,13 @@ public enum Songbook {
         s.loose ? s.verses.indices.filter { log.has(sung(s, $0)) } : (log.has("sung." + s.id) ? Array(s.verses.indices) : [])
     }
     /// The verses that have been called for and not yet sung.
-    public static func waiting(_ s: Song, _ log: QuestLog, level: Int) -> [Int] {
+    /// `bard` is the bard's own level, for the song that grows with it; without it the guild's is used.
+    public static func waiting(_ s: Song, _ log: QuestLog, level: Int, bard: Int? = nil) -> [Int] {
         switch s.call {
+        case .level(let at):
+            // One verse an evening, in order, however far ahead of the song she has got.
+            guard let i = s.verses.indices.first(where: { !log.has(sung(s, $0)) }), i < at.count, (bard ?? level) >= at[i] else { return [] }
+            return [i]
         case .story(let c): return !log.has("sung." + s.id) && Story.test(c, log, level: level) ? Array(s.verses.indices) : []
         default: return s.verses.indices.filter { log.has(owed(s, $0)) && !log.has(sung(s, $0)) }
         }
@@ -329,7 +397,7 @@ public enum Songbook {
     /// The next song Lark has ready, if any: the earliest in the book, so that a bard who joins late
     /// catches the guild up one evening at a time, and the straight one never comes before the one
     /// it answers.
-    public static func due(_ log: QuestLog, level: Int) -> Song? { songs.first { !waiting($0, log, level: level).isEmpty } }
+    public static func due(_ log: QuestLog, level: Int, bard: Int? = nil) -> Song? { songs.first { !waiting($0, log, level: level, bard: bard).isEmpty } }
 
     /// Something has happened that a loose verse is for: the next one not yet called for is. Only
     /// one waits at a time, so a bad afternoon of trials is one verse and not six.
@@ -345,8 +413,8 @@ public enum Songbook {
 
     /// Marks what is waiting as sung, and gives the sheet to read: the new verses of a loose song
     /// last, after the ones already known.
-    public static func sing(_ s: Song, _ log: inout QuestLog, level: Int) -> Note {
-        for i in waiting(s, log, level: level) { if s.loose { log.set(sung(s, i)) } }
+    public static func sing(_ s: Song, _ log: inout QuestLog, level: Int, bard: Int? = nil) -> Note {
+        for i in waiting(s, log, level: level, bard: bard) { if s.loose { log.set(sung(s, i)) } }
         if !s.loose { log.set("sung." + s.id) }
         return sheet(s, log)
     }
@@ -355,7 +423,13 @@ public enum Songbook {
     public static func sheet(_ s: Song, _ log: QuestLog) -> Note { sheet(s, verses: heard(s, log)) }
     public static func sheet(_ s: Song, verses: [Int]) -> Note {
         let inside = s.theTune.shape.id == "lamp"
-        let text = verses.map { i in (s.verses[i] + [(inside ? "" : "    ") + s.refrain(after: s.loose ? -1 : i)]).joined(separator: "\n") }
+        let text = verses.map { i -> String in
+            var lines = s.verses[i] + [(inside ? "" : "    ") + s.refrain(after: i)]
+            if let all = s.over(i) { lines.append("    (The guild, over her) " + all) }
+            if !s.said(before: i).isEmpty { lines.insert("(Spoken) " + s.said(before: i), at: 0) }
+            if !s.said(after: i).isEmpty { lines.append("(Spoken) " + s.said(after: i)) }
+            return lines.joined(separator: "\n")
+        }
         return Note(id: "song." + s.id, title: s.title, text: text.joined(separator: "\n\n"), by: text.map { _ in ClassKind.bard.guide.speaker })
     }
 
@@ -393,7 +467,12 @@ public enum Songbook {
             if s.wants.isEmpty || s.when.isEmpty || s.setting.isEmpty { bad.append("\(s.title): wants, when and setting are all needed") }
             if s.verses.isEmpty { bad.append("\(s.title): no verses") }
             if !s.loose && s.verses.count > 4 { bad.append("\(s.title): more than four stanzas") }
-            if s.loose && s.turn != nil { bad.append("\(s.title): loose verses cannot turn the refrain") }
+            if case .level(let at) = s.call {
+                if at.count != s.verses.count { bad.append("\(s.title): \(at.count) levels for \(s.verses.count) verses") }
+                if at != at.sorted() || Set(at).count != at.count || (at.last ?? 0) > Character.levelCap { bad.append("\(s.title): the levels must climb and stop by \(Character.levelCap)") }
+            }
+            for talk in [s.before, s.after] where !talk.isEmpty && talk.count != s.verses.count { bad.append("\(s.title): \(talk.count) asides for \(s.verses.count) verses") }
+            if s.loose && !s.grows && s.turn != nil { bad.append("\(s.title): loose verses cannot turn the refrain") }
             if case .story(let c) = s.call { for q in quests(in: c) where Story.quest[q] == nil { bad.append("\(s.title): waits on '\(q)', which is no quest") } }
             if s.straight && t.mood != .lament { bad.append("\(s.title): the straight song goes to the lament") }
             for r in [s.refrain] + (s.turn.map { [$0] } ?? []) where !t.shape.refrain.contains(syllables(r)) {
@@ -407,7 +486,7 @@ public enum Songbook {
                     if !lines.insert(line.lowercased()).inserted { bad.append("line twice: \(line)") }
                 }
             }
-            for line in s.verses.flatMap({ $0 }) + [s.refrain, s.turn ?? ""] {
+            for line in s.verses.flatMap({ $0 }) + [s.refrain, s.turn ?? ""] + s.before + s.after {
                 if line.contains("!") { bad.append("\(s.title): an exclamation mark: \(line)") }
                 let said = line.lowercased().split(whereSeparator: { !$0.isLetter }).map(String.init)
                 for n in names where said.contains(n) { bad.append("\(s.title): says the name \(n): \(line)") }

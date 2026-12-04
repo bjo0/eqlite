@@ -34,15 +34,27 @@ func songCheck(_ args: [String]) {
     var log = QuestLog(), order: [String] = []
     func drain() { while let s = Songbook.due(log, level: 50) { _ = Songbook.sing(s, &log, level: 50); order.append(s.id); if order.count > 99 { break } } }
     drain()
+    // Her own song comes by her levels and not by the story: one verse an evening, in order, and
+    // none before its level.
+    if let own = songs.first(where: { $0.grows }), case .level(let at) = own.call {
+        if order.filter({ $0 == own.id }).count != own.verses.count { failures.append("\(own.title): a bard at 50 was not sung every verse") }
+        var l = QuestLog(); l.set("sung.lamps")
+        var got: [Int] = []
+        for lv in 1...50 { while let d = Songbook.due(l, level: 50, bard: lv), d.id == own.id { got.append(lv); _ = Songbook.sing(d, &l, level: 50, bard: lv) } }
+        if got != at { failures.append("\(own.title): verses came at levels \(got), not \(at)") }
+        if Songbook.sheet(own, l).paragraphs.count != own.verses.count { failures.append("\(own.title): the sheet does not hold every verse heard") }
+    }
+    order = order.filter { id in !(Songbook.song[id]?.grows ?? false) }
     for q in ["first_pull", "strongbox", "jory", "cairn", "vault", "warlord", "offices", "charms", "seal", "restless", "voices", "singing", "jailer"] { log.done.append(q); drain() }
     let whole = songs.filter { !$0.loose }.map { $0.id }
     if order != whole { failures.append("the story's songs came as \(order), not \(whole)") }
     // A bard who joins late is owed all of them, and gets them in the same order.
     var late = QuestLog(); late.done = log.done; order = []
     while let s = Songbook.due(late, level: 50), order.count < 99 { _ = Songbook.sing(s, &late, level: 50); order.append(s.id) }
+    order = order.filter { id in !(Songbook.song[id]?.grows ?? false) }
     if order != whole { failures.append("a bard who joins late sings \(order), not \(whole)") }
     // Loose verses: one waits at a time, each is heard once, and when they are spent nothing comes.
-    for s in songs where s.loose {
+    for s in songs where s.loose && !s.grows {
         var l = QuestLog(), got: [Int] = []
         Songbook.owe(s.call, &l); Songbook.owe(s.call, &l)
         if Songbook.waiting(s, l, level: 1).count != 1 { failures.append("\(s.title): two verses waiting at once") }
