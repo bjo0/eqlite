@@ -1069,6 +1069,14 @@ To do:
 - Check what leans on the present rate: the stash filling, quest rewards against drops, and how
   fast a new recruit catches up.
 
+Barry, later the same day: "maybe we should focus on turning down the drop rate of the same item
+again." So the first thing to try is repeats, not drops as a whole:
+- Measure how many of a run's drops are an item the guild already has (worn, or in the stash),
+  and how many are the same item twice in one run.
+- Make an item the guild already holds less likely to drop again, and leave first-time drops
+  alone; see whether that by itself brings the total down far enough.
+- Decide what counts as "the same item": the same name, or the same name at the same quality.
+
 ### 103. Lark's comic songs, after Steve Martin, and musical breaks like musical theatre
 
 Barry, 4 December 2026: he had been listening to "(Oh) Carolina" by Steve Martin and his band,
