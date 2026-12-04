@@ -102,6 +102,98 @@ final class Guild {
         if let d = try? JSONEncoder().encode(settings) { try? d.write(to: folder.appendingPathComponent("settings.txt"), options: .atomic) }
     }
 
+    // MARK: Saves and waypoints
+
+    /// Leaves the save being played and opens another. Nothing is lost: every change is written as it is made.
+    func play(_ id: UUID) {
+        guard let s = slots.first(where: { $0.id == id }), s.kept == nil else { return }     // a waypoint is only ever copied
+        if id != slotID {
+            slotID = id
+            save = Guild.upgraded(s.data)
+        }
+        keepSettings()
+    }
+
+    /// A name no other save has: the one asked for, or that with a number after it.
+    func free(_ want: String) -> String {
+        var name = want, n = 2
+        while slots.contains(where: { $0.name == name }) { name = "\(want) \(n)"; n += 1 }
+        return name
+    }
+
+    @discardableResult
+    func newSlot() -> UUID {
+        let s = SaveSlot(name: free("New guild"))
+        write(s)
+        slots.insert(s, at: 0)
+        return s.id
+    }
+
+    /// A second save holding exactly what this one holds now, listed just under it.
+    @discardableResult
+    func copySlot(_ id: UUID) -> UUID? {
+        if id == slotID { persist() }
+        guard let i = slots.firstIndex(where: { $0.id == id }) else { return nil }
+        var s = slots[i]
+        s.id = UUID(); s.name = free(s.name + " copy"); s.kept = nil
+        write(s)
+        slots.insert(s, at: i + 1)
+        return s.id
+    }
+
+    /// The name offered for a waypoint taken now: the save's name and how far it has come.
+    var waypointName: String { save.roster.isEmpty ? "\(slotName), at the start" : "\(slotName), level \(topLevel)" }
+
+    /// Sets aside a copy of the save being played, as it stands this moment, without leaving it.
+    @discardableResult
+    func keepWaypoint() -> UUID? {
+        let name = waypointName
+        persist()
+        guard let i = slots.firstIndex(where: { $0.id == slotID }) else { return nil }
+        var s = slots[i]
+        s.id = UUID(); s.name = free(String(name.prefix(40))); s.kept = Date()
+        write(s)
+        slots.insert(s, at: i + 1)
+        return s.id
+    }
+
+    /// Starts again from a waypoint: a fresh save holding what the waypoint holds, opened for play.
+    /// The waypoint stays as it was, to be started from again.
+    func playFrom(_ id: UUID) {
+        guard let i = slots.firstIndex(where: { $0.id == id }) else { return }
+        var s = slots[i]
+        s.id = UUID(); s.name = free(String("From \(s.name)".prefix(40))); s.kept = nil; s.saved = Date()
+        write(s)
+        slots.insert(s, at: 0)
+        play(s.id)
+    }
+
+    func renameSlot(_ id: UUID, to name: String) {
+        let name = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !name.isEmpty, let i = slots.firstIndex(where: { $0.id == id }) else { return }
+        slots[i].name = String(name.prefix(40))
+        write(slots[i])
+    }
+
+    /// Throws a save away (to the Trash where there is one). If it was the one being played, the
+    /// next on the list is opened in its place; if it was the only one, an empty one takes its place.
+    func deleteSlot(_ id: UUID) {
+        guard let i = slots.firstIndex(where: { $0.id == id }) else { return }
+        let u = url(slots[i])
+        #if os(macOS)
+        if (try? FileManager.default.trashItem(at: u, resultingItemURL: nil)) == nil { try? FileManager.default.removeItem(at: u) }
+        #else
+        try? FileManager.default.removeItem(at: u)
+        #endif
+        slots.remove(at: i)
+        if !slots.contains(where: { $0.kept == nil }) { newSlot() }     // waypoints alone are nothing to play
+        guard id == slotID else { return }
+        let next = slots[min(i, slots.count - 1)...].first { $0.kept == nil } ?? slots.first { $0.kept == nil }!
+        slotID = next.id
+        save = Guild.upgraded(next.data)
+        keepSettings()
+    }
+
     // MARK: Who may go where
 
     func index(of id: UUID?) -> Int? { save.roster.firstIndex { $0.id == id } }

@@ -13,7 +13,8 @@ extension Game {
         l.box(0, 0, 210, size.y, grey(0, 0.25))
         l.box(size.x - 270, 0, 270, size.y, grey(0, 0.25))
         l.text("Counted", 14, 32, 20, grey(1))
-        l.text(guild.slotName, 14, 52, 12, dim, clip: 186)
+        l.text(guild.slotName, 14, 52, 12, dim, clip: 126)
+        button(nil, "Saves", 146, 36, 54, 22, size: 10) { [unowned self] in self.screen = .saves; self.savesPane.scroll = 0 }
         l.text("STASH: \(guild.save.stash.count) ITEMS", size.x - 258, 26, 10, bronze)
 
         // The foot of the left column, from the bottom up.

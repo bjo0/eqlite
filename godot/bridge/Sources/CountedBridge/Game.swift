@@ -25,7 +25,7 @@ final class Pane {
 /// guild being played and puts a Battle on the screen when the party sets out.
 @Godot
 class Game: Node2D {
-    enum Screen { case hall, adventure, town, recruit }
+    enum Screen { case hall, adventure, town, recruit, saves }
     var guild: Guild!
     var battle: Battle?
     var screen = Screen.hall
@@ -41,8 +41,11 @@ class Game: Node2D {
     var assigning = false, throwing = false
     var drawOn: CanvasItem?
     let rosterPane = Pane(), detailPane = Pane(), stashPane = Pane(), zonesPane = Pane()
-    let journalPane = Pane(), classListPane = Pane(), classPane = Pane()
-    var panes: [Pane] { [rosterPane, detailPane, stashPane, zonesPane, journalPane, classListPane, classPane] }
+    let journalPane = Pane(), classListPane = Pane(), classPane = Pane(), savesPane = Pane()
+    var panes: [Pane] { [rosterPane, detailPane, stashPane, zonesPane, journalPane, classListPane, classPane, savesPane] }
+    /// The list of saves (Saves.swift): the one being renamed, and the one whose Delete has been clicked once.
+    var renaming: UUID?, deleting: UUID?
+    let saveField = LineEdit()
     /// Talking, reading and the journal (Telling.swift), and the voice that reads them.
     var talk: Conversation?, note: Note?, journal = false, storyScroll = 0.0
     var storyRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
@@ -108,11 +111,15 @@ class Game: Node2D {
         journalPane.layer.paint = { [unowned self] in self.paintJournalPane(self.journalPane) }
         classListPane.layer.paint = { [unowned self] in self.paintClassList(self.classListPane) }
         classPane.layer.paint = { [unowned self] in self.paintClassPage(self.classPane) }
+        savesPane.layer.paint = { [unowned self] in self.paintSaves(self.savesPane) }
+        saveField.maxLength = 40; saveField.visible = false
+        saveField.textSubmitted.connect { [unowned self] _ in self.commitRename() }
         nameField.maxLength = 18
         nameField.visible = false
         nameField.textSubmitted.connect { [unowned self] _ in self.recruit() }
         addChild(node: nameField)
         for p in panes { p.layer.textureFilter = .linear; addChild(node: p.box) }
+        addChild(node: saveField)
         card.textureFilter = .linear
         card.paint = { [unowned self] in if self.screen == .hall { self.paintAssign(); self.paintMacro() }; self.paintTelling(look: self.screen == .town) }
         addChild(node: card)
@@ -124,7 +131,7 @@ class Game: Node2D {
         addChild(node: music); addChild(node: voicePlayer)
         assetRoot = ProjectSettings.globalizePath("res://").trimmingCharacters(in: CharacterSet(charactersIn: "/")).split(separator: "/").dropLast().reduce("") { $0 + "/" + $1 } + "/Assets"
         home()
-        if guild.save.roster.isEmpty { openRecruit() }
+        greet()
     }
 
     /// Back in the hall, from a battle or at the start.
@@ -185,6 +192,9 @@ class Game: Node2D {
         journalPane.box.visible = screen == .town
         classListPane.box.visible = screen == .recruit; classPane.box.visible = screen == .recruit
         nameField.visible = screen == .recruit
+        savesPane.box.visible = screen == .saves
+        if screen == .saves { let w = min(780, size.x - 40); savesPane.place((size.x - w) / 2, 96, w, size.y - 96 - 62) }
+        placeSaveField()
         if screen == .town { journalPane.place(townLeft + 20, 54, min(680, size.x - townLeft - 40), size.y - 66) }
         else if screen == .recruit { placeRecruit() }
         else if hall {
@@ -218,6 +228,9 @@ class Game: Node2D {
             case "k":
                 if (shown?.macros ?? []).isEmpty { edit { $0.macros = [Macro(name: "Open", key: "g", text: "/assist\n/attack on")] } }
                 if let id = shown?.macros?.first?.id { openMacro(id) }
+            case "v": screen = .saves
+            case "y": if let id = guild.keepWaypoint() { _ = id }
+            case "N": beginRename(guild.newSlot())
             case "f": openTown()
             case "t": if let n = Story.inTown(quests, level: partyLevel).first { say(to: n.id) }
             case "x": storyKey(.escape)
@@ -254,6 +267,7 @@ class Game: Node2D {
             case (.hall, .r): openRecruit()
             case (.hall, .j): journal = true; storyScroll = 0
             case (.town, .escape): screen = .hall
+            case (.saves, .escape): if renaming != nil { renaming = nil } else { screen = .hall }
             case (.recruit, .escape): closeRecruit()
             case (.recruit, .left), (.recruit, .up): pickClass(-1)
             case (.recruit, .right), (.recruit, .down): pickClass(1)
@@ -281,6 +295,7 @@ class Game: Node2D {
                 if let pane = panes.first(where: { $0.holds(p) }) { pane.scroll = max(0, min(pane.scroll + (m.buttonIndex == .wheelUp ? -50 : 50), pane.tall - pane.h)) }
             case .left:
                 nameField.releaseFocus()
+                if screen == .saves && renaming != nil && !(p.x >= Double(saveField.getPosition().x) && p.y >= Double(saveField.getPosition().y) && p.x < Double(saveField.getPosition().x + saveField.getSize().x) && p.y < Double(saveField.getPosition().y + saveField.getSize().y)) { commitRename() }
                 if let h = hits.last(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) { h.act() }
             default: break
             }
@@ -362,6 +377,7 @@ class Game: Node2D {
         case .adventure: paintAdventure()
         case .town: paintTown()
         case .recruit: paintRecruit()
+        case .saves: paintSavesScreen()
         }
     }
 }

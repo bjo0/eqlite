@@ -29,7 +29,7 @@ takes the next number (98) and goes under the category it fits.
 - 103. Lark's comic songs: study Steve Martin's "(Oh) Carolina" as a model, and aim the musical breaks at musical theatre (research, then put to Barry)
 
 **Platforms**
-- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, the card's editors, choosing a zone and party, and saves; the saves list and songs are still to be rebuilt)
+- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, the card's editors, choosing a zone and party, saves and waypoints; songs, the ledger and the trial nudges are still to be rebuilt)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -439,8 +439,14 @@ the bridge and opens it on this Mac with a stock party.
   spells, and each rule's condition, number, action, order and removal; reset asks twice).
   Menus are drawn by the game itself on a layer above everything. `--press` takes `p` (open an
   auto-buff menu) and `k` (open the hotkey card).
-- Outside a battle, still to build: Edda's words in the hall, the list of saves and waypoints,
-  Lark's songs, the ledger closing for the night, and the trial nudges.
+- The list of saves is built (Saves.swift; the Saves button beside the save's name in the
+  hall): play, rename (typed in place), copy, delete (asked twice; the file goes to the Trash on
+  a Mac), new save, "Keep a waypoint" of the save being played, and "Play from here" on a
+  waypoint. Opening a save that has not started plays Edda's greeting once, then an empty guild
+  is sent to choose its first adventurer. `--press` takes `v` (saves), `y` (keep a waypoint),
+  `N` (new save).
+- Outside a battle, still to build: the rest of Edda's words in the hall, Lark's songs, the
+  ledger closing for the night, and the trial nudges.
 - Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
   with fog and firelight, and one after keys were pressed by a script (`--press`) through the
   same path as the keyboard, which targeted, attacked and killed a wolf. Sound played with no
