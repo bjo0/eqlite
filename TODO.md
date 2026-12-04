@@ -23,7 +23,7 @@ takes the next number (98) and goes under the category it fits.
 - 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
 
 **Platforms**
-- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
+- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (first step done: Godot loads the rules on all three; the front end is still to be rebuilt)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -330,7 +330,37 @@ Looked at (3 December 2026; nothing built or tried, there is no Linux or Windows
 - Still to read before publishing: the ElevenLabs terms for the recorded voices and music (what
   the plan they were made on allows to be sold).
 
-No machine is needed for that first step (3 December 2026): `.github/workflows/simcheck.yml`
+The first step is done (3 December 2026): Godot loads the rules on all three systems.
+
+- `godot/bridge` is a small package of its own that builds GameCore and SwiftGodot into one
+  library; `godot/` is a Godot 4.7 project with nothing in it but `check.gd`, which asks that
+  library to play the first three scenarios of `simcheck all`; `scripts/godot-check.sh` builds
+  it, runs Godot with no window and compares the answer with simcheck's. It passes on this Mac
+  (Godot is in `tools/godot`, which git ignores) and, through `.github/workflows/godot.yml`, on
+  GitHub's Linux, Windows and macOS machines. That workflow takes most of an hour, so it runs
+  only when the rules, the bridge or the check change.
+- GameCore and `simcheck` built on Linux and Windows with no change to the code.
+- The same seed did not play the same on the three systems: `simcheck all` differed in kills and
+  outcomes. The cause was the system's own sine and cosine, which differ in the last digit. The
+  rules now use `steadySin` and `steadyCos` (`Sources/GameCore/Core.swift`), plain arithmetic
+  only, and the three print the same. This moved the Mac's own results for a given seed (21 of
+  the 36 lines of `simcheck all`), as a different seed would; no rule changed. It matters for
+  to-do 46 if players on different systems are ever to run the same fight.
+- Learned on the way: on Windows the bridge needs Swift's own libraries (about twenty `.dll`
+  files) beside it, and a game sent to players would carry them; Godot's editor crashed on its
+  way out on this Mac and seems to have hung once on Linux, so the check does not run it;
+  SwiftGodot's release build needs one check switched off under Xcode 26.5; a first build of
+  SwiftGodot takes eight minutes here and far longer on GitHub.
+- Not yet proven: a window. Everything so far is Godot with no screen, so nothing is known about
+  drawing, sound or keys on Windows or Linux, nor about exporting a finished game. A new
+  character's first weapon and chest piece are seeded from `name.hashValue`
+  (`Sources/GameCore/Character.swift`), which Swift changes at every launch on every system; it
+  does not touch `simcheck`, but it is not the same from run to run. The Windows part of the
+  workflow uses two settings of its Swift installer that the installer says will go away.
+- Next, if the port goes ahead: one real screen in Godot (the battle is the hardest and tells
+  the most), seen on this Mac and in UTM for Windows.
+
+No machine was needed for that first step: `.github/workflows/simcheck.yml`
 builds `simcheck` on GitHub's own Linux, Windows and macOS machines at every push, runs
 `simcheck all` on each and compares what the three print. The repository is public, so it costs
 nothing. To see a front end on Windows or Linux later, UTM (free) runs both in a window on this
