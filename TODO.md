@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (96) and goes under the category it fits.
+takes the next number (97) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -19,6 +19,7 @@ takes the next number (96) and goes under the category it fits.
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
 - 95. A place to stop that does not close the game: a screen that says the world is asleep, offers to quit, and says there may be more work tomorrow
+- 96. Should the first character have to be a magician or a druid? And their damage shield at level 6, introduced as a help to a lower companion
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
@@ -744,6 +745,25 @@ beat or a few adventures, and agreeing to stop saves everything and closes the g
 night); whether "more work tomorrow" is only a promise or is true, with something new waiting when
 the day has turned; and whether the player may go back in from that screen the same day or only
 quit.
+
+### 96. A magician or a druid first, and the damage shield at level 6
+
+Asked for (Barry, 3 December 2026), three things that belong together:
+
+- Weigh whether making the first character a magician or a druid is a good choice. Nothing is
+  decided; this is to be thought through and put to Barry, not built.
+- Move their damage shield up to level 6. Today the druid's Thorns and the magician's Shield of
+  Flame both come at level 5 (`Sources/GameCore/Classes.swift`).
+- When that spell is introduced, imply that it is especially good for helping a lower-level
+  companion (anything that hits the companion is hurt by the higher one's spell).
+
+Where it stands: the first adventurer may be of any class ("Choose your first adventurer" in
+`Sources/Counted/RecruitView.swift`). To work out for the first point: what a new player gains
+from those two (a pet or a snare to lean on, and a spell that makes a newcomer useful at once)
+against what is lost by taking the choice away, and whether to require it or only recommend it;
+how level 6 sits with the point where the group first grows (to-do 91) and the telling of new
+spells (to-do 88); and whether the ranger's Thorns at 12 and the bard's Psalm of Embers want the
+same hint.
 
 ---
 
