@@ -22,6 +22,7 @@ takes the next number (98) and goes under the category it fits.
 - 96. Should the first character have to be a magician or a druid? And their damage shield at level 6, introduced as a help to a lower companion
 - 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
 - 98. Does "Equip best from stash" take away a choice the player should be making? And a better way of showing each slot and the gear available for it (to be weighed and put to Barry, not built)
+- 99. A sense of time passing: seasons that can be seen in different places (a fire in the hearth in winter, falling leaves in autumn) (to be thought through and put to Barry)
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three, and the battle screen runs in Godot on this Mac; the other screens are still to be rebuilt)
@@ -879,6 +880,23 @@ telling whether a piece is better or worse than what is worn, and seeing who els
 then a layout to put to Barry, most likely each slot with what is worn in it and the pieces in
 the stash that could go there beside it, each marked with what would change. To be drawn for the
 Godot front end rather than built twice.
+
+### 99. Seasons, and a sense of time passing
+
+Asked for (Barry, 4 December 2026): it would be good to bring in a sense of time passing, with
+seasons that can be seen in different contexts: a cosy fireplace in winter, falling leaves in the
+autumn, and so on. To be thought through and put to Barry, not built yet.
+
+To work out: what moves the seasons (the real calendar, the days the player has played, or the
+story's own progress), and which of those sits best with a game meant to be put down each day
+(to-do 95: "come back tomorrow" means more if tomorrow looks a little different); where a season
+shows (the guild hall and its hearth, the town, the outdoor zones' ground and trees, weather
+over a battle, the light, the sounds and music, what people say, the stop screen); what stays
+the same whatever the season (the rules: a season should be seen and heard, not change a
+fight, unless Barry wants otherwise); and what the zones that already have a climate do (the
+Rime is always cold, the Ember always hot). The art is drawn by code, so a season is mostly a
+change of palette and a few falling things. To be drawn for the Godot front end (to-do 79)
+rather than built twice.
 
 ---
 
