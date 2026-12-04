@@ -115,10 +115,17 @@ extension Battle {
         targetFrame(ctrl)
         abilityBar(ctrl)
 
-        // The last things that happened, oldest at the top.
-        let lines = sim.log.suffix(8)
-        var y = size.y - 80 - Double(lines.count) * 13
-        for s in lines { l.text(s, 12, y + 10, 10, logColor(s), outline: true, clip: min(760, size.x - 24)); y += 13 }
+        // The last things that happened, oldest at the top. A long line (a field book note) wraps; none is cut short.
+        if let f = uiFont {
+            let lw = min(760, size.x - 24)
+            let lines = sim.log.suffix(8).map { ($0, Double(f.getMultilineStringSize(text: $0, alignment: .left, width: lw, fontSize: 10).y)) }
+            var y = size.y - 80 - lines.reduce(0) { $0 + $1.1 }
+            for (words, lh) in lines {
+                l.drawMultilineStringOutline(font: f, pos: V(12, y + 10), text: words, alignment: .left, width: lw, fontSize: 10, size: 3, modulate: grey(0, 0.85))
+                l.drawMultilineString(font: f, pos: V(12, y + 10), text: words, alignment: .left, width: lw, fontSize: 10, modulate: logColor(words))
+                y += lh
+            }
+        }
 
         // Top right: how the game stands, and the way to the list of keys.
         var info: [(String, Color)] = []
