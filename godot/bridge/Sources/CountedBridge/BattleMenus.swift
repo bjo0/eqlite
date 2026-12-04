@@ -134,12 +134,13 @@ extension Battle {
             guard let ab = Abilities.all[id] else { continue }
             let ry = y + 4 + Double(i) * 23
             let cd = sim.cooldownLeft(a, ab), cost = sim.cost(a, ab)
-            if id == sel { l.box(x + 3, ry, w - 6, 22, yellow.faded(0.25)) }
+            let over = mouse.x >= x && mouse.x < x + w && mouse.y >= ry && mouse.y < ry + 23
+            if id == sel { l.box(x + 3, ry, w - 6, 22, yellow.faded(0.25)) } else if over { l.box(x + 3, ry, w - 6, 22, yellow.faded(0.1)) }
             if !(a.character?.buffPlan?[id] ?? []).isEmpty { l.text("✓", x + 7, ry + 15, 10, green) }
             l.text(sim.spell(a, ab).name, x + 20, ry + 15, 11, grey(1), clip: w - 70)
             l.text(cd > 0 ? "\(Int(cd.rounded(.up)))s" : cost > 0 ? "\(Int(cost))" : "", x + w - 20, ry + 15, 10, cd > 0 ? orange : rgb(0x6FA8FF), .right, width: 60)
             l.text("▸", x + w - 15, ry + 14, 9, dim)
-            if mouse.x >= x && mouse.x < x + w && mouse.y >= ry && mouse.y < ry + 23 { hover = id }
+            if over { hover = id }
             hits.append((x, ry, w, 23, { [unowned self] in self.spellSel = id }))
         }
         if ids.count > shown {
@@ -147,9 +148,13 @@ extension Battle {
             let th = (h - 8) * Double(shown) / Double(ids.count)
             l.box(x + w - 4, y + 4 + (h - 8 - th) * Double(spellScroll) / Double(ids.count - shown), 2, th, grey(1, 0.4))
         }
-        // Pointing selects after a short wait, so crossing other rows on the way to the options does not switch spell.
+        // Pointing selects at once. Only a pointer heading right, toward the options, waits a moment,
+        // so crossing other rows on the way there does not switch spell.
         if hover != spellHover { spellHover = hover; spellHoverAt = clock }
-        if let hv = hover, clock - spellHoverAt > 0.12 { spellSel = hv }
+        let dx = mouse.x - spellMouse.x, dy = abs(mouse.y - spellMouse.y)
+        if dx > 1 && dx > dy * 0.6 { spellAimAt = clock }
+        spellMouse = mouse
+        if let hv = hover, clock - spellAimAt > 0.15 || clock - spellHoverAt > 0.3 { spellSel = hv }
         if let ab = Abilities.all[sel] { spellOptions(a, sel, ab, x: x + w + 6, bottom: bottom) }
     }
 

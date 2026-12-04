@@ -72,6 +72,7 @@ class Battle: Node2D {
     var spellsOpen = false, spellSel: String?, spellHover: String?, spellHoverAt = 0.0, spellScroll = 0, spellsAt = 0.0
     var spellRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
     var barMenu: String?
+    var spellMouse = Vec2.zero, spellAimAt = -1.0
     var barRects: [(x: Double, y: Double, w: Double, h: Double, id: String)] = []
     /// The effect badge under the mouse, and where to write its name.
     var tip: (Mark, Double, Double)?
@@ -291,6 +292,7 @@ class Battle: Node2D {
         }
         if let s = shot, clock >= s.seconds {
             let err = getViewport()?.getTexture()?.getImage()?.savePng(path: s.path)
+            GD.print("frames a second: \(Engine.getFramesPerSecond())")
             GD.print("shot \(s.path): \(String(describing: err))")
             getTree()?.quit()
         }
