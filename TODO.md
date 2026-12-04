@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (84) and goes under the category it fits.
+takes the next number (85) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -15,6 +15,9 @@ takes the next number (84) and goes under the category it fits.
 
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
+
+**Content**
+- 84. The druid's first trial: when mana runs low against the boss, say that you can run ahead and sit to get it back faster, or run for the zone line and try again
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
@@ -237,6 +240,28 @@ fights, and does the whole guild or one character need to have won them), new zo
 seventh-per-capped-adventurer boost count against a cap that moves, and whether a commission's
 rank carries over or starts again. The story for both is designed in `docs/world.md` ("Sathrene, level
 55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
+
+### 84. The Briar Patch: what to do when the mana runs out on the boss
+
+Asked for (Barry, 3 December 2026): on the first druid trial, if you run low on mana while
+fighting the boss, explain that you can run ahead and sit until it gets closer, to recover mana
+faster, or run for the zone line to try again.
+
+The trial is `dru3` in `Sources/GameCore/Trials.swift`: mud-lumps that hit hard and move slowly
+once snared. Sitting brings mana back faster than standing, a snared boss takes a while to cross
+open ground, and the zone line (to-do 63) ends the run as "Over the zone line" and not as a
+defeat. None of that is said when it is needed.
+
+- A new hint in `SimHints.swift` beside `mudgrip`, told once: the druid low on mana (a fifth or
+  so, as the "mana drops below 20%" macro has it) while the boss is alive and after them.
+- The words give both ways out: get well ahead of it and sit until it is close, then stand and
+  move again; or run for the zone line (Z) and come back to try again with full mana.
+- To settle when building: whose voice (the narrator has `mudgrip`; Edda has the zone-line note),
+  whether it should wait for the boss to be snared before suggesting sitting, and whether the
+  other solo caster trials want the same hint.
+- It needs an acting direction in `Assets/Voice/acting.txt` and a recording, which waits on
+  credits with the other new lines (to-do 62); until then it is shown and not spoken.
+- `simcheck` should show the hint fires in that trial and only once.
 
 ---
 
