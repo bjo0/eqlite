@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (86) and goes under the category it fits.
+takes the next number (87) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -20,6 +20,8 @@ takes the next number (86) and goes under the category it fits.
 - 84. The druid's first trial: when mana runs low against the boss, say that you can run ahead and sit to get it back faster, or run for the zone line and try again
 
 - 85. One quest at a time from each giver: Edda (and everyone else) holds the next piece of work until the one they already gave is finished (Barry is not sure; to be decided)
+
+- 86. Group buffs and single buffs told to cover the same people: settle it by cost, the group spell where it is cheaper for those who need it, the single one otherwise
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
@@ -287,6 +289,37 @@ story files beside it; what is under way is `QuestLog.stage`, what is finished `
   same rule, so nothing points at work that will not be given.
 - `simcheck story` plays the story through in an order of its own and will need to follow the
   rule too; it is also the place to prove that no quest becomes unreachable.
+
+### 86. Group buffs and single buffs that are told to do the same job
+
+Asked for (Barry, 3 December 2026): reconcile conflicting instructions for group buffs and
+individual buffs. Prefer the group spell if it is more efficient, else the single one.
+
+A caster can be told to keep up both a single buff and the group spell of the same kind: Barkskin
+(`skin`) and Circle of Bark (`groupskin`) share the stacking group "skin" in
+`Abilities.stackGroup`, and each can have its own buff plan (`buffPlan`) or its own "ally is
+missing this" rule. Each instruction is followed on its own (`plannedBuff` and `.allyMissingBuff`
+in `Sources/GameCore/SimAI.swift`), so the two are not weighed against each other: which is cast
+goes by the order of the spell list, and mana can go on both for the same people.
+
+- The rule: when two instructions would put the same kind of buff on overlapping people, count who
+  is missing it (or due a renewal) and within the group spell's reach, and compare the mana: the
+  group spell once against the single spell once for each of them. Cast the group spell when it
+  costs less, the single one otherwise. At level 9 that is 25 mana against 10 each, so the group
+  spell from three people up; the ranks change the sum, so it is worked out and not fixed.
+- Someone out of the group spell's reach (off pulling) still gets the single one, and does not
+  hold the group spell back for the rest.
+- To settle when building: whether casting time counts as well as mana; what to do when the two
+  spells are not the same strength at the caster's level (the group rank can lag or lead the
+  single one), so cheaper is not simply better; whether a single buff named for one person (the
+  tank only) is ever replaced by the group spell or only joined by it; and whether the same
+  weighing applies when only one of the two has been asked for.
+- The same for every pair there is, not only the bark spells: find them from the stacking groups
+  and the `.group` target, not from a list of names.
+- The buff planner on the party screen should say what will happen, so two plans for the same
+  people do not read as a mistake.
+- `simcheck` should show a druid with both planned spending less mana on buffs than now, with
+  nobody left uncovered.
 
 ---
 
