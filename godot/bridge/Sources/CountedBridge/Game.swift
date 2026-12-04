@@ -44,6 +44,10 @@ class Game: Node2D {
 
     let bronze = rgb(0x9E804C)
     var tallness: [String: Double] = [:]
+    /// Slots on the gear panel whose no-better pieces are listed out.
+    var openSlots: Set<String> = []
+    /// The stash piece whose cross has been clicked once.
+    var discarding: UInt64?
 
     override func _ready() {
         uiFont = ThemeDB.fallbackFont

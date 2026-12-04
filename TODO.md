@@ -921,6 +921,20 @@ then a layout to put to Barry, most likely each slot with what is worn in it and
 the stash that could go there beside it, each marked with what would change. To be drawn for the
 Godot front end rather than built twice.
 
+Decided and built (Barry, 4 December 2026), in the Godot game only (`Hall.swift`, `gearPanel`):
+- The layout is slot rows with candidates. Each slot shows what is worn, and under it the stash
+  pieces the adventurer's class can wear there, alike ones counted once and the best first, each
+  with what it would change ("+3 AC, +8 HP"), "needs level N" where it cannot be worn yet, and
+  "also better for" naming anyone else in the guild it would improve. A click wears it; "take
+  off" sends a piece to the stash. Pieces that are no better are folded into one line that opens.
+- "Equip best" is dropped: the Godot game has no such button, and every piece is put on by hand.
+- A stash row has a cross to throw the piece away, asked for twice.
+- Not checked by hand: the clicks. The picture was taken by the game itself.
+
+Asked for next (Barry, 4 December 2026): a step for assigning each new piece of gear as it comes
+in, which makes plain who can wear it, who it is the biggest upgrade for, and whether the piece
+it would replace on that adventurer is useful to someone else.
+
 ### 99. Seasons, and a sense of time passing
 
 Asked for (Barry, 4 December 2026): it would be good to bring in a sense of time passing, with

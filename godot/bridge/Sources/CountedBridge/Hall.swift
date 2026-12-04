@@ -3,7 +3,7 @@ import GameCore
 import SwiftGodot
 
 /// The Guild Hall: who is in the guild, the one being looked at, and what is in the stash.
-/// For now it shows; changing gear, scripts and hotkeys comes with the screens still to be built.
+/// Gear is changed here; scripts, hotkeys and the rest of an adventurer's card are shown only, for now.
 extension Game {
     /// How much of the left column the buttons at its foot take.
     var hallFoot: Double { 12 + 34 + 44 + (guild.readyTrials.isEmpty ? 0 : 52) + 26 }
@@ -18,7 +18,7 @@ extension Game {
 
         // The foot of the left column, from the bottom up.
         var y = size.y - 12 - 34
-        para(nil, "Fordwatch, recruiting, changing gear and the list of saves are not in this version yet.", 14, y, 186, 9, dim)
+        para(nil, "Fordwatch, recruiting and the list of saves are not in this version yet.", 14, y, 186, 9, dim)
         y -= 44
         button(nil, "Adventure  (Return)", 10, y, 190, primary: true, on: !guild.save.roster.isEmpty) { [unowned self] in self.openAdventure() }
         if let r = guild.readyTrials.first {
@@ -107,7 +107,7 @@ extension Game {
         l.text(c.level >= Hero.levelCap ? "level cap" : "\(Int(c.xp)) / \(Int(c.xpToNext)) · \(Int(max(0, c.xpToNext - c.xp))) to level \(c.level + 1)", x + w, y + 10, 10, dim, .right, width: 220)
         y += 24
 
-        let wl = ((w - 12) * 0.42).rounded(), wr = w - 12 - wl
+        let wl = ((w - 12) * 0.5).rounded(), wr = w - 12 - wl
         let hs = panel(p, "Stats", x, y, wl) { draw, px, py, pw in
             var cy = py
             for s in Stat.allCases {
@@ -126,35 +126,20 @@ extension Game {
             }
             return cy - py
         }
-        let he = panel(p, "Equipment", x + wl + 12, y, wr) { draw, px, py, pw in
-            var cy = py
-            for s in Slot.allCases {
-                if draw { l.text(s.label, px, cy + 12, 10, dim) }
-                guard let it = c[s] else {
-                    if draw { l.text("—", px + 62, cy + 12, 12, grey(1, 0.3)) }
-                    cy += 18; continue
-                }
-                if draw { l.text(it.name, px + 62, cy + 12, 12, self.rarity(it.rarity), clip: pw - 62) }
-                cy += 15
-                cy += self.para(p, it.summary, px + 62, cy, pw - 62, 9, dim, draw: draw) + 5
-            }
-            return cy - py
-        }
-        y += max(hs, he) + 12
-
         let skills = Skills.relevant(c)
-        y += panel(p, "Skills: improve with use, capped at \(Int(c.skillCap)) for level \(c.level)", x, y, w) { draw, px, py, pw in
-            let colW = pw / 2
+        let hk = panel(p, "Skills: capped at \(Int(c.skillCap)) for level \(c.level)", x + wl + 12, y, wr) { draw, px, py, pw in
             for (n, id) in skills.enumerated() where draw {
-                let cx = px + Double(n % 2) * colW, cy = py + Double(n / 2) * 19
+                let cy = py + Double(n) * 19
                 let share = c.skill(id) / max(1, c.skillCap)
-                l.text(Skills.name(id), cx, cy + 12, 11, grey(1, 0.9), clip: 108)
-                l.bar(cx + 112, cy + 4, colW - 112 - 50, 7, share, share >= Skills.par ? green : orange)
-                l.text("\(Int(c.skill(id)))", cx + colW - 14, cy + 12, 11, grey(1), .right, width: 34)
+                l.text(Skills.name(id), px, cy + 12, 11, grey(1, 0.9), clip: 108)
+                l.bar(px + 112, cy + 4, pw - 112 - 44, 7, share, share >= Skills.par ? green : orange)
+                l.text("\(Int(c.skill(id)))", px + pw, cy + 12, 11, grey(1), .right, width: 34)
             }
-            let rows = Double((skills.count + 1) / 2) * 19
-            return rows + 4 + self.para(p, "Green is at or above par (70% of cap) and gives a bonus; orange is below par and costs you.", px, py + rows + 4, pw, 10, dim, draw: draw)
-        } + 12
+            let rows = Double(skills.count) * 19
+            return rows + 4 + self.para(p, "They improve with use. Green is at or above par (70% of cap) and gives a bonus; orange is below par and costs you.", px, py + rows + 4, pw, 10, dim, draw: draw)
+        }
+        y += max(hs, hk) + 12
+        y += gearPanel(p, i, x, y, w) + 12
 
         y += panel(p, "Abilities", x, y, w) { draw, px, py, pw in
             var cy = py
@@ -208,11 +193,141 @@ extension Game {
             l.text("\(it.slot.label) · lv \(it.level) · \(it.summary)", 12, y + 27, 9, dim.faded(fade), clip: p.w - 24)
             if let c = who, ok {
                 let gain = it.score(for: c.cls) - (c[it.slot]?.score(for: c.cls) ?? 0)
-                if gain > 0.5 { l.text("▲", p.w - 22, y + 14, 10, green) } else if gain < -0.5 { l.text("▼", p.w - 22, y + 14, 10, red) }
+                if gain > 0.5 { l.text("▲", p.w - 38, y + 14, 10, green) } else if gain < -0.5 { l.text("▼", p.w - 38, y + 14, 10, red) }
+            }
+            // Thrown away for good: asked for twice, the second click on the word that replaces the cross.
+            let sure = discarding == it.id
+            let hot = over(p, p.w - 26, y, 20, 20) || (sure && over(p, p.w - 96, y, 90, 20))
+            if sure { l.box(p.w - 96, y + 1, 88, 17, Color(r: 0.5, g: 0.1, b: 0.08, a: 1)); l.text("throw away?", p.w - 52, y + 14, 10, grey(1), .center, width: 88) }
+            else { l.text("×", p.w - 20, y + 14, 12, grey(1, hot ? 0.95 : 0.3)) }
+            let id = it.id
+            hit(p, sure ? p.w - 96 : p.w - 26, y, sure ? 90 : 20, 20) { [unowned self] in
+                if sure { self.guild.save.stash.removeAll { $0.id == id }; self.guild.persist(); self.discarding = nil } else { self.discarding = id }
             }
         }
         if items.isEmpty { para(p, "Nothing yet. What the party carries out of a zone alive is kept here.", 12, 8, p.w - 24, 11, dim) }
         p.tall = Double(items.count) * rowH
         scrollMark(p)
+    }
+
+    // MARK: Gear (to-do 98)
+
+    /// What wearing `new` in place of `old` would change, in the words of the stats: "+2 AC, -5 HP".
+    func change(_ new: Item, from old: Item?) -> String {
+        var parts: [String] = []
+        func add(_ d: Double, _ unit: String) {
+            guard abs(d) >= 0.05 else { return }
+            let n = abs(d) >= 10 || d == d.rounded() ? String(Int(d.rounded())) : String(format: "%.1f", d)
+            parts.append((d > 0 ? "+" : "") + n + " " + unit)
+        }
+        add(new.ac - (old?.ac ?? 0), "AC")
+        if new.dmg > 0 || (old?.dmg ?? 0) > 0 {
+            func rate(_ it: Item?) -> Double { it.map { $0.dmg > 0 ? $0.dmg / max(0.5, $0.delay) : 0 } ?? 0 }
+            add(rate(new) - rate(old), "damage a second")
+        }
+        add(new.hp - (old?.hp ?? 0), "HP")
+        add(new.mana - (old?.mana ?? 0), "mana")
+        for s in Stat.allCases { add(Double(new.stats[s] - (old?.stats[s] ?? 0)), s.label) }
+        add(((new.haste ?? 0) - (old?.haste ?? 0)) * 100, "% haste")
+        for e in Element.allCases { add(Double(new.resist(e) - (old?.resist(e) ?? 0)), "\(e.label.lowercased()) resist") }
+        return parts.isEmpty ? "no change in the numbers" : parts.joined(separator: ", ")
+    }
+
+    func wear(_ it: Item, _ i: Int) {
+        guild.save.stash.removeAll { $0.id == it.id }
+        if let old = guild.save.roster[i].equip(it) { guild.save.stash.append(old) }
+        guild.persist()
+    }
+
+    func takeOff(_ s: Slot, _ i: Int) {
+        guard let it = guild.save.roster[i][s] else { return }
+        guild.save.roster[i].gear[s.rawValue] = nil
+        guild.save.stash.append(it)
+        guild.persist()
+    }
+
+    /// Every slot as a row: what is worn in it, and under that the pieces in the stash this
+    /// adventurer's class can wear there, each with what it would change and who else in the
+    /// guild it would be better for. A click wears one. The game does not choose for the player.
+    func gearPanel(_ p: Pane, _ i: Int, _ x: Double, _ y: Double, _ w: Double) -> Double {
+        let c = guild.save.roster[i]
+        let l = p.layer
+        let stash = guild.save.stash
+        return panel(p, "Equipment: click a piece from the stash to wear it", x, y, w) { draw, px, py, pw in
+            var cy = py
+            for s in Slot.allCases {
+                let worn = c[s]
+                let show = draw && cy < p.h && cy > -60
+                if show {
+                    l.box(px, cy, pw, 1, grey(1, 0.07))
+                    l.text(s.label.uppercased(), px, cy + 17, 10, self.bronze)
+                }
+                if let it = worn {
+                    if show {
+                        l.text(it.name, px + 84, cy + 17, 13, self.rarity(it.rarity), clip: pw - 84 - 90)
+                        let hot = self.over(p, px + pw - 78, cy + 4, 78, 18)
+                        l.text("take off", px + pw - 4, cy + 17, 10, grey(1, hot ? 0.95 : 0.45), .right, width: 74)
+                        self.hit(p, px + pw - 78, cy + 4, 78, 18) { [unowned self] in self.takeOff(s, i) }
+                    }
+                    cy += 22
+                    cy += self.para(p, it.summary, px + 84, cy, pw - 84, 10, dim, draw: show) + 4
+                } else {
+                    if show { l.text("empty", px + 84, cy + 17, 12, grey(1, 0.3)) }
+                    cy += 24
+                }
+                // The stash's pieces for this slot, alike ones counted once, the best first.
+                var kinds: [(item: Item, count: Int, gain: Double)] = []
+                let base = worn?.score(for: c.cls) ?? 0
+                for it in stash where it.slot == s && it.usable(by: c.cls) {
+                    if let k = kinds.firstIndex(where: { $0.item.name == it.name && $0.item.summary == it.summary }) { kinds[k].count += 1 }
+                    else { kinds.append((it, 1, it.score(for: c.cls) - base)) }
+                }
+                kinds.sort { $0.gain > $1.gain }
+                let better = kinds.filter { $0.gain > 0.5 }, rest = kinds.filter { $0.gain <= 0.5 }
+                let open = self.openSlots.contains(s.rawValue)
+                for k in better + (open ? rest : []) {
+                    let it = k.item
+                    let tooLow = c.level < it.requiredLevel
+                    let wanted = self.guild.save.roster.filter { o in
+                        o.id != c.id && it.usable(by: o.cls) && it.score(for: o.cls) - (o[s]?.score(for: o.cls) ?? 0) > 0.5
+                    }
+                    let sumH = self.para(p, it.summary, px + 98, cy + 19, pw - 98 - 8, 10, dim, draw: false)
+                    let h = 22 + sumH + (wanted.isEmpty ? 0 : 13) + 5
+                    if draw && cy < p.h && cy + h > 0 {
+                        let hot = !tooLow && self.over(p, px + 84, cy, pw - 84, h - 2)
+                        l.box(px + 84, cy, pw - 84, h - 2, grey(1, hot ? 0.12 : 0.045))
+                        l.text("›", px + 89, cy + 15, 12, dim)
+                        l.text(it.name + (k.count > 1 ? "  ×\(k.count)" : ""), px + 98, cy + 15, 12, self.rarity(it.rarity).faded(tooLow ? 0.5 : 1), clip: pw * 0.45)
+                        let mark = k.gain > 0.5 ? "▲" : k.gain < -0.5 ? "▼" : ""
+                        let tint = tooLow ? orange : k.gain > 0.5 ? green : k.gain < -0.5 ? red.faded(0.85) : dim
+                        l.text(tooLow ? "needs level \(it.requiredLevel)" : self.change(it, from: worn), px + pw - 24, cy + 15, 10, tint, .right, width: pw * 0.5)
+                        if !mark.isEmpty && !tooLow { l.text(mark, px + pw - 18, cy + 15, 10, tint) }
+                        self.para(p, it.summary, px + 98, cy + 19, pw - 98 - 8, 10, dim)
+                        if !wanted.isEmpty {
+                            l.text("also better for: " + wanted.map { "\($0.name) (\($0.cls.info.short))" }.joined(separator: ", "), px + 98, cy + 19 + sumH + 11, 10, yellow.faded(0.75), clip: pw - 106)
+                        }
+                        if !tooLow { self.hit(p, px + 84, cy, pw - 84, h - 2) { [unowned self] in self.wear(it, i) } }
+                    }
+                    cy += h
+                }
+                if !rest.isEmpty {
+                    let n = rest.reduce(0) { $0 + $1.count }
+                    let words = open ? "hide the \(n) that \(n == 1 ? "is" : "are") no better" : "\(n) more in the stash, no better  ›"
+                    if draw && cy < p.h && cy > -20 {
+                        let hot = self.over(p, px + 84, cy, 260, 16)
+                        l.text(words, px + 89, cy + 12, 10, grey(1, hot ? 0.9 : 0.45))
+                        self.hit(p, px + 84, cy, 260, 16) { [unowned self] in
+                            if open { self.openSlots.remove(s.rawValue) } else { self.openSlots.insert(s.rawValue) }
+                        }
+                    }
+                    cy += 18
+                } else if better.isEmpty && worn != nil {
+                    if draw && cy < p.h && cy > -20 { l.text("nothing for this slot in the stash", px + 89, cy + 12, 10, grey(1, 0.28)) }
+                    cy += 18
+                }
+                cy += 4
+            }
+            return cy - py
+        }
     }
 }
