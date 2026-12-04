@@ -6,6 +6,10 @@ import SwiftGodot
 /// voices that go with them: a battle, and the game outside one. The words and the quest log are
 /// the rules' (Story); what is here only shows and plays them.
 protocol Teller: AnyObject {
+    /// Whether this save may play on past Edda's closing of the ledger (to-do 95), and what
+    /// follows when a note is put down.
+    var mayPass: Bool { get }
+    func noteClosed(_ n: Note)
     /// Where the cards are drawn.
     var cards: Layer { get }
     var hits: [(x: Double, y: Double, w: Double, h: Double, act: () -> Void)] { get set }
@@ -74,7 +78,7 @@ extension Teller {
 
     func endTalk() { talk = nil; stopVoice() }
     func openNote(_ n: Note) { note = n; folded = nil; storyScroll = 0; speak(Story.lines(n).map { $0.id }) }
-    func closeNote() { note = nil; stopVoice() }
+    func closeNote() { let n = note; note = nil; stopVoice(); if let n = n { noteClosed(n) } }
 
     // MARK: Cards
 
@@ -233,8 +237,8 @@ extension Teller {
             let song = n.id.hasPrefix("song.") ? Songbook.song[String(n.id.dropFirst(5))] : nil
             let ledger = n.id.hasPrefix("ledger.")
             let kept = song.map { "From Lark's songbook, to the tune of \u{201C}\($0.theTune.name)\u{201D}. Kept in the journal." }
-                ?? (n.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : ledger ? "Everything is saved. Stopping here is finishing." : "Kept in the journal.")
-            var foot = [Para(text: kept, size: 10, color: dim), Para(text: ledger ? "Carry on  (Esc)" : "Close  (Esc)", act: { [unowned self] in self.closeNote() })]
+                ?? (n.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : ledger ? (mayPass ? "Everything is saved. Stopping here is finishing." : "Everything is saved. That is all for today.") : "Kept in the journal.")
+            var foot = [Para(text: kept, size: 10, color: dim), Para(text: ledger ? (mayPass ? "Carry on  (Esc, play testing)" : "Good night  (Esc)") : "Close  (Esc)", act: { [unowned self] in self.closeNote() })]
             foot += noteRows(n)
             foot += plainRows(n.gist)
             foot += voiceRows(Story.lines(n).map { $0.id })

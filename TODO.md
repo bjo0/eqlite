@@ -956,6 +956,33 @@ night); whether "more work tomorrow" is only a promise or is true, with somethin
 the day has turned; and whether the player may go back in from that screen the same day or only
 quit.
 
+Built on 4 December 2026, in the Godot game only (`Evening.swift`; the Mac game still closes at
+once and is being retired with to-do 79).
+- When Edda closes the ledger her note has one way on, "Good night". Putting it down (or Esc)
+  goes to the night screen: a night sky over Fordwatch's roofs, the Hall with the one lamp left
+  over its door, "Fordwatch is asleep", Edda's last word (one of three, `Sitting.night`), a line
+  saying there is no more to play today and everything is saved, and one button, "Close the
+  game". If a song or the New gear card is up when she closes the ledger, her note waits until it
+  is put down.
+- The day is written in the save (`SaveData.asleep`). Opened again the same day, the game goes
+  straight to the night screen, and nothing leads back into the hall. A day turns at four in the
+  morning (`Sitting.day`), so stopping at eleven at night still means waiting for the morning.
+  Each save sleeps by itself: another save can still be played.
+- Past it, for play testing: on the Saves screen, holding Option (Alt) turns "+ New save" into
+  "+ New save for play testing"; a save made that way (`SaveData.mayPass`, set then and never
+  after) keeps "Carry on" on Edda's note and has "Wake the town" on the night screen. A save made
+  without it has no way past.
+- Checked in pictures with a scratch save: the night screen, and that a restart the same day
+  opens on it even with a key pressed that would open the adventure screen. `simcheck story` and
+  `simcheck afterwords` pass. Not checked: the turn of the day, the Option choice by hand.
+- Not done: the three night lines are not recorded yet, so the screen is silent (they are in the
+  voice script under `afterword/sitting/night`; `voices.py` has no way to make just those three,
+  and the plan lists 691 other lines not yet made). "More work tomorrow" is only a promise:
+  nothing new is made when the day turns. With every closing now final, Edda's later lines (why
+  at six outings, sunk at nine) are only reached by a play-testing save.
+- For Barry to decide: whether a story beat alone should still close the ledger (it can now end
+  the day after one outing), and whether another save should be barred too.
+
 ### 96. A magician or a druid first, and the damage shield at level 6
 
 Dropped on 4 December 2026 (Barry's decision). What was built from it stays: the first

@@ -489,5 +489,12 @@ public struct SaveData: Codable {
     /// Pieces in the stash that have come in and not yet been handed out or put by, oldest first,
     /// by id (to-do 98). Only the Godot game keeps it.
     public var incoming: [UInt64]?
+    /// The day (see `Sitting.day`) on which Edda closed the ledger and the town went to sleep
+    /// (to-do 95). While it is still that day the game opens on the night screen and nothing can
+    /// be played. Only the Godot game keeps it.
+    public var asleep: String?
+    /// Set when the save is made, by a hidden choice, and never after: this save may wake the
+    /// town and play on. For play testing.
+    public var mayPass: Bool?
     public init() {}
 }

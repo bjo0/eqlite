@@ -25,7 +25,7 @@ final class Pane {
 /// guild being played and puts a Battle on the screen when the party sets out.
 @Godot
 class Game: Node2D {
-    enum Screen { case hall, adventure, town, recruit, saves }
+    enum Screen { case hall, adventure, town, recruit, saves, night }
     var guild: Guild!
     var battle: Battle?
     var screen = Screen.hall
@@ -69,6 +69,8 @@ class Game: Node2D {
     var tallness: [String: Double] = [:]
     /// Slots on the gear panel whose no-better pieces are listed out.
     var openSlots: Set<String> = []
+    /// Edda's closing of the ledger, waiting for the card to be free; and her word on the night screen.
+    var ledgerDue: Note?, nightWord: Spoken?
     /// The gear panel as the doll and not the list, and the slot open under the doll.
     var gearDoll = false, dollSlot: String?
     var faces: [ClassKind: ImageTexture] = [:]
@@ -196,6 +198,8 @@ class Game: Node2D {
         tickVoice(min(0.1, delta))
         tryKeys()
         guard battle == nil else { return }      // a key just pressed may have set out
+        showLedger()
+        if guild.save.asleep != nil, screen != .night { toNight() }      // asleep is asleep: nothing leads back in
         hits = []
         // Where each scrolling part sits on this screen. What is in them is drawn after this, by their own layers.
         let hall = screen == .hall
@@ -213,7 +217,7 @@ class Game: Node2D {
             rosterPane.place(8, 64, 194, size.y - 64 - hallFoot)
             detailPane.place(210, 0, size.x - 210 - 270, size.y)
             stashPane.place(size.x - 270, 40, 270, size.y - 48)
-        } else {
+        } else if screen == .adventure {
             zonesPane.place(0, 0, size.x - 408, size.y)
             if showChosen, let top = zoneTops[scenarioID] { zonesPane.scroll = max(0, min(top - 120, zonesPane.tall - zonesPane.h)); showChosen = false }
         }
@@ -254,6 +258,7 @@ class Game: Node2D {
             case "c": pickClass(1)
             case "R": recruit()
             case "s": assignKey(.s)
+            case "W": wakeTown()
             case "D": gearDoll = true; dollSlot = "weapon"      // the gear panel as the doll, the weapon slot open
             case "n": if let i = guild.index(of: selected), i + 1 < guild.save.roster.count { selected = guild.save.roster[i + 1].id }
             default: break
@@ -283,6 +288,7 @@ class Game: Node2D {
             case (.hall, .r): openRecruit()
             case (.hall, .j): journal = true; storyScroll = 0
             case (.town, .escape): screen = .hall
+            case (.night, .enter), (.night, .kpEnter): guild.persist(); getTree()?.quit()
             case (.saves, .escape): if renaming != nil { renaming = nil } else { screen = .hall }
             case (.recruit, .escape): closeRecruit()
             case (.recruit, .left), (.recruit, .up): pickClass(-1)
@@ -396,6 +402,7 @@ class Game: Node2D {
         case .town: paintTown()
         case .recruit: paintRecruit()
         case .saves: paintSavesScreen()
+        case .night: paintNight()
         }
     }
 }

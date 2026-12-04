@@ -48,9 +48,25 @@ public enum Sitting {
 
     static func spoken(_ directed: String) -> Spoken { Afterwords.spoken(directed) }
 
+    /// What Edda says over the sleeping town: there is no more today, and there may be more tomorrow.
+    static let nightLines = [
+        "[low] The town's asleep, and so is the hill. There is nothing more to do today. Go on. Come back tomorrow, and there may be new work on the board.",
+        "[low] The lamps are trimmed and the door is barred. Nothing more will happen tonight, however long you stand there. Tomorrow there may be more. Good night.",
+        "[dry] Fordwatch is asleep. I would be too, if you'd let me. There is nothing left in today. Tomorrow, maybe. Good night.",
+    ]
+    public static func night(seed: Int) -> Spoken { spoken(nightLines[abs(seed) % nightLines.count]) }
+
+    /// The name of the day a moment falls in. A day turns at four in the morning, not at midnight,
+    /// so that stopping late in the evening still means waiting for the morning.
+    public static func day(_ at: Date = Date()) -> String {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian); f.locale = Locale(identifier: "en_US_POSIX"); f.dateFormat = "yyyy-MM-dd"
+        return f.string(from: at.addingTimeInterval(-4 * 3600))
+    }
+
     /// Every line, as it would be recorded.
     public static func script() -> [(tag: String, directed: String)] {
-        Kind.allCases.flatMap { k in (lines[k] ?? []).map { ("sitting/" + k.rawValue, $0) } }
+        Kind.allCases.flatMap { k in (lines[k] ?? []).map { ("sitting/" + k.rawValue, $0) } } + nightLines.map { ("sitting/night", $0) }
     }
 
     public static func problems() -> [String] {

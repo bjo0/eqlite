@@ -35,6 +35,11 @@ extension Game {
 
     func greet() {
         hush = false; sittingOutings = 0; sittingBeat = false; sittingGrave = false; sittingSaid = []; ledgerClosed = false
+        // The town went to sleep earlier today: there is nothing to do but come back tomorrow.
+        if let d = guild.save.asleep {
+            if d == Sitting.day() { toNight(); return }
+            guild.save.asleep = nil; guild.persist()
+        }
         say(to: "scene", "intro")
         if talk == nil && guild.save.roster.isEmpty { openRecruit() }
         nudgeTrials()
@@ -136,8 +141,10 @@ extension Game {
         // An empty guild, beside the ones there are.
         let hot = over(p, 0, y, p.w - 10, 42)
         l.box(0, y, p.w - 10, 42, grey(1, hot ? 0.1 : 0.03)); l.edge(0, y, p.w - 10, 42, grey(1, 0.3))
-        l.text("+  New save", (p.w - 10) / 2, y + 26, 13, grey(1, 0.85), .center, width: 200)
-        hit(p, 0, y, p.w - 10, 42) { [unowned self] in self.beginRename(self.guild.newSlot()) }
+        // Hidden, for play testing: made with Option (Alt) held down, a save may wake the sleeping town.
+        let testing = Input.isKeyPressed(keycode: .alt)
+        l.text(testing ? "+  New save for play testing: it may wake the town at night" : "+  New save", (p.w - 10) / 2, y + 26, 13, testing ? yellow : grey(1, 0.85), .center, width: 520)
+        hit(p, 0, y, p.w - 10, 42) { [unowned self] in self.beginRename(self.guild.newSlot(mayPass: Input.isKeyPressed(keycode: .alt))) }
         y += 52
         p.tall = y + p.scroll
         scrollMark(p)

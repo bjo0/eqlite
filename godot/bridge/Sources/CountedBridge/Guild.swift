@@ -126,8 +126,9 @@ final class Guild {
     }
 
     @discardableResult
-    func newSlot() -> UUID {
-        let s = SaveSlot(name: free("New guild"))
+    func newSlot(mayPass: Bool = false) -> UUID {
+        var s = SaveSlot(name: free("New guild"))
+        if mayPass { s.data.mayPass = true }
         write(s)
         slots.insert(s, at: 0)
         return s.id
@@ -190,7 +191,7 @@ final class Guild {
         try? FileManager.default.removeItem(at: u)
         #endif
         slots.remove(at: i)
-        if !slots.contains(where: { $0.kept == nil }) { newSlot() }     // waypoints alone are nothing to play
+        if !slots.contains(where: { $0.kept == nil }) { _ = newSlot() }     // waypoints alone are nothing to play
         guard id == slotID else { return }
         let next = slots[min(i, slots.count - 1)...].first { $0.kept == nil } ?? slots.first { $0.kept == nil }!
         slotID = next.id
