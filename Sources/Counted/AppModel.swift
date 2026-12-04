@@ -331,7 +331,7 @@ final class AppModel: ObservableObject {
         levels += payRewards()
         // The group growing is said on the card, with who should fill the new place (to-do 91).
         if let g = GroupRules.growth(from: topBefore, to: topLevel, roster: save.roster, went: Set(sim.resultCharacters().map { $0.id })) {
-            levels.append(g.headline); levels.append("    " + g.advice)
+            levels.append(g.headline); levels += g.lines.map { "    " + $0 }
         }
         let cleared = save.cleared.contains(sim.scenario.id)
         if won && !save.cleared.contains(sim.scenario.id) { save.cleared.append(sim.scenario.id) }

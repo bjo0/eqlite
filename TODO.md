@@ -50,8 +50,9 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   recruiting easy to see among the level lines? Back in the Guild Hall, is the yellow plus on
   Recruit and the yellow line under the group figures enough, or too much? Recruit someone: both
   should go. Then with somebody left at home, cross the next tier: are they named?
-  And the lines about the gap in levels (a recruit beside one level 6; beside two of level 11):
-  are they clear, and too long for the card? Should a level 1 share with a lone level 6 at all?
+  And the helper line under it (a recruit beside one level 6; beside two of level 11): is it
+  clear, and too long for the card? Does "Make Brakka a helper" on the adventure screen do what
+  is expected? A level 2 does share with a level 6: is that gap right, or still too wide?
 - **Stopping the voice (90).** In Fordwatch, talk to someone and press "Stop the voice" under
   their words: the voice should stop and the text stay. The button should then read "Hear it
   again". Do the same on a card in the Guild Hall (a song, a chapter, Edda closing the ledger).
@@ -665,17 +666,23 @@ Built (3 December 2026):
   in old saves too and goes away when someone is recruited.
 - The words are in plain text, in nobody's voice: no line to record. If Edda should say it, that
   is to-do 92.
-- **The gap in levels is explained with it** (asked for by Barry, 3 December 2026: "i don't think
-  a level 1 and 6 can group together to get exp"). A place in the group is not a share of its
-  experience, and the advice now says which it is, worked out from the rule itself
-  (`Simulation.keepUpLevel`). As the rule stands a level 1 does share with one level 6 (anyone
-  within four levels of the group's middle level keeps up, and the middle of 1 and 6 is 3.5), so
-  that card says: they share, but only where the monsters are the veteran's size, and in the early
-  places the veteran's blows make each kill too easy, so make the veteran a helper there. From
-  three in a group it is a flat no: beside two of level 11 the card says "gains no experience ...
-  it takes level 7 to keep up", and to take the newcomer to the early places alone or with the
-  others as helpers. Somebody at home who is four or more levels under is told the same by name.
-  The yellow line in the Guild Hall carries it too. `GroupRules.gapNote`, `keepUp(with:)`.
+- **The gap in levels, and helpers first met here** (Barry, 3 December 2026: "i don't think a
+  level 1 and 6 can group together to get exp", and then: no, they should not, "this should be
+  where the game introduces the helper mechanic for faster leveling").
+  - *The rule.* With an even number in the group, `Simulation.keepUpLevel` now measures from the
+    higher of the two middle levels, not their average: in a pair, from the stronger one. A level 1
+    beside a level 6 gains nothing; a level 2 does (within four levels still keeps up). Groups of
+    three and five are as they were.
+  - *The card.* Under the line about who fills the place there is a third line when that person
+    is four or more levels under the group's highest: "A newcomer starts at level 1, and gains no
+    experience in a group with Brakka (6): it takes level 2 to keep up. Bring Brakka as a helper
+    instead ...", then how (put the newcomer in the group, press "helper" beside Brakka), what a
+    helper does, why the experience is all the newcomer's, and the level from which they can join
+    the group itself. Somebody at home that far under is told the same by name. The yellow line in
+    the Guild Hall carries it too.
+  - *The adventure screen.* Under the orange warning that someone will gain nothing, a button does
+    what it advises in one press: "Make Brakka a helper" (or "Make the others helpers").
+  - `GroupRules.gapNote`, `keepUp(with:)`, `GroupGrowth.helpers`; `AdventureView.tooLow`.
 
 The rule is `GroupRules.growth`, `emptyPlaces` and `lacking` in `GroupGrowth.swift`; `simcheck
 groupgrows` walks every level and checks each case. The card and the Guild Hall marks have not been

@@ -1029,11 +1029,14 @@ public final class Simulation {
     /// The "French dating rule". A member of a group learns from its kills only at or above
     /// `keepUpShare` of the group's median level; anyone within `keepUpNear` of the median always does.
     /// One proportion keeps the slack growing with level: four levels low down, a third of the median above 12.
+    /// With an even number the middle is the higher of the two middle levels, not their average: in
+    /// a pair it is the stronger one, so a level 1 beside a level 6 learns nothing (that is what
+    /// helpers are for), and a level 2 does.
     public static var keepUpShare = 2.0 / 3, keepUpNear = 4
     public static func keepUpLevel(_ levels: [Int]) -> Int {
         guard levels.count > 1 else { return 0 }
         let s = levels.sorted()
-        let median = Double(s[(s.count - 1) / 2] + s[s.count / 2]) / 2
+        let median = Double(s[s.count / 2])
         return max(1, min(Int((median * keepUpShare - 1e-9).rounded(.up)), Int((median - Double(keepUpNear)).rounded(.down))))
     }
     static let runtHateMult = 0.5

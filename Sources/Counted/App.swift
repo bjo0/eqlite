@@ -332,6 +332,17 @@ struct AdventureView: View {
                         }
                     }
                     if let w = keepUpWarning { Text(w).font(.caption).foregroundColor(.orange).fixedSize(horizontal: false, vertical: true) }
+                    // One press does what the warning advises: the ones who keep up walk beside as helpers.
+                    if !groupOnly, !tooLow.isEmpty, tooLow.count < party.count {
+                        let strong = party.filter { !tooLow.contains($0) }
+                        let names = strong.compactMap { id in model.save.roster.first { $0.id == id }?.name }
+                        Button(names.count == 1 ? "Make \(names[0]) a helper" : "Make the others helpers") {
+                            party.removeAll { strong.contains($0) }
+                            helpers = Array((helpers + strong).prefix(6))
+                        }
+                        .font(.caption)
+                        .help("They come along outside the group, to buff, heal and guard. The kills, and the experience, go to whoever is left in the group.")
+                    }
                     if scenario.noHelpers { Text("The group alone: nobody may come along as a helper outside it.").font(.caption).foregroundColor(.orange) }
                     if !groupOnly { Text("Helpers come along outside the group, for power-leveling. Experience for each kill goes to whoever did most of the direct damage: your group, or a helper. Thorns count for nobody. So helpers should buff and heal (thorns, regeneration, run speed) and let the group land the blows: one hit from the recruit is enough.")
                         .font(.caption).foregroundColor(.secondary).fixedSize(horizontal: false, vertical: true) }
@@ -375,6 +386,13 @@ struct AdventureView: View {
             if let s = dest { scenarioID = s }
             party = Array(order.prefix(cap))
         }
+    }
+
+    /// Who in the chosen group is too far below it to gain experience.
+    var tooLow: [UUID] {
+        let chosen = party.compactMap { id in model.save.roster.first { $0.id == id } }
+        let need = Simulation.keepUpLevel(chosen.map { $0.level })
+        return isTrial ? [] : chosen.filter { $0.level < need && $0.level < Character.levelCap }.map { $0.id }
     }
 
     /// Who in the chosen group is too far below it to gain experience, and where they would do better.

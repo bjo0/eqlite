@@ -13,6 +13,10 @@ public struct GroupGrowth {
     public let advice: String
     /// Nobody is spare: the place stays empty until someone is recruited.
     public let recruit: Bool
+    /// The gap in levels and what helpers are for, when whoever fills the place is far below the rest.
+    public let helpers: String?
+    /// Everything said under the headline, a line each.
+    public var lines: [String] { [advice] + (helpers.map { [$0] } ?? []) }
 }
 
 extension GroupRules {
@@ -54,8 +58,8 @@ extension GroupRules {
             let some = spare > 0 ? "There are not enough adventurers in the guild to fill it" : "There is nobody at home to fill the new place"
             let job = lacking(roster: roster).map { " " + want($0) } ?? ""
             return GroupGrowth(size: size, headline: headline,
-                               advice: "\(some): choose Recruit in the Guild Hall to bring someone new in.\(job) \(newcomerNote(roster: roster, size: size))",
-                               recruit: true)
+                               advice: "\(some): choose Recruit in the Guild Hall to bring someone new in.\(job)",
+                               recruit: true, helpers: newcomerNote(roster: roster, size: size))
         }
         let home = roster.filter { !went.contains($0.id) }.sorted { $0.level > $1.level }.prefix(size - was)
         let names = home.map { "\($0.name) the \($0.cls.info.name.lowercased())" }
@@ -68,8 +72,8 @@ extension GroupRules {
                     others: Array(roster.filter { $0.id != c.id }.sorted { $0.level > $1.level }.prefix(size - 1)))
         }
         return GroupGrowth(size: size, headline: headline,
-                           advice: "\(who): pick them on the adventure screen.\(gaps.map { " " + $0 }.joined()) Recruit in the Guild Hall is still there for someone new.",
-                           recruit: false)
+                           advice: "\(who): pick them on the adventure screen. Recruit in the Guild Hall is still there for someone new.",
+                           recruit: false, helpers: gaps.isEmpty ? nil : gaps.joined(separator: " "))
     }
 
     // The gap in levels. A place in the group is not the same as a share of its experience: the
@@ -93,10 +97,13 @@ extension GroupRules {
         let them = others.count == 1 ? others[0].name : "the others"
         let helpers = others.count == 1 ? "a helper" : "helpers"
         let need = keepUp(with: others.map { $0.level })
+        let theirs = others.count == 1 ? others[0].name + "'s" : "the others'"
+        // How a helper is brought, and why: said in full, since this is where helpers are first met.
+        let how = "On the adventure screen put \(name) in the group and press \"helper\" beside \(others.count == 1 ? them : "each of the others"). \(others.count == 1 ? "A helper comes" : "Helpers come") along outside the group, to buff, heal and guard, and \(others.count == 1 ? "leaves" : "leave") the blows to \(name): the experience goes to whoever does most of the damage, so it is all \(name == "the newcomer" ? "the newcomer's" : name + "'s"), and the levels come quickly."
         if level < need {
-            return "\(start), and gains no experience in a group with \(with): it takes level \(need) to keep up. Until then take \(name) to the early places, alone or with \(them) along as \(helpers) outside the group, to buff and heal and leave the blows to \(name)."
+            return "\(start), and gains no experience in a group with \(with): it takes level \(need) to keep up. Bring \(them) as \(helpers) instead, somewhere near level \(level). \(how) From level \(need) \(name) can join the group itself."
         }
-        return "\(start). In a group with \(with) \(name) does share the experience, but only where the monsters are \(them == "the others" ? "the others'" : them + "'s") size, which is hard on a level \(level); in the early places \(them == "the others" ? "the others'" : them + "'s") blows make each kill too easy to teach much. There, make \(them) \(helpers) outside the group, to buff and heal, and let \(name) land the blows."
+        return "\(start). In a group with \(with) \(name) does share the experience, but only where the monsters are \(theirs) size, which is hard on a level \(level); in the early places \(theirs) blows make each kill too easy to teach much. Bring \(them) as \(helpers) there instead. \(how)"
     }
 
     /// The same for a recruit, who starts at level 1 beside the highest of the guild.

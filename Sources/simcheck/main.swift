@@ -793,15 +793,16 @@ if which == "groupgrows" {
     let three = GroupRules.growth(from: 10, to: 11, roster: [el, el2], went: [el.id, el2.id])
     let low = GroupRules.growth(from: 10, to: 11, roster: [el, el2, wiz], went: [el.id, el2.id])
     let near = GroupRules.growth(from: 10, to: 11, roster: [el, el2, Character(name: "Ilse", cls: .wizard, level: 9)], went: [el.id, el2.id])
-    check("the rule: a level 1 shares with one level 6, and not with two of level 11 until level 7",
-          Simulation.keepUpLevel([1, 6]) <= 1 && GroupRules.keepUp(with: [6]) == 1 && Simulation.keepUpLevel([1, 11, 11]) == 7 && GroupRules.keepUp(with: [11, 11]) == 7)
-    check("a recruit beside one level 6 is told they share, and to make the veteran a helper in the early places",
-          pair.map { $0.advice.contains("does share") && $0.advice.contains("Brakka a helper") && !$0.advice.contains("no experience") } ?? false)
+    check("the rule: a level 1 does not share with one level 6, a level 2 does; beside two of level 11 it takes level 7",
+          Simulation.keepUpLevel([1, 6]) == 2 && GroupRules.keepUp(with: [6]) == 2 && Simulation.keepUpLevel([1, 11, 11]) == 7 && GroupRules.keepUp(with: [11, 11]) == 7
+          && Simulation.keepUpLevel([5, 6]) <= 5 && Simulation.keepUpLevel([6]) == 0)
+    check("a recruit beside one level 6 is told no experience, and how to bring the veteran as a helper",
+          pair.map { ($0.helpers ?? "").contains("gains no experience") && ($0.helpers ?? "").contains("press \"helper\" beside Brakka") && ($0.helpers ?? "").contains("level 2") } ?? false)
     check("a recruit beside two of level 11 is told no experience until level 7",
-          three.map { $0.advice.contains("gains no experience") && $0.advice.contains("level 7") && $0.advice.contains("helpers") } ?? false)
-    check("somebody at home too far below is told so by name", low.map { !$0.recruit && $0.advice.contains("Ilse is level 1, and gains no experience") } ?? false)
-    check("somebody at home near enough is told nothing of it", near.map { $0.advice.contains("Ilse") && !$0.advice.contains("experience") } ?? false)
-    for g in [alone, home, both, skip, pair, three, low, near] { if let g = g { print("groupgrows: \(g.headline) \(g.advice)") } }
+          three.map { ($0.helpers ?? "").contains("gains no experience") && ($0.helpers ?? "").contains("level 7") && ($0.helpers ?? "").contains("helpers") } ?? false)
+    check("somebody at home too far below is told so by name", low.map { !$0.recruit && ($0.helpers ?? "").contains("Ilse is level 1, and gains no experience") } ?? false)
+    check("somebody at home near enough is told nothing of it", near.map { $0.advice.contains("Ilse") && $0.helpers == nil } ?? false)
+    for g in [alone, home, both, skip, pair, three, low, near] { if let g = g { print("groupgrows: \(g.headline) \(g.lines.joined(separator: " | "))") } }
     print(failed ? "groupgrows: FAILED" : "groupgrows: all good")
     exit(failed ? 1 : 0)
 }
