@@ -191,15 +191,19 @@ struct DialogueView: View {
             }
             if let g = talk.gist, plain == g { PlainWords(text: g) }
             Divider()
-            VStack(alignment: .leading, spacing: 4) {
+            VStack(alignment: .leading, spacing: 6) {
                 ForEach(Array(talk.options.enumerated()), id: \.element) { i, k in
                     Button { model.say(talk.npc, k) } label: {
-                        Text("\(i + 1).  \(Story.reply(talk.npc, k, model.quests, level: model.topLevel)?.ask ?? "What about \(k)?")")
-                            .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                    }.buttonStyle(.plain).foregroundColor(.yellow)
+                        HStack(spacing: 10) {
+                            Text("\(i + 1)").monospacedDigit().opacity(0.6)
+                            Text(Story.reply(talk.npc, k, model.quests, level: model.topLevel)?.ask ?? "What about \(k)?")
+                            Spacer(minLength: 0)
+                        }
+                    }.buttonStyle(StoryButton(wide: true))
                 }
+                // With things still to ask, leaving is the quiet button; with none left it is the one to press.
                 Button(talk.npc == "scene" ? "Continue" : farewell) { model.talk = nil }
-                    .buttonStyle(StoryButton(wide: true)).keyboardShortcut(.cancelAction).padding(.top, 6)
+                    .buttonStyle(StoryButton(wide: true, quiet: !talk.options.isEmpty)).keyboardShortcut(.cancelAction)
                 HStack(spacing: 8) {
                     if let g = talk.gist { PlainWordsButton(open: plain == g) { plain = plain == g ? nil : g } }
                     if model.sim != nil && Voice.shared.speaking && !model.muted {
@@ -249,18 +253,21 @@ struct NoteView: View {
 }
 
 /// The buttons along the foot of a story card: gold on a faint gold plate, big enough to hit.
-/// Wide is the one that moves on (Continue, Farewell), across the whole card.
+/// Wide goes across the whole card: the replies in a conversation, and the one that moves on (Continue, Farewell).
 struct StoryButton: ButtonStyle {
     static let gold = Color(red: 0.85, green: 0.7, blue: 0.4)
     var wide = false
+    /// A wide button drawn as faintly as the small ones: leaving, while there are replies above it.
+    var quiet = false
     func makeBody(configuration: Configuration) -> some View {
+        let strong = wide && !quiet
         configuration.label
             .font(.system(size: wide ? 14 : 12, weight: .semibold))
-            .foregroundColor(StoryButton.gold)
+            .foregroundColor(StoryButton.gold.opacity(wide && quiet ? 0.75 : 1))
             .padding(.horizontal, 10)
             .frame(maxWidth: wide ? .infinity : nil).frame(height: wide ? 36 : 28)
-            .background(StoryButton.gold.opacity(configuration.isPressed ? 0.28 : wide ? 0.16 : 0.08))
-            .overlay(RoundedRectangle(cornerRadius: 6).stroke(StoryButton.gold.opacity(wide ? 0.55 : 0.35), lineWidth: 1))
+            .background(StoryButton.gold.opacity(configuration.isPressed ? 0.28 : strong ? 0.16 : 0.08))
+            .overlay(RoundedRectangle(cornerRadius: 6).stroke(StoryButton.gold.opacity(strong ? 0.55 : 0.35), lineWidth: 1))
             .cornerRadius(6)
             .contentShape(Rectangle())
     }
