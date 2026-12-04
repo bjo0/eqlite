@@ -77,3 +77,21 @@ If a cut copy sounds wrong when listened to (a clipped breath, a click at the st
 | `narrator-3a31b383e390b866` | narrator | `scene/wiz3/24` | Level a plane warning a little dry glass pups | 3.91s |
 | `narrator-7da5f3bfc83669a2` | narrator | `scene/wiz30/66` | So a plane warning a little dry so you | 3.36s |
 | `ysolde-eeacd06cc54df7be` | ysolde | `ysolde/the link/4` | The last sentence barely said so I came up | 2.48s |
+
+## The transcripts, kept
+
+So that none of this needs listening to again:
+
+- `docs/voice-audit/heard.jsonl`: what the recognizer heard in every recording as it now stands
+  (all 1,199, the 55 as heard after the cut), one line each, every word with its start and end time.
+- `docs/voice-audit/heard-before-cuts.jsonl`: the 55 as they were heard before the cut, direction and all.
+
+Both lists can be made again from the first file in a second, with no listening:
+
+    python3 -I scripts/voicecheck/cues.py Assets/Voice/manifest.json docs/voice-audit/heard.jsonl
+    python3 -I scripts/voicecheck/compare.py Assets/Voice/manifest.json docs/voice-audit/heard.jsonl
+
+The second is the list of repeated or overrunning takes: 34 on 3 December 2026, none of them looked
+into here. A recording made after that date is not in the file; `scripts/voice-check.sh` listens
+to a folder afresh and says where it wrote its own transcript.
+
