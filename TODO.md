@@ -1059,6 +1059,12 @@ To do:
   or shows who someone is, other people joining in (the guild on a chorus), staging on the song
   stage, a reprise later with the words changed. Pick the one or two places in the story where
   a full number would earn its place.
+- Barry, later the same day: "I think we should maybe tie it to levelling up the bard
+  character. It would be part of building up his interiority." So weigh songs that come with
+  the bard's own levels (a new number, or a new verse of one, as the bard grows) and that show
+  more of what goes on inside the bard each time, against the present rule of songs coming due
+  by the story. Barry said "his"; the songbook's Lark is written as "she", so ask which he
+  means: Lark, or the guild's own bard as a character with songs of their own.
 - What it costs in recording credits, and whether it changes the plan in 67 and 68.
 - Put the findings and a proposal to Barry before writing or recording anything.
 
