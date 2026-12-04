@@ -300,6 +300,33 @@ what a controller would need for the keyboard's part; and, before any publishing
 ElevenLabs licence allows for the recorded voices and music. A first step that costs little:
 build GameCore and `simcheck` on Linux and Windows and see what breaks.
 
+Looked at (3 December 2026; nothing built or tried, there is no Linux or Windows machine here):
+
+- No rewrite of the rules is needed. GameCore (13,800 lines) and `simcheck` (2,900) use only
+  Foundation, and the only calls worth a second look are `String(format:)` and one
+  `NSRegularExpression`, both of which exist in Swift's Foundation for Linux and Windows. The first
+  step is still to build them there (`swift build -c release --product simcheck`, then
+  `simcheck all`) and compare the output with the Mac's for the same seeds.
+- What must be written again is `Sources/Counted`: 7,900 lines in 22 files, all of it Apple's
+  (SwiftUI menus, SpriteKit battle and song stage, AVFoundation sound, AppKit keys and windows).
+  The pictures are drawn in code and the sound is 1,203 mp3 files, so there is no art to convert.
+- Barry's condition: no engine that charges for each download or takes a share. That rules
+  nothing in that is needed. Godot is MIT-licensed: no fee, no royalty, no account, ever. SDL and
+  raylib are free libraries. Unity dropped its per-install fee in 2024 but is the one that tried
+  it, charges for each seat above a revenue line, and would mean rewriting GameCore in C#. Unreal
+  takes 5% above a million dollars. Neither is worth it here.
+- Recommended: Godot for the front end, with GameCore kept in Swift and loaded into Godot through
+  SwiftGodot (an open-source bridge; macOS, Windows and Linux). Godot brings menus, text, sound,
+  controllers and the export to all three systems, and it would replace the Mac front end too, so
+  there is one front end and not two. To prove first: that SwiftGodot builds and loads on Windows.
+- Second choice: Swift with SDL. No engine at all, but every menu, scrolling text and button
+  would be made by hand, and this game is mostly menus and text.
+- Costs that are not the engine's: Steam takes $100 for each game and 30% of sales; itch.io is
+  free and the share is the seller's to set (down to nothing); Apple's notarizing is $99 a year;
+  a Windows signing certificate is optional. None is charged for each download.
+- Still to read before publishing: the ElevenLabs terms for the recorded voices and music (what
+  the plan they were made on allows to be sold).
+
 Not needed for a friend with a Mac (3 December 2026): an Intel MacBook is served by
 `./scripts/make-app.sh --share`, which builds for both kinds of Mac (see
 `docs/sending-the-game.md`). This to-do waits for a tester on Windows or Linux, or for publishing.
