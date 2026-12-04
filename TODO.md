@@ -52,7 +52,7 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   should go. Then with somebody left at home, cross the next tier: are they named?
   And the helper line under it (a recruit beside one level 6; beside two of level 11): is it
   clear, and too long for the card? Does "Make Brakka a helper" on the adventure screen do what
-  is expected? A level 2 does share with a level 6: is that gap right, or still too wide?
+  is expected?
 - **Stopping the voice (90).** In Fordwatch, talk to someone and press "Stop the voice" under
   their words: the voice should stop and the text stay. The button should then read "Hear it
   again". Do the same on a card in the Guild Hall (a song, a chapter, Edda closing the ledger).
@@ -671,7 +671,8 @@ Built (3 December 2026):
   where the game introduces the helper mechanic for faster leveling").
   - *The rule.* With an even number in the group, `Simulation.keepUpLevel` now measures from the
     higher of the two middle levels, not their average: in a pair, from the stronger one. A level 1
-    beside a level 6 gains nothing; a level 2 does (within four levels still keeps up). Groups of
+    beside a level 6 gains nothing; a level 2 does (within four levels still keeps up). Barry on
+    the level 2 sharing: "fine as is". Groups of
     three and five are as they were.
   - *The card.* Under the line about who fills the place there is a third line when that person
     is four or more levels under the group's highest: "A newcomer starts at level 1, and gains no
