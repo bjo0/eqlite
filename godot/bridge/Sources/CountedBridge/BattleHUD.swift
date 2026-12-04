@@ -8,6 +8,7 @@ extension Battle {
         ("Y / Tab", "cycle through nearby monsters"),
         ("U", "cycle through friends (for heals and buffs)"),
         ("Z", "in a fight: everyone runs for the zone line (again to stand and fight)"),
+        ("L", "on the zone line, out of a fight: leave the zone"),
         ("E", "use the nearest lever, chest, inscription or person (or click it)"),
         ("Click", "target a monster, or drive a party member"),
         ("Shift-click", "target a party member"),
@@ -133,29 +134,19 @@ extension Battle {
             }
         }
 
-        // Top right: how the game stands, and the way to the list of keys.
-        var info: [(String, Color)] = []
-        info.append((paused ? "Paused (Space)" : "Speed \(speed == 0.5 ? "1/2" : "\(Int(speed))")x   (- =)", paused ? yellow : grey(1, 0.85)))
-        info.append((sim.mode == .hold ? "Camping here (F to follow)" : "Party follows (H to camp)", grey(1, 0.85)))
-        if sim.running { info.append(("Running for the zone line (Z to stand)", orange)) }
-        info.append((sim.won ? "\(sim.scenario.objectiveName) is dead: leave when ready" : "Objective: slay \(sim.scenario.objectiveName)", yellow))
-        info.append((muted ? "Sound off (M)" : "Sound on (M)", dim))
-        info.append((showKeys ? "Hide keys (/)" : "Keys (/)", dim))
-        info.append(("Arrange panes", dim))
+        // Top right: the controls, every one a button, and the way to the list of keys.
         let o = off("info")
-        let w = 270.0, x = size.x - w - 10 + o.x, top = 10 + o.y
-        l.plaque(x, top, w, Double(info.count) * 15 + 10)
-        pane("info", "Controls", x, top, w, Double(info.count) * 15 + 10)
-        for (i, row) in info.enumerated() { l.text(row.0, x + 8, top + 15 + Double(i) * 15, 11, row.1) }
-        hits.append((x, top + 3 + Double(info.count - 1) * 15, w, 15, { [unowned self] in self.closeMenus(); self.arranging = true }))
+        let w = 316.0, x = size.x - w - 10 + o.x, top = 10 + o.y
+        let ih = controls(x, top, w)
         if showKeys {
-            let kt = top + 20 + Double(info.count) * 15
-            l.plaque(x - 190, kt, w + 190, Double(Battle.keys.count) * 14 + 10)
+            let kt = top + ih + 6
+            l.plaque(x - 144, kt, w + 144, Double(Battle.keys.count) * 14 + 10)
             for (i, k) in Battle.keys.enumerated() {
-                l.text(k.0, x - 190 + 92, kt + 17 + Double(i) * 14, 10, yellow, .right, width: 86)
-                l.text(k.1, x - 190 + 100, kt + 17 + Double(i) * 14, 10, grey(1, 0.85))
+                l.text(k.0, x - 144 + 92, kt + 17 + Double(i) * 14, 10, yellow, .right, width: 86)
+                l.text(k.1, x - 144 + 100, kt + 17 + Double(i) * 14, 10, grey(1, 0.85))
             }
         }
+        atZoneLine()
         paintMenus(ctrl)
         if let (rows, tx, ty) = tip {
             let tw = rows.map { Double(uiFont?.getStringSize(text: $0, alignment: .left, width: -1, fontSize: 11).x ?? 120) }.max()! + 14
@@ -166,10 +157,101 @@ extension Battle {
         }
         if let t = ticker { l.text(t.text, size.x / 2, 120, 13, rgb(0xFFD24A), .center, outline: true, width: 900) }
 
-        questTracker(x, top + 16 + Double(info.count) * 15, w)
+        questTracker(x, top + ih + 6, w)
         paintArranging()
         paintStory()
         paintEnd()
+    }
+
+    /// One button of the controls: lit when it is the thing in force, brighter under the mouse.
+    func control(_ words: String, _ x: Double, _ y: Double, _ w: Double, lit: Bool = false, tint: Color? = nil, _ act: @escaping () -> Void) {
+        let l = hud, h = 22.0
+        let hot = mouse.x >= x && mouse.x < x + w && mouse.y >= y && mouse.y < y + h
+        l.box(x, y, w, h, lit ? rgb(0x3478F6, hot ? 0.75 : 0.55) : grey(1, hot ? 0.22 : 0.11))
+        l.edge(x, y, w, h, grey(1, lit ? 0.5 : 0.22))
+        l.text(words, x + w / 2, y + 15, 11, tint ?? grey(1, 0.95), .center, width: w - 4, clip: w - 4)
+        hits.append((x, y, w, h, act))
+    }
+
+    /// The controls pane, as in the Mac game: pause and speed, follow and camp, when the group
+    /// attacks, the switches, and the way out of the zone. Returns how tall it came out.
+    func controls(_ x: Double, _ top: Double, _ w: Double) -> Double {
+        let l = hud, pad = 8.0, gap = 4.0, inner = w - pad * 2
+        let aim = sim.won ? "\(sim.scenario.objectiveName) is dead: leave when ready" : "Objective: slay \(sim.scenario.objectiveName)"
+        let rows = controlsFolded ? 0.0 : 6.0
+        let h = 26 + rows * 26 + 22
+        l.plaque(x, top, w, h)
+        l.box(x + 1, top + 1, w - 2, h - 2, grey(0, 0.35))
+        pane("info", "Controls", x, top, w, h)
+        hits.append((x, top, w, h, {}))                 // a click on the pane is not a click on the ground under it
+        l.text("CONTROLS", x + pad, top + 17, 10, dim)
+        if paused { l.text("PAUSED", x + 84, top + 17, 10, yellow) }
+        control(controlsFolded ? "▸" : "▾", x + w - pad - 24, top + 4, 24) { [unowned self] in self.controlsFolded.toggle() }
+        var y = top + 30
+        if !controlsFolded {
+            func row(_ cells: [(String, Bool, Color?, () -> Void)]) {
+                let cw = (inner - gap * Double(cells.count - 1)) / Double(cells.count)
+                for (i, c) in cells.enumerated() { control(c.0, x + pad + Double(i) * (cw + gap), y, cw, lit: c.1, tint: c.2, c.3) }
+                y += 26
+            }
+            // Pause, and how fast the game runs.
+            let pw = 96.0
+            control(paused ? "▶ Resume" : "❚❚ Pause (Space)", x + pad, y, pw, lit: paused) { [unowned self] in self.paused.toggle() }
+            let speeds: [(String, Double)] = [("½×", 0.5), ("1×", 1), ("2×", 2), ("4×", 4)]
+            let sw = (inner - pw - gap * 4) / 4
+            for (i, s) in speeds.enumerated() {
+                control(s.0, x + pad + pw + gap + Double(i) * (sw + gap), y, sw, lit: speed == s.1) { [unowned self] in self.speed = s.1 }
+            }
+            y += 26
+            row([("Follow (F)", sim.mode == .follow, nil, { [unowned self] in self.sim.enqueue(.mode(.follow)) }),
+                 ("Camp here (H)", sim.mode == .hold, nil, { [unowned self] in self.sim.enqueue(.mode(.hold)) }),
+                 (sim.controlled == nil ? "All scripted" : "Release (R)", false, nil, { [unowned self] in self.sim.enqueue(.control(nil)) })])
+            // When the rest of the group joins a fight: a click moves to the next of the three.
+            let rules: [(EngageRule, String)] = [(.auto, sim.mode == .hold ? "automatic: what reaches camp" : "automatic: when I attack"),
+                                                 (.withMe, "as soon as I attack"), (.onCall, "only on my call (G)")]
+            let ri = rules.firstIndex { $0.0 == sim.engageRule } ?? 0
+            control("Group attacks \(rules[ri].1)  ▸", x + pad, y, inner) { [unowned self] in self.sim.enqueue(.engage(rules[(ri + 1) % rules.count].0)) }
+            y += 26
+            row([(showKeys ? "Hide keys (/)" : "Keys (/)", showKeys, nil, { [unowned self] in self.showKeys.toggle() }),
+                 (muted ? "Sound off (M)" : "Sound on (M)", false, nil, { [unowned self] in self.muted.toggle() }),
+                 (Simulation.fogOfWar ? "Fog of war on" : "Fog of war off", false, nil, { [unowned self] in Simulation.fogOfWar.toggle(); self.fogTex = nil })])
+            row([(Simulation.hintsOn ? "Field book on" : "Field book off", false, nil, { Simulation.hintsOn.toggle() }),
+                 ("Journal (J)", false, nil, { [unowned self] in self.closeMenus(); self.journal = true; self.storyScroll = 0 }),
+                 ("Arrange panes", arranging, nil, { [unowned self] in self.closeMenus(); self.arranging = true })])
+            // The way out: walked out of when nothing is after the party, run for when something is.
+            if sim.running {
+                row([("Stand and fight (Z)", false, orange, { [unowned self] in self.sim.enqueue(.run(false)) })])
+            } else if sim.partyInCombat {
+                row([("Run for the zone line (Z)", false, orange, { [unowned self] in self.sim.enqueue(.run(true)) })])
+            } else {
+                row([(sim.won ? "Leave zone ★" : "Leave zone", false, sim.won ? yellow : nil, { [unowned self] in self.leaveZone() })])
+            }
+        }
+        l.text(aim, x + pad, y + 12, 11, yellow, clip: inner)
+        return h
+    }
+
+    /// Whether the party may simply walk out: the run is still going, no card is up and nothing is after them.
+    var mayLeave: Bool { sim.outcome == nil && summary == nil && !victory && !sim.partyInCombat && !sim.running }
+
+    /// Walks out with what the party has. In a fight the way out is the run for the zone line.
+    func leaveZone() {
+        guard mayLeave else { return }
+        closeMenus()
+        finish()
+    }
+
+    /// Whoever is being played is standing on the zone line with nothing after them.
+    var onZoneLine: Bool {
+        guard mayLeave, let a = controlled, a.alive else { return false }
+        return a.pos.dist(sim.exit) <= Simulation.lineReach
+    }
+
+    /// At the zone line out of a fight, the way out is offered where the player is looking.
+    func atZoneLine() {
+        guard onZoneLine, !storyOpen else { return }
+        let w = 300.0
+        control("This is the zone line. Leave \(sim.scenario.name)  (L)", size.x / 2 - w / 2, 84, w, tint: yellow) { [unowned self] in self.leaveZone() }
     }
 
     func partyFrames(_ ctrl: Actor?) {

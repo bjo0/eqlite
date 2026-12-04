@@ -498,6 +498,19 @@ that place chosen (`goPlace` in `Town.swift`; the rows are made in `journalBody`
 offers none). The middle says who to speak to. Checked by the game's own pictures with a test
 key (`G`), not by a hand click. Still left in town: the clickable yellow words.
 
+The battle's controls and the way out (4 December 2026, from Barry's new playthrough: walking
+through the zone line did not leave, there was no way to leave at all, and the corner list of
+words was not the Mac game's controls). The Controls pane is rebuilt as buttons, as in the Mac
+game (`controls` in `BattleHUD.swift`): pause and the four speeds, Follow, Camp here, Release,
+when the group attacks (a click moves through the three rules), Keys, Sound, Fog of war, Field
+book, Journal, Arrange panes, and one row that is "Leave zone" out of a fight, "Run for the zone
+line" in one and "Stand and fight" while running; it folds away, and a click on it no longer
+falls through to the ground. Out of a fight, standing on the zone line puts up "This is the zone
+line. Leave <place> (L)", and L leaves from there. By the rules the line itself only takes a
+party that something is chasing, which is why walking through it did nothing; that is unchanged.
+Not kept between runs yet: fog, field book and the group-attack rule. Checked by pictures of the
+pane; the Leave click and the prompt at the line have not been tried by hand.
+
 The first run that put the game together on all three (GitHub run 47433357896, 4 December 2026):
 - Every step passed on Linux, Windows and macOS: the rules build and play as simcheck plays them,
   and the package script made a folder on each (about 300 MB each once zipped by GitHub).

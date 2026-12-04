@@ -54,7 +54,7 @@ class Battle: Node2D {
     var seen: [ActorID: Seen] = [:]
     var bits: [Bit] = []
     var clock = 0.0, acc = 0.0
-    var paused = false, speed = 1.0, showKeys = false, muted = false
+    var paused = false, speed = 1.0, showKeys = false, muted = false, controlsFolded = false
     var armed: String?
     var arrows = Set<Int>()
     var cycled: Set<ActorID> = [], cycledLast: ActorID?, cycledAt = -100.0
