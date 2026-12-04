@@ -1057,25 +1057,23 @@ What to do (my reading of the request, to be shown to Barry as pictures before i
   needed, and kept short.
 - Do it in the Godot front end (BattleEnd.swift); the Mac summary is being retired with to-do 79.
 
-### 102. Gear improvements drop too often
+### 102. The same gear drops again too often
 
 Barry, 4 December 2026, after a tusk1 win that gave three pieces of gear for eleven kills: "I
 think the drop rate for gear improvements is probably too high. Let's tune it down a bit."
+Later the same day he narrowed it: "maybe we should focus on turning down the drop rate of the
+same item again." So the work is on repeats, not on drops as a whole.
 
 To do:
-- Measure first: over many simcheck runs per zone, how many pieces drop per run and how many of
-  them are an improvement for someone in the party, at each level band.
-- Lower it a bit (his word), not a lot, and show Barry the before and after numbers.
+- Measure first, over many simcheck runs per zone and level band: how many pieces drop per run,
+  how many are an item the guild already has (worn, or in the stash), and how many are the same
+  item twice in one run.
+- Make an item the guild already holds less likely to drop again, and leave first-time drops
+  alone. Turn it down a bit (his word), not a lot, and show Barry the before and after numbers.
+- Decide what counts as "the same item": the same name, or the same name at the same quality.
+- Only if repeats alone do not bring the total down far enough, lower drops as a whole.
 - Check what leans on the present rate: the stash filling, quest rewards against drops, and how
   fast a new recruit catches up.
-
-Barry, later the same day: "maybe we should focus on turning down the drop rate of the same item
-again." So the first thing to try is repeats, not drops as a whole:
-- Measure how many of a run's drops are an item the guild already has (worn, or in the stash),
-  and how many are the same item twice in one run.
-- Make an item the guild already holds less likely to drop again, and leave first-time drops
-  alone; see whether that by itself brings the total down far enough.
-- Decide what counts as "the same item": the same name, or the same name at the same quality.
 
 ### 103. Lark's comic songs, after Steve Martin, and musical breaks like musical theatre
 
