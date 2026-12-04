@@ -453,6 +453,18 @@ the bridge and opens it on this Mac with a stock party.
   game). The hall's left column shows "Lark has a song" and "Edda has closed the ledger" while
   they stand. `--press` takes `S` (sing the song that is due) and `L` (close the ledger).
 - Outside a battle, still to build: watching Lark sing (the song stage; only the sheet is shown).
+- Putting the game together to hand to someone (`scripts/godot-package.sh`): makes
+  `dist/godot/Counted-<system>/` for the system it is run on, holding the project and the
+  rules (`game/`), the recordings (`Assets/`, beside the project, where the game already
+  looks), Godot itself (`engine/`) and something to double-click (`Counted.command`,
+  `Counted.sh` or `Counted.bat`). On this Mac the folder is 548 MB (the engine is 333 MB of
+  that, being Godot's whole editor), runs from a copy outside the repository, and plays its
+  music and voices. The rules built on one system run only there, so
+  `.github/workflows/godot.yml` now makes all three after its check, tries to open each in a
+  window (OpenGL drawn in software, since those machines have no graphics card) to take
+  pictures of the hall, recruiting and a battle, and keeps the folders and pictures to
+  download from the run. Not yet run there: it needs a push. Still to do after that: a
+  smaller game made with Godot's export templates, with its own name and icon; signing.
 - The battle's leftovers are built. A conversation or anything read has "In plain words" where
   the rules give it a gist, and "Hear it again" once the voice is quiet (both in town as well).
   In a battle, "Play on while they talk" folds a conversation to one line at the top that keeps
