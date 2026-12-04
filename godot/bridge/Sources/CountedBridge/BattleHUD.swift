@@ -164,13 +164,14 @@ extension Battle {
     }
 
     /// One button of the controls: lit when it is the thing in force, brighter under the mouse.
-    func control(_ words: String, _ x: Double, _ y: Double, _ w: Double, lit: Bool = false, tint: Color? = nil, _ act: @escaping () -> Void) {
+    func control(_ words: String, _ x: Double, _ y: Double, _ w: Double, lit: Bool = false, tint: Color? = nil, tip words2: [String] = [], _ act: @escaping () -> Void) {
         let l = hud, h = 22.0
         let hot = mouse.x >= x && mouse.x < x + w && mouse.y >= y && mouse.y < y + h
         l.box(x, y, w, h, lit ? rgb(0x3478F6, hot ? 0.75 : 0.55) : grey(1, hot ? 0.22 : 0.11))
         l.edge(x, y, w, h, grey(1, lit ? 0.5 : 0.22))
         l.text(words, x + w / 2, y + 15, 11, tint ?? grey(1, 0.95), .center, width: w - 4, clip: w - 4)
         hits.append((x, y, w, h, act))
+        if hot, !words2.isEmpty { tip = (words2, x, y + h + 4) }
     }
 
     /// The controls pane, as in the Mac game: pause and speed, follow and camp, when the group
@@ -186,45 +187,45 @@ extension Battle {
         hits.append((x, top, w, h, {}))                 // a click on the pane is not a click on the ground under it
         l.text("CONTROLS", x + pad, top + 17, 10, dim)
         if paused { l.text("PAUSED", x + 84, top + 17, 10, yellow) }
-        control(controlsFolded ? "▸" : "▾", x + w - pad - 24, top + 4, 24) { [unowned self] in self.controlsFolded.toggle() }
+        control(controlsFolded ? "▸" : "▾", x + w - pad - 24, top + 4, 24, tip: [controlsFolded ? "Show the controls" : "Fold the controls away"]) { [unowned self] in self.controlsFolded.toggle() }
         var y = top + 30
         if !controlsFolded {
-            func row(_ cells: [(String, Bool, Color?, () -> Void)]) {
+            func row(_ cells: [(String, Bool, Color?, [String], () -> Void)]) {
                 let cw = (inner - gap * Double(cells.count - 1)) / Double(cells.count)
-                for (i, c) in cells.enumerated() { control(c.0, x + pad + Double(i) * (cw + gap), y, cw, lit: c.1, tint: c.2, c.3) }
+                for (i, c) in cells.enumerated() { control(c.0, x + pad + Double(i) * (cw + gap), y, cw, lit: c.1, tint: c.2, tip: c.3, c.4) }
                 y += 26
             }
             // Pause, and how fast the game runs.
             let pw = 96.0
-            control(paused ? "▶ Resume" : "❚❚ Pause (Space)", x + pad, y, pw, lit: paused) { [unowned self] in self.paused.toggle() }
+            control(paused ? "▶ Resume" : "❚❚ Pause (Space)", x + pad, y, pw, lit: paused, tip: ["Space", "Stops the game where it is, or lets it run again"]) { [unowned self] in self.paused.toggle() }
             let speeds: [(String, Double)] = [("½×", 0.5), ("1×", 1), ("2×", 2), ("4×", 4)]
             let sw = (inner - pw - gap * 4) / 4
             for (i, s) in speeds.enumerated() {
-                control(s.0, x + pad + pw + gap + Double(i) * (sw + gap), y, sw, lit: speed == s.1) { [unowned self] in self.speed = s.1 }
+                control(s.0, x + pad + pw + gap + Double(i) * (sw + gap), y, sw, lit: speed == s.1, tip: ["- slower, = faster", "How fast the game runs"]) { [unowned self] in self.speed = s.1 }
             }
             y += 26
-            row([("Follow (F)", sim.mode == .follow, nil, { [unowned self] in self.sim.enqueue(.mode(.follow)) }),
-                 ("Camp here (H)", sim.mode == .hold, nil, { [unowned self] in self.sim.enqueue(.mode(.hold)) }),
-                 (sim.controlled == nil ? "All scripted" : "Release (R)", false, nil, { [unowned self] in self.sim.enqueue(.control(nil)) })])
+            row([("Follow (F)", sim.mode == .follow, nil, ["F", "The party walks with whoever you play"], { [unowned self] in self.sim.enqueue(.mode(.follow)) }),
+                 ("Camp here (H)", sim.mode == .hold, nil, ["H", "The party stays here; you go and bring monsters back"], { [unowned self] in self.sim.enqueue(.mode(.hold)) }),
+                 (sim.controlled == nil ? "All scripted" : "Release (R)", false, nil, ["R", "Hands whoever you play back to their script"], { [unowned self] in self.sim.enqueue(.control(nil)) })])
             // When the rest of the group joins a fight: a click moves to the next of the three.
             let rules: [(EngageRule, String)] = [(.auto, sim.mode == .hold ? "automatic: what reaches camp" : "automatic: when I attack"),
                                                  (.withMe, "as soon as I attack"), (.onCall, "only on my call (G)")]
             let ri = rules.firstIndex { $0.0 == sim.engageRule } ?? 0
-            control("Group attacks \(rules[ri].1)  ▸", x + pad, y, inner) { [unowned self] in self.sim.enqueue(.engage(rules[(ri + 1) % rules.count].0)) }
+            control("Group attacks \(rules[ri].1)  ▸", x + pad, y, inner, tip: ["Click for the next rule; G calls the group onto your target", "When the rest of the group joins a fight you start", "They still defend themselves if something turns on them"]) { [unowned self] in self.sim.enqueue(.engage(rules[(ri + 1) % rules.count].0)) }
             y += 26
-            row([(showKeys ? "Hide keys (/)" : "Keys (/)", showKeys, nil, { [unowned self] in self.showKeys.toggle() }),
-                 (muted ? "Sound off (M)" : "Sound on (M)", false, nil, { [unowned self] in self.muted.toggle() }),
-                 (Simulation.fogOfWar ? "Fog of war on" : "Fog of war off", false, nil, { [unowned self] in Simulation.fogOfWar.toggle(); self.fogTex = nil })])
-            row([(Simulation.hintsOn ? "Field book on" : "Field book off", false, nil, { Simulation.hintsOn.toggle() }),
-                 ("Journal (J)", false, nil, { [unowned self] in self.closeMenus(); self.journal = true; self.storyScroll = 0 }),
-                 ("Arrange panes", arranging, nil, { [unowned self] in self.closeMenus(); self.arranging = true })])
+            row([(showKeys ? "Hide keys (/)" : "Keys (/)", showKeys, nil, ["/", "The list of every key"], { [unowned self] in self.showKeys.toggle() }),
+                 (muted ? "Sound off (M)" : "Sound on (M)", false, nil, ["M", "Voices and music on or off"], { [unowned self] in self.muted.toggle() }),
+                 (Simulation.fogOfWar ? "Fog of war on" : "Fog of war off", false, nil, ["No key", "On: you see only what someone in the party can see"], { [unowned self] in Simulation.fogOfWar.toggle(); self.fogTex = nil })])
+            row([(Simulation.hintsOn ? "Field book on" : "Field book off", false, nil, ["No key", "Notes from the people of Fordwatch on what is in front of you"], { Simulation.hintsOn.toggle() }),
+                 ("Journal (J)", false, nil, ["J", "Quests, and everything you have read"], { [unowned self] in self.closeMenus(); self.journal = true; self.storyScroll = 0 }),
+                 ("Arrange panes", arranging, nil, ["No key", "Drag every pane to where you want it; it is remembered"], { [unowned self] in self.closeMenus(); self.arranging = true })])
             // The way out: walked out of when nothing is after the party, run for when something is.
             if sim.running {
-                row([("Stand and fight (Z)", false, orange, { [unowned self] in self.sim.enqueue(.run(false)) })])
+                row([("Stand and fight (Z)", false, orange, ["Z", "Stop running. Whoever is over the zone line stays out"], { [unowned self] in self.sim.enqueue(.run(false)) })])
             } else if sim.partyInCombat {
-                row([("Run for the zone line (Z)", false, orange, { [unowned self] in self.sim.enqueue(.run(true)) })])
+                row([("Run for the zone line (Z)", false, orange, ["Z", "Everyone runs for the white posts; each who gets there is out and safe"], { [unowned self] in self.sim.enqueue(.run(true)) })])
             } else {
-                row([(sim.won ? "Leave zone ★" : "Leave zone", false, sim.won ? yellow : nil, { [unowned self] in self.leaveZone() })])
+                row([(sim.won ? "Leave zone ★" : "Leave zone", false, sim.won ? yellow : nil, ["Or walk onto the zone line", sim.won ? "The zone is won. Leave whenever you are ready" : "Walk out with what you have"], { [unowned self] in self.leaveZone() })])
             }
         }
         l.text(aim, x + pad, y + 12, 11, yellow, clip: inner)
