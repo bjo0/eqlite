@@ -27,7 +27,6 @@ takes the next number (107) and goes under the category it fits.
 - 101. The victory screen: easier to take in, with icons, speech and a proper layout (Godot front end)
 - 102. The same gear drops again too often: make an item the guild already has less likely to drop again
 - 105. "Light the Lamps" sung again at the end of chapter XVII with its words changed
-- 106. Spoken asides for "Light the Lamps" and "It Went Well, Considering"
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, the card's editors, choosing a zone and party, saves and waypoints, songs to read, the ledger and the trial nudges; the song stage, a few battle leftovers and the Windows and Linux builds are still to do)
@@ -1084,6 +1083,12 @@ chapter XVII (Lit, or Fewer), where the lamp over the Hall door is already the p
 words changed to fit what has happened; the two endings may want different words. Write the
 words and put them to Barry first. About one more song to record (67, 68).
 
+---
+
+# Done
+
+## Design
+
 ### 106. Spoken asides for "Light the Lamps" and "It Went Well, Considering"
 
 Decided with Barry on 4 December 2026, out of to-do 103. These two are the nearest of the nine
@@ -1092,11 +1097,12 @@ refrain). Give each spoken asides between its stanzas, as in 104, keeping the su
 syllable counts as they are. The other seven are left alone, and the straight song stays
 straight. Put the words to Barry first.
 
----
-
-# Done
-
-## Design
+Built on 4 December 2026. Barry read the words in the chat and said to build them. Both songs
+now carry `before` and `after` asides in `Songbook.swift`, shown on the song stage and in the
+sheet by the code from 104: "Light the Lamps" has talk before each of its four stanzas and after
+the first three (nothing after the last, so the true line is left alone); "It Went Well,
+Considering" has talk before each of its six verses and after all but the first. No sung line
+changed. `simcheck songs` passes.
 
 ### 104. The bard's own song: talk and chorus by turns, growing with the bard's levels
 
