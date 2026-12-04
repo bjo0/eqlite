@@ -66,6 +66,9 @@ class Battle: Node2D {
     var ticker: (text: String, until: Double)?
     var note: Note?
     var over: Outcome?
+    /// The cards that end a battle (see BattleEnd.swift), and each character's level on the way in.
+    var victory = false, announcedEnd = false, summary: Summary?
+    var before: [String: Int] = [:]
     var hits: [(x: Double, y: Double, w: Double, h: Double, act: () -> Void)] = []
     var mouse = Vec2.zero
     /// The spell menu and the right-click menu of a bar button (see BattleMenus.swift).
@@ -120,6 +123,7 @@ class Battle: Node2D {
         let classes: [ClassKind] = s.classes.isEmpty ? [.warrior, .cleric, .wizard, .enchanter] : s.classes
         let party = classes.map { GameCore.Character(name: $0.info.name, cls: $0, level: s.levels.lowerBound + 1) }
         sim = Simulation(scenario: s, party: party, seed: 7)
+        for c in party { before[c.name] = c.level }
         if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
         cam = pt(sim.start)
 
@@ -240,7 +244,7 @@ class Battle: Node2D {
     func advance(_ dt: Double, stepping: Bool = true) {
         if let r = sim.reading { sim.reading = nil; note = Story.note[r] }
         if sim.talkTo != nil { sim.talkTo = nil; say("Talking to people is not in this version yet.") }
-        if !paused && over == nil && note == nil {
+        if !paused && over == nil && note == nil && !victory {
             acc += dt * speed
             var n = 0
             while acc >= 0.1 && n < 8 { sim.step(0.1); acc -= 0.1; n += 1 }
@@ -250,7 +254,7 @@ class Battle: Node2D {
         sync(dt)
         ringGongs()
         // A wipe ends the run; a win only offers the way out, and the party may stay on.
-        if let o = sim.outcome, o != .victory { over = o }
+        watchEnd()
     }
 
     func say(_ s: String) { ticker = (s, clock + 5) }
@@ -285,6 +289,8 @@ class Battle: Node2D {
             // Two keys only this aid has: ! opens the spell menu, @ the menu of the first bar button.
             if ch == "!" { closeMenus(); spellsOpen = true; continue }
             if ch == "@" { closeMenus(); barMenu = controlled?.bar.first; continue }
+            if ch == "+" { victory = true; continue }       // the card offered after a win
+            if ch == "_" { finish(); continue }             // the summary of the run so far
             if ch == "%" { closeMenus(); partyMenu = sim.characters.dropFirst().first?.id; continue }
             guard let code = ch.uppercased().unicodeScalars.first.flatMap({ Key(rawValue: Int64($0.value)) }) else { continue }
             for down in [true, false] {

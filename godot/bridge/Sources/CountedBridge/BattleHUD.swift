@@ -166,12 +166,7 @@ extension Battle {
             l.drawMultilineString(font: f, pos: V(x + 20, y + 58), text: n.text, alignment: .left, width: w - 40, fontSize: 13, modulate: grey(1, 0.9))
             l.text("Esc, Return or a click to put it down", x + w / 2, y + h + 78, 10, dim, .center)
         }
-        if let o = over {
-            let w = 420.0, x = (size.x - w) / 2, y = size.y / 2 - 60
-            l.plaque(x, y, w, 100, o == .defeat ? red : grey(1), 1.5)
-            l.text(o == .defeat ? "The party has fallen" : "The party has left the zone", size.x / 2, y + 42, 20, o == .defeat ? red : grey(1), .center)
-            l.text("\(sim.kills) slain, \(sim.deaths) deaths, \(sim.loot.count) things found", size.x / 2, y + 72, 12, grey(1, 0.85), .center)
-        }
+        paintEnd()
     }
 
     func partyFrames(_ ctrl: Actor?) {

@@ -31,6 +31,7 @@ extension Battle {
                 if let h = hits.last(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) { h.act(); return }
                 if m.ctrlPressed { rightDown(p) } else { leftDown(p, shift: m.shiftPressed) }
             case .right:
+                if victory || summary != nil { return }
                 // A bar button: its menu. Anywhere else with a menu open: just close it.
                 if let b = barRects.first(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) {
                     let same = barMenu == b.id
@@ -184,6 +185,9 @@ extension Battle {
             if let s = slot, note == nil, s < chars.count, chars[s].alive { sim.enqueue(.control(chars[s].id)) }
             return
         }
+        // A card that ends the battle: Return takes its first button, Esc stays on after a win, and nothing else gets through.
+        if summary != nil { if code == .enter || code == .kpEnter { getTree()?.quit() }; return }
+        if victory { if code == .enter || code == .kpEnter { finish() } else if code == .escape { stayOn() }; return }
         // Reading: Esc, Return or Space puts it down, and nothing reaches the battle.
         if note != nil {
             if code == .escape || code == .enter || code == .space { note = nil }

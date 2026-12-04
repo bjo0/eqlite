@@ -386,8 +386,11 @@ the bridge and opens it on this Mac with a stock party.
 - Also added that day: the right-click menu of a party frame (how much of the script runs, mana
   kept back), and on the target frame the consider meter and the tiles for what a monster
   resists, is weak to, cannot have done to it, and whether it mends.
+- Also that day: the card offered after a win (leave or stay) and the summary of the run
+  (`BattleEnd.swift`). The summary's button closes the game, there being no Guild Hall yet, and
+  nothing is saved. Long lines in the log now wrap.
 - Not carried over yet: talking to people, the journal, the field book's spoken notes, music and
-  voices, moving the panes, the victory and summary screens, and everything outside a battle. It
+  voices, moving the panes, what those who went say afterwards, and everything outside a battle. It
   starts a stock party in a scenario named on the command line; it does not read a save.
 - Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
   with fog and firelight, and one after keys were pressed by a script (`--press`) through the
