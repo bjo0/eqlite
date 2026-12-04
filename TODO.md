@@ -25,7 +25,7 @@ takes the next number (98) and goes under the category it fits.
 - 99. A sense of time passing: seasons that can be seen in different places (a fire in the hearth in winter, falling leaves in autumn) (to be thought through and put to Barry)
 - 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
 - 101. The victory screen: easier to take in, with icons, speech and a proper layout (Godot front end)
-- 102. Gear improvements drop too often: tune the drop rate down a bit
+- 102. The same gear drops again too often: make an item the guild already has less likely to drop again
 - 103. Lark's comic songs: study Steve Martin's "(Oh) Carolina" as a model, and aim the musical breaks at musical theatre (research, then put to Barry)
 
 **Platforms**
