@@ -18,7 +18,7 @@ takes the next number (98) and goes under the category it fits.
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
-- 95. A place to stop that does not close the game: a screen that says the world is asleep, offers to quit, and says there may be more work tomorrow
+- 95. A place to stop that does not close the game and cannot be played past: a themed, narrated screen that says the town is asleep until tomorrow; skipping it is a hidden setting made when the game is created, for play testing
 - 96. Should the first character have to be a magician or a druid? And their damage shield at level 6, introduced as a help to a lower companion
 - 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
 
@@ -772,6 +772,18 @@ Asked for (Barry, 3 December 2026): when the game suggests a break, he is not su
 outright. It should take the player to a screen that lets them quit, tells them in the game's own
 voice that the world is asleep (or something like it), and says there may be more work if they
 check back tomorrow.
+
+Asked for again, more firmly (Barry, 4 December 2026): he does not like that the break simply
+quits, and the player should not be able to keep going past it without a hidden setting.
+- The screen must make it clear that there is no more play until tomorrow. It is themed and
+  narrated, and says something like: the town is asleep, or there is nothing more to do today.
+- The purpose is to make the player put the game down and help them accept it, and to take the
+  edge off the craving to go on.
+- Play testing needs a way past it. His suggestion: a setting stored in the save file when the
+  game is created, with the button for it shown at that moment only while the Option key is held
+  down (or something as hidden as that). A game created without it has no way past the screen.
+
+This settles one of the questions below: the player may not go back in the same day.
 
 Where it stands: the place to stop was built for to-do 72. Edda closes the ledger after a story
 beat or a few adventures, and agreeing to stop saves everything and closes the game at once
