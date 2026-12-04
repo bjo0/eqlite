@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (85) and goes under the category it fits.
+takes the next number (86) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -18,6 +18,8 @@ takes the next number (85) and goes under the category it fits.
 
 **Content**
 - 84. The druid's first trial: when mana runs low against the boss, say that you can run ahead and sit to get it back faster, or run for the zone line and try again
+
+- 85. One quest at a time from each giver: Edda (and everyone else) holds the next piece of work until the one they already gave is finished (Barry is not sure; to be decided)
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
@@ -262,6 +264,29 @@ defeat. None of that is said when it is needed.
 - It needs an acting direction in `Assets/Voice/acting.txt` and a recording, which waits on
   credits with the other new lines (to-do 62); until then it is shown and not spoken.
 - `simcheck` should show the hint fires in that trial and only once.
+
+### 85. One quest at a time from each giver
+
+Barry, 3 December 2026: "I'm not sure Edda should give out her next quest until you complete the
+first one. Same rule for other quests." A thought and not yet a decision.
+
+As it stands a giver offers work as soon as its own conditions are met (level, flags, what has
+been won), whether or not the guild is still carrying an earlier piece of work from the same
+person. The quests are `Quest` values with a `giver` in `Sources/GameCore/Story.swift` and the
+story files beside it; what is under way is `QuestLog.stage`, what is finished `QuestLog.done`.
+
+- The rule to try: a giver with a quest of theirs under way offers no new one until it is done
+  (handed in, not only its last goal met). Whether "done" should also mean the reward collected
+  (`QuestLog.unpaid`) is to settle.
+- To decide with Barry: per giver (Edda holds hers, Maren may still give hers) or one quest at a
+  time for the whole guild; and whether any pair of quests is written to be carried together and
+  must be let through.
+- What the giver says in the meantime: a short line that sends the player back to the work in
+  hand, so the missing offer is not taken for a fault. New lines need direction and recording.
+- The town mark on the Fordwatch button ("!" for work on offer) and the journal must follow the
+  same rule, so nothing points at work that will not be given.
+- `simcheck story` plays the story through in an order of its own and will need to follow the
+  rule too; it is also the place to prove that no quest becomes unreachable.
 
 ---
 
