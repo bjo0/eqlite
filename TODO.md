@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (88) and goes under the category it fits.
+takes the next number (89) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 84, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 86, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
@@ -19,19 +19,17 @@ takes the next number (88) and goes under the category it fits.
 **Classes**
 - 87. Root and snare: a snared monster can still flee and will not attack while it does; a rooted one fights to the last; direct damage spells break root
 
+**Interface**
+- 88. New spells at a new level: say what was learned, what it is for and how to use it (a part to build now; the character explaining it, and plain words, later)
+
 **Content**
 - 85. One quest at a time from each giver: Edda (and everyone else) holds the next piece of work until the one they already gave is finished (Barry is not sure; to be decided)
-
-- 86. Group buffs and single buffs told to cover the same people: settle it by cost, the group spell where it is cheaper for those who need it, the single one otherwise
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
-
-**Voice**
-- 83. Listen for recordings that read their acting direction aloud instead of acting it, note them, and write the re-recording to-do for when there are credits (the audit itself costs none)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -54,9 +52,17 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Group and single buffs (86).** Give a druid of 9 or more auto-buff "everyone" on both Barkskin
+  and Circle of Bark and take three or more out: one circle and no Barkskins. Read the green line
+  under each in the spell list: does it say plainly what will happen? At 14 to 18 Barkskin is the
+  stronger and is cast on each: is paying 60 each for the stronger one what you want there?
 - **Low on mana in the Briar Patch (84).** Take a level 3 druid into the first druid trial and run
   the mana down on the Big Lump. The narrator's note should come up once: does it come soon enough
   to act on, and can a new player do what it says (get ahead, sit, stand in time)?
+- **Briefings that read their direction aloud (83).** Walk into a few trials (the druid's first,
+  any commission's third) and hear the narrator's briefing start: it should begin with the line
+  and not with "Level. A plain warning. A little dry." Does the cut start sound clean? The same
+  for Edda's "There are three names in here not struck" and Ysolde's "So I came up".
 - **Stats placed for you (81).** Recruit someone new and open their card: the stats should be
   numbers only, with no "+" buttons, and 20 points higher in total than the class starts with. Open
   an old save too: anyone who still had points to place should have them placed. Not looked at in
@@ -272,37 +278,6 @@ story files beside it; what is under way is `QuestLog.stage`, what is finished `
 - `simcheck story` plays the story through in an order of its own and will need to follow the
   rule too; it is also the place to prove that no quest becomes unreachable.
 
-### 86. Group buffs and single buffs that are told to do the same job
-
-Asked for (Barry, 3 December 2026): reconcile conflicting instructions for group buffs and
-individual buffs. Prefer the group spell if it is more efficient, else the single one.
-
-A caster can be told to keep up both a single buff and the group spell of the same kind: Barkskin
-(`skin`) and Circle of Bark (`groupskin`) share the stacking group "skin" in
-`Abilities.stackGroup`, and each can have its own buff plan (`buffPlan`) or its own "ally is
-missing this" rule. Each instruction is followed on its own (`plannedBuff` and `.allyMissingBuff`
-in `Sources/GameCore/SimAI.swift`), so the two are not weighed against each other: which is cast
-goes by the order of the spell list, and mana can go on both for the same people.
-
-- The rule: when two instructions would put the same kind of buff on overlapping people, count who
-  is missing it (or due a renewal) and within the group spell's reach, and compare the mana: the
-  group spell once against the single spell once for each of them. Cast the group spell when it
-  costs less, the single one otherwise. At level 9 that is 25 mana against 10 each, so the group
-  spell from three people up; the ranks change the sum, so it is worked out and not fixed.
-- Someone out of the group spell's reach (off pulling) still gets the single one, and does not
-  hold the group spell back for the rest.
-- To settle when building: whether casting time counts as well as mana; what to do when the two
-  spells are not the same strength at the caster's level (the group rank can lag or lead the
-  single one), so cheaper is not simply better; whether a single buff named for one person (the
-  tank only) is ever replaced by the group spell or only joined by it; and whether the same
-  weighing applies when only one of the two has been asked for.
-- The same for every pair there is, not only the bark spells: find them from the stacking groups
-  and the `.group` target, not from a list of names.
-- The buff planner on the party screen should say what will happen, so two plans for the same
-  people do not read as a mistake.
-- `simcheck` should show a druid with both planned spending less mana on buffs than now, with
-  nobody left uncovered.
-
 ## Classes
 
 ### 87. Root and snare: what each does to a monster that is losing
@@ -320,6 +295,33 @@ but a rooted monster will fight to the last. direct damage spells break root."
   field-book note `runner` ("Snare it, root it, or drop it"), which this changes the truth of; the
   `crowd` note, which says to root the spares; and every trial that leans on root, which wants
   running through `simcheck` again afterwards.
+
+## Interface
+
+### 88. Tell the player about the spells a new level brings
+
+Asked for (Barry, 3 December 2026): "when you level up and get new spells, the game should tell
+you about them. there should be something we do now, and something we defer to later (the
+character explaining it to you), 'in plain words' versions, etc. When you get a new buff you
+might want to know how to cast it on yourself (and why)."
+
+**To do now** (no recording, no new writing by hand for every spell):
+- When an adventurer gains a level that brings a spell or ability (`ClassInfo.abilities`, and a
+  new rank of one already known from `SpellLadders.swift`), say so where the level is announced:
+  the name, what it does (the ability's own description), and where it has gone, since a lasting
+  buff goes to the Spells menu and not the numbered bar (`barByDefault`).
+- For a buff, how to use it and why: cast it on yourself or on someone, or set it to be kept up
+  (the buff planner, "auto-buff"), and what it is good for in a fight.
+- The same on coming home, on the adventurer's card in the Guild Hall, for anything learned while
+  out that has not been looked at yet.
+- To settle when building: a card that stops play or a line that does not; how much is said in a
+  fight against afterwards; what is said when several arrive at once (a druid at 9 gets two).
+
+**For later:**
+- The adventurer explains the new spell in their own voice (the fourteen of to-do 59), written
+  for each class and level, with acting direction and a recording when there are credits.
+- "In plain words" for each (to-do 80), and those recorded with the rest (to-do 82).
+- A try-it moment: the first time the new spell would have helped and was not used, a word about it.
 
 ---
 
@@ -342,36 +344,6 @@ which means rewriting GameCore in that engine's language and re-proving it again
 what a controller would need for the keyboard's part; and, before any publishing, what the
 ElevenLabs licence allows for the recorded voices and music. A first step that costs little:
 build GameCore and `simcheck` on Linux and Windows and see what breaks.
-
----
-
-## Voice
-
-### 83. Find the recordings that read their direction aloud
-
-Asked for (Barry, 3 December 2026): use macOS's built-in speech to text to audit for narration
-that reads out the directing cues instead of acting them; note them, and prepare a to-do for when
-there are more ElevenLabs credits.
-
-The directions in `Assets/Voice/acting.txt` are meant to shape how a line is said, and the voice
-generator sometimes speaks them as words. This costs no credits and can be done now.
-
-- The listening already exists: `scripts/voice-check.sh` runs every recording through macOS's
-  on-device speech recognition and writes what it heard to a `.jsonl`, and
-  `scripts/voicecheck/compare.py` sets that beside `manifest.json` to find repeated takes. Add a
-  second comparison: for each line, what was heard against the line's text and against its
-  direction, flagging a recording that holds words from the direction which are not in the text
-  (at the start most likely), or that runs longer than its text by about the direction's length.
-- Listen to the flagged ones, since the recognizer mishears: keep only those that really speak the
-  cue.
-- Note them in a list kept in the repository (line id, speaker, what was heard), with the
-  character count `scripts/voices.py plan` gives for making them again.
-- Then write the re-recording as a new to-do under "Waiting on ElevenLabs credits": the list, the
-  credits it needs, where it falls in the order of spending, and whether a direction should be
-  reworded first so the same line is not read aloud again. If a line is only bad at its start,
-  `scripts/voicecheck/cut.py` may mend it for nothing.
-- Worth having `voice-check.sh` report these every time after that, so a new batch is checked as
-  it is made.
 
 ---
 
@@ -421,6 +393,10 @@ recordings, so nothing is silent in the meantime. The credits reset on 2 January
 - One line more than the 87 has been written since and has never been recorded: the narrator's
   word the first time a mud-lump takes hold in the druid's first trial (`hint/dru3/mudgrip`, directed
   in `acting.txt`). The same run makes it; until then it is shown and not spoken.
+- Before this run, reword the direction `[level, a plain warning, ...]` in `acting.txt` (117
+  lines) to something that can only be a manner: 53 recordings said it aloud and had to be cut
+  (to-do 83, `docs/voice-spoken-directions.md`). Rewording makes all 117 due again, so count them
+  with `plan` first and decide whether the ones that came out right are worth the credits.
 - Another never recorded: the narrator's note on running low on mana in the same trial
   (`hint/dru3/lowmana`, to-do 84), directed in `acting.txt`.
 - Five recorded lines were reworded on 3 December 2026 for to-do 72 and are silent until this
@@ -644,6 +620,121 @@ their head the first time, which is fine if the parent is there for it.
 ---
 
 # Done
+
+## Voice and speech
+
+### 83. Find the recordings that read their direction aloud
+
+Asked for (Barry, 3 December 2026): use macOS's built-in speech to text to audit for narration
+that reads out the directing cues instead of acting them; note them, and prepare a to-do for when
+there are more ElevenLabs credits.
+
+The directions in `Assets/Voice/acting.txt` are meant to shape how a line is said, and the voice
+generator sometimes speaks them as words. This costs no credits and can be done now.
+
+- The listening already exists: `scripts/voice-check.sh` runs every recording through macOS's
+  on-device speech recognition and writes what it heard to a `.jsonl`, and
+  `scripts/voicecheck/compare.py` sets that beside `manifest.json` to find repeated takes. Add a
+  second comparison: for each line, what was heard against the line's text and against its
+  direction, flagging a recording that holds words from the direction which are not in the text
+  (at the start most likely), or that runs longer than its text by about the direction's length.
+- Listen to the flagged ones, since the recognizer mishears: keep only those that really speak the
+  cue.
+- Note them in a list kept in the repository (line id, speaker, what was heard), with the
+  character count `scripts/voices.py plan` gives for making them again.
+- Then write the re-recording as a new to-do under "Waiting on ElevenLabs credits": the list, the
+  credits it needs, where it falls in the order of spending, and whether a direction should be
+  reworded first so the same line is not read aloud again. If a line is only bad at its start,
+  `scripts/voicecheck/cut.py` may mend it for nothing.
+- Worth having `voice-check.sh` report these every time after that, so a new batch is checked as
+  it is made.
+
+Done on 3 December 2026, and it came out better than the plan: nothing needs recording again.
+- **Heard**: all 1,199 recordings, by macOS's on-device recognizer. The new comparison is
+  `scripts/voicecheck/cues.py`: it lines up what was heard with the line as written, direction
+  and all, and lists a recording where two or more direction words in a row were heard where the
+  direction stands. `scripts/voice-check.sh` now reports these after the repeated takes, every time.
+- **Found**: 55 that begin by saying their direction. 53 are the narrator's trial briefings
+  directed `[level, a plain warning, ...]` (117 lines carry it, so nearly half read it out); one
+  is Ysolde ("the last sentence barely said") and one Edda ("shut, not today").
+- **Mended for nothing**: in every one the direction was at the very start with a silence after
+  it, so `cues.py --mend` cut the start off (with `cut.py`). The 55 cut copies were heard again:
+  none speaks a direction, each begins with its line's first words. The repeated-take list fell
+  from 54 to 34 with them.
+- **The list** is `docs/voice-spoken-directions.md`: recording, speaker, line, what was heard,
+  where it was cut, and what making the 55 again would cost (9,306 characters; 4,096 credits the
+  first time) if a cut sounds wrong.
+- **No re-recording to-do was written**, since nothing is left to re-record. What is left is under
+  to-do 62: reword "a plain warning" before any of those lines is made again.
+
+Not done: nobody has listened. "Keep only those that really speak the cue" was done by the
+recognizer alone, and so was the check of the cuts; a clipped breath or a click at the start of a
+cut copy would not show in a transcript. The originals are in git, one commit back.
+
+## Scripts, helpers and recasting
+
+### 86. Group buffs and single buffs that are told to do the same job
+
+Asked for (Barry, 3 December 2026): reconcile conflicting instructions for group buffs and
+individual buffs. Prefer the group spell if it is more efficient, else the single one.
+
+A caster can be told to keep up both a single buff and the group spell of the same kind: Barkskin
+(`skin`) and Circle of Bark (`groupskin`) share the stacking group "skin" in
+`Abilities.stackGroup`, and each can have its own buff plan (`buffPlan`) or its own "ally is
+missing this" rule. Each instruction is followed on its own (`plannedBuff` and `.allyMissingBuff`
+in `Sources/GameCore/SimAI.swift`), so the two are not weighed against each other: which is cast
+goes by the order of the spell list, and mana can go on both for the same people.
+
+- The rule: when two instructions would put the same kind of buff on overlapping people, count who
+  is missing it (or due a renewal) and within the group spell's reach, and compare the mana: the
+  group spell once against the single spell once for each of them. Cast the group spell when it
+  costs less, the single one otherwise. At level 9 that is 25 mana against 10 each, so the group
+  spell from three people up; the ranks change the sum, so it is worked out and not fixed.
+- Someone out of the group spell's reach (off pulling) still gets the single one, and does not
+  hold the group spell back for the rest.
+- To settle when building: whether casting time counts as well as mana; what to do when the two
+  spells are not the same strength at the caster's level (the group rank can lag or lead the
+  single one), so cheaper is not simply better; whether a single buff named for one person (the
+  tank only) is ever replaced by the group spell or only joined by it; and whether the same
+  weighing applies when only one of the two has been asked for.
+- The same for every pair there is, not only the bark spells: find them from the stacking groups
+  and the `.group` target, not from a list of names.
+- The buff planner on the party screen should say what will happen, so two plans for the same
+  people do not read as a mistake.
+- `simcheck` should show a druid with both planned spending less mana on buffs than now, with
+  nobody left uncovered.
+
+Done on 3 December 2026 (`Sources/GameCore/BuffPairs.swift`; what was left to settle is Claude's
+choice and none was put to Barry first):
+- **Pairs are found, not listed**: a single-target buff and a group buff in one stacking group,
+  both known to the caster and both asked for, by a plan or by an "ally lacks this buff" rule in
+  any mix. Today that is Barkskin and Circle of Bark; a new pair needs only its stacking group.
+- **One job, settled by mana.** Where the group spell is at least as strong as the single one at
+  the caster's level, anyone holding either is done. The caster counts who still needs it within
+  the group spell's reach and casts the group spell when it costs no more than the single one for
+  each of them, the single one otherwise. At level 9 that is the group spell from three people up
+  (25 mana against 10 each). A tie goes to the group spell.
+- **Out of reach.** Someone off pulling does not hold the group spell back; it is cast for the
+  rest first, and they get the single one afterwards if it was asked for them.
+- **Only mana counts**, not casting time: these are long buffs put up between fights.
+- **Not the same strength.** Where the single spell is the stronger (a druid at 14 to 18, 24 to 26
+  and from 36: the group rank lags), cheaper is not better. The single one goes on the people it
+  was asked for, and the group spell is cast only for those it was asked for and the single one
+  was not; it is no longer spent on people about to get the stronger one. Where the group spell is
+  only a little stronger (a few points of armor), the cheaper way still wins.
+- **A single buff named for one person** (the tank only) is replaced by the group spell when the
+  group spell is cast and is as strong; it is not cast on top.
+- **Only one of the two asked for**: nothing is weighed, and what was asked for is done.
+- **The planner** on the adventurer's spell list says, in green under each of the two, what will
+  happen: "shares the job with Circle of Bark: cast only while fewer than 3 need it", "cast when 3
+  or more need it (25 mana against 10 each)", or which is the stronger and goes first.
+- `simcheck buffpair` plays a level 9 druid told to keep both on everyone, with the weighing off
+  and on: two people 35 mana then 20, three or six people 35 then 25, nobody uncovered; one of six
+  out of reach gets the single spell after the circle; a rule and a plan together; level 16, where
+  only Barkskin is cast; and only one asked for. The saving is small because the old order
+  happened to cast Barkskin once and then the circle, not six and then the circle.
+
+Not seen in the app: the green line in the planner was read from the harness, not looked at.
 
 ## Content
 

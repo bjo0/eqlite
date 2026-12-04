@@ -1,6 +1,7 @@
 #!/bin/bash
 # Listens to every recorded line with macOS's on-device speech recognition and lists the ones
-# that say something twice or run past their text (the voice generator sometimes repeats a take).
+# that say something twice or run past their text (the voice generator sometimes repeats a take),
+# and then the ones that seem to speak their [acting direction] aloud instead of acting it.
 # The first run asks for permission to use speech recognition. Fix a file with
 # scripts/voicecheck/cut.py, using the word timings in the .jsonl to find the cut.
 #   scripts/voice-check.sh [folder of mp3s]      (default Assets/Voice)
@@ -25,4 +26,6 @@ codesign -s - --force "$APP" 2>/dev/null
 # Speech recognition needs an app bundle with a usage description; open runs it as one.
 open -W "$APP" --args "$(cd "$SRC" && pwd)" "$OUT/heard.jsonl"
 python3 -I scripts/voicecheck/compare.py Assets/Voice/manifest.json "$OUT/heard.jsonl"
+echo
+python3 -I scripts/voicecheck/cues.py Assets/Voice/manifest.json "$OUT/heard.jsonl"
 echo "Word timings: $OUT/heard.jsonl"
