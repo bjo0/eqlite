@@ -77,6 +77,9 @@ class Battle: Node2D {
     /// The cards that end a battle (see BattleEnd.swift), and each character's level on the way in.
     var victory = false, announcedEnd = false, summary: Summary?
     var before: [String: Int] = [:]
+    /// Set by the Guild Hall: the guild this battle is fought for, the battle it made, and the way home.
+    var guild: Guild?, given: Simulation?, onLeave: (() -> Void)?
+    static var windowSet = false
     var hits: [(x: Double, y: Double, w: Double, h: Double, act: () -> Void)] = []
     var mouse = Vec2.zero
     /// The spell menu and the right-click menu of a bar button (see BattleMenus.swift).
@@ -128,17 +131,22 @@ class Battle: Node2D {
             }
             i += 1
         }
-        guard let s = World.scenario(id) ?? World.zones.first?.scenarios.first else { GD.print("No scenario \(id)"); return }
-        let classes: [ClassKind] = s.classes.isEmpty ? [.warrior, .cleric, .wizard, .enchanter] : s.classes
-        let party = classes.map { GameCore.Character(name: $0.info.name, cls: $0, level: s.levels.lowerBound + 1) }
-        sim = Simulation(scenario: s, party: party, seed: 7)
-        for c in party { before[c.name] = c.level }
-        if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
+        let s: Scenario
+        if let g = given { sim = g; s = g.scenario } else {
+            guard let found = World.scenario(id) ?? World.zones.first?.scenarios.first else { GD.print("No scenario \(id)"); return }
+            s = found
+            let classes: [ClassKind] = s.classes.isEmpty ? [.warrior, .cleric, .wizard, .enchanter] : s.classes
+            let party = classes.map { GameCore.Character(name: $0.info.name, cls: $0, level: s.levels.lowerBound + 1) }
+            sim = Simulation(scenario: s, party: party, seed: 7)
+            for c in party { before[c.name] = c.level }
+            if let first = sim.characters.first { sim.enqueue(.control(first.id)) }
+        }
         cam = pt(sim.start)
 
         // A screen with small sharp dots (a Retina display) is drawn at its own scale, not half size.
         let scale = DisplayServer.screenGetScale()
-        if scale > 1, let w = getWindow() {
+        if scale > 1, !Battle.windowSet, let w = getWindow() {
+            Battle.windowSet = true
             w.contentScaleFactor = scale
             w.size = Vector2i(x: Int32(1200 * scale), y: Int32(800 * scale))
             w.moveToCenter()
@@ -306,6 +314,7 @@ class Battle: Node2D {
             if ch == "~" { journal = true; continue }
             if ch == "+" { victory = true; continue }       // the card offered after a win
             if ch == "_" { finish(); continue }             // the summary of the run so far
+            if ch == "^" { leave(); return }                // the summary's button: home, or out
             if ch == "%" { closeMenus(); partyMenu = sim.characters.dropFirst().first?.id; continue }
             guard let code = ch.uppercased().unicodeScalars.first.flatMap({ Key(rawValue: Int64($0.value)) }) else { continue }
             for down in [true, false] {

@@ -1,11 +1,11 @@
-; To-do 79: the Godot front end. So far it holds one screen, the battle (the Battle class, written
-; in Swift in godot/bridge), and check.gd, which proves the engine loads the rules.
+; To-do 79: the Godot front end. Its screens are written in Swift in godot/bridge: Game (the Guild
+; Hall and choosing where to go) puts a Battle on the screen. check.gd proves the engine loads the rules.
 config_version=5
 
 [application]
 
 config/name="Counted"
-run/main_scene="res://battle.tscn"
+run/main_scene="res://game.tscn"
 
 [display]
 

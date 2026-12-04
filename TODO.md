@@ -28,7 +28,7 @@ takes the next number (98) and goes under the category it fits.
 - 102. Gear improvements drop too often: tune the drop rate down a bit
 
 **Platforms**
-- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three, and the battle screen runs in Godot on this Mac; the other screens are still to be rebuilt)
+- 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall, choosing a zone and party, and saves; town, recruiting and gear are still to be rebuilt)
 
 **Waiting on ElevenLabs credits** (they reset on 2 January 2027)
 - 62. Re-record the last 87 directed lines (about 9,900 credits)
@@ -400,7 +400,28 @@ the bridge and opens it on this Mac with a stock party.
   another computer will need them packed in, which is not done.
 - Not carried over yet: folding a conversation away to one moving line so the game can be played
   while they talk, the "in plain words" button, watching Lark sing a song (the sheet can be
-  read), moving the panes, what those who went say afterwards, and everything outside a battle.
+  read), and moving the panes.
+- The first screens outside a battle (4 December 2026). The game now opens on the Guild Hall
+  (`Game.swift`, `Hall.swift`): the roster, the adventurer being looked at (stats, what is worn,
+  skills, abilities) and the stash, all shown and none of it changeable yet. Adventure
+  (`Adventure.swift`) lists every zone and trial and picks the party and helpers by the Mac
+  game's rules. Entering starts the battle with the guild's own adventurers; its summary card
+  leads back to the hall, says what those who went have to say (spoken), and the run is written
+  into the save as the Mac game writes it (`Guild.swift`: levels, loot, quests, rewards, trials
+  passed, commission ranks, remarks heard).
+- Saves: the same files as the Mac game's, in Godot's own folder for the game (on this Mac
+  `~/Library/Application Support/Godot/app_userdata/Counted/saves`). The first time it runs with
+  none of its own it copies in the Mac game's saves and leaves those where they are; from then
+  on the two are played apart. It opens the save played last.
+- `./scripts/godot-play.sh` with nothing after it opens the hall; with a scenario's name it opens
+  the test battle with its stock party, as before, and saves nothing. `--hall --saves <folder>`
+  plays from another folder of saves (used for testing, so Barry's are not touched), and
+  `--press` there takes `a` (adventure), `e` (enter), `n` (next adventurer), `w` (wheel down).
+- Outside a battle, still to build: recruiting (so a new guild cannot yet be started in the
+  Godot game), Fordwatch and the journal in town, Edda's words in the hall, changing gear and
+  the stash (waiting on to-do 98's design), the editors on an adventurer's card (bar, auto-buff,
+  cast level, script, hotkeys, stance), the list of saves and waypoints, Lark's songs, the
+  ledger closing for the night, and the trial nudges.
 - Checked here: three pictures taken by the game itself (`--shot`), one outdoors, one indoors
   with fog and firelight, and one after keys were pressed by a script (`--press`) through the
   same path as the keyboard, which targeted, attacked and killed a wolf. Sound played with no

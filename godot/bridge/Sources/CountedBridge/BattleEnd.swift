@@ -9,6 +9,9 @@ struct Summary {
     let loot: [Item]
     let levels: [String]
     let kills: Int
+    /// What one or two of those who went say about it, and after a trial what Edda says it taught.
+    var remarks: [Spoken] = []
+    var afterwords: [Spoken] = []
 }
 
 /// The two cards that end a battle: the offer to leave once the objective is dead, and the summary
@@ -26,6 +29,14 @@ extension Battle {
 
     /// Ends the run and works out what it came to. Loot is only kept if you walk out alive.
     func finish() {
+        if let g = guild {
+            victory = false
+            let s = g.finish(sim)
+            summary = s
+            over = sim.outcome ?? .victory
+            speak((s.afterwords + s.remarks).map { $0.id })
+            return
+        }
         let won = sim.outcome == .victory || (sim.won && sim.outcome != .defeat)
         victory = false
         var levels: [String] = []
@@ -82,7 +93,7 @@ extension Battle {
         for it in s.loot {
             if let i = stacks.firstIndex(where: { $0.item.name == it.name }) { stacks[i].count += 1 } else { stacks.append((it, 1)) }
         }
-        let quit = "Close the game  (Return)"
+        let quit = guild != nil ? "Back to the Guild Hall  (Return)" : "Close the game  (Return)"
         func lay(_ y0: Double, draw: Bool) -> Double {
             var cy = y0 + 26
             func para(_ t: String, _ size: Int, _ c: Color, centred: Bool = true, gap: Double = 6) {
@@ -105,16 +116,23 @@ extension Battle {
                 }
                 if stacks.count > 14 { para("and \(stacks.count - 14) more", 10, dim) }
             }
+            for sp in s.afterwords + s.remarks { para("\(sp.name): \u{201C}\(sp.text)\u{201D}", 11, rgb(0xE8DCC0), centred: false, gap: 4) }
             cy += 8
-            if draw { cardButton(quit, size.x / 2 - 140, cy, 280, primary: true) { [unowned self] in self.getTree()?.quit() } }
+            if draw { cardButton(quit, size.x / 2 - 140, cy, 280, primary: true) { [unowned self] in self.leave() } }
             cy += 32
-            if draw { l.text("The Guild Hall is not in this version yet.", size.x / 2, cy + 16, 10, dim, .center, width: w) }
-            return cy + 30 - y0
+            if guild == nil, draw { l.text("A test battle: nothing is saved.", size.x / 2, cy + 16, 10, dim, .center, width: w) }
+            return cy + (guild == nil ? 30 : 14) - y0
         }
         let h = lay(0, draw: false)
         let y = max(10, (size.y - h) / 2)
         l.box(x, y, w, h, grey(0, 0.88)); l.edge(x, y, w, h, rgb(0xC8A860), 1.5)
         _ = lay(y, draw: true)
+    }
+
+    /// The summary's button: home to the Guild Hall, or with no guild (a test battle) out of the game.
+    func leave() {
+        stopVoice()
+        if let home = onLeave { home() } else { getTree()?.quit() }
     }
 
     func stayOn() { victory = false; sim.stay() }

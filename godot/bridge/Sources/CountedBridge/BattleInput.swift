@@ -189,7 +189,7 @@ extension Battle {
         // Sound can be turned off whatever card is up, a conversation included.
         if storyOpen && raw == 77 { muted.toggle(); return }
         // A card that ends the battle: Return takes its first button, Esc stays on after a win, and nothing else gets through.
-        if summary != nil { if code == .enter || code == .kpEnter { getTree()?.quit() }; return }
+        if summary != nil { if code == .enter || code == .kpEnter { leave() }; return }
         if victory { if code == .enter || code == .kpEnter { finish() } else if code == .escape { stayOn() }; return }
         // Reading: Esc, Return or Space puts it down, and nothing reaches the battle.
         if note != nil {
