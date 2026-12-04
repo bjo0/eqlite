@@ -134,11 +134,13 @@ extension Battle {
         }
         paintMenus(ctrl)
         if let (m, tx, ty) = tip {
-            var rows = ["\(m.name): \(m.kind.short.lowercased()), \(span(m.left)) left"]
+            // The spell's name and time left, then what it does in the words of its own description.
+            var rows = ["\(m.name)   \(span(m.left)) left"]
+            if let d = Abilities.all[m.ability]?.desc, !d.isEmpty { rows.append(d) }
             if let last = m.casters.last { rows.append("Cast by " + (m.casters.count == 1 ? last : m.casters.dropLast().joined(separator: ", ") + " and " + last)) }
             let tw = rows.map { Double(uiFont?.getStringSize(text: $0, alignment: .left, width: -1, fontSize: 11).x ?? 120) }.max()! + 14
             l.plaque(min(tx, size.x - tw - 4), ty, tw, Double(rows.count) * 15 + 6, grey(1, 0.5))
-            for (i, r) in rows.enumerated() { l.text(r, min(tx, size.x - tw - 4) + 7, ty + 14 + Double(i) * 15, 11, i == 0 ? grey(1) : dim) }
+            for (i, r) in rows.enumerated() { l.text(r, min(tx, size.x - tw - 4) + 7, ty + 14 + Double(i) * 15, 11, i == 0 ? grey(1) : dim, clip: tw - 8) }
         }
         if let t = ticker { l.text(t.text, size.x / 2, 120, 13, rgb(0xFFD24A), .center, outline: true, width: 900) }
 

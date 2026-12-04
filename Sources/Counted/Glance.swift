@@ -62,6 +62,7 @@ enum Glance {
 /// One thing on someone: a spell's name, its picture, how long is left, and whether it is doing them harm.
 struct EffectMark: Identifiable {
     let name: String
+    var desc = ""
     var kind: StatusKind
     var element: Element?
     var left: Double
@@ -113,7 +114,7 @@ struct EffectChip: View {
                 .foregroundColor(mark.left < 10 ? .orange : .white.opacity(0.8)).lineLimit(1).fixedSize()
         }
         .frame(width: size + 2)
-        .help("\(mark.name): \(mark.kind.short.lowercased()), \(EffectChip.span(mark.left)) left" + EffectChip.from(mark.casters))
+        .help("\(mark.name), \(EffectChip.span(mark.left)) left" + (mark.desc.isEmpty ? "" : "\n" + mark.desc) + EffectChip.from(mark.casters))
     }
 }
 
@@ -156,7 +157,7 @@ extension HUD {
                 by[name] = m
             } else {
                 order.append(name)
-                by[name] = EffectMark(name: name, kind: e.kind, element: Abilities.elements[e.ability], left: left, bad: bad,
+                by[name] = EffectMark(name: name, desc: Abilities.all[e.ability]?.desc ?? "", kind: e.kind, element: Abilities.elements[e.ability], left: left, bad: bad,
                                       casters: caster.map { [$0] } ?? [])
             }
         }
