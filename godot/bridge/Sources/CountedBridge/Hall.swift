@@ -6,7 +6,7 @@ import SwiftGodot
 /// Gear is changed here; scripts, hotkeys and the rest of an adventurer's card are shown only, for now.
 extension Game {
     /// How much of the left column the buttons at its foot take.
-    var hallFoot: Double { 12 + 34 + 44 + (guild.readyTrials.isEmpty ? 0 : 52) + 26 }
+    var hallFoot: Double { 12 + 34 + 44 + (guild.readyTrials.isEmpty ? 0 : 52) + (incomingCount > 0 ? 40 : 0) + 26 }
 
     func paintHall() {
         let l = ui
@@ -21,6 +21,11 @@ extension Game {
         para(nil, "Fordwatch, recruiting and the list of saves are not in this version yet.", 14, y, 186, 9, dim)
         y -= 44
         button(nil, "Adventure  (Return)", 10, y, 190, primary: true, on: !guild.save.roster.isEmpty) { [unowned self] in self.openAdventure() }
+        if incomingCount > 0 {
+            y -= 40
+            let n = incomingCount
+            button(nil, n == 1 ? "New gear: 1 piece" : "New gear: \(n) pieces", 10, y, 190, primary: true) { [unowned self] in self.assigning = true }
+        }
         if let r = guild.readyTrials.first {
             y -= 52
             let kind = r.trial.solo ? "Trial ready" : r.trial.seats.count == 2 ? "Duo ready" : "Trio ready"

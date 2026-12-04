@@ -935,6 +935,19 @@ Asked for next (Barry, 4 December 2026): a step for assigning each new piece of 
 in, which makes plain who can wear it, who it is the biggest upgrade for, and whether the piece
 it would replace on that adventurer is useful to someone else.
 
+Built (4 December 2026, Godot only, `Assign.swift`): the New gear card. What comes home from a
+zone alive, and every quest reward, is remembered in the save as not yet handed out
+(`SaveData.incoming`). Back in the hall each piece is put up by itself: its numbers, then a row
+for everyone whose class can wear it, those who can wear it now first and the one who gains most
+at the top marked "biggest upgrade". Each row says what they wear in that slot, what would change,
+"needs level N" where they are too low, and what would become of the piece they take off: who
+else it would be better for, or that it is no better for anyone. Give (or the row's number) hands
+it over; a replaced piece that would improve someone else is put up next, so one new piece can be
+passed down the guild. Keep in the stash (S) puts it by, Throw away asks twice, Later (Esc) leaves
+the rest for the "New gear" button in the hall. The game marks and explains; it never chooses.
+Not checked by hand: the clicks (the pictures were taken by the game, one after a give by key).
+Still open: the Mac game has none of this and keeps its "Equip best" button until it is retired.
+
 ### 99. Seasons, and a sense of time passing
 
 Asked for (Barry, 4 December 2026): it would be good to bring in a sense of time passing, with

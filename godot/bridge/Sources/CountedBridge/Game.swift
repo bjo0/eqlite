@@ -32,7 +32,10 @@ class Game: Node2D {
     var selected: UUID?
     var size = Vec2(1200, 800), mouse = Vec2.zero, clock = 0.0
     var hits: [(x: Double, y: Double, w: Double, h: Double, act: () -> Void)] = []
-    let ui = Layer()
+    let ui = Layer(), card = Layer()
+    /// The card for handing out new gear (Assign.swift): up, and whether Throw away has been clicked once.
+    var assigning = false, throwing = false
+    var drawOn: CanvasItem?
     let rosterPane = Pane(), detailPane = Pane(), stashPane = Pane(), zonesPane = Pane()
     var panes: [Pane] { [rosterPane, detailPane, stashPane, zonesPane] }
     /// The adventure screen: the place chosen, who goes, and who walks beside as a helper.
@@ -90,6 +93,9 @@ class Game: Node2D {
         stashPane.layer.paint = { [unowned self] in self.paintStash(self.stashPane) }
         zonesPane.layer.paint = { [unowned self] in self.paintZones(self.zonesPane) }
         for p in panes { p.layer.textureFilter = .linear; addChild(node: p.box) }
+        card.textureFilter = .linear
+        card.paint = { [unowned self] in self.paintAssign() }
+        addChild(node: card)
         addChild(node: music)
         assetRoot = ProjectSettings.globalizePath("res://").trimmingCharacters(in: CharacterSet(charactersIn: "/")).split(separator: "/").dropLast().reduce("") { $0 + "/" + $1 } + "/Assets"
         home()
@@ -101,7 +107,9 @@ class Game: Node2D {
         screen = .hall
         if selected == nil || guild.index(of: selected) == nil { selected = guild.save.roster.first?.id }
         RenderingServer.setDefaultClearColor(Color(r: 0.12, g: 0.11, b: 0.1, a: 1))
-        ui.visible = true
+        ui.visible = true; card.visible = true
+        // New gear is put in front of the player as they come home.
+        assigning = incoming != nil; throwing = false
         startMusic()
     }
 
@@ -155,7 +163,7 @@ class Game: Node2D {
             zonesPane.place(0, 0, size.x - 408, size.y)
             if showChosen, let top = zoneTops[scenarioID] { zonesPane.scroll = max(0, min(top - 120, zonesPane.tall - zonesPane.h)); showChosen = false }
         }
-        ui.queueRedraw()
+        ui.queueRedraw(); card.queueRedraw()
         for p in panes where p.box.visible { p.layer.queueRedraw() }
     }
 
@@ -170,6 +178,9 @@ class Game: Node2D {
             case "e": enter()
             case "h": screen = .hall
             case "w": for p in panes where p.box.visible && p !== rosterPane { p.scroll += 300 }
+            case "g": assigning = incoming != nil
+            case "1": assignKey(.key1)
+            case "s": assignKey(.s)
             case "n": if let i = guild.index(of: selected), i + 1 < guild.save.roster.count { selected = guild.save.roster[i + 1].id }
             default: break
             }
@@ -187,6 +198,7 @@ class Game: Node2D {
         if let k = event as? InputEventKey {
             guard k.pressed, !k.echo else { return }
             let code = k.physicalKeycode == .none ? k.keycode : k.physicalKeycode
+            if assigning { assignKey(code); return }
             switch (screen, code) {
             case (.hall, .enter), (.hall, .kpEnter): openAdventure()
             case (.hall, .down), (.hall, .up):
@@ -217,7 +229,7 @@ class Game: Node2D {
 
     // MARK: Drawing, shared
 
-    func canvas(_ p: Pane?) -> CanvasItem { p?.layer ?? ui }
+    func canvas(_ p: Pane?) -> CanvasItem { p?.layer ?? drawOn ?? ui }
 
     /// Whether the mouse is over this rectangle, given in the pane's own measure (or the screen's).
     func over(_ p: Pane?, _ x: Double, _ y: Double, _ w: Double, _ h: Double) -> Bool {

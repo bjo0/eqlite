@@ -166,6 +166,7 @@ final class Guild {
             guard let l = Loot.items[id] else { return }
             let it = l.make(level: level, rng: &rng)
             save.stash.append(it)
+            save.incoming = (save.incoming ?? []) + [it.id]
             news.append("Reward: \(it.name) (\(it.summary)), sent to the stash.")
         }
         for id in log.unpaid {
@@ -239,7 +240,8 @@ final class Guild {
             let has = save.stash.contains { $0.name == prize } || save.roster.contains { ids.contains($0.id) && $0.gear.values.contains { $0.name == prize } }
             if has { loot.removeAll { $0.name == prize } }
         }
-        if !wiped { save.stash.append(contentsOf: loot) }
+        // What came home is new: each piece is put in front of the player to be handed out (to-do 98).
+        if !wiped { save.stash.append(contentsOf: loot); save.incoming = (save.incoming ?? []) + loot.map { $0.id } }
         let storyBefore = save.story ?? QuestLog()
         var story = sim.quests
         story.lastParty = (sim.characters + sim.escaped).filter { $0.grouped }.compactMap { $0.character?.id }

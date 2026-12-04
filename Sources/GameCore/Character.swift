@@ -486,5 +486,8 @@ public struct SaveData: Codable {
     /// How many times each adventurer has gone out to a place that is not a trial, by id, to know
     /// who is usually left at home.
     public var outings: [String: Int]?
+    /// Pieces in the stash that have come in and not yet been handed out or put by, oldest first,
+    /// by id (to-do 98). Only the Godot game keeps it.
+    public var incoming: [UInt64]?
     public init() {}
 }

@@ -66,7 +66,7 @@ extension Game {
         b.onLeave = { [unowned self] in self.home() }
         battle = b
         music.stop(); musicSpan = nil
-        ui.visible = false
+        ui.visible = false; card.visible = false; assigning = false
         for p in panes { p.box.visible = false }
         addChild(node: b)
     }
