@@ -1,0 +1,57 @@
+# To-do 79: does the rules half of the game (GameCore) build and behave the same away from a Mac?
+# Builds simcheck on Linux, Windows and macOS, runs `simcheck all` on each, then compares what the
+# three printed. The front end (Sources/Counted) is Apple's alone and is not built here.
+name: simcheck
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            Package.swift
+            Sources
+      - uses: SwiftyLab/setup-swift@latest
+        if: runner.os != 'macOS'
+      - run: swift --version
+      - run: swift build -c release --product simcheck
+      - name: simcheck all
+        run: |
+          "$(swift build -c release --show-bin-path)/simcheck" all | tr -d '\r' | tee out-${{ matrix.os }}.txt
+          exit ${PIPESTATUS[0]}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: out-${{ matrix.os }}
+          path: out-${{ matrix.os }}.txt
+
+  compare:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: The three systems must print the same
+        run: |
+          ls -l
+          status=0
+          for other in out-ubuntu-latest.txt out-windows-latest.txt; do
+            echo "== macOS against $other"
+            diff out-macos-latest.txt "$other" && echo same || status=1
+          done
+          exit $status

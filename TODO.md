@@ -327,6 +327,12 @@ Looked at (3 December 2026; nothing built or tried, there is no Linux or Windows
 - Still to read before publishing: the ElevenLabs terms for the recorded voices and music (what
   the plan they were made on allows to be sold).
 
+No machine is needed for that first step (3 December 2026): `.github/workflows/simcheck.yml`
+builds `simcheck` on GitHub's own Linux, Windows and macOS machines at every push, runs
+`simcheck all` on each and compares what the three print. The repository is public, so it costs
+nothing. To see a front end on Windows or Linux later, UTM (free) runs both in a window on this
+Mac; a tester with a real PC is still wanted before publishing.
+
 Not needed for a friend with a Mac (3 December 2026): an Intel MacBook is served by
 `./scripts/make-app.sh --share`, which builds for both kinds of Mac (see
 `docs/sending-the-game.md`). This to-do waits for a tester on Windows or Linux, or for publishing.
