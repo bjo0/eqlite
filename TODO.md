@@ -491,6 +491,24 @@ Not needed for a friend with a Mac (3 December 2026): an Intel MacBook is served
 `./scripts/make-app.sh --share`, which builds for both kinds of Mac (see
 `docs/sending-the-game.md`). This to-do waits for a tester on Windows or Linux, or for publishing.
 
+The first run that put the game together on all three (GitHub run 47433357896, 4 December 2026):
+- Every step passed on Linux, Windows and macOS: the rules build and play as simcheck plays them,
+  and the package script made a folder on each (about 300 MB each once zipped by GitHub).
+- Linux: the game opened in a window with no graphics card (xvfb, OpenGL drawn in software) and
+  saved pictures of the hall, recruiting and a battle. macOS saved its two. The pictures and the
+  folders need a GitHub sign-in to download, so nobody has looked at them yet.
+- Windows: the window step failed (exit 127) and saved no pictures; the step is allowed to fail,
+  so the run still showed green. Likely cause, fixed: the folder held Godot's console program
+  renamed to `godot.exe`, but that program only starts the plain one, which it finds by its own
+  name with `_console` taken off. Both now keep their own names.
+- Also fixed for Windows, found by reading: the game looked for its recordings at a path with a
+  "/" put before the drive letter, so there would have been no voices or music.
+- The picture steps now put the game's last lines of output in the run's public notices, so a
+  failure can be read without signing in
+  (`curl https://api.github.com/repos/bjo0/eqlite/check-runs/<job id>/annotations`).
+- These fixes went in by accident inside commit c7240f1, whose message is about something else
+  (another session committed everything that was changed at the time). Not yet pushed or run.
+
 ---
 
 ## Waiting on ElevenLabs credits
