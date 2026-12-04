@@ -294,9 +294,8 @@ final class Guild {
             guard let i = index(of: c.id) else { continue }
             let old = before[c.id] ?? c.level
             if c.level > old {
-                levels.append("\(c.name) reached level \(c.level)"); levelled.insert(c.cls)
+                levelled.insert(c.cls)
                 let got = c.learned(since: old)
-                for l in got { levels.append("    \(l.headline). \(l.telling)") }
                 let fresh = got.filter { $0.fresh }.map { $0.id }
                 if !fresh.isEmpty { save.roster[i].unread = (save.roster[i].unread ?? []).filter { !fresh.contains($0) } + fresh }
             }
@@ -349,6 +348,13 @@ final class Guild {
         let cleared = save.cleared.contains(sim.scenario.id)
         if won && !cleared { save.cleared.append(sim.scenario.id) }
         var summary = Summary(outcome: won ? .victory : sim.outcome, scenario: sim.scenario.name, loot: wiped ? [] : loot, levels: levels, kills: sim.kills)
+        // Each who went, as they are now: the level they hold and what the new levels taught.
+        let home = went.map { c in index(of: c.id).map { save.roster[$0] } ?? c }
+        summary.party = home.map { c in
+            let old = before[c.id] ?? c.level
+            return Gain(name: c.name, cls: c.cls, level: c.level, was: old, learned: c.learned(since: old))
+        }
+        summary.better = Summary.better(summary.loot, for: home)
         // What one or two of them say about it. None is said twice in a save.
         let firstVisit = !(save.visited ?? []).contains(sim.scenario.id) && !cleared
         let facts = Remarks.facts(of: sim, won: won, roster: save.roster, levelled: levelled, loot: loot, firstVisit: firstVisit, before: storyBefore)

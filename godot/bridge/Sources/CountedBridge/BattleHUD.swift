@@ -148,19 +148,28 @@ extension Battle {
         }
         atZoneLine()
         paintMenus(ctrl)
-        if let (rows, tx, ty) = tip {
-            let tw = rows.map { Double(uiFont?.getStringSize(text: $0, alignment: .left, width: -1, fontSize: 11).x ?? 120) }.max()! + 14
-            let px = max(4, min(tx, size.x - tw - 4))
-            l.plaque(px, ty, tw, Double(rows.count) * 15 + 6, grey(1, 0.5))
-            l.box(px + 1, ty + 1, tw - 2, Double(rows.count) * 15 + 4, grey(0, 0.6))
-            for (i, r) in rows.enumerated() { l.text(r, px + 7, ty + 14 + Double(i) * 15, 11, i == 0 ? grey(1) : dim, clip: tw - 8) }
-        }
+        paintTip()
         if let t = ticker { l.text(t.text, size.x / 2, 120, 13, rgb(0xFFD24A), .center, outline: true, width: 900) }
 
         questTracker(x, top + ih + 6, w)
         paintArranging()
         paintStory()
         paintEnd()
+        paintTip()
+    }
+
+    /// The words beside the pointer, if anything under it set some this frame. Drawn once.
+    func paintTip() {
+        let l = hud
+        if let (rows, tx, ty) = tip {
+            let tw = rows.map { Double(uiFont?.getStringSize(text: $0, alignment: .left, width: -1, fontSize: 11).x ?? 120) }.max()! + 14
+            let px = max(4, min(tx, size.x - tw - 4)), th = Double(rows.count) * 15 + 6
+            let ty = max(4, min(ty, size.y - th - 4))
+            l.plaque(px, ty, tw, th, grey(1, 0.5))
+            l.box(px + 1, ty + 1, tw - 2, th - 2, rgb(0x0C0C0C))
+            for (i, r) in rows.enumerated() { l.text(r, px + 7, ty + 14 + Double(i) * 15, 11, i == 0 ? grey(1) : dim, clip: tw - 8) }
+        }
+        tip = nil
     }
 
     /// One button of the controls: lit when it is the thing in force, brighter under the mouse.

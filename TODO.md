@@ -1116,6 +1116,22 @@ What to do (my reading of the request, to be shown to Barry as pictures before i
   needed, and kept short.
 - Do it in the Godot front end (BattleEnd.swift); the Mac summary is being retired with to-do 79.
 
+Built on 4 December 2026, in the Godot front end (`BattleSummary.swift`; the summary record in
+`BattleEnd.swift` now carries `party` and `better`). The card is wide. Everyone who went has a
+block, side by side (three to a row past four): face, name, class, and "LEVEL 4, was 3" in green
+if they gained one. Under it each new or stronger spell is a picture tile with its name and one
+short line: "NEW · on the bar", "NEW · in the Spells menu" (yellow) or "STRONGER" (cyan).
+Pointing at one gives the full description, how to use it and why. The how-to is one line under
+the blocks. Loot is in its own area in two columns: a tile in rarity colour with a picture of
+where it is worn (17 new pictures, `SlotArt`), the name, and in green who of those who went it
+is better for; pointing gives the stats. Kills are at the right of that heading. The party's
+remarks and Edda's afterwords are in their own area, each with the speaker's face, and are
+spoken as before. The words beside the pointer now draw over the card. Test key `$` in a battle
+(`tusk1 --press '$'`) shows the card as after a good run. Checked in one picture of a four-person
+card with spells, loot and the pointer on a sword. Not done: nothing new is rung on this card
+(the level gong rings in the battle when the level is gained); the Mac summary is unchanged.
+To show Barry: the picture, before it is called final.
+
 ### 102. The same gear drops again too often
 
 Barry, 4 December 2026, after a tusk1 win that gave three pieces of gear for eleven kills: "I

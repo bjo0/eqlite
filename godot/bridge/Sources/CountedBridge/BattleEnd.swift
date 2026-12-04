@@ -12,6 +12,29 @@ struct Summary {
     /// What one or two of those who went say about it, and after a trial what Edda says it taught.
     var remarks: [Spoken] = []
     var afterwords: [Spoken] = []
+    /// Everyone who went, with the level they came home at and what any new levels taught. `levels`
+    /// holds only the other news: a trial passed, a reward paid, a bigger group allowed.
+    var party: [Gain] = []
+    /// For each piece of loot (by item id), who of those who went it would be better for than what they wear.
+    var better: [UInt64: [String]] = [:]
+
+    static func better(_ loot: [Item], for went: [GameCore.Character]) -> [UInt64: [String]] {
+        var out: [UInt64: [String]] = [:]
+        for it in loot {
+            let names = went.filter { c in it.canEquip(c) && (c[it.slot].map { it.better(than: $0, for: c) } ?? true) }.map { $0.name }
+            if !names.isEmpty { out[it.id] = names }
+        }
+        return out
+    }
+}
+
+/// One who went on the run, for the summary card.
+struct Gain {
+    let name: String
+    let cls: ClassKind
+    let level: Int
+    let was: Int
+    let learned: [Learned]
 }
 
 /// The two cards that end a battle: the offer to leave once the objective is dead, and the summary
@@ -39,16 +62,15 @@ extension Battle {
         }
         let won = sim.outcome == .victory || (sim.won && sim.outcome != .defeat)
         victory = false
-        var levels: [String] = []
-        for c in sim.resultCharacters() {
+        let went = sim.resultCharacters()
+        var sum = Summary(outcome: won ? .victory : sim.outcome, scenario: sim.scenario.name,
+                          loot: sim.outcome == .defeat ? [] : sim.loot, levels: [], kills: sim.kills)
+        sum.party = went.map { c in
             let old = before[c.name] ?? c.level
-            guard c.level > old else { continue }
-            levels.append("\(c.name) reached level \(c.level)")
-            // What the levels brought: said smaller, under the level itself.
-            for l in c.learned(since: old) { levels.append("    \(l.headline). \(l.telling)") }
+            return Gain(name: c.name, cls: c.cls, level: c.level, was: old, learned: c.learned(since: old))
         }
-        summary = Summary(outcome: won ? .victory : sim.outcome, scenario: sim.scenario.name,
-                          loot: sim.outcome == .defeat ? [] : sim.loot, levels: levels, kills: sim.kills)
+        sum.better = Summary.better(sum.loot, for: went)
+        summary = sum
         over = sim.outcome ?? .victory
     }
 
@@ -68,7 +90,7 @@ extension Battle {
         // Nothing under the card takes a click.
         hits.append((0, 0, size.x, size.y, {}))
         l.box(0, 0, size.x, size.y, grey(0, 0.35))
-        let w = 500.0, x = (size.x - w) / 2, inner = w - 52
+        let w = 500.0, x = (size.x - w) / 2
 
         if victory {
             let words = "Leave now with your loot, or stay: there may be more to find or do here. Run for the zone line (Z) takes you out later."
@@ -84,49 +106,7 @@ extension Battle {
             cardButton("Stay in \(sim.scenario.name)  (Esc)", size.x / 2 - 140, cy, 280, primary: false) { [unowned self] in self.stayOn() }
             return
         }
-        guard let s = summary else { return }
-        // Laid out twice: once to learn how tall the card is, once to draw it.
-        let title = s.outcome == .victory ? "Victory" : s.outcome == .defeat ? "Wiped out" : s.outcome == .left ? "Over the zone line" : "You leave \(s.scenario)"
-        let under = s.outcome == .left ? "You ran from \(s.scenario), and kept what you were carrying."
-            : s.outcome == .defeat ? "A small step back: a little experience, and what you carried stays where it fell. You know more than you did an hour ago." : ""
-        var stacks: [(item: Item, count: Int)] = []
-        for it in s.loot {
-            if let i = stacks.firstIndex(where: { $0.item.name == it.name }) { stacks[i].count += 1 } else { stacks.append((it, 1)) }
-        }
-        let quit = guild != nil ? "Back to the Guild Hall  (Return)" : "Close the game  (Return)"
-        func lay(_ y0: Double, draw: Bool) -> Double {
-            var cy = y0 + 26
-            func para(_ t: String, _ size: Int, _ c: Color, centred: Bool = true, gap: Double = 6) {
-                let ph = Double(f.getMultilineStringSize(text: t, alignment: centred ? .center : .left, width: inner, fontSize: Int32(size)).y)
-                if draw { l.drawMultilineString(font: f, pos: V(x + 26, cy + Double(size)), text: t, alignment: centred ? .center : .left, width: inner, fontSize: Int32(size), modulate: c) }
-                cy += ph + gap
-            }
-            if draw { l.text(title, size.x / 2, cy + 26, 28, s.outcome == .defeat ? red : yellow, .center, width: w) }
-            cy += 40
-            if !under.isEmpty { para(under, 12, dim) }
-            for line in s.levels {
-                if line.hasPrefix("    ") { para(String(line.dropFirst(4)), 10, grey(1, 0.85), centred: false, gap: 3) } else { para(line, 12, green, gap: 3) }
-            }
-            para("\(s.kills) monsters slain", 10, dim)
-            if !stacks.isEmpty {
-                para("What you came away with", 10, dim, gap: 4)
-                for st in stacks.prefix(14) {
-                    let it = st.item
-                    para("\(it.name)\(st.count > 1 ? " x\(st.count)" : ""): \(it.summary)", 12, it.rarity >= 2 ? orange : it.rarity == 1 ? Color(r: 0.45, g: 0.7, b: 1, a: 1) : grey(1), gap: 3)
-                }
-                if stacks.count > 14 { para("and \(stacks.count - 14) more", 10, dim) }
-            }
-            for sp in s.afterwords + s.remarks { para("\(sp.name): \u{201C}\(sp.text)\u{201D}", 11, rgb(0xE8DCC0), centred: false, gap: 4) }
-            cy += 8
-            if draw { cardButton(quit, size.x / 2 - 140, cy, 280, primary: true) { [unowned self] in self.leave() } }
-            cy += 32
-            if guild == nil, draw { l.text("A test battle: nothing is saved.", size.x / 2, cy + 16, 10, dim, .center, width: w) }
-            return cy + (guild == nil ? 30 : 14) - y0
-        }
-        let h = lay(0, draw: false)
-        let y = max(10, (size.y - h) / 2)
-        l.box(x, y, w, h, grey(0, 0.88)); l.edge(x, y, w, h, rgb(0xC8A860), 1.5)
-        _ = lay(y, draw: true)
+        paintSummary()
     }
 
     /// The summary's button: home to the Guild Hall, or with no guild (a test battle) out of the game.

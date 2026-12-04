@@ -122,7 +122,7 @@ enum EffectArt {
 extension CanvasItem {
     /// Draws one of the pictures with its top left corner at x, y, each dot `px` across.
     func picture(_ name: String, _ x: Double, _ y: Double, _ px: Double, _ c: Color) {
-        guard let rows = EffectArt.dots[name] else { return }
+        guard let rows = EffectArt.dots[name] ?? SlotArt.dots[name] else { return }
         for (r, row) in rows.enumerated() {
             var run = 0
             for (i, ch) in (row + ".").enumerated() {

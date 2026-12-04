@@ -326,6 +326,13 @@ class Battle: Node2D {
             if ch == "|" { fold(); continue }
             if ch == "+" { victory = true; continue }       // the card offered after a win
             if ch == "_" { finish(); continue }             // the summary of the run so far
+            if ch == "$" {                                  // the summary as after a good run: levels gained, gear found
+                for k in before.keys { before[k] = 0 }
+                var rng = RNG(seed: 7)
+                sim.loot += [Item.make(slot: .chest, level: 3, rarity: 1, armor: .plate, rng: &rng), Item.make(slot: .weapon, level: 3, rarity: 2, rng: &rng),
+                             Item.make(slot: .ring, level: 2, rarity: 0, rng: &rng), Item.make(slot: .feet, level: 2, rarity: 0, armor: .cloth, rng: &rng)]
+                finish(); continue
+            }
             if ch == "^" { leave(); return }                // the summary's button: home, or out
             if ch == "%" { closeMenus(); partyMenu = sim.characters.dropFirst().first?.id; continue }
             guard let code = ch.uppercased().unicodeScalars.first.flatMap({ Key(rawValue: Int64($0.value)) }) else { continue }
