@@ -204,7 +204,7 @@ class Game: Node2D {
         savesPane.box.visible = screen == .saves
         if screen == .saves { let w = min(780, size.x - 40); savesPane.place((size.x - w) / 2, 96, w, size.y - 96 - 62) }
         placeSaveField()
-        if screen == .town { journalPane.place(townLeft + 20, 54, min(680, size.x - townLeft - 40), size.y - 66) }
+        if screen == .town { journalPane.place(size.x - townRight + 8, 48, townRight - 16, size.y - 56) }
         else if screen == .recruit { placeRecruit() }
         else if hall {
             rosterPane.place(8, 64, 194, size.y - 64 - hallFoot)
@@ -246,6 +246,7 @@ class Game: Node2D {
             case "t": if let n = Story.inTown(quests, level: partyLevel).first { say(to: n.id) }
             case "x": storyKey(.escape)
             case "j": journal = true
+            case "G": journalBody().first { $0.text.hasPrefix("Go to") }?.act?()
             case "r": openRecruit()
             case "c": pickClass(1)
             case "R": recruit()

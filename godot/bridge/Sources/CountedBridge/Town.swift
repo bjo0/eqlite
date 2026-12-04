@@ -23,6 +23,21 @@ extension Game: Teller {
     func storyChanged() { guild.persist() }
     var canFold: Bool { false }
 
+    /// From the journal straight to the adventure screen, with the place a quest wants already chosen.
+    func goPlace(_ sc: String) -> (() -> Void)? {
+        { [unowned self] in
+            self.endTalk(); self.journal = false; self.stopVoice()
+            self.openAdventure()
+            guard self.screen == .adventure, World.scenario(sc) != nil else { return }
+            self.scenarioID = sc
+            self.fit(self.scenario)
+            self.showChosen = true
+        }
+    }
+
+    /// The journal is a sidebar down the right of the town, as wide as the window allows.
+    var townRight: Double { max(280, min(360, size.x - townLeft - 420)) }
+
     var townLeft: Double { 250 }
 
     /// The next chapter of the account that has come due and not been read, if any.
@@ -106,8 +121,14 @@ extension Game: Teller {
             hit(nil, 10, by, w - 20, 48) { [unowned self] in self.open(chapter: n) }
         }
 
-        l.text("JOURNAL", townLeft + 34, 34, 11, bronze)
-        l.text("Click someone on the left to speak to them, or press their number.", townLeft + 110, 34, 11, dim, width: 600)
+        let jx = size.x - townRight
+        l.box(jx, 0, townRight, size.y, grey(0, 0.25))
+        l.text("Journal", jx + 14, 34, 17, grey(1))
+        if talk == nil && note == nil {
+            let mid = townLeft + (jx - townLeft) / 2, mw = min(420, jx - townLeft - 40)
+            l.text("Who do you want to speak to?", mid, size.y / 2 - 14, 17, dim, .center, width: mw)
+            para(nil, "Click someone on the left, or press their number. The journal on the right lists the work in hand and takes you to where it is.", mid - mw / 2, size.y / 2 + 4, mw, 11, dim)
+        }
     }
 
     /// The journal as a page of the town screen: the same paragraphs the card shows in a battle.

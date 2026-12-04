@@ -36,6 +36,7 @@ extension Battle: Teller {
     func storyChanged() {}
     func noteRows(_ n: Note) -> [Para] { [] }
     var canFold: Bool { true }
+    func goPlace(_ scenario: String) -> (() -> Void)? { nil }
 
     func paintStory() {
         fieldNote()

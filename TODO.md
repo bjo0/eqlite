@@ -491,6 +491,13 @@ Not needed for a friend with a Mac (3 December 2026): an Intel MacBook is served
 `./scripts/make-app.sh --share`, which builds for both kinds of Mac (see
 `docs/sending-the-game.md`). This to-do waits for a tester on Windows or Linux, or for publishing.
 
+Town journal as a sidebar (4 December 2026, after Barry missed it in a playthrough): in Fordwatch
+the journal is again a column down the right, as in the Mac game, and each unfinished goal that
+names a place has a yellow "Go to <place>" row under it, which opens the adventure screen with
+that place chosen (`goPlace` in `Town.swift`; the rows are made in `journalBody`, and a battle
+offers none). The middle says who to speak to. Checked by the game's own pictures with a test
+key (`G`), not by a hand click. Still left in town: the clickable yellow words.
+
 The first run that put the game together on all three (GitHub run 47433357896, 4 December 2026):
 - Every step passed on Linux, Windows and macOS: the rules build and play as simcheck plays them,
   and the package script made a folder on each (about 300 MB each once zipped by GitHub).

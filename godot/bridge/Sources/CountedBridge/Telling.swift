@@ -37,6 +37,8 @@ protocol Teller: AnyObject {
     /// A conversation whose text has been folded away while its voice carries on, and whether that can be done here.
     var folded: Conversation? { get set }
     var canFold: Bool { get }
+    /// A way straight to choosing a group for a place a quest names, where there is one: in town, not in a battle.
+    func goPlace(_ scenario: String) -> (() -> Void)?
 }
 
 extension Teller {
@@ -265,7 +267,11 @@ extension Teller {
             for (i, g) in q.stages[s].goals.enumerated() {
                 let have = Story.progress(q, s, i, log), done = have >= g.count
                 let place = g.scenario.flatMap { World.scenario($0)?.name }.map { "   (\($0))" } ?? ""
-                body.append(Para(text: (done ? "✓  " : "○  ") + g.text + (g.count > 1 ? " (\(have)/\(g.count))" : "") + place, size: 12, color: done ? green : grey(1), gap: 3, indent: 8))
+                let go = done ? nil : g.scenario.flatMap { sc in World.scenario(sc) != nil ? goPlace(sc) : nil }
+                body.append(Para(text: (done ? "✓  " : "○  ") + g.text + (g.count > 1 ? " (\(have)/\(g.count))" : "") + (go == nil ? place : ""), size: 12, color: done ? green : grey(1), gap: 3, indent: 8))
+                if let go, let w = g.scenario.flatMap({ World.scenario($0) }) {
+                    body.append(Para(text: "Go to \(w.name)  ▸", size: 11, color: rgb(0xFFD24A), gap: 6, act: go, indent: 30))
+                }
             }
             body[body.count - 1].gap = 12
         }
