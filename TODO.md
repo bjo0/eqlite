@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (94) and goes under the category it fits.
+takes the next number (95) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -28,6 +28,7 @@ takes the next number (94) and goes under the category it fits.
 - 74. Record the remarks (about 20,400 credits)
 - 67. The singing test (about 3,000 credits)
 - 69. A lute figure for each bard song in a fight (a few hundred credits)
+- 94. The level-up gong made with Sound Effects: one real-sounding gong, then one for each class if it is better (about 800 credits for the test; about 4,500 more for all fourteen)
 - 68. Record the songbook and play it in the game (66 is done; after 67; 50,000 to 60,000 credits)
 - 77. A one-minute narrated pitch: what the game is, what it aims to teach, and what else a player may learn (still to be written; about 1,000 credits to record)
 - 82. Record the "In plain words" explanations (for the reset after January's, about 2 February 2027; 255 texts, 57,400 characters, so 25,000 to 57,000 credits)
@@ -409,6 +410,56 @@ A bard's song is a 3-second cast repeated all fight, so it cannot be sung each t
 kind of song (march, hymn, anthem, lullaby, chant, chain, binding, psalm, discord) a short lute
 phrase of its own, played quietly when Lark begins it, so a player can hear what she is weaving
 without looking. Decide by ear whether every cast plays it or only a change of song.
+
+### 94. The level-up gong made with Sound Effects
+
+Asked for (Barry, 3 December 2026), after to-do 93: "is this a job for elevenlabs? if so put it
+on the todo with the reference notes."
+
+Yes, probably. The gong of to-do 93 is built from sine waves: it can be loud and it can ring, but
+a real gong is thousands of partials that swell and wander, and a model trained on recordings
+gets that weight for nothing. Sound Effects is the right tool (the same one as to-do 69), 40
+credits a second, up to 30 seconds, made from a written description.
+
+**Reference notes** (what to aim for, to write the descriptions from):
+- EverQuest's level-up sound, as Barry remembers it: "a satisfying and loud gong". One blow, not
+  a tune. It was the loudest thing in the game, louder than the fight around it, and it gave
+  players the word "ding" for gaining a level (which this game's log already uses: "DING! Brakka
+  is now level 6."). Claude knows it only from descriptions and has not heard it: Barry's ear is
+  the judge.
+- What makes it satisfying: a hard mallet blow with no fade-in, a bright metallic crash in the
+  first tenth of a second, then a long clean ring that falls away over three or four seconds, no
+  echo of a room so it sits over the game's music, and nothing after it.
+- It is a reference for the feeling, not something to copy: describe a gong in our own words, do
+  not name the game in the description, and do not use or imitate the recording itself.
+- The synthesized one to beat is `Audio.levelUp`; `Counted --gongs <folder>` writes all fourteen
+  for comparing by ear side by side.
+- The class figures of to-do 93 are the brief for the class versions: warrior a war drum and
+  steel, cleric chapel bells, paladin a fanfare, ranger a bowstring and a horn, shadow knight the
+  deepest gong and a falling tritone, druid a pipe, monk a temple block, bard a run on the lute,
+  rogue a blade drawn and two coins, shaman a skin drum, necromancer two low voices sinking,
+  wizard a climbing bolt and sparks, magician a rush of air and four notes, enchanter a shimmer.
+
+**A first description to try** (to be changed by ear): "A single large bronze temple gong struck
+once, hard, with a padded mallet. Loud, bright metallic attack, deep full body, long shimmering
+ring fading over four seconds. Dry, close, no room echo, no music, no voice."
+
+**To do**, in this order so the credits are not spent on fourteen of something that is no better:
+1. The test: four takes of the one plain gong, 4 to 5 seconds each (about 800 credits). Barry
+   listens to them beside the synthesized ones. If none is better, this to-do ends there.
+2. If one is: use it for every class with the synthesized figure laid over it (no more credits),
+   and listen again. That may be enough.
+3. Only if the figures then sound thin beside a real gong: a take or two for each class from its
+   own description (14 classes, 4 seconds, two takes: about 4,500 credits).
+
+**To build with it**: `Audio` makes every cue at startup and reads no files, so it needs to load
+a recording as a buffer (as `Music` and `Voice` already do theirs, from `Assets`), brought to the
+same loudness as the synthesized gong, with the synthesized one kept for when the file is
+missing. A small script beside `scripts/music.py` to make the takes, named so that a retake does
+not overwrite a kept one. Check the Sound Effects licence for a game the same way the music's
+was checked (`docs/humor-and-music.md`).
+
+Waits on January's credits, after 62 and beside 69, which uses the same tool.
 
 ### 68. Record the songbook and play it in the game
 
