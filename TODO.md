@@ -25,6 +25,7 @@ takes the next number (98) and goes under the category it fits.
 - 99. A sense of time passing: seasons that can be seen in different places (a fire in the hearth in winter, falling leaves in autumn) (to be thought through and put to Barry)
 - 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
 - 101. The victory screen: easier to take in, with icons, speech and a proper layout (Godot front end)
+- 102. Gear improvements drop too often: tune the drop rate down a bit
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three, and the battle screen runs in Godot on this Mac; the other screens are still to be rebuilt)
@@ -956,6 +957,18 @@ What to do (my reading of the request, to be shown to Barry as pictures before i
 - The how-to text ("it is in the Spells menu beside the bar...") is shown once, where it is
   needed, and kept short.
 - Do it in the Godot front end (BattleEnd.swift); the Mac summary is being retired with to-do 79.
+
+### 102. Gear improvements drop too often
+
+Barry, 4 December 2026, after a tusk1 win that gave three pieces of gear for eleven kills: "I
+think the drop rate for gear improvements is probably too high. Let's tune it down a bit."
+
+To do:
+- Measure first: over many simcheck runs per zone, how many pieces drop per run and how many of
+  them are an improvement for someone in the party, at each level band.
+- Lower it a bit (his word), not a lot, and show Barry the before and after numbers.
+- Check what leans on the present rate: the stash filling, quest rewards against drops, and how
+  fast a new recruit catches up.
 
 ---
 
