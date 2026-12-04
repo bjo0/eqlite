@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (95) and goes under the category it fits.
+takes the next number (96) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -18,6 +18,7 @@ takes the next number (95) and goes under the category it fits.
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
+- 95. A place to stop that does not close the game: a screen that says the world is asleep, offers to quit, and says there may be more work tomorrow
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
@@ -728,6 +729,21 @@ needs in a fight must be spoken or shown, not only written; and the story's secr
 their head the first time, which is fine if the parent is there for it.
 
 ---
+
+### 95. A place to stop that does not close the game
+
+Asked for (Barry, 3 December 2026): when the game suggests a break, he is not sure it should quit
+outright. It should take the player to a screen that lets them quit, tells them in the game's own
+voice that the world is asleep (or something like it), and says there may be more work if they
+check back tomorrow.
+
+Where it stands: the place to stop was built for to-do 72. Edda closes the ledger after a story
+beat or a few adventures, and agreeing to stop saves everything and closes the game at once
+(`closeLedger` and the lines after it in `Sources/Counted/AppModel.swift`, which end in
+`NSApp.terminate`). To work out: what the screen shows and who speaks on it (Edda, or the town at
+night); whether "more work tomorrow" is only a promise or is true, with something new waiting when
+the day has turned; and whether the player may go back in from that screen the same day or only
+quit.
 
 ---
 
