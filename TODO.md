@@ -26,6 +26,7 @@ takes the next number (98) and goes under the category it fits.
 - 100. The game's story retold as a bedtime series: three-minute episodes for a four-year-old (to be planned and put to Barry)
 - 101. The victory screen: easier to take in, with icons, speech and a proper layout (Godot front end)
 - 102. Gear improvements drop too often: tune the drop rate down a bit
+- 103. Lark's comic songs: study Steve Martin's "(Oh) Carolina" as a model, and aim the musical breaks at musical theatre (research, then put to Barry)
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three; on this Mac the Godot game has the battle, the Guild Hall with gear, Fordwatch, recruiting, choosing a zone and party, and saves; the card's editors, the saves list and songs are still to be rebuilt)
@@ -1028,6 +1029,31 @@ To do:
 - Lower it a bit (his word), not a lot, and show Barry the before and after numbers.
 - Check what leans on the present rate: the stash filling, quest rewards against drops, and how
   fast a new recruit catches up.
+
+### 103. Lark's comic songs, after Steve Martin, and musical breaks like musical theatre
+
+Barry, 4 December 2026: he had been listening to "(Oh) Carolina" by Steve Martin and his band,
+and thinks it could be a great model for some of the music. He imagines a Steve-Martin-like bard
+with a lute playing a song that goes back and forth between self-aware ditties and fun choruses.
+He would also like the musical breaks to aspire to be like musical theatre.
+
+To do:
+- Research the song: how it is put together (where the spoken or half-sung asides sit against
+  the choruses, how long each part runs, what the banjo and the band do under each), what makes
+  it funny (the self-awareness, the turn from patter to a chorus anyone can join), and how the
+  live versions differ. Describe it in our own words; none of its words or tune go in the game.
+- Set that beside what we have: the songbook's words (to-do 66), the singing test (67), the
+  recording plan (68) and the lute figures (69). Say which of Lark's songs already work this
+  way, which could be rewritten to, and whether a new song or two written to this pattern is
+  the better course.
+- Say what it would ask of Lark as a character: a bard who knows she is performing and says so
+  between choruses.
+- Musical theatre: what it would mean for a musical break here. A number that moves the story
+  or shows who someone is, other people joining in (the guild on a chorus), staging on the song
+  stage, a reprise later with the words changed. Pick the one or two places in the story where
+  a full number would earn its place.
+- What it costs in recording credits, and whether it changes the plan in 67 and 68.
+- Put the findings and a proposal to Barry before writing or recording anything.
 
 ---
 
