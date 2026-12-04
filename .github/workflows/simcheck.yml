@@ -50,8 +50,14 @@ jobs:
         run: |
           ls -l
           status=0
-          for other in out-ubuntu-latest.txt out-windows-latest.txt; do
-            echo "== macOS against $other"
-            diff out-macos-latest.txt "$other" && echo same || status=1
+          for pair in "macos ubuntu" "macos windows" "ubuntu windows"; do
+            set -- $pair
+            d=$(diff "out-$1-latest.txt" "out-$2-latest.txt" | head -40) || true
+            if [[ -z "$d" ]]; then echo "== $1 and $2: same"; continue; fi
+            status=1
+            echo "== $1 and $2 differ"; echo "$d"
+            # Also as a note on the run, which can be read without signing in.
+            d="${d//'%'/%25}"; d="${d//$'\n'/%0A}"
+            echo "::error title=$1 and $2 differ::$d"
           done
           exit $status
