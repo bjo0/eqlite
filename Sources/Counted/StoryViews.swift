@@ -198,11 +198,10 @@ struct DialogueView: View {
                             .frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
                     }.buttonStyle(.plain).foregroundColor(.yellow)
                 }
-                Button { model.talk = nil } label: {
-                    Text(talk.npc == "scene" ? "Continue" : farewell).frame(maxWidth: .infinity, alignment: .leading).contentShape(Rectangle())
-                }.buttonStyle(.plain).foregroundColor(.secondary).keyboardShortcut(.cancelAction)
-                HStack(spacing: 16) {
-                    if let g = talk.gist { PlainWordsButton(open: plain == g) { plain = plain == g ? nil : g }.font(.callout) }
+                Button(talk.npc == "scene" ? "Continue" : farewell) { model.talk = nil }
+                    .buttonStyle(StoryButton(wide: true)).keyboardShortcut(.cancelAction).padding(.top, 6)
+                HStack(spacing: 8) {
+                    if let g = talk.gist { PlainWordsButton(open: plain == g) { plain = plain == g ? nil : g } }
                     if model.sim != nil && Voice.shared.speaking && !model.muted {
                         Button { model.collapseTalk() } label: { Label("Play on while they talk", systemImage: "arrow.up.right.and.arrow.down.left") }
                             .help("Folds the text away to one moving line at the top. The voice carries on.")
@@ -211,7 +210,7 @@ struct DialogueView: View {
                         Button { Voice.shared.speak(talk.lines.map { $0.id }) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }
                     }
                 }
-                .buttonStyle(.plain).font(.caption).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4))
+                .buttonStyle(StoryButton()).padding(.top, 2)
             }
         }
     }
@@ -234,7 +233,7 @@ struct NoteView: View {
             if plain, let g = note.gist { PlainWords(text: g) }
             Text(song.map { "From Lark's songbook, to the tune of \"\($0.theTune.name)\". Kept in the journal." }
                  ?? (note.id.hasPrefix("ch.") ? "From the account of the Ember Compact. Kept in the journal." : note.id.hasPrefix("ledger.") ? "Everything is saved. Stopping here is finishing." : "Kept in the journal.")).font(.caption).foregroundColor(.secondary)
-            HStack {
+            HStack(spacing: 8) {
                 Button(note.id.hasPrefix("ledger.") ? "Carry on" : "Close") { model.note = nil }.keyboardShortcut(.cancelAction)
                 if song != nil { Button { reading.toggle() } label: { Label(reading ? "Watch her sing it" : "Read the sheet", systemImage: reading ? "play.fill" : "doc.plaintext") } }
                 if note.id.hasPrefix("ledger.") { Button { model.stopForTonight() } label: { Label("Stop for tonight", systemImage: "moon.fill") } }
@@ -242,9 +241,28 @@ struct NoteView: View {
                 if !model.muted && ids.contains(where: { Voice.shared.has($0) }) {
                     Button { Voice.shared.speak(ids) } label: { Label("Hear it again", systemImage: "speaker.wave.2") }
                 }
-                if note.gist != nil { Spacer(); PlainWordsButton(open: plain) { plain.toggle() }.buttonStyle(.plain).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4)) }
+                if note.gist != nil { Spacer(); PlainWordsButton(open: plain) { plain.toggle() } }
             }
+            .buttonStyle(StoryButton())
         }
+    }
+}
+
+/// The buttons along the foot of a story card: gold on a faint gold plate, big enough to hit.
+/// Wide is the one that moves on (Continue, Farewell), across the whole card.
+struct StoryButton: ButtonStyle {
+    static let gold = Color(red: 0.85, green: 0.7, blue: 0.4)
+    var wide = false
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: wide ? 14 : 12, weight: .semibold))
+            .foregroundColor(StoryButton.gold)
+            .padding(.horizontal, 10)
+            .frame(maxWidth: wide ? .infinity : nil).frame(height: wide ? 36 : 28)
+            .background(StoryButton.gold.opacity(configuration.isPressed ? 0.28 : wide ? 0.16 : 0.08))
+            .overlay(RoundedRectangle(cornerRadius: 6).stroke(StoryButton.gold.opacity(wide ? 0.55 : 0.35), lineWidth: 1))
+            .cornerRadius(6)
+            .contentShape(Rectangle())
     }
 }
 
@@ -263,12 +281,12 @@ struct PlainWords: View {
     let text: String
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label("In plain words", systemImage: "questionmark.circle").font(.caption).bold().foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4))
+            Label("In plain words", systemImage: "questionmark.circle").font(.system(size: 12, weight: .semibold)).foregroundColor(StoryButton.gold)
             Text(text).font(.system(size: 14)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
         }
         .padding(10).frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 6).fill(Color.white.opacity(0.07)))
-        .overlay(RoundedRectangle(cornerRadius: 6).stroke(Color(red: 0.85, green: 0.7, blue: 0.4).opacity(0.35)))
+        .background(RoundedRectangle(cornerRadius: 6).fill(StoryButton.gold.opacity(0.08)))
+        .overlay(RoundedRectangle(cornerRadius: 6).stroke(StoryButton.gold.opacity(0.35), lineWidth: 1))
     }
 }
 
@@ -377,8 +395,8 @@ struct JournalView: View {
                                 Spacer()
                                 let line = Story.lineID(h.who, h.text)
                                 if !model.muted && Voice.shared.has(line) {
-                                    Button { Voice.shared.speak([line]) } label: { Image(systemName: "speaker.wave.2") }
-                                        .buttonStyle(.plain).font(.caption2).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4)).help("Hear it again")
+                                    Button { Voice.shared.speak([line]) } label: { Image(systemName: "speaker.wave.2").padding(6).contentShape(Rectangle()) }
+                                        .buttonStyle(.plain).font(.caption).foregroundColor(Color(red: 0.85, green: 0.7, blue: 0.4)).help("Hear it again")
                                 }
                                 Text("— \(h.who == "narrator" ? "the narrator" : Story.npc[h.who]?.name ?? "")").font(.caption2).foregroundColor(.secondary)
                             }
