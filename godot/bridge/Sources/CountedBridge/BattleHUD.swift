@@ -15,6 +15,7 @@ extension Battle {
         ("A", "auto-attack on / off"),
         ("1-9", "abilities; with none targeted, then click a monster"),
         ("Right-click", "a bar button: auto-repeat, keep up, cast as a lower level"),
+        ("Right-click", "a party frame: how much of their script runs, mana kept back"),
         ("Shift 1-9", "auto-repeat that ability"),
         (",", "sit to recover (monsters go for sitters)"),
         ("D", "duck: breaks your cast, no spells while down"),
@@ -85,7 +86,13 @@ extension Battle {
             l.edge(bx, by, side, side, m.bad ? Color(r: 1, g: 0.4, b: 0.35, a: 0.85) : Color(r: 0.45, g: 0.85, b: 0.5, a: 0.7))
             l.picture(look.0, bx + 2, by + 2, px, rgb(look.1))
             l.text(span(m.left), bx + side / 2, by + side + 9, 8, m.left < 10 ? orange : grey(1, 0.8), .center, width: pitch + 6)
-            if mouse.x >= bx && mouse.x < bx + pitch && mouse.y >= by && mouse.y < by + side + 12 { tip = (m, bx, by + side + 13) }
+            if mouse.x >= bx && mouse.x < bx + pitch && mouse.y >= by && mouse.y < by + side + 12 {
+                // The spell's name and time left, then what it does in the words of its own description, then who cast it.
+                var rows = ["\(m.name)   \(span(m.left)) left"]
+                if let d = Abilities.all[m.ability]?.desc, !d.isEmpty { rows.append(d) }
+                if let last = m.casters.last { rows.append("Cast by " + (m.casters.count == 1 ? last : m.casters.dropLast().joined(separator: ", ") + " and " + last)) }
+                tip = (rows, bx, by + side + 13)
+            }
         }
     }
 
@@ -133,14 +140,12 @@ extension Battle {
             }
         }
         paintMenus(ctrl)
-        if let (m, tx, ty) = tip {
-            // The spell's name and time left, then what it does in the words of its own description.
-            var rows = ["\(m.name)   \(span(m.left)) left"]
-            if let d = Abilities.all[m.ability]?.desc, !d.isEmpty { rows.append(d) }
-            if let last = m.casters.last { rows.append("Cast by " + (m.casters.count == 1 ? last : m.casters.dropLast().joined(separator: ", ") + " and " + last)) }
+        if let (rows, tx, ty) = tip {
             let tw = rows.map { Double(uiFont?.getStringSize(text: $0, alignment: .left, width: -1, fontSize: 11).x ?? 120) }.max()! + 14
-            l.plaque(min(tx, size.x - tw - 4), ty, tw, Double(rows.count) * 15 + 6, grey(1, 0.5))
-            for (i, r) in rows.enumerated() { l.text(r, min(tx, size.x - tw - 4) + 7, ty + 14 + Double(i) * 15, 11, i == 0 ? grey(1) : dim, clip: tw - 8) }
+            let px = max(4, min(tx, size.x - tw - 4))
+            l.plaque(px, ty, tw, Double(rows.count) * 15 + 6, grey(1, 0.5))
+            l.box(px + 1, ty + 1, tw - 2, Double(rows.count) * 15 + 4, grey(0, 0.6))
+            for (i, r) in rows.enumerated() { l.text(r, px + 7, ty + 14 + Double(i) * 15, 11, i == 0 ? grey(1) : dim, clip: tw - 8) }
         }
         if let t = ticker { l.text(t.text, size.x / 2, 120, 13, rgb(0xFFD24A), .center, outline: true, width: 900) }
 
@@ -167,6 +172,7 @@ extension Battle {
         let chars = sim.characters
         var y = 10.0
         let x = 10.0, w = 180.0
+        partyRects = []
         for a in chars {
             let pets = sim.pets(of: a)
             let c = a.character
@@ -181,7 +187,10 @@ extension Battle {
             if a.alive && share < 0.35 { l.box(x, y, w, h, Color(r: 1, g: 0, b: 0, a: Float(0.28 - 0.5 * share))) }
             var cy = y + 5
             l.drawCircle(position: V(x + 10, cy + 7), radius: 4, color: rgb(a.color))
-            l.text(a.name, x + 18, cy + 11, 11, a.alive ? grey(1) : dim)
+            l.text(a.name, x + 18, cy + 11, 11, a.alive ? grey(1) : dim, clip: 84)
+            // How much of the script runs when nobody is driving them, when it is not all of it.
+            let tag = (a.grouped ? "" : "helper ") + (sim.tactics(a) == .full ? "" : sim.tactics(a) == .support ? "support" : "manual")
+            l.text(tag, x + w - 46, cy + 10, 8, a.grouped ? yellow : green, .right, width: 90)
             l.text("\(c?.cls.info.short ?? "") \(a.level)", x + w - 6, cy + 11, 10, dim, .right, width: 80)
             cy += 15
             l.bar(x + 5, cy, w - 10, 11, a.alive ? share : 0, a.alive ? green : rgb(0x8E8E93), label: "\(Int(a.alive ? a.hp : 0)) / \(Int(a.effMaxHP))")
@@ -205,6 +214,7 @@ extension Battle {
             tiles(ms, x + 5, cy, per: 7, px: 1.5)
             let id = a.id
             hits.append((x, y, w, h, { [unowned self] in self.armed = nil; self.sim.enqueue(.control(id)) }))
+            partyRects.append((x, y, w, h, id))
             y += h + 3
         }
     }
@@ -214,26 +224,78 @@ extension Battle {
         return Con(diff: t.level - me.level)
     }
 
+    /// What a monster is, as groups of tiles under a word each: what marks it barely, what it is weak to,
+    /// what cannot be done to it, and whether it mends. A red bar across a tile means "this does not work here".
+    func traits(_ tm: MobTemplate) -> [(label: String, tiles: [(pic: String, tint: UInt32, struck: Bool, says: String)])] {
+        var out: [(label: String, tiles: [(pic: String, tint: UInt32, struck: Bool, says: String)])] = []
+        var resists: [(pic: String, tint: UInt32, struck: Bool, says: String)] = []
+        if tm.weapon < 0.75 { resists.append(("hammer", 0xC8D0D8, true, "Weapons barely mark it")) }
+        if tm.magic < 0.75 { resists.append(("wand", 0xC0A0FF, true, "Spells slide off it")) }
+        for e in Element.allCases where (tm.resist[e] ?? 0) >= 0.2 { let k = EffectArt.element(e); resists.append((k.0, k.1, true, "Shrugs off \(e.label)")) }
+        if !resists.isEmpty { out.append(("RESISTS", resists)) }
+        let weak = Element.allCases.filter { (tm.resist[$0] ?? 0) < 0 }.map { e -> (pic: String, tint: UInt32, struck: Bool, says: String) in
+            let k = EffectArt.element(e); return (k.0, k.1, false, "Weak to \(e.label)")
+        }
+        if !weak.isEmpty { out.append(("WEAK TO", weak)) }
+        let names: [(StatusKind, String)] = [(.mez, "mesmerized"), (.slow, "slowed"), (.root, "rooted"), (.snare, "snared"), (.stun, "stunned"), (.fear, "frightened"), (.charm, "charmed")]
+        let immune = names.filter { tm.immune.contains($0.0) }.map { (pic: $0.0.rawValue, tint: EffectArt.tint($0.0), struck: true, says: "Cannot be \($0.1)") }
+        if !immune.isEmpty { out.append(("CANNOT BE", immune)) }
+        if tm.mend > 0 { out.append(("MENDS", [("regen", 0x66E088, false, "Closes its own wounds: hurt it faster than it mends")])) }
+        return out
+    }
+
     func targetFrame(_ ctrl: Actor?) {
         let l = hud
         if let t = sim.actor(ctrl?.target) ?? sim.assist, t.alive {
             let con = conOf(t, ctrl), tint = con.map { conColor($0) } ?? grey(1)
             let casting = t.cast.map { $0.done > $0.start } ?? false
             let ms = marks(t)
+            let groups = sim.team(t) != .party ? (t.tmpl.map { traits($0) } ?? []) : []
             let w = 300.0
-            let x = (size.x - w) / 2, h: Double = 8 + 16 + 12 + (casting ? 15 : 0) + (con != nil ? 13 : 0) + (ms.isEmpty ? 0 : tileRows(ms.count, per: 9, px: 2) + 2) + 6
+            let x = (size.x - w) / 2, h: Double = 8 + 16 + 12 + (casting ? 15 : 0) + (con != nil ? 13 : 0) + (groups.isEmpty ? 0 : 24) + (ms.isEmpty ? 0 : tileRows(ms.count, per: 9, px: 2) + 2) + 6
             l.plaque(x, 10, w, h)
             var y = 18.0
-            var name = "\(t.name)   level \(t.level)"
-            if t.ai == .fleeing { name += "   FLEEING" } else if sim.isEnemyMob(t) && t.ai == .idle { name += "   (unaware)" }
-            l.text(name, size.x / 2, y + 12, 13, tint, .center, width: w - 12)
+            let name = "\(t.name)   level \(t.level)"
+            l.text(name, size.x / 2, y + 12, 13, tint, .center, width: w - 70)
+            if let c = con {
+                // How hard it is against whoever you are driving, as six steps filled to its consider colour.
+                let n = Con.allCases.firstIndex(of: c)! + 1
+                for i in 0..<6 { let bh = 4 + Double(i) * 1.6; l.box(x + 9 + Double(i) * 7, y + 13 - bh, 5, bh, i < n ? tint : grey(1, 0.14)) }
+                if mouse.x >= x + 6 && mouse.x < x + 54 && mouse.y >= y - 2 && mouse.y < y + 16 { tip = ([c.phrase], x + 6, y + 18) }
+            }
+            if t.ai == .fleeing || (sim.isEnemyMob(t) && t.ai == .idle) {
+                let flee = t.ai == .fleeing
+                l.picture(flee ? "run" : "eye", x + w - 22, y + 2, 1, flee ? orange : grey(1, 0.6))
+                if !flee { l.drawLine(from: V(x + w - 23, y + 13), to: V(x + w - 10, y + 2), color: grey(1, 0.6), width: 1.5) }
+                if mouse.x >= x + w - 26 && mouse.x < x + w - 6 && mouse.y >= y - 2 && mouse.y < y + 16 {
+                    tip = ([flee ? "Running for help: it will bring friends back" : "Unaware of you"], x + w - 180, y + 18)
+                }
+            }
             y += 16
             l.bar(x + 8, y, w - 16, 10, t.hp / max(1, t.effMaxHP), sim.team(t) == .party ? green : red)
             y += 12
             // What it is casting, as a bar filling toward the moment it lands: the thing to interrupt.
             if let c = t.cast, casting { l.bar(x + 8, y + 1, w - 16, 13, (sim.time - c.start) / (c.done - c.start), orange, label: c.ability.name); y += 15 }
             if let c = con { l.text(c.phrase, size.x / 2, y + 10, 10, tint, .center, width: w - 12); y += 13 }
-            // What is on it, one badge each; the mouse over a badge gives its name and time left.
+            if !groups.isEmpty, let f = uiFont {
+                let lw = groups.map { Double(f.getStringSize(text: $0.label, alignment: .left, width: -1, fontSize: 8).x) + 4 }
+                let total = zip(groups, lw).reduce(0) { $0 + $1.1 + Double($1.0.tiles.count) * 22 } + Double(groups.count - 1) * 8
+                var tx = x + (w - total) / 2
+                for (g, labelW) in zip(groups, lw) {
+                    l.text(g.label, tx, y + 16, 8, grey(1, 0.55)); tx += labelW
+                    for tl in g.tiles {
+                        l.box(tx, y + 3, 20, 20, grey(0, 0.6))
+                        l.edge(tx, y + 3, 20, 20, g.label == "WEAK TO" ? yellow.faded(0.9) : g.label == "MENDS" ? green.faded(0.8) : grey(1, 0.25))
+                        l.picture(tl.pic, tx + 1.75, y + 4.75, 1.5, rgb(tl.tint).faded(tl.struck ? 0.75 : 1))
+                        if tl.struck { l.drawLine(from: V(tx + 1, y + 22), to: V(tx + 19, y + 4), color: Color(r: 1, g: 0.3, b: 0.25, a: 1), width: 2) }
+                        if mouse.x >= tx && mouse.x < tx + 22 && mouse.y >= y + 3 && mouse.y < y + 24 { tip = ([tl.says], tx, y + 26) }
+                        tx += 22
+                    }
+                    tx += 8
+                }
+                y += 24
+            }
+            // What is on it, one tile each; the mouse over a tile says what it is.
             let per = min(ms.count, 9)
             tiles(ms, x + (w - Double(per) * 29 + 3) / 2, y + 3, per: 9, px: 2)
         } else if let c = ctrl, c.alive {

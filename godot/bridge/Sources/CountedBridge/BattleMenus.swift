@@ -9,14 +9,16 @@ struct MenuRow {
     var closes = false
     var act: (() -> Void)? = nil
     static let line = MenuRow()
+    /// A few words of explanation between rows, not to be clicked.
+    static func note(_ s: String) -> MenuRow { MenuRow(text: s) }
 }
 
 /// The menus over the ability bar: every spell and buff a character has, with what can be done with
 /// the one pointed at, and the right-click menu of a bar button. Drawn by the game itself, so they
 /// stay open while the fight goes on underneath.
 extension Battle {
-    var menuOpen: Bool { spellsOpen || barMenu != nil }
-    func closeMenus() { spellsOpen = false; barMenu = nil }
+    var menuOpen: Bool { spellsOpen || barMenu != nil || partyMenu != nil }
+    func closeMenus() { spellsOpen = false; barMenu = nil; partyMenu = nil }
 
     /// Who a back-up is standing behind right now, in a few words.
     func backupNote(_ a: Actor, _ ab: Ability) -> String {
@@ -57,13 +59,14 @@ extension Battle {
 
     /// A panel of rows standing on `bottom`, with an optional heading and a few words under it.
     /// A click on a row does what it says; rows that are switches show a tick when on.
-    func menuPanel(_ x: Double, bottom: Double, width w: Double, title: String? = nil, desc: String? = nil, _ rows: [MenuRow]) {
+    func menuPanel(_ x: Double, bottom: Double? = nil, top: Double? = nil, width w: Double, title: String? = nil, desc: String? = nil, _ rows: [MenuRow]) {
         let l = hud
         var descH = 0.0
         if let d = desc, let f = uiFont { descH = Double(f.getMultilineStringSize(text: d, alignment: .left, width: w - 20, fontSize: 10).y) + 6 }
         let head = (title != nil ? 22.0 : 0) + descH
-        let h = head + rows.reduce(0) { $0 + ($1.act == nil ? 7 : 21) } + 10
-        let x = max(4, min(x, size.x - w - 4)), y = max(4, bottom - h)
+        func noteH(_ s: String) -> Double { Double(uiFont?.getMultilineStringSize(text: s, alignment: .left, width: w - 20, fontSize: 10).y ?? 14) + 6 }
+        let h = head + rows.reduce(0) { $0 + ($1.act != nil ? 21 : $1.text.isEmpty ? 7 : noteH($1.text)) } + 10
+        let x = max(4, min(x, size.x - w - 4)), y = max(4, min(top ?? ((bottom ?? size.y) - h), size.y - h - 4))
         l.plaque(x, y, w, h, yellow.faded(0.7))
         l.box(x + 1, y + 1, w - 2, h - 2, Color(r: 0.07, g: 0.06, b: 0.05, a: 0.75))
         hits.append((x, y, w, h, {}))        // a click on the panel itself, between rows, does nothing
@@ -79,7 +82,14 @@ extension Battle {
             cy += descH
         }
         for r in rows {
-            guard let act = r.act else { l.box(x + 8, cy + 3, w - 16, 1, grey(1, 0.18)); cy += 7; continue }
+            guard let act = r.act else {
+                if r.text.isEmpty { l.box(x + 8, cy + 3, w - 16, 1, grey(1, 0.18)); cy += 7 }
+                else if let f = uiFont {
+                    l.drawMultilineString(font: f, pos: V(x + 10, cy + 12), text: r.text, alignment: .left, width: w - 20, fontSize: 10, modulate: dim)
+                    cy += noteH(r.text)
+                }
+                continue
+            }
             let over = mouse.x >= x && mouse.x < x + w && mouse.y >= cy && mouse.y < cy + 21
             if over { l.box(x + 3, cy, w - 6, 21, yellow.faded(0.22)) }
             if r.on == true { l.text("✓", x + 9, cy + 15, 11, green) }
@@ -105,13 +115,35 @@ extension Battle {
     /// Whatever menu is open, drawn last so it lies over everything and takes the click first.
     func paintMenus(_ ctrl: Actor?) {
         guard menuOpen else { return }
-        guard let a = ctrl, a.alive else { closeMenus(); return }
         // A click anywhere off the menu closes it and goes no further.
         hits.append((0, 0, size.x, size.y, { [unowned self] in self.closeMenus() }))
+        if let id = partyMenu, let who = sim.actor(id), let r = partyRects.first(where: { $0.id == id }) { partyOptions(who, x: r.x + r.w + 6, top: r.y) }
+        else if partyMenu != nil { partyMenu = nil }
+        guard spellsOpen || barMenu != nil else { return }
+        guard let a = ctrl, a.alive else { spellsOpen = false; barMenu = nil; return }
         let bottom = size.y - 68
         if let id = barMenu, let ab = Abilities.all[id], let slot = barRects.first(where: { $0.id == id }) { barOptions(a, id, ab, x: slot.x, bottom: bottom) }
         else if barMenu != nil { barMenu = nil }
         if spellsOpen { spellList(a, bottom: bottom) }
+    }
+
+    /// The right-click menu of a party frame: how much of their script runs when you are not driving
+    /// them, and how much mana they keep back.
+    func partyOptions(_ a: Actor, x: Double, top: Double) {
+        let me = a.id
+        var rows: [MenuRow] = [.note("When you are not driving \(a.name):")]
+        for t in Tactics.allCases {
+            rows.append(MenuRow(text: "\(t.label): \(t.help)", on: sim.tactics(a) == t, closes: true) { [unowned self] in self.sim.enqueue(.tactics(me, t)) })
+        }
+        if a.maxMana > 0 {
+            rows.append(.line)
+            rows.append(.note("Mana kept back for heals, crowd control and debuffs. Damage cast unasked waits until mana is above it; a spell's own menu can move it to the other side."))
+            rows.append(MenuRow(text: "The usual for a \(a.character?.cls.rawValue ?? "caster") (\(sim.usualReserve(a))%)", on: a.character?.reserve == nil, closes: true) { [unowned self] in self.sim.enqueue(.reserve(me, nil)) })
+            for p in [0, 25, 50, 75] {
+                rows.append(MenuRow(text: p == 0 ? "Nothing kept back" : "Keep \(p)%", on: a.character?.reserve == p, closes: true) { [unowned self] in self.sim.enqueue(.reserve(me, p)) })
+            }
+        }
+        menuPanel(x, top: top, width: 470, title: a.name, rows)
     }
 
     /// The spell menu: the list on the left, and what can be done with the pointed-at spell on the right.

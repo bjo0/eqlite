@@ -72,10 +72,12 @@ class Battle: Node2D {
     var spellsOpen = false, spellSel: String?, spellHover: String?, spellHoverAt = 0.0, spellScroll = 0, spellsAt = 0.0
     var spellRect: (x: Double, y: Double, w: Double, h: Double) = (0, 0, 0, 0)
     var barMenu: String?
+    var partyMenu: ActorID?
+    var partyRects: [(x: Double, y: Double, w: Double, h: Double, id: ActorID)] = []
     var spellMouse = Vec2.zero, spellAimAt = -1.0
     var barRects: [(x: Double, y: Double, w: Double, h: Double, id: String)] = []
     /// The effect badge under the mouse, and where to write its name.
-    var tip: (Mark, Double, Double)?
+    var tip: ([String], Double, Double)?
     var allLit = false
     var shot: (path: String, seconds: Double)?
     var frame = 0
@@ -283,6 +285,7 @@ class Battle: Node2D {
             // Two keys only this aid has: ! opens the spell menu, @ the menu of the first bar button.
             if ch == "!" { closeMenus(); spellsOpen = true; continue }
             if ch == "@" { closeMenus(); barMenu = controlled?.bar.first; continue }
+            if ch == "%" { closeMenus(); partyMenu = sim.characters.dropFirst().first?.id; continue }
             guard let code = ch.uppercased().unicodeScalars.first.flatMap({ Key(rawValue: Int64($0.value)) }) else { continue }
             for down in [true, false] {
                 let e = InputEventKey()

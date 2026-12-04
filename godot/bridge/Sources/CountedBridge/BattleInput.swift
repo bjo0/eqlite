@@ -35,6 +35,9 @@ extension Battle {
                 if let b = barRects.first(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) {
                     let same = barMenu == b.id
                     closeMenus(); barMenu = same ? nil : b.id
+                } else if let f = partyRects.first(where: { p.x >= $0.x && p.y >= $0.y && p.x < $0.x + $0.w && p.y < $0.y + $0.h }) {
+                    let same = partyMenu == f.id
+                    closeMenus(); partyMenu = same ? nil : f.id
                 } else if menuOpen { closeMenus() } else { rightDown(p) }
             default: break
             }
