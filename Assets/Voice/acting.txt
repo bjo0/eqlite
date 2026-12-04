@@ -1233,6 +1233,7 @@
 [pleased, a little incredulous] Six recruits came back from the Watch, and every one of them is a level or two higher than when they went. Did you see that? Nobody told them to fight. They stood in your thorns and the swarm did it for them.
 [brisk, practical, teaching] You can do that with your own. Take a druid along as a helper, outside the group, with whoever is behind: thorns on them, heals when they need it, and keep your own hands off the kills. The kills are theirs, and so is the learning. It's the quickest way I know to bring someone new up to the rest of you.
 [brisk, dry, sending you off] And the commissions are open now. Gear for one class, won by others: a knight and a ranger fighting for a warrior's shield. Go and see who you'll need.
+[dry, level, not unkind] One thing at a time. It goes for work the same as for orcs. [firm] Finish what you've had from me, and then ask.
 ## tam
 [booming, delighted with himself] Lamp oil! Forty lamps, ford to stone, every dusk, and who's the Hall's factor? [a real laugh]
 [quieter, the laugh gone, shaken] My youngest asked who they're for. I said: so we're counted. She said, by who? I've four children and that's the first time one of them has frightened me.
@@ -1250,6 +1251,7 @@
 [slow, creaky, a flat warning] You've no druid and no ranger, and this is the wrong wood to be without one. Touch one wolf and the whole pack is on you in the same breath, and there's no singing a beast to sleep or slowing its jaws. Go back and fetch a woodsman, or go and hunt frogs instead.
 [slow, creaky, explaining a trick] A beast won't come for a druid or a ranger, not even when its packmate yelps. So your woodsman does the fetching here, and nobody else. One arrow, one wolf, walk it back. Anyone else throws the first stone and you get all four.
 [gruff, urgent, told you so] That's the pack, all of it, and that's how it will come every time. Beasts don't stop to think the way orcs do. Only a druid or a ranger can lift one out of a pack without the rest following. Run for the road if you still can.
+[easy, unhurried, a boatman's patience] You've an errand of mine still out. I don't load a second fare till the first is across. [mild] Come back when it's done.
 ## ilse
 [urgent, hushed, counting under her breath] Here. And here. Do you hear it? No, why would you. There are rests. Four beats where nobody sings, and then they come back in a third higher, as you would if someone had just answered you.
 [precise, soft, dawning sorrow] This is one part. It was written for a great many voices, and they have kept theirs perfectly for longer than they can remember, and forgotten that there were others. They stand in a fane and leave silences for a choir that is not there.
@@ -1260,6 +1262,7 @@
 [hoarse, formal, a request] They keep a fane in Sallowmere and a garden behind it, and their hierophant does not receive. I should like the whole of what they say, as it stands on their wall. Will you bring me the litany?
 [soft, an old hurt said lightly] Mind the handprints, if there are handprints. With us it was a row of little blue cups. One was mine.
 [hoarse, very quiet] I have it by heart. I find I leave the rests.
+[calm, exact, kindly] You have work of mine in hand already. See it through. [quietly certain] One office at a time is how anything is kept.
 ## maren
 [fast, bright, the old Maren back and a little shy of it] I have been asked to supper at the Hall. Edda said it exactly as if she were reading out a fine. I've been four nights. Pell didn't count my fare on Thursday. [delighted] He looked rather cross with himself, and then he didn't count it on Friday either.
 [laughing, breathless] I'm in the ledger. In PENCIL! [catching her breath] I asked her when it goes to ink and she said, when I stop asking.
@@ -1288,6 +1291,7 @@
 [level, exact, firm advice] I would not go further as you are. There is no one here who breaks things for a living. A monk, a rogue, a ranger: two of them at least, and a paladin or shadow knight to stand beside your shield. Your enchanter can stay home for once. If they are too green, the Giants' Forge will season them.
 [level, exact, dropping the formal voice as she goes] I have written 'the archivist' again. I mean me; I shall try to stop. I go up to the Toll Stone on market days and am corrected by a woman who cannot die until I find out how to give her back her face. The physicians had that art from the south, where she says all of this was done once before, with glass, and done wrong. So that is where the account goes next. I used to believe that my family's story was a debt. I think now that it was a rest: four beats where somebody was meant to answer.
 [level, exact, rueful, quiet and afraid at the end] I have written 'the archivist' again. I mean me. I had the question ready and I was not there to put it, which is how my family generally manages. One voice is holding the whole count now, and it is a human one, and it is my grandmother many times over, by way of a margin. She told me, before she sent me down, that it was done once before in the south with glass and done wrong, and that what listens under the northern ice is listening harder. So that is where the account goes. We are very strong. I have begun to wish it were the kind of trouble that helped with.
+[quick, apologetic, half in her papers] Not yet. You're still carrying the last thing I asked for, and I lose my place with two threads at once. [gently] Finish that one first, please.
 ## hesk
 [gruff, low, to the kettle] I looked up. [dry] Took me long enough.
 [quick at first, slowing, proud and hiding it] She's done the work nobody under that mountain wanted, every day since, and asked nothing for it. Same as when she was small and said she'd dropped her own coal. A year of that. Then one of the young ones sat down by her bowl. Then two. Last month the old ones sent to ask if she'd read them a thing, her being the one with letters. [soft] She came up to tell me and didn't know what to do with her hands.
@@ -1298,11 +1302,13 @@
 [quick, hoarse, a tinker's verdict] That's quarry stone that got up and walked. A sword takes a chip off it and the chip grows back. Fire, frost, rot, anything out of a spellbook goes in as deep as ever. It's slow on its feet and it can be rooted, so hold it still and burn it down in one go.
 [sardonic, quick, counting on his fingers] Who's doing the burning? I count nobody. Wizard, magician, necromancer, druid: you want two of those in here, and I'd take three. Steel won't do it. If they're not grown yet, take them down the Cinder Tunnels with a stronger friend walking beside as a helper.
 [quick, hoarse, exasperated, then plain] Look at it. You've hit it for all it's worth and it's still whole. It mends faster than you're hurting it, and it'll do that all day. Either everyone hits it at once with the thing it can't shrug off, or you walk away now. The name under its health tells you which thing that is.
+[gruff, low, flat] You've a job of mine half done. Finish it. [grim, dry] Under that mountain, half done is how people get buried.
 ## sela
 [quiet, level, the laugh bitten off] You told a dragon the Hall would pay its dead-share. [almost a laugh] I waited twenty years for mine.
 [quiet, guarded, flat] I'll light the stone end. It's by my wood. Don't thank me. I want to see whether anything looks down.
 [quiet, level, at a distance] They're ringing bells for you in the square, and the mountain's quiet, I hear.
 [low, exact, no comfort in it] I know what a wood sounds like when the last of something has gone out of it. It isn't peace. It's only fewer.
+[plain, steady, a little guarded] One thing of mine at a time. Finish what I asked, and then come and ask again.
 ## ysolde
 [controlled, cold, court-bred, worn thin] You've done it. I heard her part stop. I have heard a great many stop.
 [level, dry as dust, without self-pity] I sang beside her for three hundred years. I know her line as well as my own; I shall have to. Go down. There is nothing more up here that you can kill, unless you count me, and that has been tried by experts.

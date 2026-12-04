@@ -8,7 +8,7 @@ takes the next number (89) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 86, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 86, 85, 84, 83, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
@@ -21,9 +21,6 @@ takes the next number (89) and goes under the category it fits.
 
 **Interface**
 - 88. New spells at a new level: say what was learned, what it is for and how to use it (a part to build now; the character explaining it, and plain words, later)
-
-**Content**
-- 85. One quest at a time from each giver: Edda (and everyone else) holds the next piece of work until the one they already gave is finished (Barry is not sure; to be decided)
 
 **Design**
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
@@ -56,6 +53,10 @@ been played, write what was found beside it (or say it to Claude) and it comes o
   and Circle of Bark and take three or more out: one circle and no Barkskins. Read the green line
   under each in the spell list: does it say plainly what will happen? At 14 to 18 Barkskin is the
   stronger and is cast on each: is paying 60 each for the stronger one what you want there?
+- **One quest at a time (85).** Take work from Edda and ask her for work again before handing it
+  in: she should send you back to it, and Fordwatch should show no "!" for her, while Maren and
+  the others still offer theirs. Does it feel like good order or like being refused? Is "handed
+  in" the right moment, or should the next piece wait until the reward is collected too?
 - **Low on mana in the Briar Patch (84).** Take a level 3 druid into the first druid trial and run
   the mana down on the Big Lump. The narrator's note should come up once: does it come soon enough
   to act on, and can a new player do what it says (get ahead, sit, stand in time)?
@@ -255,29 +256,6 @@ seventh-per-capped-adventurer boost count against a cap that moves, and whether 
 rank carries over or starts again. The story for both is designed in `docs/world.md` ("Sathrene, level
 55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
 
-### 85. One quest at a time from each giver
-
-Barry, 3 December 2026: "I'm not sure Edda should give out her next quest until you complete the
-first one. Same rule for other quests." A thought and not yet a decision.
-
-As it stands a giver offers work as soon as its own conditions are met (level, flags, what has
-been won), whether or not the guild is still carrying an earlier piece of work from the same
-person. The quests are `Quest` values with a `giver` in `Sources/GameCore/Story.swift` and the
-story files beside it; what is under way is `QuestLog.stage`, what is finished `QuestLog.done`.
-
-- The rule to try: a giver with a quest of theirs under way offers no new one until it is done
-  (handed in, not only its last goal met). Whether "done" should also mean the reward collected
-  (`QuestLog.unpaid`) is to settle.
-- To decide with Barry: per giver (Edda holds hers, Maren may still give hers) or one quest at a
-  time for the whole guild; and whether any pair of quests is written to be carried together and
-  must be let through.
-- What the giver says in the meantime: a short line that sends the player back to the work in
-  hand, so the missing offer is not taken for a fault. New lines need direction and recording.
-- The town mark on the Fordwatch button ("!" for work on offer) and the journal must follow the
-  same rule, so nothing points at work that will not be given.
-- `simcheck story` plays the story through in an order of its own and will need to follow the
-  rule too; it is also the place to prove that no quest becomes unreachable.
-
 ## Classes
 
 ### 87. Root and snare: what each does to a monster that is losing
@@ -397,6 +375,8 @@ recordings, so nothing is silent in the meantime. The credits reset on 2 January
   lines) to something that can only be a manner: 53 recordings said it aloud and had to be cut
   (to-do 83, `docs/voice-spoken-directions.md`). Rewording makes all 117 due again, so count them
   with `plan` first and decide whether the ones that came out right are worth the credits.
+- Six more never recorded: what Edda, Pell, Maren, Ilse, Hesk and Sela say when asked for work
+  while a piece of theirs is still in hand (to-do 85, `<name>/holding`), directed in `acting.txt`.
 - Another never recorded: the narrator's note on running low on mana in the same trial
   (`hint/dru3/lowmana`, to-do 84), directed in `acting.txt`.
 - Five recorded lines were reworded on 3 December 2026 for to-do 72 and are silent until this
@@ -620,6 +600,56 @@ their head the first time, which is fine if the parent is there for it.
 ---
 
 # Done
+
+## Quests and the tracker
+
+### 85. One quest at a time from each giver
+
+Barry, 3 December 2026: "I'm not sure Edda should give out her next quest until you complete the
+first one. Same rule for other quests." A thought and not yet a decision.
+
+As it stands a giver offers work as soon as its own conditions are met (level, flags, what has
+been won), whether or not the guild is still carrying an earlier piece of work from the same
+person. The quests are `Quest` values with a `giver` in `Sources/GameCore/Story.swift` and the
+story files beside it; what is under way is `QuestLog.stage`, what is finished `QuestLog.done`.
+
+- The rule to try: a giver with a quest of theirs under way offers no new one until it is done
+  (handed in, not only its last goal met). Whether "done" should also mean the reward collected
+  (`QuestLog.unpaid`) is to settle.
+- To decide with Barry: per giver (Edda holds hers, Maren may still give hers) or one quest at a
+  time for the whole guild; and whether any pair of quests is written to be carried together and
+  must be let through.
+- What the giver says in the meantime: a short line that sends the player back to the work in
+  hand, so the missing offer is not taken for a fault. New lines need direction and recording.
+- The town mark on the Fordwatch button ("!" for work on offer) and the journal must follow the
+  same rule, so nothing points at work that will not be given.
+- `simcheck story` plays the story through in an order of its own and will need to follow the
+  rule too; it is also the place to prove that no quest becomes unreachable.
+
+Done on 3 December 2026. Barry decided the same day: build it, per giver.
+- **The rule** (`held` in `Story.swift`): a line of a giver's that offers a quest of their own (it
+  waits on that quest never having been taken) is held back while the guild carries any other
+  quest of theirs, taken and not yet handed in. Handed in is enough; the reward need not have been
+  collected. Somebody else's work in hand holds nothing: Edda holds hers and Maren still gives hers.
+- **What they say instead**: a line each for Edda, Pell, Maren, Ilse, Hesk and Sela (and a plain
+  one for anyone else), in `Story.holdingLines`. Edda: "One thing at a time. It goes for work the
+  same as for orcs. Finish what you've had from me, and then ask." A greeting that would lead into
+  the offer gives way to the giver's next greeting. The wording is Claude's.
+- **The town mark** follows: no "!" on a giver, or on the Fordwatch button for them, while their
+  offer is held. The journal lists only work taken, so it needed nothing.
+- **No pair is let through.** No two quests of one giver were written to be carried together:
+  every later one already waits on the earlier being done, except Edda's cairn beside her
+  strongbox and warlord, Pell's charms beside Jory, Ilse's and Hesk's and Sela's first pairs. Those
+  are now one at a time, which is the point.
+- `simcheck story` tries every quest with another of its giver's in hand (it must not start and
+  the giver must show no "!"), and with somebody else's in hand (it must still be on offer), and
+  then takes it for real, so no quest is out of reach. It no longer picks up other quests on the
+  way to the one it is after, which is how it used to carry two of Edda's at once.
+- The six lines are directed in `Assets/Voice/acting.txt` and not recorded; until the run of to-do
+  62 they are shown and not spoken.
+
+Not seen in the app. Worth knowing: someone who takes Krag (level 8) before finding the cairn
+(level 4) cannot be given the cairn until Krag is dead.
 
 ## Voice and speech
 

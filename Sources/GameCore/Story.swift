@@ -261,7 +261,8 @@ public enum Story {
     public static func mark(_ n: NPC, _ log: QuestLog, level: Int) -> String {
         if current(log).contains(where: { c in if case .talk(n.id) = c.goal.kind { return test(.ready(c.quest.id), log, level: level) }; return false }) { return "?" }
         // Someone has work when a line of theirs that starts a quest could be said right now.
-        if n.topics.contains(where: { t in t.deeds.contains { if case .start(let q) = $0 { return test(.fresh(q), log, level: level) }; return false } && test(t.when, log, level: level) }) { return "!" }
+        // Not while they are holding it back for work of theirs already in hand (see `held`).
+        if n.topics.contains(where: { t in t.deeds.contains { if case .start(let q) = $0 { return test(.fresh(q), log, level: level) }; return false } && test(t.when, log, level: level) && !held(n.id, t, log) }) { return "!" }
         return ""
     }
 
@@ -294,8 +295,49 @@ public enum Story {
     // MARK: Talking
 
     public static func reply(_ who: String, _ key: String, _ log: QuestLog, level: Int) -> Topic? {
-        npc[who]?.topics.first { $0.key == key.lowercased() && test($0.when, log, level: level) }
+        let k = key.lowercased()
+        let fits = (npc[who]?.topics ?? []).filter { $0.key == k && test($0.when, log, level: level) }
+        guard let first = fits.first, held(who, first, log) else { return fits.first }
+        // A greeting that would lead into the offer gives way to the next greeting; anything else
+        // gets the line that sends the guild back to the work in hand.
+        if k == "hail" { return fits.first { !held(who, $0, log) } ?? first }
+        return Topic(k, .always, ask: first.ask, [holding(who)])
     }
+
+    // MARK: One quest at a time from each giver (to-do 85)
+
+    /// The quests of this person's own that a line is an offer of: the ones it waits to be never taken.
+    static func offered(_ who: String, _ c: Cond) -> [String] {
+        switch c {
+        case .fresh(let q): return quest[q]?.giver == who ? [q] : []
+        case .all(let xs): return xs.flatMap { offered(who, $0) }
+        default: return []
+        }
+    }
+
+    /// Work this person gave that the guild is still carrying: taken and not yet handed in.
+    public static func inHand(_ who: String, _ log: QuestLog) -> [Quest] {
+        quests.filter { $0.giver == who && log.stage[$0.id] != nil }
+    }
+
+    /// A giver offers no new work while the guild is carrying an earlier piece of theirs. It is per
+    /// giver: Edda holds hers, and Maren may still give hers.
+    public static func held(_ who: String, _ t: Topic, _ log: QuestLog) -> Bool {
+        !offered(who, t.when).isEmpty && !inHand(who, log).isEmpty
+    }
+
+    /// What a giver says in place of the offer, so that its absence is not taken for a fault.
+    public static func holding(_ who: String) -> String { holdingLines[who] ?? holdingLines[""]! }
+
+    public static let holdingLines: [String: String] = [
+        "edda": "One thing at a time. It goes for work the same as for orcs. Finish what you've had from me, and then ask.",
+        "pell": "You've an errand of mine still out. I don't load a second fare till the first is across. Come back when it's done.",
+        "maren": "Not yet. You're still carrying the last thing I asked for, and I lose my place with two threads at once. Finish that one first, please.",
+        "ilse": "You have work of mine in hand already. See it through. One office at a time is how anything is kept.",
+        "hesk": "You've a job of mine half done. Finish it. Under that mountain, half done is how people get buried.",
+        "sela": "One thing of mine at a time. Finish what I asked, and then come and ask again.",
+        "": "Finish what I've already asked of you first. Then come back.",
+    ]
 
     /// The [bracketed] words in what was just said that the listener can ask about.
     public static func keywords(in paragraphs: [String]) -> [String] {
@@ -378,6 +420,7 @@ public enum Story {
         var seen = Set<String>(), out: [Spoken] = []
         for p in people { for t in p.topics { for l in lines(p.id, t) where seen.insert(l.id).inserted { out.append(l) } } }
         for h in hints { out.append(Spoken(id: lineID(h.who, h.text), speaker: h.who, name: npc[h.who]?.name ?? "", text: h.text)) }
+        for (who, text) in holdingLines.sorted(by: { $0.key < $1.key }) where !who.isEmpty { out.append(Spoken(id: lineID(who, text), speaker: who, name: npc[who]?.name ?? "", text: text)) }
         for n in notes { out += lines(n) }
         for c in chapters { out += lines(c.note) }
         for k in ClassKind.allCases { out.append(k.guide.pitchLine) }

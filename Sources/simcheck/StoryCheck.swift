@@ -19,6 +19,9 @@ func storyCheck(_ args: [String], party: [Character]) {
         for h in Story.hints {
             out += "\(Story.lineID(h.who, h.text))\t\(h.who)\thint/\(h.place)/\(h.id)\t\(clean(h.text))\n"; n += 1
         }
+        for (who, text) in Story.holdingLines.sorted(by: { $0.key < $1.key }) where !who.isEmpty {
+            out += "\(Story.lineID(who, text))\t\(who)\t\(who)/holding\t\(clean(text))\n"; n += 1
+        }
         for nt in Story.notes + Story.chapters.map({ $0.note }) { for l in Story.lines(nt) {
             out += "\(l.id)\t\(l.speaker)\tnote/\(nt.id)\t\(clean(l.text))\n"; n += 1
         } }
@@ -74,19 +77,53 @@ func storyCheck(_ args: [String], party: [Character]) {
 
     // Play each quest: talk to the giver until it starts, do each step's deeds, talk to whoever wants the report.
     var log = QuestLog()
-    func converse(_ who: String, until done: () -> Bool) {
+    func converse(_ who: String, taking: String? = nil, until done: () -> Bool) {
         // Hailed again for as long as there is something new to hear: news is said once and then gives way.
         var asked = Set<String>(), queue = ["hail"], hails = 0, last: [String] = []
         while let k = queue.first, !done() {
             queue.removeFirst()
             guard k == "hail" || asked.insert(k).inserted, let t = Story.reply(who, k, log, level: 50) else { continue }
             if k == "hail" { hails += 1; if t.say == last || hails > 8 { continue }; last = t.say; queue.append("hail") }
+            // Looking for one quest, no other is taken on the way: a giver holds the next while one is in hand.
+            if let want = taking, t.deeds.contains(where: { if case .start(let x) = $0 { return x != want }; return false }) { continue }
             _ = Story.perform(t.deeds, &log)
             queue.append(contentsOf: Story.keywords(in: t.say))
         }
     }
+    // One quest at a time from each giver (to-do 85). Before a quest is taken here, with nothing of
+    // its giver's in hand, the same conversation is tried with an earlier or later piece of that
+    // giver's work under way: it must not start, the giver must not carry the "!" of work on
+    // offer, and the line that sends the guild back must be heard. Somebody else's work in hand
+    // must not hold it. Then it is taken for real, which proves the rule leaves every quest reachable.
+    var heldBack = 0
     for q in Story.quests {
-        converse(q.giver) { log.stage[q.id] != nil }
+        if let own = Story.quests.first(where: { $0.giver == q.giver && $0.id != q.id && !log.done.contains($0.id) }) ?? Story.quests.first(where: { $0.giver == q.giver && $0.id != q.id }),
+           let n = Story.npc[q.giver] {
+            let kept = log
+            let free = Story.mark(n, log, level: 50) == "!"
+            log.stage[own.id] = 0       // in hand, and still counted as done if it was, so that only the rule can be what holds the offer
+            // Was it on offer without the rule? Only then is its being held the rule's doing.
+            if free && Story.mark(n, log, level: 50) == "!" { failures.append("\(q.id): \(q.giver) shows work on offer while \(own.id) is in hand") }
+            var told = false
+            var asked = Set<String>(), queue = ["hail"]
+            while let k = queue.first {
+                queue.removeFirst()
+                guard asked.insert(k).inserted, let t = Story.reply(q.giver, k, log, level: 50) else { continue }
+                if t.say == [Story.holding(q.giver)] { told = true }
+                if t.deeds.contains(where: { if case .start(q.id) = $0 { return true }; return false }) { failures.append("\(q.id): \(q.giver) gives it while \(own.id) is in hand") }
+                queue.append(contentsOf: Story.keywords(in: t.say))
+            }
+            // Where the giver's talk never comes round to the offer at all (they speak of the work in
+            // hand), there is nothing to explain; where it does, the line is what is heard.
+            if told { heldBack += 1 }
+            log = kept
+            if let other = Story.quests.first(where: { $0.giver != q.giver && !log.done.contains($0.id) && $0.id != q.id }) {
+                log.stage[other.id] = 0
+                if free && Story.mark(n, log, level: 50) != "!" { failures.append("\(q.id): \(q.giver) holds it back for \(other.giver)'s \(other.id)") }
+                log = kept
+            }
+        }
+        converse(q.giver, taking: q.id) { log.stage[q.id] != nil }
         guard log.stage[q.id] != nil else { failures.append("\(q.id): \(q.giver) never offers it"); continue }
         var guardCount = 0
         while let s = log.stage[q.id], guardCount < 10 {
@@ -161,6 +198,7 @@ func storyCheck(_ args: [String], party: [Character]) {
     }
     let script = Story.script()
     let words = script.reduce(0) { $0 + $1.text.split(separator: " ").count }
+    print("one quest at a time from each giver: \(heldBack) of \(Story.quests.count) offers held back with the giver's line said, other work of theirs being in hand")
     print("\(Story.quests.count) quests (\(log.done.count) played through), \(Story.people.count - 1) people, \(Story.notes.count) things to read, \(script.count) spoken lines, \(words) words")
     print(failures.isEmpty ? "story: all good" : "story: \(failures.count) PROBLEMS\n  " + failures.joined(separator: "\n  "))
 }
