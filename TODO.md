@@ -21,6 +21,7 @@ takes the next number (98) and goes under the category it fits.
 - 95. A place to stop that does not close the game and cannot be played past: a themed, narrated screen that says the town is asleep until tomorrow; skipping it is a hidden setting made when the game is created, for play testing
 - 96. Should the first character have to be a magician or a druid? And their damage shield at level 6, introduced as a help to a lower companion
 - 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
+- 98. Does "Equip best from stash" take away a choice the player should be making? (to be weighed and put to Barry, not built)
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day (Godot loads the rules on all three, and the battle screen runs in Godot on this Mac; the other screens are still to be rebuilt)
@@ -852,6 +853,23 @@ a real player reach for it (`simcheck` can count casts); which to drop, which to
 another, and which only come too early; what a save that already has a dropped spell on its bars
 or in its rules should do; and then the same reading for the other long lists. Sits beside to-do
 96 (a druid as a first character wants a short list) and to-do 88 (telling of new spells).
+
+### 98. Does "Equip best" think for the player?
+
+Asked for (Barry, 4 December 2026): he thinks the "Equip best" button may be simplifying a game
+that the player should spend more time thinking about. To be weighed and put to Barry, not built.
+
+Where it stands: the button is "Equip best from stash" on the guild screen
+(`Sources/Counted/GuildView.swift`, `equipBest()`), and it picks by the rough score in
+`Sources/GameCore/Items.swift` ("Rough desirability of this item for a class"). To work out: what
+choices gear really holds (one number against another, a stat a class wants against one it does
+not, who in the group gets a shared piece), and whether the score hides them or there is little
+to hide; what goes wrong without the button (fourteen characters dressed by hand after every
+outing); and the ways between keeping it and dropping it: drop it, keep it only for characters
+not being played, have it suggest and explain rather than do, or leave the pieces where the
+choice is close for the player. Sits beside to-do 72 (what the game teaches) and to-do 97 (what
+is worth having). Whatever is decided has to be carried to the Godot front end (to-do 79), which
+has no guild screen yet.
 
 ---
 
