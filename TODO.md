@@ -4,11 +4,11 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (87) and goes under the category it fits.
+takes the next number (88) and goes under the category it fits.
 
 ## Open, at a glance
 
-**Waiting on a play-test** (see the section below): 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
+**Waiting on a play-test** (see the section below): 84, 81, 80, 73, 71, 60, 59, 56, 53, 52, 51, 50, 49, 48, 44, 45, 20, 43, 23, 35, 37, 2, 7, 21, 39, 40, 41, 42
 
 **Multiplayer**
 - 46. Local network multiplayer: up to fourteen players together from level 1, zones that need all of them, and catching up after a missed session (for a play-test with Barry's team)
@@ -16,9 +16,10 @@ takes the next number (87) and goes under the category it fits.
 **Content**
 - 54. Sathrene (cap 55) and the Hush (cap 60): the endgame again, harder (postponed until the game is played through to 50; story bones written)
 
-**Content**
-- 84. The druid's first trial: when mana runs low against the boss, say that you can run ahead and sit to get it back faster, or run for the zone line and try again
+**Classes**
+- 87. Root and snare: a snared monster can still flee and will not attack while it does; a rooted one fights to the last; direct damage spells break root
 
+**Content**
 - 85. One quest at a time from each giver: Edda (and everyone else) holds the next piece of work until the one they already gave is finished (Barry is not sure; to be decided)
 
 - 86. Group buffs and single buffs told to cover the same people: settle it by cost, the group spell where it is cheaper for those who need it, the single one otherwise
@@ -53,6 +54,9 @@ Built and checked only by the test script, which cannot tell whether something i
 Each of these needs to be played and reported on before more is built on top of it. When one has
 been played, write what was found beside it (or say it to Claude) and it comes off this list.
 
+- **Low on mana in the Briar Patch (84).** Take a level 3 druid into the first druid trial and run
+  the mana down on the Big Lump. The narrator's note should come up once: does it come soon enough
+  to act on, and can a new player do what it says (get ahead, sit, stand in time)?
 - **Stats placed for you (81).** Recruit someone new and open their card: the stats should be
   numbers only, with no "+" buttons, and 20 points higher in total than the class starts with. Open
   an old save too: anyone who still had points to place should have them placed. Not looked at in
@@ -245,28 +249,6 @@ seventh-per-capped-adventurer boost count against a cap that moves, and whether 
 rank carries over or starts again. The story for both is designed in `docs/world.md` ("Sathrene, level
 55" and "The Hush, level 60"), with a climax at each cap and every thread it has to pay off listed.
 
-### 84. The Briar Patch: what to do when the mana runs out on the boss
-
-Asked for (Barry, 3 December 2026): on the first druid trial, if you run low on mana while
-fighting the boss, explain that you can run ahead and sit until it gets closer, to recover mana
-faster, or run for the zone line to try again.
-
-The trial is `dru3` in `Sources/GameCore/Trials.swift`: mud-lumps that hit hard and move slowly
-once snared. Sitting brings mana back faster than standing, a snared boss takes a while to cross
-open ground, and the zone line (to-do 63) ends the run as "Over the zone line" and not as a
-defeat. None of that is said when it is needed.
-
-- A new hint in `SimHints.swift` beside `mudgrip`, told once: the druid low on mana (a fifth or
-  so, as the "mana drops below 20%" macro has it) while the boss is alive and after them.
-- The words give both ways out: get well ahead of it and sit until it is close, then stand and
-  move again; or run for the zone line (Z) and come back to try again with full mana.
-- To settle when building: whose voice (the narrator has `mudgrip`; Edda has the zone-line note),
-  whether it should wait for the boss to be snared before suggesting sitting, and whether the
-  other solo caster trials want the same hint.
-- It needs an acting direction in `Assets/Voice/acting.txt` and a recording, which waits on
-  credits with the other new lines (to-do 62); until then it is shown and not spoken.
-- `simcheck` should show the hint fires in that trial and only once.
-
 ### 85. One quest at a time from each giver
 
 Barry, 3 December 2026: "I'm not sure Edda should give out her next quest until you complete the
@@ -320,6 +302,24 @@ goes by the order of the spell list, and mana can go on both for the same people
   people do not read as a mistake.
 - `simcheck` should show a druid with both planned spending less mana on buffs than now, with
   nobody left uncovered.
+
+## Classes
+
+### 87. Root and snare: what each does to a monster that is losing
+
+Asked for (Barry, 3 December 2026): "root mechanics. a snared monster can flee and won't attack,
+but a rooted monster will fight to the last. direct damage spells break root."
+
+- **Snared.** A monster that turns to run still runs, slowly, and does not attack while it does.
+- **Rooted.** A rooted monster cannot run, so it does not try: it stands and fights whoever is in
+  reach until it is dead, however little health it has left.
+- **Breaking root.** A direct damage spell on a rooted monster breaks the root (damage over time
+  does not). To settle when building: always or by chance, whether melee blows break it too, and
+  whether a monster's root on an adventurer (the mud-lumps of the Briar Patch) follows the same rule.
+- To look at: where fleeing is decided in `Sim.swift` and what root and snare do there now; the
+  field-book note `runner` ("Snare it, root it, or drop it"), which this changes the truth of; the
+  `crowd` note, which says to root the spares; and every trial that leans on root, which wants
+  running through `simcheck` again afterwards.
 
 ---
 
@@ -421,6 +421,8 @@ recordings, so nothing is silent in the meantime. The credits reset on 2 January
 - One line more than the 87 has been written since and has never been recorded: the narrator's
   word the first time a mud-lump takes hold in the druid's first trial (`hint/dru3/mudgrip`, directed
   in `acting.txt`). The same run makes it; until then it is shown and not spoken.
+- Another never recorded: the narrator's note on running low on mana in the same trial
+  (`hint/dru3/lowmana`, to-do 84), directed in `acting.txt`.
 - Five recorded lines were reworded on 3 December 2026 for to-do 72 and are silent until this
   run makes them again, with fourteen new story lines beside them (Edda, Maren, Pell, Hesk, Ilse,
   the narrator). All are directed in `acting.txt`. The counts above are therefore low: run `plan`
@@ -642,6 +644,46 @@ their head the first time, which is fine if the parent is there for it.
 ---
 
 # Done
+
+## Content
+
+### 84. The Briar Patch: what to do when the mana runs out on the boss
+
+Asked for (Barry, 3 December 2026): on the first druid trial, if you run low on mana while
+fighting the boss, explain that you can run ahead and sit until it gets closer, to recover mana
+faster, or run for the zone line to try again.
+
+The trial is `dru3` in `Sources/GameCore/Trials.swift`: mud-lumps that hit hard and move slowly
+once snared. Sitting brings mana back faster than standing, a snared boss takes a while to cross
+open ground, and the zone line (to-do 63) ends the run as "Over the zone line" and not as a
+defeat. None of that is said when it is needed.
+
+- A new hint in `SimHints.swift` beside `mudgrip`, told once: the druid low on mana (a fifth or
+  so, as the "mana drops below 20%" macro has it) while the boss is alive and after them.
+- The words give both ways out: get well ahead of it and sit until it is close, then stand and
+  move again; or run for the zone line (Z) and come back to try again with full mana.
+- To settle when building: whose voice (the narrator has `mudgrip`; Edda has the zone-line note),
+  whether it should wait for the boss to be snared before suggesting sitting, and whether the
+  other solo caster trials want the same hint.
+- It needs an acting direction in `Assets/Voice/acting.txt` and a recording, which waits on
+  credits with the other new lines (to-do 62); until then it is shown and not spoken.
+- `simcheck` should show the hint fires in that trial and only once.
+
+Done on 3 December 2026 (the wording and the choices are Claude's; none was put to Barry first):
+- A new note, `lowmana` in `SimHints.swift`, beside `mudgrip` and in the same voice (the narrator,
+  who briefed the trial). It is told once, the first time the druid is under a fifth of their mana
+  while a named monster is up and after them (a new moment, `.dry`), and like the note about being
+  held it does not wait out the pause between notes.
+- It does not wait for the boss to be snared: the words say a snared lump is slow, which is the
+  reminder to snare it first. It gives both ways out, sitting (Comma) well ahead of it and the
+  zone line (Z).
+- Only this trial has it. The other solo caster trials were left alone: the moment is general
+  (`.dry`), so giving one of them a note is a line of words when it is wanted.
+- Directed in `Assets/Voice/acting.txt`; not recorded, so it is shown and not spoken until the
+  run of to-do 62.
+- `simcheck briar` counts the runs in which it was told and fails if it was told twice, or told
+  when the Big Lump was not after a druid under a fifth of their mana: told in 7 of 10 runs played
+  as the briefing teaches, never in the runs that die before reaching the boss. Not seen in the app.
 
 ## Design
 

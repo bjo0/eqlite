@@ -19,6 +19,7 @@ public struct Hint: Identifiable {
         case leftBehind            // someone in the group got no experience for being too far below it
         case mending               // you have dealt something its whole health in damage and it is still nearly whole
         case held                  // a monster has hold of one of you: rooted where you stand by something that is on you
+        case dry                   // one of you is down to a fifth of their mana with a named monster still up and after them
         case losing                // a fight is going badly: the party is down to a third of its health, or one of several has fallen in it
     }
     public let id: String
@@ -67,6 +68,9 @@ extension Story {
         // The druid's first trial: the narrator who briefed it, the first time a mud-lump has hold of you.
         Hint("mudgrip", "narrator", "dru3", .held, has: ["whirl"],
              "It has you. The mud will not let go while the lump is free to hold on, so walking is no use. Dizzying Blast: stun it, and the moment it lets go, step away."),
+        // The same trial, the first time the mana is nearly gone and the Big Lump is not: the two ways out.
+        Hint("lowmana", "narrator", "dru3", .dry,
+             "The mana is nearly gone and the Big Lump is not. There are two ways on from here. A snared lump is slow, so run well ahead of it and sit down, Comma: sitting, the mana comes back five times faster. Stand before it reaches you, and do it again. Or run for the zone line, Z. Past the white posts nothing is lost, and you can walk back in with all your mana and try again."),
         Hint("leftbehind", "edda", "", .leftBehind,
              "One of you learned nothing from that, and won't from the next. They're too far under the rest: the others do the work and the lesson goes clean over their head. Two thirds of the group's level is the least that keeps up. Take them somewhere gentler with company their own size. Or bring the strong ones as helpers, outside the group, and let the green one land the blows."),
         // Leading more than one: the controls that are easy to miss.
@@ -132,7 +136,7 @@ extension Simulation {
             // The pause between notes holds back everything but a note about being held, which is no use late.
             // So does the note about dying, which is raised as the death happens.
             if death { guard case .death = h.when else { continue } }
-            else if time < hintAt { switch h.when { case .held, .losing: break; default: continue } }
+            else if time < hintAt { switch h.when { case .held, .losing, .dry: break; default: continue } }
             if !h.has.isEmpty && !partyHas(h.has) { continue }
             if !h.lacks.isEmpty && partyHas(h.lacks) { continue }
             let along = Set(characters.compactMap { $0.character?.cls })
@@ -156,6 +160,9 @@ extension Simulation {
                 let up = characters.filter { $0.alive }
                 now = partyInCombat && !running && !up.isEmpty
                     && (up.reduce(0) { $0 + $1.hp } < 0.34 * up.reduce(0) { $0 + $1.effMaxHP } || (up.count < characters.count && fell.count > 0))
+            case .dry:
+                let after = engaged.filter { $0.alive && $0.named }
+                now = !running && characters.contains { c in c.alive && c.maxMana > 0 && c.manaPct < 20 && after.contains { $0.hate[c.id] != nil } }
             case .held: now = characters.contains { c in c.alive && c.effects.contains { e in e.kind == .root && (actor(e.src).map { isEnemyMob($0) && $0.alive } ?? false) } }
             case .mending: now = engaged.contains { ($0.tmpl?.mend ?? 0) > 0 && $0.hurt >= $0.maxHP && $0.hpPct > 60 }
             case .object: now = props.contains { p in p.kind != .door && characters.contains { $0.alive && $0.pos.dist(p.pos) < 7 && map.sees($0.pos, p.pos) } }

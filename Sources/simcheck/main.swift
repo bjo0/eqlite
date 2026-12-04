@@ -429,7 +429,7 @@ if which == "fixes" {
 // druid. "stand" snares and burns and never moves. The trial is right when only "kite" wins.
 if which == "briar", let s = World.scenario("dru3") {
     for way in ["kite", "nostun", "walk", "stand"] {
-        var wins = 0, low = 0.0, secs = 0.0, told = 0
+        var wins = 0, low = 0.0, secs = 0.0, told = 0, dry = 0, twice = 0, early = 0
         for sd in 1...10 {
             var d = Character(name: "Fern", cls: .druid, level: 3)
             var gearRng = RNG(seed: 99)
@@ -442,8 +442,14 @@ if which == "briar", let s = World.scenario("dru3") {
             sim.enqueue(.cast(me.id, "skin", me.id))
             var worst = 100.0, tick = 0, blasted = false
             while sim.outcome == nil && !sim.won && sim.time < 900 {
+                let before = sim.quests.has("hint.lowmana")
                 sim.step(0.1); tick += 1
                 worst = min(worst, me.hpPct)
+                // The note about mana: only with the Big Lump after a druid who is under a fifth, and never again once told.
+                if !before && sim.quests.has("hint.lowmana") {
+                    let boss = sim.actors.contains { $0.alive && $0.named && $0.hate[me.id] != nil }
+                    if !boss || me.manaPct >= 21 || sim.hint != "lowmana" { early += 1 }
+                }
                 guard me.alive, tick % 3 == 0 else { continue }
                 if args.contains("-t"), sd == 1, tick % 15 == 0, let n = sim.actors.filter({ sim.isEnemyMob($0) && $0.alive }).min(by: { $0.pos.dist(me.pos) < $1.pos.dist(me.pos) }) {
                     print(String(format: "  %@ t=%3.0f hp%3.0f mana%3.0f dist %4.1f %@ hp%3.0f snare=%d cast=%@ sit=%d", way, sim.time, me.hpPct, me.manaPct, n.pos.dist(me.pos), n.name, n.hpPct, n.has(.snare) ? 1 : 0, me.cast?.ability.name ?? "-", me.sitting ? 1 : 0))
@@ -480,9 +486,11 @@ if which == "briar", let s = World.scenario("dru3") {
             if args.contains("-v") && sd == 1 { for l in sim.log where !l.contains("not ready") { print("   ", l) } }
             if sim.outcome == .victory || sim.won { wins += 1 }
             if sim.quests.has("hint.mudgrip") { told += 1 }
+            if sim.quests.has("hint.lowmana") { dry += 1 }
+            if sim.log.filter({ $0.contains("The mana is nearly gone") }).count > 1 { twice += 1 }
             low += worst; secs += sim.time
         }
-        print(String(format: "briar %@: won %d of 10, lowest health %.0f%% on average, %.0fs; told about the mud in %d", way.padding(toLength: 6, withPad: " ", startingAt: 0), wins, low / 10, secs / 10, told))
+        print(String(format: "briar %@: won %d of 10, lowest health %.0f%% on average, %.0fs; told about the mud in %d, about low mana on the Big Lump in %d%@", way.padding(toLength: 6, withPad: " ", startingAt: 0), wins, low / 10, secs / 10, told, dry, twice + early > 0 ? " -> FAILED (\(twice) told twice, \(early) told at the wrong moment)" : ""))
     }
     exit(0)
 }

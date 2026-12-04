@@ -1337,6 +1337,7 @@
 # The druid's first trial (the Briar Patch): said the first time a mud-lump has hold of you.
 ## narrator
 [quick, low, close at your shoulder] It has you. [urgent, plain] The mud will not let go while the lump is free to hold on, so walking is no use. [firm, instructing] Dizzying Blast: stun it, [quicker] and the moment it lets go, step away.
+[level, unhurried, a hand on the shoulder] The mana is nearly gone and the Big Lump is not. [plain] There are two ways on from here. [instructing, steady] A snared lump is slow, so run well ahead of it and sit down, Comma: sitting, the mana comes back five times faster. [quicker] Stand before it reaches you, and do it again. [easier, no shame in it] Or run for the zone line, Z. Past the white posts nothing is lost, and you can walk back in with all your mana and try again.
 
 # Remarks after a fight (to-do 65), not yet recorded. The lines are in Sources/GameCore/RemarkLines.swift;
 # this block is `simcheck remarks acting`, so change a line there and print it again.
