@@ -4,7 +4,7 @@ Things set aside for later so the current goal stays in focus. Known gaps found 
 listed in `docs/formulas-and-status.md`; this file is for features we have decided we want.
 
 Items keep the number they were given when added, so references elsewhere still hold. A new idea
-takes the next number (97) and goes under the category it fits.
+takes the next number (98) and goes under the category it fits.
 
 ## Open, at a glance
 
@@ -20,6 +20,7 @@ takes the next number (97) and goes under the category it fits.
 - 72. What the game teaches a child who plays it (a place to stop, ranks that end and words before numbers are built; the rest waits on to-do 46 and on Barry)
 - 95. A place to stop that does not close the game: a screen that says the world is asleep, offers to quit, and says there may be more work tomorrow
 - 96. Should the first character have to be a magician or a druid? And their damage shield at level 6, introduced as a help to a lower companion
+- 97. Should druids, and perhaps other classes, be simpler? Some of what they have may not be worth having (the area damage spell, for one)
 
 **Platforms**
 - 79. Run on Windows and Linux as well as macOS, with publishing in mind some day
@@ -764,6 +765,22 @@ against what is lost by taking the choice away, and whether to require it or onl
 how level 6 sits with the point where the group first grows (to-do 91) and the telling of new
 spells (to-do 88); and whether the ranger's Thorns at 12 and the bard's Psalm of Embers want the
 same hint.
+
+### 97. Simpler druids, and perhaps other classes
+
+Asked for (Barry, 3 December 2026): weigh whether simplifying druids a bit, and possibly other
+classes, would be good. It feels to him that they have some things that are not worth having, and
+his example is the area direct-damage spell. To be thought through and put to Barry, not built.
+
+Where it stands: the druid has 23 abilities, more than any class but the necromancer (24); the
+shaman has 21, the enchanter 20, the cleric and the ranger 18, the wizard 13, the magician 10.
+The spell he names is Lightning Storm (`storm`, level 4, damages every monster near the target),
+in `Sources/GameCore/Classes.swift` and `Abilities.swift`. To work out: for each druid ability,
+what a player does with it that nothing else of theirs does, and how often the stock tactics and
+a real player reach for it (`simcheck` can count casts); which to drop, which to fold into
+another, and which only come too early; what a save that already has a dropped spell on its bars
+or in its rules should do; and then the same reading for the other long lists. Sits beside to-do
+96 (a druid as a first character wants a short list) and to-do 88 (telling of new spells).
 
 ---
 
