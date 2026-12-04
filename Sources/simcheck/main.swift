@@ -778,6 +778,70 @@ if which == "buffs", let s = World.scenario("tusk1") {
     }
 }
 
+// simcheck buffpair: a druid told to keep both Barkskin and Circle of Bark on everyone (to-do 86).
+// The two are one job: the group spell when it is the cheaper way for those who need it, the
+// single one otherwise, never both for the same people. Against the same druid with the weighing
+// off (each instruction followed on its own, as it used to be) it should spend less mana, with
+// nobody left uncovered. At 16 the single spell is the stronger, and the group one is not cast at all.
+if which == "buffpair", let s = World.scenario("tusk1") {
+    var failed = false
+    func run(_ label: String, level: Int, size: Int, plan: [String: [String]], rules: [Rule] = [], weigh: Bool, away: Bool = false) -> (mana: Double, casts: [String: Int], bare: Int) {
+        var rng = RNG(seed: 5)
+        var party: [Character] = []
+        var druid = Character(name: "Fern", cls: .druid, level: level)
+        druid.outfit(level: level, rng: &rng); druid.autoSpend(); druid.rules = rules; druid.buffPlan = plan
+        // Practised, so that no spell fizzles and the mana counted is the mana the choice cost.
+        druid.ensureSkills(); druid.skills = (druid.skills ?? [:]).mapValues { _ in druid.skillCap }
+        party.append(druid)
+        for (i, k) in [ClassKind.warrior, .rogue, .cleric, .wizard, .monk].prefix(size - 1).enumerated() {
+            var m = Character(name: "Mate\(i + 1)", cls: k, level: level); m.outfit(level: level, rng: &rng); m.autoSpend(); m.rules = []
+            party.append(m)
+        }
+        Simulation.weighBuffPairs = weigh
+        defer { Simulation.weighBuffPairs = true }
+        let sim = Simulation(scenario: s, party: party, seed: seed)
+        sim.enqueue(.mode(.hold))
+        let me = sim.characters[0]
+        // One of them off pulling, out of the group spell's reach, for the first minute.
+        let home = me.pos
+        var spent = 0.0, last = me.mana, casts: [String: Int] = [:], was: String? = nil
+        for i in 0..<1200 {
+            if away, i < 600, let far = sim.characters.last { far.pos = Vec2(home.x + 24, home.y) }
+            sim.step(0.1)
+            if me.mana < last { spent += last - me.mana }
+            last = me.mana
+            let now = me.cast?.ability.id
+            if let n = now, n != was { casts[n, default: 0] += 1 }
+            was = now
+        }
+        let bare = sim.characters.filter { !$0.has(.hpBuff) }.count
+        print(String(format: "buffpair: %-58@ %3.0f mana, Barkskin x%d, Circle of Bark x%d, without bark: %d", label, spent, casts["skin"] ?? 0, casts["groupskin"] ?? 0, bare))
+        return (spent, casts, bare)
+    }
+    let both = ["skin": ["*"], "groupskin": ["*"]]
+    for size in [2, 3, 6] {
+        let old = run("level 9, \(size) of them, each instruction on its own", level: 9, size: size, plan: both, weigh: false)
+        let new = run("level 9, \(size) of them, weighed", level: 9, size: size, plan: both, weigh: true)
+        let wantGroup = size >= 3
+        if new.bare > 0 || new.mana > old.mana || (new.casts["groupskin"] ?? 0) != (wantGroup ? 1 : 0) || (new.casts["skin"] ?? 0) != (wantGroup ? 0 : size) { failed = true; print("  -> FAILED") }
+    }
+    let far = run("level 9, 6 of them, one out of reach for a minute", level: 9, size: 6, plan: both, weigh: true, away: true)
+    if far.bare > 0 || (far.casts["groupskin"] ?? 0) != 1 || (far.casts["skin"] ?? 0) != 1 { failed = true; print("  -> FAILED") }
+    let named = run("level 9, 6 of them, Barkskin on Mate1 only, Circle on all", level: 9, size: 6, plan: ["skin": ["Mate1"], "groupskin": ["*"]], weigh: true)
+    if named.bare > 0 || (named.casts["skin"] ?? 0) != 0 || (named.casts["groupskin"] ?? 0) != 1 { failed = true; print("  -> FAILED") }
+    let ruled = run("level 9, 6 of them, Barkskin by rule, Circle by plan", level: 9, size: 6, plan: ["groupskin": ["*"]], rules: [Rule(.allyMissingBuff, 0, "skin")], weigh: true)
+    if ruled.bare > 0 || (ruled.casts["skin"] ?? 0) != 0 || (ruled.casts["groupskin"] ?? 0) != 1 { failed = true; print("  -> FAILED") }
+    let strong = run("level 16, 6 of them (Barkskin is the stronger there)", level: 16, size: 6, plan: both, weigh: true)
+    if strong.bare > 0 || (strong.casts["groupskin"] ?? 0) != 0 || (strong.casts["skin"] ?? 0) != 6 { failed = true; print("  -> FAILED") }
+    let only = run("level 9, 6 of them, only Barkskin asked for", level: 9, size: 6, plan: ["skin": ["*"]], weigh: true)
+    if only.bare > 0 || (only.casts["groupskin"] ?? 0) != 0 { failed = true; print("  -> FAILED") }
+    var fern = Character(name: "Fern", cls: .druid, level: 9); fern.buffPlan = both
+    print("buffpair: the planner says, under Barkskin: \(fern.buffPairNote("skin") ?? "nothing")")
+    print("buffpair: the planner says, under Circle of Bark: \(fern.buffPairNote("groupskin") ?? "nothing")")
+    print(failed ? "buffpair: FAILED" : "buffpair: all good")
+    exit(failed ? 1 : 0)
+}
+
 // simcheck pl: power-leveling. A level-1 warrior with a level-18 druid helping from outside the group.
 if which == "pl", let s = World.scenario("tusk1") {
     let support = [Rule(.allyHPBelow, 60, "greaterheal")]

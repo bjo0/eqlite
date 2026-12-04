@@ -496,7 +496,11 @@ extension Simulation {
             if ab.target == .me || (ab.target == .group && !spell(a, ab).isLongBuff) { want = [a] }
             if ab.target == .group { want = want.filter { $0.pos.dist(a.pos) <= 18 } }
             if ab.petOnly { want = pets(of: a) }
-            guard let t = want.first(where: { !covered(a, $0, ab, minLeft: renewAt(a, ab)) }) else { continue }
+            // Half of a pair (the single spell and the group one of a kind, both asked for): the two
+            // are weighed as one job, and this half is cast only when it is the cheaper way.
+            let paired = pairedBuff(a, ab)
+            if let p = paired, p == nil { continue }
+            guard let t = paired.flatMap({ $0 }) ?? want.first(where: { !covered(a, $0, ab, minLeft: renewAt(a, ab)) }) else { continue }
             // Group and self buffs are cast on yourself and reach whoever is near.
             let tgt = (ab.target == .ally) ? t : a
             switch tryCast(a, ab, tgt) {
@@ -910,7 +914,11 @@ extension Simulation {
             if ab.isLongBuff && partyInCombat { return nil }
             let left = renewAt(a, ab)
             if ab.target == .me { guard !covered(a, a, ab, minLeft: left) else { return nil } }
-            else {
+            else if let paired = pairedBuff(a, ab) {
+                // The single spell and the group one of a kind, both asked for: one job, settled by mana.
+                guard let p = paired else { return nil }
+                allyPick = p
+            } else {
                 // A group buff only reaches those nearby: someone off pulling is not a reason to cast it.
                 // A short one (a song) goes by the caster's own copy, so a late arrival does not cut it short.
                 var pool = ab.target == .group ? allies.filter { $0.isCharacter && $0.pos.dist(a.pos) <= 18 } : allies

@@ -321,6 +321,10 @@ struct CharacterDetail: View {
                                             }
                                         }
                                     }
+                                    if lv <= c.level, let note = c.buffPairNote(id) {
+                                        Text(note).font(.caption2).foregroundColor(.green)
+                                            .multilineTextAlignment(.trailing).fixedSize(horizontal: false, vertical: true).frame(maxWidth: 230, alignment: .trailing)
+                                    }
                                     if lv < c.level && (ab.spell || ab.mpl > 0) {
                                         Stepper(c.castLevel(id) < c.level ? "cast as level \(c.castLevel(id))" : "full power",
                                                 value: Binding(get: { c.castLevel(id) }, set: { c.setRank(id, $0); model.persist() }),
